@@ -1,0 +1,19 @@
+{
+  "rdkit": "2026.03.6",
+  "source_files": {
+    "/mnt/weka/vtarasov/code/casf-benchmark/casf-benchmark-paper/jcim-overleaf/method-data/plinder22-molecules.csv": "e39c82600c8b24dbed1dd09925cd25ac6ddab263515a44fe494720bcab372fe7",
+    "/mnt/weka/vtarasov/code/casf-benchmark/apps/landscape/build/real_diversity_data.json": "379d34bb5f12cb48e95b2b802a706b40e418dce0eebaaa876b60f414c5daeb3b",
+    "/mnt/weka/vtarasov/code/casf-benchmark/scripts/audit_druglike_rotatable_bonds.py": "a0bb505e4914a9be509cb6013c7f6fc3762f2b89b57a3e0bb1caa97558335165"
+  },
+  "rdkit_strict_pattern_source": "https://raw.githubusercontent.com/rdkit/rdkit/Release_2026_03_6/Code/GraphMol/Descriptors/Lipinski.cpp",
+  "rdkit_strict_pattern": "[!$(*#*)&!D1&!$(C(F)(F)F)&!$(C(Cl)(Cl)Cl)&!$(C(Br)(Br)Br)&!$(C([CH3])([CH3])[CH3])&!$([CH3])&!$([CD3](=[N,O,S])-!@[#7,O,S!D1])&!$([#7,O,S!D1]-!@[CD3]=[N,O,S])&!$([CD3](=[N+])-!@[#7!D1])&!$([#7!D1]-!@[CD3]=[N+])]-,:;!@[!$(*#*)&!D1&!$(C(F)(F)F)&!$(C(Cl)(Cl)Cl)&!$(C(Br)(Br)Br)&!$(C([CH3])([CH3])[CH3])&!$([CH3])]",
+  "atom_index_rule": "zero based, Chem.RemoveHs(Chem.MolFromSmiles(exact archived SMILES)); indices are not invariant to SMILES atom order",
+  "broader_rule": "Single, non-ring bonds on the heavy-atom graph with endpoint degrees greater than one; no amide/ester/CF3 exclusions.",
+  "scope": "Canonical cleaned PLINDER-22 druglike panel; structural counts only; no ring torsions, no terminal-heavy-atom bond rotations, no angular-variability or energy measurement.",
+  "caveats": [
+    "The broader count is not a count of freely rotating or independent degrees of freedom.",
+    "Additional candidate bonds may have restricted or symmetry-related rotations.",
+    "An example quartet is supplied only to identify a dihedral; its symmetry invariance and sampled variability have not been established.",
+    "Agreement with NonStrict is verified on these 22 molecules and is not asserted for every possible graph."
+  ]
+}

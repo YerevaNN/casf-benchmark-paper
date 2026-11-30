@@ -13,6 +13,37 @@ libraries for representing the multiple bound shapes of a drug. Our results exte
 question to modern generation procedures by examining both the references reached and the
 conformations supplied around them.
 
+The acetazolamide landscapes illustrate how diversity can arise both within and
+between torsional families (Figure~\ref{fig:torsional-diversity-discussion}). Among
+430 NExT-Mol samples with two C--N dihedrals confined to narrow angular windows,
+the ring--sulfonyl C--S dihedral still spans a broad range along a curved branch.
+The other two angles are approximately constant in this selected subset, rather
+than fixed by a controlled rotation experiment. This pattern is consistent with
+substantial geometric variation along one torsional coordinate within an
+otherwise similar orientation family.
+
+A strict rotatable-bond count does not fully describe this organization.
+Acetazolamide has two counted bonds, but an additional amide orientation,
+excluded by the strict RDKit definition, distinguishes generated families.
+A broader structural count increases for 10 of the 22 druglike molecules,
+although the median remains five under both definitions. The additional bonds
+identify further dihedrals to inspect, without establishing free rotation or
+independent conformational degrees of freedom.
+
+Generators also allocate samples differently among these families. NExT-Mol
+concentrates in three angular categories, whereas Torsional Diffusion and Qwen
+populate all four; their diffuse projections retain recognizable torsional
+organization. All four acetazolamide references missed by NExT-Mol belong to
+the category containing only two of its generated samples. The other two
+generators recover all eight references in that category. This association
+suggests that geometric breadth can coexist with insufficient representation
+of particular observed shapes. For library construction, torsional analysis
+therefore complements reference recovery and sample concentration. This selected
+case does not establish an architectural mechanism, equilibrium populations,
+energy basins, or conformational pathways.
+
+\torsionaldiversityfigure
+
 Among single generators, Qwen's recovery at the larger CASF budget, low matching
 distances, and broad geometric sampling make it a strong candidate for large-library
 construction. LoQI's higher PLINDER precision favors it when concentration near the available

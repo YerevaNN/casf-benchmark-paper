@@ -1,0 +1,46 @@
+{
+  "rdkit": "2026.03.6",
+  "inputs": {
+    "/mnt/weka/vtarasov/code/casf-benchmark/apps/landscape/build/real_diversity_data.json": "379d34bb5f12cb48e95b2b802a706b40e418dce0eebaaa876b60f414c5daeb3b",
+    "/mnt/weka/vtarasov/code/casf-benchmark/casf-benchmark-paper/jcim-overleaf/plinder22-data/entries.json": "c6fb73e11a90a3f89266366f913944e1d403b22d7aed9ba94294e8b1d6cf7795",
+    "/mnt/weka/vtarasov/code/casf-benchmark/casf-benchmark-paper/jcim-overleaf/plinder22-data/nearest-distances.npz": "cb9f5a748acc72fd42c5ec0ba21a91c270fe901e3219e821bbbfecc022e1b54b",
+    "/mnt/weka/mbedrosian/data/plinder/cleaned/split_by_molecule_dedup_0.05_anchor_triplet/AZM.sdf": "aad80e21d31fc74d9a16dcdf0e0ffc4d573928b1379724205c9bea11b7b70dd3",
+    "/mnt/weka/vtarasov/code/casf-benchmark/data/results/rotatable_bond_audit/molecule_counts.csv": "6633cbeb347f8889ff082471a739c4080876f3e745464dada169721e18860cbe",
+    "/mnt/weka/vtarasov/code/casf-benchmark/scripts/build_torsional_diversity_discussion.py": "596d66514e6b8c4994fce9c176b61c2e12909285de3d61b7a5b01a52fc72bf9b",
+    "/mnt/weka/vtarasov/code/casf-benchmark/data/results/torsional_landscapes/AZM_nextmol_three_angle_diagnostic.npz": "443794c91c7d9a50b1918124222fd9fea41312d59c87987eed5b99667146edc4",
+    "/mnt/weka/vtarasov/code/casf-benchmark/data/results/torsional_landscapes/AZM_torsional_three_angle_diagnostic.npz": "953bca1c8a6ec6bf8766ccd0c37d08d1a4570303b7012f80573269d261cda445",
+    "/mnt/weka/vtarasov/code/casf-benchmark/data/results/torsional_landscapes/AZM_qwen_three_angle_diagnostic.npz": "a8839fd7166a562faf111e0a7a8d47da2c62cd3af033c43e516d5f6d82dd659b"
+  },
+  "definitions": {
+    "bonds": {
+      "1": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "2": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "3": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    "angular_category": "0-side iff abs(angle)<90; 180-side otherwise",
+    "broader_bond_count": "Non-ring single bonds with endpoint heavy-atom degrees >1; agrees with NonStrict on the 22 molecules."
+  },
+  "caveats": [
+    "Other two angles are approximately constrained by selection, not fixed by intervention.",
+    "Other coordinates can differ among selected conformers.",
+    "Category populations are counts of supplied samples or deduplicated observations, not thermodynamic populations.",
+    "Family recovery association is post hoc and specific to acetazolamide; no architecture-level mechanism is established.",
+    "The broad count does not measure observed angular variability across all 22 molecules.",
+    "Canonical metrics use unrounded distances; the Qwen landscape has one rounded-distance cutoff disagreement documented in AZM_qwen_torsion_provenance.json. No rounded distances are used here."
+  ]
+}

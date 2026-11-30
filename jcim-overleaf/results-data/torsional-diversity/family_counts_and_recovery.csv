@@ -1,0 +1,17 @@
+method,orientation_group,n_samples,n_references,recovered_references
+NExT-Mol DMT-L,0,359,0,0
+NExT-Mol DMT-L,1,2,8,4
+NExT-Mol DMT-L,2,431,2,2
+NExT-Mol DMT-L,3,208,71,71
+Torsional Diffusion,0,446,0,0
+Torsional Diffusion,1,177,8,8
+Torsional Diffusion,2,122,2,2
+Torsional Diffusion,3,255,71,71
+Qwen 1.7B FSQ,0,110,0,0
+Qwen 1.7B FSQ,1,388,8,8
+Qwen 1.7B FSQ,2,144,2,2
+Qwen 1.7B FSQ,3,358,71,71
+Experimental references,0,0,0,
+Experimental references,1,8,8,
+Experimental references,2,2,2,
+Experimental references,3,71,71,

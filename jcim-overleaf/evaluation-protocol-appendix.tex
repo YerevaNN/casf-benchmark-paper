@@ -383,3 +383,51 @@ The interactive companion is available at
 \url{https://claude.ai/artifact/4FthdnfhnM8m4zRBRsmUkB?sk=6wjxMW6c2CiD3ISnKB-6JA}.
 The static figure's coordinates, source identities, metric annotations, and reproduction
 records are archived in the accompanying figure data.
+
+\paragraph{Torsional organization of acetazolamide.}
+We examined the supplied NExT-Mol DMT-L, Torsional Diffusion, and primary Qwen
+1.7B FSQ pools, with 1,000 conformers per method, against the 81 cleaned
+acetazolamide references. The Qwen pool is the v2 step-41,054 checkpoint.
+Dihedrals were calculated from original coordinates after removing explicit
+hydrogens and mapping each molecular graph to the template
+\texttt{CC(=O)Nc1nnc(S(N)(=O)=O)s1}. All three ordered atom quartets were
+required to identify the same physical atoms under every enumerated graph
+isomorphism. Using zero-based template indices, bond 1 is the heteroaryl--sulfonyl
+C--S bond (quartet 6--7--8--9), bond 2 is the ring-adjacent N--C bond
+(1--3--4--5), and bond 3 is the amide C--N bond (0--1--3--4).
+No internal coordinates were optimized or scanned. We retained the existing
+pooled MDS frame without refitting to the displayed methods.
+
+Within the most populated NExT-Mol combination of the two C--N orientations,
+we selected conformers within circular $\pm5^\circ$ windows of $180^\circ$
+for bond 2 and $0^\circ$ for bond 3. These conditions select approximately
+constant angles, rather than holding them fixed by intervention; other internal
+coordinates can vary. Circular coverage of the bond 1 angle was checked using
+the largest gap among sorted wrapped angles, avoiding an artificial range
+across the $-180^\circ/180^\circ$ boundary. For full-pool comparisons, each bond 2
+and bond 3 angle was assigned to the $0^\circ$ side ($|\theta|<90^\circ$) or the
+$180^\circ$ side ($|\theta|\geq90^\circ$), giving four geometric categories.
+We applied the same rule to references and joined their original identities
+to the canonical nearest-generated distances. Recovery within each category
+uses the inclusive 0.75~\AA{} cutoff. Varying the category boundary to
+$75^\circ$ or $105^\circ$ leaves all four NExT-Mol misses in the sparsely
+sampled category, although category populations can change. The molecule,
+angles, and display choices are exploratory; categories are not interpreted
+as biological states or energy basins, and sample frequencies are not
+thermodynamic populations.
+
+\paragraph{Sensitivity to the rotatable-bond definition.}
+For the 22 canonical druglike SMILES, we compared RDKit Strict, Default,
+and NonStrict counts with an explicitly enumerated broader rule: non-ring
+single bonds whose endpoints each have another heavy-atom neighbor.
+Explicit hydrogens were removed before counting. The broader rule retains
+amide, ester, and other bonds excluded by the strict rule; it agrees with
+RDKit NonStrict on this panel. Strict bond assignments were identified using
+the RDKit 2026.03.6 pattern and checked against the Strict descriptor.
+All standard counts reproduce the archived manuscript and landscape values.
+This topology audit does not establish sampled angular variability, free
+rotation, or energetic accessibility for the full panel. Ring torsions and
+rotations of terminal heavy-atom groups are outside the broader counting rule.
+The compact figure archive retains source identities, atom definitions,
+exact angles and sample indices, canonical minima, per-bond assignments,
+boundary checks, input hashes, and reproduction code.

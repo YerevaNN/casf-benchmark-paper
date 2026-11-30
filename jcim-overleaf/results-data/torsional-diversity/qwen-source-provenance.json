@@ -1,0 +1,75 @@
+{
+  "model": "qwen_1p7b_v2_coordtoken_step41054",
+  "landscape_source": "qwen_v2_c17",
+  "n": 1000,
+  "n_references": 81,
+  "cov_r_at075": 1.0,
+  "cov_p_at075": 0.792,
+  "orientation_counts": [
+    {
+      "group": 0,
+      "ring_CN_side": 0,
+      "amide_CN_side": 0,
+      "n": 110
+    },
+    {
+      "group": 1,
+      "ring_CN_side": 0,
+      "amide_CN_side": 180,
+      "n": 388
+    },
+    {
+      "group": 2,
+      "ring_CN_side": 180,
+      "amide_CN_side": 0,
+      "n": 144
+    },
+    {
+      "group": 3,
+      "ring_CN_side": 180,
+      "amide_CN_side": 180,
+      "n": 358
+    }
+  ],
+  "max_generated_distance_difference_A": 0.0006283650398254403,
+  "max_reference_distance_difference_A": 0.0005046925544738845,
+  "quartets_symmetry_unambiguous": true,
+  "cutoff_classifications_match": false,
+  "generated_cutoff_disagreements": 1,
+  "reference_cutoff_disagreements": 0,
+  "distance_note": "Page distances are rounded to 0.001 A and differ slightly from canonical recomputation. The disagreement counts are recorded separately. Figures encode torsions, not recovery classifications; no recovery metric is drawn.",
+  "quartets": {
+    "Ring\u2013sulfonyl C\u2013S": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "Ring-adjacent N\u2013C": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "Amide C(=O)\u2013N": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "exact_angle_definition": "Ordered atom quartets on original canonical SMILES template, after RemoveHs and graph mapping",
+  "color_scale": "twilight_shifted, -180 to 180 degrees, identical to the initial torsion-colored landscapes",
+  "category_rule": "0-side iff abs(angle)<90 degrees; 180-side otherwise; independent of the continuous color scale",
+  "frame": "Existing pooled landmark MDS dedup frame, no refitting; all three-method panels share limits",
+  "rdkit": "2026.03.6",
+  "input_hashes": {
+    "/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_coordtoken_step41054/gen_results/qwen_1p7b_v2_coordtoken_step41054_plinder/generation_results.pickle": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970",
+    "/mnt/weka/vtarasov/code/casf-benchmark/apps/landscape/build/real_diversity_data.json": "379d34bb5f12cb48e95b2b802a706b40e418dce0eebaaa876b60f414c5daeb3b",
+    "/mnt/weka/vtarasov/code/casf-benchmark/casf-benchmark-paper/jcim-overleaf/plinder22-data/entries.json": "c6fb73e11a90a3f89266366f913944e1d403b22d7aed9ba94294e8b1d6cf7795",
+    "/mnt/weka/vtarasov/code/casf-benchmark/casf-benchmark-paper/jcim-overleaf/plinder22-data/nearest-distances.npz": "cb9f5a748acc72fd42c5ec0ba21a91c270fe901e3219e821bbbfecc022e1b54b",
+    "/mnt/weka/vtarasov/code/casf-benchmark/scripts/plot_qwen_acetazolamide_torsions.py": "63125653e96473a2fbc92ad91f488d1da225c0d69fdfd184db592f336df7d958",
+    "/mnt/weka/vtarasov/code/casf-benchmark/data/results/torsional_landscapes/AZM_nextmol_three_angle_diagnostic.npz": "443794c91c7d9a50b1918124222fd9fea41312d59c87987eed5b99667146edc4",
+    "/mnt/weka/vtarasov/code/casf-benchmark/data/results/torsional_landscapes/AZM_torsional_three_angle_diagnostic.npz": "953bca1c8a6ec6bf8766ccd0c37d08d1a4570303b7012f80573269d261cda445"
+  }
+}

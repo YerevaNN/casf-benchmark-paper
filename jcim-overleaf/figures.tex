@@ -55,3 +55,26 @@ fail downstream validity gates consume budget and are not replaced. Coverage ave
 subsets within a parent, parents within a molecule, and then molecules equally.}
 \label{fig:pharmacophore-mixture}
 \end{figure*}}
+
+\newcommand{\torsionaldiversityfigure}{%
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{figures/figure-torsional-diversity.pdf}
+\small
+\caption{Torsional organization beyond a strict rotatable-bond count.
+(A) Counted acetazolamide bonds 1 and 2, and excluded amide bond 3.
+(B) Original NExT-Mol samples within circular $\pm5^\circ$ windows of
+$180^\circ$ and $0^\circ$ for bonds 2 and 3 ($n=430$), colored by the bond 1
+dihedral. Light grey denotes remaining samples; the color scale is cyclic.
+(C--E) Supplied pools of 1,000 conformers per method, colored by the two-angle
+categories defined in the legend. Open circles mark 81 cleaned references.
+Panels B--E retain the pooled MDS frame; projected overlap does not establish
+a match. COV-R/P use original distances at the inclusive 0.75~\AA{} cutoff.
+The displayed axes retain 38.2\% of the positive MDS eigenvalue sum.
+(F) Strict and broader (NonStrict) count distributions for 22 molecules,
+using the separate grey legend.
+(G) Within-collection category proportions, using the colors in C--E.
+Geometric categories and collection frequencies do not establish thermodynamic
+states or populations.}
+\label{fig:torsional-diversity-discussion}
+\end{figure}}

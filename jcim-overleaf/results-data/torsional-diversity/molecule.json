@@ -1,0 +1,52 @@
+{
+  "name": "Acetazolamide",
+  "ccd": "AZM",
+  "smiles": "CC(=O)Nc1nnc(S(N)(=O)=O)s1",
+  "methods": [
+    [
+      "nextmol",
+      "NExT-Mol DMT-L",
+      "nextmol_dmt_l_druglike",
+      "#399BBB"
+    ],
+    [
+      "torsional",
+      "Torsional Diffusion",
+      "torsional_diffusion_druglike",
+      "#AA589B"
+    ],
+    [
+      "qwen",
+      "Qwen 1.7B FSQ",
+      "qwen_1p7b_v2_coordtoken_step41054",
+      "#0072B2"
+    ]
+  ],
+  "ordered_dihedral_quartets": [
+    [
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      1,
+      3,
+      4,
+      5
+    ],
+    [
+      0,
+      1,
+      3,
+      4
+    ]
+  ],
+  "atom_indices": "Zero-based order of the archived SMILES template.",
+  "category_colors": [
+    "#0072B2",
+    "#A0A0A0",
+    "#D55E00",
+    "#009E73"
+  ]
+}
