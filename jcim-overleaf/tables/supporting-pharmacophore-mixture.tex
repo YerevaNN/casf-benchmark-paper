@@ -8,41 +8,88 @@
 \textbf{Family} & \textbf{Queries} & \textbf{Parents} & \textbf{Any-query molecules} & \textbf{Reference-cell molecules} \\
 \midrule
 Individual ligand & 11,430 & 132 & 22 & 21 \\
-Individual interaction & 7,191 & 132 & 22 & 18 \\
 Shared ligand & 26,388 & 318 & 20 & 19 \\
+Individual interaction & 7,191 & 132 & 22 & 18 \\
 Shared protein & 12,450 & 227 & 18 & 11 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{minipage}{0.95\linewidth}\footnotesize
-Query counts span all feature requirements and radii. The manuscript display uses the primary construction rule, six of six features, and a 0.5~\AA{} tolerance. Shared-family eligibility is lower because a shared hypothesis and held-out comparison could not be constructed for every molecule.
+Query counts span all feature requirements and radii. The primary manuscript cell uses the main construction rule, six of six features, and a 0.5~\AA{} tolerance. Shared-family eligibility is lower because a supported shared hypothesis and held-out comparison could not be constructed for every molecule.
 \end{minipage}
 \end{table}
 
 \begin{table*}[htbp]
 \centering\footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.2pt}
 \caption{Expected stringent pharmacophore-query coverage and geometric breadth at budget 1,000.}
 \label{tab:cdpkit-endpoint-coverage}
 \begin{tabular}{lrrrrrr}
 \toprule
-\textbf{Allocation} & \textbf{Ind. ligand} & \textbf{Ind. interaction} & \textbf{Shared ligand} & \textbf{Shared protein} & \textbf{Clusters} & \textbf{Eff. clusters} \\
+\textbf{Allocation} & \textbf{Ind. ligand} & \textbf{Shared ligand} & \textbf{Ind. interaction} & \textbf{Shared protein} & \textbf{Clusters} & \textbf{Eff. clusters} \\
 \midrule
 \rowcolor{tableShade}
-Qwen & 84.92 & 85.76 & 92.70 & 88.03 & 279.63 & 233.19 \\
-Qwen/LoQI 75:25 & 86.57 & 87.37 & 93.69 & 88.60 & 256.74 & 185.09 \\
+Qwen & 84.92 & 92.70 & 85.76 & 88.03 & 279.63 & 233.19 \\
+Qwen/LoQI 90:10 & 86.24 & 93.40 & 86.84 & 88.61 & 273.60 & 220.03 \\
 \rowcolor{tableShade}
-\textbf{Qwen/LoQI 50:50} & 86.31 & 87.24 & 93.70 & 87.08 & 220.46 & 131.76 \\
-Qwen/LoQI 25:75 & 85.09 & 86.02 & 93.08 & 84.15 & 172.75 & 92.97 \\
+Qwen/LoQI 75:25 & 86.57 & 93.69 & 87.37 & 88.60 & 256.74 & 185.09 \\
+Qwen/LoQI 50:50 & 86.31 & 93.70 & 87.24 & 87.08 & 220.46 & 131.76 \\
 \rowcolor{tableShade}
-LoQI & 79.37 & 79.72 & 89.85 & 75.82 & 100.68 & 66.72 \\
-RDKit raw & 61.27 & 46.07 & 66.71 & 53.64 & 144.61 & 120.13 \\
+Qwen/LoQI 25:75 & 85.09 & 93.08 & 86.02 & 84.15 & 172.75 & 92.97 \\
+LoQI & 79.37 & 89.85 & 79.72 & 75.82 & 100.68 & 66.72 \\
 \rowcolor{tableShade}
-RDKit minimized & 60.63 & 60.91 & 68.83 & 55.36 & 102.42 & 89.27 \\
+RDKit raw & 61.27 & 66.71 & 46.07 & 53.64 & 144.61 & 120.13 \\
+RDKit minimized & 60.63 & 68.83 & 60.91 & 55.36 & 102.42 & 89.27 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{minipage}{0.95\linewidth}\footnotesize
-Budgets count accepted cached conformers rather than generation attempts. Coverage values are percentages for the six-of-six, 0.5~\AA{} query. Mean greedy cluster counts and exponential-Shannon effective cluster counts use the 0.5~\AA{} RMSD threshold and are averaged across 20 reproducible draws and then across 22 molecules at budget 1,000. Qwen is listed first in mixed allocations. Coverage averages subsets within a parent, parents within a molecule, and then molecules equally. Unequal allocations are retained here as exploratory results and were not used to fit a production ratio.
+Coverage values are percentages for the six-of-six, 0.5~\AA{} condition. Mean greedy and exponential-Shannon effective cluster counts use a 0.5~\AA{} RMSD threshold and average 20 reproducible draws across 22 molecules. Qwen is listed first in mixed allocations. Coverage averages subsets within a parent, parents within a molecule, and then molecules equally.
 \end{minipage}
 \end{table*}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Candidate validity accounting for the pharmacophore allocation experiment.}
+\label{tab:cdpkit-validity}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Source} & \textbf{Cached} & \textbf{PB pass} & \textbf{Coordinate identity pass} & \textbf{Final valid} & \textbf{Valid (\%)} \\
+\midrule
+\rowcolor{tableShade}
+Qwen & 22,000 & 20,347 & 21,275 & 20,063 & 91.20 \\
+LoQI & 22,000 & 19,948 & 21,479 & 19,772 & 89.87 \\
+\rowcolor{tableShade}
+RDKit raw & 22,000 & 22,000 & 22,000 & 22,000 & 100.00 \\
+RDKit minimized & 22,000 & 21,999 & 22,000 & 21,999 & 100.00 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize
+Counts pool 1,000 cached conformers for each of 22 molecules. A final valid conformer passes PoseBusters, stored-graph identity, and coordinate-derived identity checks. Rejected entries consume cached-conformer budget and are not replaced.
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Paired shared-ligand coverage contrasts under the stringent query condition.}
+\label{tab:cdpkit-shared-contrasts}
+\begin{tabular}{rll}
+\toprule
+\textbf{Budget} & \textbf{Contrast} & \textbf{Difference (pp [95\% interval])} \\
+\midrule
+20 & LoQI minus Qwen & \textbf{+14.60 [2.44, 27.65]} \\
+1,000 & Qwen minus LoQI & +2.85 [-5.06, 13.54] \\
+1,000 & 90:10 minus Qwen & +0.71 [-0.38, 2.19] \\
+1,000 & 75:25 minus Qwen & +0.99 [-0.91, 3.69] \\
+1,000 & 50:50 minus Qwen & +1.00 [-1.89, 4.94] \\
+1,000 & 50:50 minus 75:25 & +0.01 [-1.13, 1.28] \\
+1,000 & 90:10 minus 75:25 & -0.29 [-1.59, 0.59] \\
+1,000 & 50:50 minus RDKit minimized & \textbf{+24.87 [12.51, 38.72]} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize
+Differences use six-of-six queries at 0.5~\AA{} and resample the 19 eligible molecules. Bold intervals exclude zero. Intervals are exploratory and are not adjusted for the full query grid.
+\end{minipage}
+\end{table}

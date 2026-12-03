@@ -1,21 +1,25 @@
 {
   "inputs": {
-    "results-data/cdpkit-pharmacophore-mixture/coverage-primary.csv": "4ab35a6e505de354a844c46b98d1566079a360701a5ce398eeeefc5075045281",
-    "results-data/cdpkit-pharmacophore-mixture/paired-k20.csv": "85b909b2a09c340ff71b0b2fd26d763b8396f4036786349a06ce009f3c76293a",
-    "results-data/cdpkit-pharmacophore-mixture/paired-ligand-only.csv": "81612f9ee05898eeadc05b399222f2c073d21acfb3aa9b6beead9eceb5a4236d",
-    "results-data/cdpkit-pharmacophore-mixture/diversity-summary.csv": "8d8d04ff58d4049b6141060bee53123ea87f562d8600d9c96f184756040c631c",
+    "results-data/cdpkit-pharmacophore-mixture/coverage-primary.csv": "4da527b7d50926b7ab42e1897b4c760a78c724cda69115b992c2864f2df3d2b8",
+    "results-data/cdpkit-pharmacophore-mixture/paired-k20.csv": "043098a54f50d340d324176104e1e69166d6104ca803ea0fe196ba501df0fcca",
+    "results-data/cdpkit-pharmacophore-mixture/paired-ligand-only.csv": "8385eec4fc55466e842ad99f4662493c07aa866ceec1f4bf5af31b05f3fa6522",
+    "results-data/cdpkit-pharmacophore-mixture/diversity-summary.csv": "416e2a161bb436b7f9f508f62bcb22f5c29d2e1ea615ec3fde638cc2a61a2817",
     "results-data/cdpkit-pharmacophore-mixture/query-scope.csv": "43e93227eb0a998a5c773b51d244a85476d7e3fcc2dd24a46655a1536620546f",
-    "results-data/cdpkit-pharmacophore-mixture/query-family-examples.pdf": "afbada55c0a0339a72b05298457d25b0511d756707b2c49805c4494c1ab24226",
-    "results-data/cdpkit-pharmacophore-mixture/generator-separation-grid.pdf": "2e38756db415711e3b6cb6d947e1eb5e3484d085798a20e7d486f68e5493d6e2",
-    "results-data/cdpkit-pharmacophore-mixture/render.py": "79f2223c6652b875aa44813ac603a844fd290d39aa7bd66299fe51f687e3d1a1"
+    "results-data/cdpkit-pharmacophore-mixture/validity-method-counts.csv": "b6e2bdef08936f975748a19dbfc8c550b7e1ebdfe126c3302d082ff1b2b37123",
+    "results-data/cdpkit-pharmacophore-mixture/query-family-examples.pdf": "dfb61f99520d0c5aaa95130c7eb2bb7fa58507c1d62e856a6a63f4aaf7189439",
+    "results-data/cdpkit-pharmacophore-mixture/generator-separation-grid.pdf": "45a107a758be5cdfabebee47b58d365d31c5faf5d21b47eb669715dfe05d2946",
+    "results-data/cdpkit-pharmacophore-mixture/render.py": "4a51c88434804f3c648f82332ff19acede3aa70a1cbe5f242007ef46583d0180"
   },
   "outputs": {
-    "figures/figure-pharmacophore-mixture.png": "8716b807dd4933a052bacdc9005467cb3da4d31dc20fdd48f53f75efda5ec6af",
-    "figures/figure-pharmacophore-mixture.pdf": "9c6a2ca6ad2de5d09ae750fb357ffb5343604ebc4d850118c260b8f3465baaa5",
-    "figures/figure-pharmacophore-mixture.svg": "71d5b0036a1fb2dd22b20992d5eb72606d5bda17cbd9ad77d71e22b2ba9ae1d7",
-    "figures/supporting/cdpkit-query-family-examples.pdf": "afbada55c0a0339a72b05298457d25b0511d756707b2c49805c4494c1ab24226",
-    "figures/supporting/cdpkit-generator-separation-grid.pdf": "2e38756db415711e3b6cb6d947e1eb5e3484d085798a20e7d486f68e5493d6e2",
-    "tables/pharmacophore-mixture.tex": "c8eff7725f3845d8f7e0da40aaf7256765a232286c443b08408391d88bff4eb0",
-    "tables/supporting-pharmacophore-mixture.tex": "2496c9a218ed8176f02036389c7d20a20ea72aebc1c21a8f225cfe51c2b4e7e2"
+    "figures/figure-pharmacophore-mixture.png": "1255f330e83682414443559946e3a271b041678347458d0aac991a8c0be2c1f8",
+    "figures/figure-pharmacophore-mixture.pdf": "d70ffbebcf8aaac87091cdda23a04f9015720c392a63b9e4216f6e163e3fc2f3",
+    "figures/figure-pharmacophore-mixture.svg": "7a61cdf357223d7d0781663c79f67d318948583b793a16d9b196485b50ec178f",
+    "figures/supporting/cdpkit-all-family-coverage.png": "b98e6704bf081edbf3a1d6f0b1a730bc22c93627ad3b8781b21a66739a04bd54",
+    "figures/supporting/cdpkit-all-family-coverage.pdf": "52d4a4debffe34e46b916b352fb326e49fac1d839afa58fa509b0b8692a739a9",
+    "figures/supporting/cdpkit-all-family-coverage.svg": "0bf36f58c5851b6e310d0c62be15e3b85a148d1820e25875490f053a7983452d",
+    "figures/supporting/cdpkit-query-family-examples.pdf": "dfb61f99520d0c5aaa95130c7eb2bb7fa58507c1d62e856a6a63f4aaf7189439",
+    "figures/supporting/cdpkit-generator-separation-grid.pdf": "45a107a758be5cdfabebee47b58d365d31c5faf5d21b47eb669715dfe05d2946",
+    "tables/pharmacophore-mixture.tex": "8439c4e221444bf9e5b2c903f2952060d2d4be4a6e8eaa464e9d70e785800168",
+    "tables/supporting-pharmacophore-mixture.tex": "5c87f38cc015882cce1837cdfa41e625b54a9283bdddf952ef32be391fb8d6ec"
   }
 }

@@ -141,43 +141,33 @@ are inclusive in both panels. All reported PLINDER nearest distances are finite.
 Because experimental references are incomplete, unmatched generated conformers are
 not automatically physically inaccessible.
 
-As a protein-context sensitivity, we also represent each native PLINDER
-ligand--protein complex as a positional pharmacophore query using Pharmit feature
-definitions.\cite{sunseri2016pharmit} We retain every ligand feature directly
-contacting protein and require at least four distinct feature centers. A conformer
-matches only when type-compatible features can be placed by a proper rigid
-transformation with every center within 0.5 \AA{} of its query position; 0.75 and
-1.0 \AA{} are tolerance sensitivities. Exact without-replacement calculations give
-the probability that a sampled library contains at least one match. Queries are
-averaged within molecule and molecules receive equal weight. The analysis includes
-the 22-molecule panel and a generator-blind extension selected from the remaining
-ATC/DrugBank-annotated PLINDER identities. Detailed selection, matching, validity,
-and uncertainty procedures are given in the evaluation appendix.
-
 To compare fixed Qwen/LoQI production allocations for a reusable, target-independent
-conformer library, we constructed four CDPKit query families on PLINDER-22 using
-either ligand features alone or features selected by the protein complex. This
-experiment serves a different purpose from the preceding protein-contact analysis:
-the earlier analysis tests recovery of native contact-feature arrangements and extends
-the molecular panel, whereas this analysis compares source allocations across
-individual and shared feature arrangements. The allocation decision prioritizes the
-individual- and shared-ligand families because they represent the intended reusable-library
-objective; the two interaction families test binding-site relevance as secondary validation.
-Existing Qwen, LoQI, Qwen/LoQI 50:50 and 75:25, and RDKit caches were compared at
-cached-conformer budgets of 20, 100, 500, and 1,000. A 50:50 library at budget
-1,000 therefore contains 500 cached Qwen conformers and 500 cached LoQI conformers,
-not 1,000 generation attempts. Entries that fail the subsequent PoseBusters or
-identity gates consume budget and are not replaced. The main comparison requires
-six of six features within 0.5~\AA{}. Queries are averaged within parent and molecule
-before equal weighting across molecules, and paired intervals resample molecules.
+conformer library, we constructed four CDPKit query families on PLINDER-22 from
+individual or shared ligand poses, either with ligand features alone or with features
+selected by the corresponding protein complexes. Shared-ligand queries retain a
+supported feature core across multiple poses and provide the primary endpoint because
+they represent a recurrent ligand geometry without using protein information.
+Individual-ligand queries provide ligand-only corroboration; individual-interaction
+and shared-protein queries test binding-site relevance after generation.
+
+Existing caches were used to compare Qwen, LoQI, Qwen/LoQI allocations of 90:10,
+75:25, 50:50, and 25:75, and two RDKit controls at cached-conformer budgets of 20,
+100, 500, and 1,000. A 50:50 library at budget 1,000 therefore contains 500 cached
+Qwen conformers and 500 cached LoQI conformers, not 1,000 generation attempts.
+Candidate internal geometries are not changed during matching. Entries that fail
+the subsequent PoseBusters or identity gates consume budget and are not replaced.
+The primary comparison requires six of six features within 0.5~\AA{}. Exact
+without-replacement calculations give the probability that at least one assigned
+candidate covers a query. Queries are averaged within parent and molecule before
+equal weighting across molecules, and paired intervals resample molecules.
+
 We characterize geometric breadth by drawing 20 reproducible libraries per budget,
 clustering valid conformers at 0.5~\AA{}, and reporting the molecule-averaged mean
-greedy cluster count;
-the exponential-Shannon effective cluster count is retained in the Supporting
-Information. Coverage and diversity are interpreted alongside one another without
-combining them into a fitted score. The complete grid, including other feature
-requirements, radii, fixed allocations, cache acceptance, and generation-attempt
-accounting, is described in the evaluation appendix.
+greedy cluster count. The exponential-Shannon effective cluster count is retained
+in the Supporting Information. Coverage and diversity are interpreted alongside one
+another without combining them into a fitted score. The evaluation appendix gives
+the pose selection, query construction, feature requirements, radii, allocation,
+validity, aggregation, uncertainty, and generation-attempt accounting.
 
 \subsection{Conformational landscape visualization}
 

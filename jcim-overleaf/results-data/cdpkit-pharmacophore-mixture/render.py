@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the CDPKit pharmacophore allocation figure and manuscript tables."""
+"""Render the PLINDER-22 pharmacophore allocation figures and tables."""
 
 from __future__ import annotations
 
@@ -12,7 +12,6 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.gridspec import GridSpec
 from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
@@ -25,76 +24,83 @@ SUPPORTING = ROOT / "figures" / "supporting"
 
 REFERENCE_CONDITION = "6/6"
 REFERENCE_RADIUS = 0.5
-RECIPES = ["qwen", "qwen75_loqi25", "qwen50_loqi50", "qwen25_loqi75", "loqi"]
+FAMILIES = [
+    "individual_ligand",
+    "shared_ligand",
+    "individual_interaction",
+    "shared_protein",
+]
+ALL_RECIPES = [
+    "qwen",
+    "qwen90_loqi10",
+    "qwen75_loqi25",
+    "qwen50_loqi50",
+    "qwen25_loqi75",
+    "loqi",
+    "rdkit_raw",
+    "rdkit_minimized",
+]
 MAIN_RECIPES = [
     "qwen",
     "loqi",
+    "qwen90_loqi10",
     "qwen75_loqi25",
     "qwen50_loqi50",
-    "rdkit_raw",
     "rdkit_minimized",
-]
-DIVERSITY_RECIPES = ["qwen", "qwen75_loqi25", "qwen50_loqi50", "loqi"]
-MAIN_LEGEND_RECIPES = [
-    "qwen",
-    "loqi",
-    "qwen50_loqi50",
-    "qwen75_loqi25",
-    "rdkit_raw",
-    "rdkit_minimized",
-]
-FAMILIES = [
-    "individual_ligand",
-    "individual_interaction",
-    "shared_ligand",
-    "shared_protein",
 ]
 LABELS = {
     "qwen": "Qwen",
+    "loqi": "LoQI",
+    "qwen90_loqi10": "Qwen 90 / LoQI 10",
     "qwen75_loqi25": "Qwen 75 / LoQI 25",
     "qwen50_loqi50": "Qwen 50 / LoQI 50",
     "qwen25_loqi75": "Qwen 25 / LoQI 75",
-    "loqi": "LoQI",
     "rdkit_raw": "RDKit raw",
     "rdkit_minimized": "RDKit minimized",
 }
-SHORT_LABELS = {
+LATEX_LABELS = {
     "qwen": "Qwen",
-    "qwen75_loqi25": "75/25",
-    "qwen50_loqi50": "50/50",
-    "qwen25_loqi75": "25/75",
     "loqi": "LoQI",
+    "qwen90_loqi10": "Qwen/LoQI 90:10",
+    "qwen75_loqi25": "Qwen/LoQI 75:25",
+    "qwen50_loqi50": "Qwen/LoQI 50:50",
+    "qwen25_loqi75": "Qwen/LoQI 25:75",
     "rdkit_raw": "RDKit raw",
-    "rdkit_minimized": "RDKit min.",
+    "rdkit_minimized": "RDKit minimized",
 }
 FAMILY_LABELS = {
     "individual_ligand": "Individual ligand",
-    "individual_interaction": "Individual interaction",
     "shared_ligand": "Shared ligand",
+    "individual_interaction": "Individual interaction",
     "shared_protein": "Shared protein",
 }
 COLORS = {
     "qwen": "#0072B2",
-    "qwen75_loqi25": "#56B4E9",
-    "qwen50_loqi50": "#7B3294",
-    "qwen25_loqi75": "#D55E00",
     "loqi": "#E69F00",
+    "qwen90_loqi10": "#009E9A",
+    "qwen75_loqi25": "#009E73",
+    "qwen50_loqi50": "#7B3294",
+    "qwen25_loqi75": "#CC79A7",
     "rdkit_raw": "#6F7A83",
-    "rdkit_minimized": "#A7AFB5",
+    "rdkit_minimized": "#343B43",
 }
 MARKERS = {
     "qwen": "o",
     "loqi": "s",
-    "qwen50_loqi50": "D",
+    "qwen90_loqi10": "X",
     "qwen75_loqi25": "P",
+    "qwen50_loqi50": "D",
+    "qwen25_loqi75": "h",
     "rdkit_raw": "^",
     "rdkit_minimized": "v",
 }
 LINESTYLES = {
     "qwen": "-",
     "loqi": "-",
-    "qwen50_loqi50": "-",
+    "qwen90_loqi10": "-",
     "qwen75_loqi25": "-",
+    "qwen50_loqi50": "-",
+    "qwen25_loqi75": "-.",
     "rdkit_raw": "--",
     "rdkit_minimized": ":",
 }
@@ -112,180 +118,92 @@ def reference_coverage(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def style_axis(axis: plt.Axes) -> None:
-    axis.grid(color="#E7EBEE", linewidth=0.6)
+    axis.grid(color="#E3E8EC", linewidth=0.65)
     axis.set_axisbelow(True)
     axis.spines[["top", "right"]].set_visible(False)
+    axis.set_xscale("log")
+    axis.set_xlim(17, 1180)
+    axis.set_xticks([20, 100, 500, 1000])
+    axis.set_xticklabels(["20", "100", "500", "1,000"])
+    axis.set_xlabel("Cached-conformer budget")
 
 
 def plot_coverage(
     axis: plt.Axes,
     frame: pd.DataFrame,
     family: str,
-    letter: str,
+    recipes: list[str],
     *,
-    secondary: bool = False,
+    show_intervals: bool,
+    title: str,
 ) -> None:
     subset = frame[frame["family"] == family]
-    for recipe in MAIN_RECIPES:
+    for recipe in recipes:
         curve = subset[subset["recipe"] == recipe].sort_values("budget")
         if len(curve) != 4:
             raise ValueError(f"Expected four budgets for {family}/{recipe}")
-        highlighted = recipe == "qwen50_loqi50"
         axis.plot(
             curve["budget"],
             100 * curve["coverage"],
             color=COLORS[recipe],
             marker=MARKERS[recipe],
             linestyle=LINESTYLES[recipe],
-            markersize=5.2 if highlighted else 4.2,
-            linewidth=2.8 if highlighted else 1.7,
-            alpha=1.0 if highlighted else 0.92,
-            zorder=4 if highlighted else 2,
+            markersize=4.3,
+            linewidth=1.8,
+            alpha=0.96,
         )
-        axis.fill_between(
-            curve["budget"],
-            100 * curve["ci_low"],
-            100 * curve["ci_high"],
-            color=COLORS[recipe],
-            alpha=0.045 if secondary else 0.07,
-            linewidth=0,
-        )
-    if secondary:
-        axis.set_facecolor("#F3F5F6")
-    axis.set_xscale("log")
-    axis.set_xlim(17, 1180)
-    axis.set_xticks([20, 100, 500, 1000])
-    axis.set_xticklabels(["20", "100", "500", "1,000"])
+        if show_intervals:
+            axis.fill_between(
+                curve["budget"],
+                100 * curve["ci_low"],
+                100 * curve["ci_high"],
+                color=COLORS[recipe],
+                alpha=0.055,
+                linewidth=0,
+            )
     axis.set_ylim(18, 101)
     axis.set_yticks([20, 40, 60, 80, 100])
-    axis.set_xlabel("Cached-conformer budget")
     axis.set_ylabel("Expected query coverage (%)")
-    axis.set_title(f"{letter}   {FAMILY_LABELS[family]}", loc="left", pad=9, fontweight="bold")
-    if secondary:
-        axis.text(
-            0.97,
-            0.95,
-            "SECONDARY VALIDATION",
-            transform=axis.transAxes,
-            ha="right",
-            va="top",
-            fontsize=6.7,
-            fontweight="bold",
-            color="#66717A",
-        )
+    axis.set_title(title, loc="left", pad=8, fontweight="bold")
     style_axis(axis)
 
 
-def normalized_difference(row: pd.Series) -> tuple[float, float, float]:
-    if row["left"] == "qwen50_loqi50":
-        return row["difference"], row["ci_low"], row["ci_high"]
-    if row["right"] == "qwen50_loqi50":
-        return -row["difference"], -row["ci_high"], -row["ci_low"]
-    raise ValueError("Contrast does not contain the 50/50 recipe")
-
-
-def plot_differences(axis: plt.Axes, frame: pd.DataFrame) -> None:
-    comparator_order = ["qwen", "qwen75_loqi25", "loqi"]
-    offsets = {"qwen": -0.22, "qwen75_loqi25": 0.0, "loqi": 0.22}
-    markers = {"qwen": "o", "qwen75_loqi25": "s", "loqi": "^"}
-    positions = np.arange(len(FAMILIES))
-    for comparator in comparator_order:
-        values = []
-        lows = []
-        highs = []
-        for family in FAMILIES:
-            rows = frame[
-                (frame["family"] == family)
-                & (
-                    ((frame["left"] == "qwen50_loqi50") & (frame["right"] == comparator))
-                    | ((frame["right"] == "qwen50_loqi50") & (frame["left"] == comparator))
-                )
-            ]
-            if len(rows) != 1:
-                raise ValueError(f"Expected one 50/50 contrast for {family}/{comparator}")
-            value, low, high = normalized_difference(rows.iloc[0])
-            values.append(100 * value)
-            lows.append(100 * low)
-            highs.append(100 * high)
-        values_array = np.asarray(values)
-        axis.errorbar(
-            values_array,
-            positions + offsets[comparator],
-            xerr=np.vstack([values_array - lows, np.asarray(highs) - values_array]),
-            fmt=markers[comparator],
-            markersize=5,
-            color=COLORS[comparator],
-            ecolor=COLORS[comparator],
-            elinewidth=1.2,
-            capsize=2,
-            label=f"50/50 minus {SHORT_LABELS[comparator]}",
-        )
-    axis.axvline(0, color="#66717C", linewidth=0.9, linestyle="--")
-    axis.set_yticks(positions, [FAMILY_LABELS[family] for family in FAMILIES])
-    axis.invert_yaxis()
-    axis.set_xlim(-1.7, 11.5)
-    axis.set_xlabel("Coverage difference at budget 20 (percentage points)\n95% molecule-bootstrap interval")
-    axis.set_title("E   Paired small-budget differences", loc="left", pad=9, fontweight="bold")
-    style_axis(axis)
-
-
-def plot_diversity(axis: plt.Axes, frame: pd.DataFrame) -> None:
+def plot_diversity(
+    axis: plt.Axes,
+    frame: pd.DataFrame,
+    recipes: list[str],
+    *,
+    title: str,
+) -> None:
     subset = frame[np.isclose(frame["cluster_radius"], REFERENCE_RADIUS)]
-    for recipe in DIVERSITY_RECIPES:
+    for recipe in recipes:
         curve = subset[subset["recipe"] == recipe].sort_values("budget")
         if len(curve) != 4:
             raise ValueError(f"Expected four diversity budgets for {recipe}")
-        highlighted = recipe == "qwen50_loqi50"
         axis.plot(
             curve["budget"],
             curve["clusters"],
             color=COLORS[recipe],
             marker=MARKERS[recipe],
             linestyle=LINESTYLES[recipe],
-            markersize=4.5 if highlighted else 3.5,
-            linewidth=2.7 if highlighted else 1.35,
-            alpha=1.0 if highlighted else 0.85,
-            zorder=4 if highlighted else 2,
+            markersize=4.3,
+            linewidth=1.8,
+            alpha=0.96,
         )
-    axis.set_xscale("log")
-    axis.set_xlim(17, 1180)
-    axis.set_xticks([20, 100, 500, 1000])
-    axis.set_xticklabels(["20", "100", "500", "1,000"])
     axis.set_ylim(0, 305)
-    axis.set_xlabel("Cached-conformer budget")
     axis.set_ylabel("Mean clusters per molecule")
-    axis.set_title("C   Geometric breadth", loc="left", pad=9, fontweight="bold")
-    axis.annotate(
-        "50:50 retains 220 clusters\n(Qwen 280; LoQI 101)",
-        xy=(1000, 220.46),
-        xytext=(45, 258),
-        color="#67267D",
-        fontsize=7.0,
-        arrowprops=dict(arrowstyle="-", color="#7B3294", linewidth=0.8),
-    )
+    axis.set_title(title, loc="left", pad=8, fontweight="bold")
     axis.text(
         0.97,
         0.96,
-        "0.5 Å clusters",
+        "0.5 Å RMSD clusters",
         transform=axis.transAxes,
         ha="right",
         va="top",
-        fontsize=6.6,
+        fontsize=7.1,
         color="#66717A",
     )
     style_axis(axis)
-
-
-def latex_method(recipe: str) -> str:
-    return {
-        "qwen": "Qwen",
-        "qwen75_loqi25": "Qwen/LoQI 75:25",
-        "qwen50_loqi50": "\\textbf{Qwen/LoQI 50:50}",
-        "qwen25_loqi75": "Qwen/LoQI 25:75",
-        "loqi": "LoQI",
-        "rdkit_raw": "RDKit raw",
-        "rdkit_minimized": "RDKit minimized",
-    }[recipe]
 
 
 def paired_contrast(
@@ -321,74 +239,39 @@ def format_contrast(values: tuple[float, float, float]) -> str:
     return text
 
 
-def build_main_table(
-    coverage: pd.DataFrame,
-    paired: pd.DataFrame,
-    diversity: pd.DataFrame,
-) -> None:
+def build_main_table(coverage: pd.DataFrame, diversity: pd.DataFrame) -> None:
     reference = reference_coverage(coverage)
-    ligand_families = ["individual_ligand", "shared_ligand"]
-    means = reference.pivot_table(
-        index=["family", "budget"], columns="recipe", values="coverage"
+    shared = reference[reference["family"] == "shared_ligand"].pivot(
+        index="recipe", columns="budget", values="coverage"
     )
-
-    rows = []
-    specifications = [
-        (20, "LoQI minus Qwen", "loqi", "qwen"),
-        (20, "50:50 minus 75:25", "qwen50_loqi50", "qwen75_loqi25"),
-        (100, "50:50 minus stronger pure$^{a}$", "qwen50_loqi50", "best_pure"),
-        (500, "50:50 minus stronger pure$^{a}$", "qwen50_loqi50", "best_pure"),
-        (1000, "50:50 minus stronger pure$^{a}$", "qwen50_loqi50", "best_pure"),
-        (1000, "75:25 minus 50:50", "qwen75_loqi25", "qwen50_loqi50"),
-        (1000, "50:50 minus best RDKit$^{b}$", "qwen50_loqi50", "best_rdkit"),
-    ]
-    for budget, label, left, right_rule in specifications:
-        cells = []
-        for family in ligand_families:
-            if right_rule == "best_pure":
-                row = means.loc[(family, budget)]
-                right = max(["qwen", "loqi"], key=lambda recipe: row[recipe])
-            elif right_rule == "best_rdkit":
-                row = means.loc[(family, budget)]
-                right = max(
-                    ["rdkit_raw", "rdkit_minimized"], key=lambda recipe: row[recipe]
-                )
-            else:
-                right = right_rule
-            cells.append(format_contrast(paired_contrast(paired, family, budget, left, right)))
-        rows.append(f"{budget:,} & {label} & {cells[0]} & {cells[1]} \\\\")
-
-    diversity_endpoint = diversity[
+    endpoint_diversity = diversity[
         (diversity["budget"] == 1000)
         & np.isclose(diversity["cluster_radius"], REFERENCE_RADIUS)
     ].set_index("recipe")["clusters"]
-    diversity_text = "; ".join(
-        f"{SHORT_LABELS[recipe].replace('/', ':')}: "
-        f"{diversity_endpoint.loc[recipe]:.2f}"
-        for recipe in DIVERSITY_RECIPES
-    )
-
+    rows = []
+    for index, recipe in enumerate(MAIN_RECIPES):
+        shade = "\\rowcolor{tableShade}\n" if index % 2 == 0 else ""
+        rows.append(
+            f"{shade}{LATEX_LABELS[recipe]} & {100 * shared.loc[recipe, 20]:.2f} & "
+            f"{100 * shared.loc[recipe, 1000]:.2f} & {endpoint_diversity.loc[recipe]:.2f} \\\\"
+        )
     content = r"""% Rebuild with results-data/cdpkit-pharmacophore-mixture/render.py.
 \begin{table*}[htbp]
 \centering\footnotesize
-\setlength{\tabcolsep}{5.5pt}
-\renewcommand{\arraystretch}{1.22}
-\caption{Key ligand-only contrasts and geometric breadth in the stringent pharmacophore comparison.}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Primary shared-ligand coverage and geometric breadth at small and large cached-conformer budgets.}
 \label{tab:pharmacophore-mixture}
-\par\smallskip
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlll@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-\textbf{Budget} & \textbf{Contrast} & \textbf{Individual ligand (pp [95\% interval])} & \textbf{Shared ligand (pp [95\% interval])} \\
+\textbf{Allocation} & \textbf{Coverage at 20 (\%)} & \textbf{Coverage at 1,000 (\%)} & \textbf{Clusters at 1,000} \\
 \midrule
 """ + "\n".join(rows) + r"""
-\midrule
-\multicolumn{4}{l}{\textbf{Geometric breadth at budget 1,000 (mean clusters per molecule at 0.5~\AA{})}} \\
-\multicolumn{4}{l}{""" + diversity_text + r"""} \\
 \bottomrule
 \end{tabular*}
 \par\smallskip
 \begin{minipage}{\linewidth}
-Budgets count accepted cached conformers rather than generation attempts. Queries require six of six features within 0.5~\AA{}. Intervals resample molecules (individual ligand, $N=21$; shared ligand, $N=19$). Bold values have intervals excluding zero. Cluster counts are averaged across 20 reproducible draws and then across 22 molecules; they are not specific to either query family. $^{a}$The pure generator with the higher family-level mean at that budget, not a molecule-specific oracle. $^{b}$The RDKit control with the higher family-level mean at budget 1,000.
+Coverage is the expected percentage of shared-ligand queries satisfied under the six-of-six, 0.5~\AA{} condition and is averaged equally across 19 eligible molecules. Clusters are molecule-averaged greedy clusters of valid conformers at a 0.5~\AA{} symmetry-aware heavy-atom RMSD threshold across all 22 molecules. RDKit minimized is the stronger RDKit control for shared-ligand coverage at every displayed budget. Full allocation results and molecule-bootstrap intervals are reported in the Supporting Information.
 \end{minipage}
 \end{table*}
 """
@@ -397,8 +280,10 @@ Budgets count accepted cached conformers rather than generation attempts. Querie
 
 def build_supporting_tables(
     coverage: pd.DataFrame,
+    paired: pd.DataFrame,
     scope: pd.DataFrame,
     diversity: pd.DataFrame,
+    validity: pd.DataFrame,
 ) -> None:
     reference = reference_coverage(coverage)
     primary_n = (
@@ -406,32 +291,61 @@ def build_supporting_tables(
         .groupby("family", as_index=True)["molecules"]
         .first()
     )
+    scope_index = scope.set_index("family")
     scope_rows = []
     for family in FAMILIES:
-        row = scope.set_index("family").loc[family]
+        row = scope_index.loc[family]
         scope_rows.append(
             f"{FAMILY_LABELS[family]} & {int(row['queries']):,} & {int(row['parents']):,} & "
             f"{int(row['molecules_with_queries'])} & {int(primary_n.loc[family])} \\\\"
         )
 
-    k1000 = reference[reference["budget"] == 1000].pivot(index="recipe", columns="family", values="coverage")
+    k1000 = reference[reference["budget"] == 1000].pivot(
+        index="recipe", columns="family", values="coverage"
+    )
     endpoint_diversity = diversity[
         (diversity["budget"] == 1000)
         & np.isclose(diversity["cluster_radius"], REFERENCE_RADIUS)
     ].set_index("recipe")
-    all_recipes = [
-        "qwen", "qwen75_loqi25", "qwen50_loqi50", "qwen25_loqi75", "loqi",
-        "rdkit_raw", "rdkit_minimized",
-    ]
     endpoint_rows = []
-    for index, recipe in enumerate(all_recipes):
+    for index, recipe in enumerate(ALL_RECIPES):
         shade = "\\rowcolor{tableShade}\n" if index % 2 == 0 else ""
-        values = " & ".join(f"{100 * k1000.loc[recipe, family]:.2f}" for family in FAMILIES)
+        values = " & ".join(
+            f"{100 * k1000.loc[recipe, family]:.2f}" for family in FAMILIES
+        )
         endpoint_rows.append(
-            f"{shade}{latex_method(recipe)} & {values} & "
+            f"{shade}{LATEX_LABELS[recipe]} & {values} & "
             f"{endpoint_diversity.loc[recipe, 'clusters']:.2f} & "
             f"{endpoint_diversity.loc[recipe, 'effective_clusters']:.2f} \\\\"
         )
+
+    validity_rows = []
+    validity_index = validity.set_index("method")
+    for index, recipe in enumerate(["qwen", "loqi", "rdkit_raw", "rdkit_minimized"]):
+        row = validity_index.loc[recipe]
+        shade = "\\rowcolor{tableShade}\n" if index % 2 == 0 else ""
+        validity_rows.append(
+            f"{shade}{LATEX_LABELS[recipe]} & {int(row['supplied']):,} & "
+            f"{int(row['pb_pass']):,} & {int(row['coordinate_identity_pass']):,} & "
+            f"{int(row['valid_for_coverage']):,} & "
+            f"{100 * row['valid_for_coverage'] / row['supplied']:.2f} \\\\"
+        )
+
+    contrast_specs = [
+        (20, "LoQI minus Qwen", "loqi", "qwen"),
+        (1000, "Qwen minus LoQI", "qwen", "loqi"),
+        (1000, "90:10 minus Qwen", "qwen90_loqi10", "qwen"),
+        (1000, "75:25 minus Qwen", "qwen75_loqi25", "qwen"),
+        (1000, "50:50 minus Qwen", "qwen50_loqi50", "qwen"),
+        (1000, "50:50 minus 75:25", "qwen50_loqi50", "qwen75_loqi25"),
+        (1000, "90:10 minus 75:25", "qwen90_loqi10", "qwen75_loqi25"),
+        (1000, "50:50 minus RDKit minimized", "qwen50_loqi50", "rdkit_minimized"),
+    ]
+    contrast_rows = [
+        f"{budget:,} & {label} & "
+        f"{format_contrast(paired_contrast(paired, 'shared_ligand', budget, left, right))} \\\\"
+        for budget, label, left, right in contrast_specs
+    ]
 
     content = r"""% Rebuild with results-data/cdpkit-pharmacophore-mixture/render.py.
 \begin{table}[htbp]
@@ -447,40 +361,178 @@ def build_supporting_tables(
 \end{tabular}
 \par\smallskip
 \begin{minipage}{0.95\linewidth}\footnotesize
-Query counts span all feature requirements and radii. The manuscript display uses the primary construction rule, six of six features, and a 0.5~\AA{} tolerance. Shared-family eligibility is lower because a shared hypothesis and held-out comparison could not be constructed for every molecule.
+Query counts span all feature requirements and radii. The primary manuscript cell uses the main construction rule, six of six features, and a 0.5~\AA{} tolerance. Shared-family eligibility is lower because a supported shared hypothesis and held-out comparison could not be constructed for every molecule.
 \end{minipage}
 \end{table}
 
 \begin{table*}[htbp]
 \centering\footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.2pt}
 \caption{Expected stringent pharmacophore-query coverage and geometric breadth at budget 1,000.}
 \label{tab:cdpkit-endpoint-coverage}
 \begin{tabular}{lrrrrrr}
 \toprule
-\textbf{Allocation} & \textbf{Ind. ligand} & \textbf{Ind. interaction} & \textbf{Shared ligand} & \textbf{Shared protein} & \textbf{Clusters} & \textbf{Eff. clusters} \\
+\textbf{Allocation} & \textbf{Ind. ligand} & \textbf{Shared ligand} & \textbf{Ind. interaction} & \textbf{Shared protein} & \textbf{Clusters} & \textbf{Eff. clusters} \\
 \midrule
 """ + "\n".join(endpoint_rows) + r"""
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{minipage}{0.95\linewidth}\footnotesize
-Budgets count accepted cached conformers rather than generation attempts. Coverage values are percentages for the six-of-six, 0.5~\AA{} query. Mean greedy cluster counts and exponential-Shannon effective cluster counts use the 0.5~\AA{} RMSD threshold and are averaged across 20 reproducible draws and then across 22 molecules at budget 1,000. Qwen is listed first in mixed allocations. Coverage averages subsets within a parent, parents within a molecule, and then molecules equally. Unequal allocations are retained here as exploratory results and were not used to fit a production ratio.
+Coverage values are percentages for the six-of-six, 0.5~\AA{} condition. Mean greedy and exponential-Shannon effective cluster counts use a 0.5~\AA{} RMSD threshold and average 20 reproducible draws across 22 molecules. Qwen is listed first in mixed allocations. Coverage averages subsets within a parent, parents within a molecule, and then molecules equally.
 \end{minipage}
 \end{table*}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Candidate validity accounting for the pharmacophore allocation experiment.}
+\label{tab:cdpkit-validity}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Source} & \textbf{Cached} & \textbf{PB pass} & \textbf{Coordinate identity pass} & \textbf{Final valid} & \textbf{Valid (\%)} \\
+\midrule
+""" + "\n".join(validity_rows) + r"""
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize
+Counts pool 1,000 cached conformers for each of 22 molecules. A final valid conformer passes PoseBusters, stored-graph identity, and coordinate-derived identity checks. Rejected entries consume cached-conformer budget and are not replaced.
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Paired shared-ligand coverage contrasts under the stringent query condition.}
+\label{tab:cdpkit-shared-contrasts}
+\begin{tabular}{rll}
+\toprule
+\textbf{Budget} & \textbf{Contrast} & \textbf{Difference (pp [95\% interval])} \\
+\midrule
+""" + "\n".join(contrast_rows) + r"""
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize
+Differences use six-of-six queries at 0.5~\AA{} and resample the 19 eligible molecules. Bold intervals exclude zero. Intervals are exploratory and are not adjusted for the full query grid.
+\end{minipage}
+\end{table}
 """
     (ROOT / "tables" / "supporting-pharmacophore-mixture.tex").write_text(content)
 
 
+def save_figure(figure: plt.Figure, basename: Path) -> list[Path]:
+    basename.parent.mkdir(parents=True, exist_ok=True)
+    outputs = []
+    metadata = {
+        "png": {"Software": "matplotlib PLINDER-22 pharmacophore renderer"},
+        "pdf": {
+            "Creator": "matplotlib PLINDER-22 pharmacophore renderer",
+            "CreationDate": None,
+            "ModDate": None,
+        },
+        "svg": {"Date": None},
+    }
+    for extension in ("png", "pdf", "svg"):
+        destination = basename.with_suffix(f".{extension}")
+        figure.savefig(destination, dpi=300, metadata=metadata[extension])
+        outputs.append(destination)
+    svg = basename.with_suffix(".svg")
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
+    return outputs
+
+
+def render_main_figure(reference: pd.DataFrame, diversity: pd.DataFrame) -> list[Path]:
+    figure, axes = plt.subplots(1, 2, figsize=(10.2, 4.25))
+    plot_coverage(
+        axes[0],
+        reference,
+        "shared_ligand",
+        MAIN_RECIPES,
+        show_intervals=True,
+        title="A   Shared-ligand coverage",
+    )
+    plot_diversity(
+        axes[1],
+        diversity,
+        MAIN_RECIPES,
+        title="B   Geometric breadth",
+    )
+    handles = [
+        Line2D(
+            [],
+            [],
+            color=COLORS[recipe],
+            marker=MARKERS[recipe],
+            linestyle=LINESTYLES[recipe],
+            markersize=4.5,
+            linewidth=1.8,
+            label=LABELS[recipe],
+        )
+        for recipe in MAIN_RECIPES
+    ]
+    figure.legend(
+        handles=handles,
+        loc="upper center",
+        ncol=3,
+        frameon=False,
+        fontsize=8.1,
+        bbox_to_anchor=(0.5, 1.02),
+    )
+    figure.subplots_adjust(left=0.075, right=0.985, bottom=0.15, top=0.80, wspace=0.25)
+    outputs = save_figure(figure, FIGURE_BASENAME)
+    plt.close(figure)
+    return outputs
+
+
+def render_supporting_coverage(reference: pd.DataFrame) -> list[Path]:
+    figure, axes = plt.subplots(2, 2, figsize=(10.2, 7.4), sharex=True, sharey=True)
+    for index, (axis, family) in enumerate(zip(axes.flat, FAMILIES)):
+        qualifier = "ligand-only" if family in {"individual_ligand", "shared_ligand"} else "protein-informed"
+        plot_coverage(
+            axis,
+            reference,
+            family,
+            ALL_RECIPES,
+            show_intervals=False,
+            title=f"{chr(65 + index)}   {FAMILY_LABELS[family]} ({qualifier})",
+        )
+        if index % 2:
+            axis.set_ylabel("")
+    handles = [
+        Line2D(
+            [],
+            [],
+            color=COLORS[recipe],
+            marker=MARKERS[recipe],
+            linestyle=LINESTYLES[recipe],
+            markersize=4.2,
+            linewidth=1.6,
+            label=LABELS[recipe],
+        )
+        for recipe in ALL_RECIPES
+    ]
+    figure.legend(
+        handles=handles,
+        loc="upper center",
+        ncol=4,
+        frameon=False,
+        fontsize=7.8,
+        bbox_to_anchor=(0.5, 1.01),
+    )
+    figure.subplots_adjust(left=0.08, right=0.985, bottom=0.09, top=0.86, hspace=0.30, wspace=0.14)
+    outputs = save_figure(figure, SUPPORTING / "cdpkit-all-family-coverage")
+    plt.close(figure)
+    return outputs
+
+
 def main() -> None:
     coverage = pd.read_csv(HERE / "coverage-primary.csv")
-    paired = pd.read_csv(HERE / "paired-k20.csv")
     paired_ligand = pd.read_csv(HERE / "paired-ligand-only.csv")
     diversity = pd.read_csv(HERE / "diversity-summary.csv")
     scope = pd.read_csv(HERE / "query-scope.csv")
+    validity = pd.read_csv(HERE / "validity-method-counts.csv")
     reference = reference_coverage(coverage)
-
-    if len(reference) != 4 * 7 * 4:
+    if len(reference) != 4 * 8 * 4:
         raise ValueError("Reference coverage archive is incomplete")
 
     plt.rcParams.update(
@@ -488,7 +540,7 @@ def main() -> None:
             "font.family": "DejaVu Sans",
             "font.size": 9,
             "axes.titlesize": 10,
-            "axes.labelsize": 8.7,
+            "axes.labelsize": 8.8,
             "xtick.labelsize": 8,
             "ytick.labelsize": 8,
             "axes.edgecolor": "#8B929A",
@@ -499,106 +551,14 @@ def main() -> None:
             "axes.linewidth": 0.65,
             "pdf.fonttype": 42,
             "svg.fonttype": "none",
-            "svg.hashsalt": "cdpkit-pharmacophore-mixture",
+            "svg.hashsalt": "cdpkit-pharmacophore-mixture-v2",
             "savefig.facecolor": "white",
         }
     )
-    figure = plt.figure(figsize=(12.4, 7.2))
-    grid = GridSpec(
-        2,
-        6,
-        figure=figure,
-        height_ratios=[1.08, 0.82],
-        hspace=0.48,
-        wspace=0.70,
-        left=0.065,
-        right=0.985,
-        bottom=0.10,
-        top=0.86,
-    )
-    axes = [
-        figure.add_subplot(grid[0, 0:3]),
-        figure.add_subplot(grid[0, 3:6]),
-        figure.add_subplot(grid[1, 0:2]),
-        figure.add_subplot(grid[1, 2:4]),
-        figure.add_subplot(grid[1, 4:6]),
-    ]
-    plot_coverage(axes[0], reference, "individual_ligand", "A")
-    plot_coverage(axes[1], reference, "shared_ligand", "B")
-    plot_diversity(axes[2], diversity)
-    plot_coverage(
-        axes[3], reference, "individual_interaction", "D", secondary=True
-    )
-    plot_coverage(axes[4], reference, "shared_protein", "E", secondary=True)
-    axes[1].tick_params(labelleft=False)
-    axes[1].set_ylabel("")
-    axes[3].set_ylabel("Coverage (%)")
-    axes[4].tick_params(labelleft=False)
-    axes[4].set_ylabel("")
 
-    axes[0].annotate(
-        "LoQI leads Qwen at $K=20$",
-        xy=(20, 49.65),
-        xytext=(28, 69),
-        color="#9A6500",
-        fontsize=8.2,
-        arrowprops=dict(arrowstyle="-", color="#C08300", linewidth=0.9),
-    )
-    axes[1].annotate(
-        "LoQI leads Qwen at $K=20$",
-        xy=(20, 64.52),
-        xytext=(28, 83),
-        color="#9A6500",
-        fontsize=8.2,
-        arrowprops=dict(arrowstyle="-", color="#C08300", linewidth=0.9),
-    )
-    axes[0].annotate(
-        "50:50 remains at or above\nthe stronger pure mean",
-        xy=(500, 82.21),
-        xytext=(180, 94),
-        color="#67267D",
-        fontsize=8.2,
-        arrowprops=dict(arrowstyle="-", color="#7B3294", linewidth=0.9),
-    )
-
-    handles = [
-        Line2D(
-            [],
-            [],
-            color=COLORS[recipe],
-            marker=MARKERS[recipe],
-            linestyle=LINESTYLES[recipe],
-            markersize=4.5,
-            linewidth=2.7 if recipe == "qwen50_loqi50" else 1.7,
-            label=LABELS[recipe],
-        )
-        for recipe in MAIN_LEGEND_RECIPES
-    ]
-    figure.legend(
-        handles=handles,
-        loc="upper center",
-        ncol=6,
-        frameon=False,
-        fontsize=7.7,
-        bbox_to_anchor=(0.5, 0.985),
-    )
-
-    FIGURE_BASENAME.parent.mkdir(parents=True, exist_ok=True)
-    outputs = []
-    metadata = {
-        "png": {"Software": "matplotlib CDPKit mixture renderer"},
-        "pdf": {"Creator": "matplotlib CDPKit mixture renderer", "CreationDate": None, "ModDate": None},
-        "svg": {"Date": None},
-    }
-    for extension in ("png", "pdf", "svg"):
-        destination = FIGURE_BASENAME.with_suffix(f".{extension}")
-        figure.savefig(destination, dpi=300, metadata=metadata[extension])
-        outputs.append(destination)
-    plt.close(figure)
-    svg = FIGURE_BASENAME.with_suffix(".svg")
-    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
-
+    outputs = render_main_figure(reference, diversity)
     SUPPORTING.mkdir(parents=True, exist_ok=True)
+    outputs.extend(render_supporting_coverage(reference))
     for source_name, destination_name in [
         ("query-family-examples.pdf", "cdpkit-query-family-examples.pdf"),
         ("generator-separation-grid.pdf", "cdpkit-generator-separation-grid.pdf"),
@@ -607,8 +567,8 @@ def main() -> None:
         shutil.copy2(HERE / source_name, destination)
         outputs.append(destination)
 
-    build_main_table(coverage, paired_ligand, diversity)
-    build_supporting_tables(coverage, scope, diversity)
+    build_main_table(coverage, diversity)
+    build_supporting_tables(coverage, paired_ligand, scope, diversity, validity)
     outputs.extend(
         [
             ROOT / "tables" / "pharmacophore-mixture.tex",
@@ -622,6 +582,7 @@ def main() -> None:
         HERE / "paired-ligand-only.csv",
         HERE / "diversity-summary.csv",
         HERE / "query-scope.csv",
+        HERE / "validity-method-counts.csv",
         HERE / "query-family-examples.pdf",
         HERE / "generator-separation-grid.pdf",
         Path(__file__),

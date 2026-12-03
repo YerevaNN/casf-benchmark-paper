@@ -135,94 +135,45 @@ largest MAT-R for LoQI, whereas Amprenavir has the largest for Qwen 1.7B FSQ.
 These molecule-level differences qualify the aggregate rankings: Qwen has the lowest
 mean MAT-R on PLINDER, but other methods provide closer matches for particular molecules.
 
-Protein-contact pharmacophore queries directly test whether a library
-contains the complete arrangement of ligand features observed in a binding site
-(Supporting Figure~\ref{fig:pharmacophore-query}A,B). At the 0.5 \AA{} tolerance and
-a requested budget of 1,000, the equal Qwen/LoQI library covers 78.1\% of eligible
-queries, compared with 71.2\% for Qwen and 73.6\% for LoQI. Its paired improvement
-over Qwen is 6.9 percentage points (95\% molecule-bootstrap interval, 0.3 to 15.4
-points). The six learned single-method libraries span 67.1--73.6\%, while raw and
-minimized RDKit cover 52.1\% and 52.9\%, respectively. Keeping PoseBusters failures
-in the sampling denominator changes the mixture endpoint only from 78.1\% to 77.6\%.
-Pharmacophore and whole-molecule recovery are not interchangeable: for Qwen, 6.9\%
-of candidate--query comparisons satisfy only the pharmacophore criterion and 7.8\%
-satisfy only the 0.75 \AA{} whole-molecule RMSD criterion after equal weighting by
-molecule.
+The complementary Qwen and LoQI profiles motivated a final source-allocation
+experiment on PLINDER-22. Four CDPKit query families represent individual or shared
+ligand features, with or without selection by the corresponding protein complexes
+(Supporting Figure~\ref{fig:cdpkit-query-families}). The full experiment contains
+57,459 queries from 809 parent hypotheses and 2,688 primary
+family--requirement--radius--allocation--budget cells. Shared-ligand queries provide
+the primary endpoint because they retain feature arrangements supported across
+multiple ligand poses without using protein information. The prespecified stringent
+cell requires six of six features within 0.5~\AA{} and contains 601 shared-ligand
+queries from 19 molecules.
 
-The generator-blind extension broadens the analysis to 311 eligible queries from
-44 molecules (Supporting Figure~\ref{fig:pharmacophore-query}C,D). The mixture,
-Qwen, and LoQI cover 71.7\%, 70.3\%, and 68.3\%, respectively, while minimized and
-raw RDKit cover 57.3\% and 46.7\%. The mixture--Qwen difference is only 1.4
-percentage points (95\% molecule-bootstrap interval, $-1.8$ to 5.5 points), so the
-larger panel does not confirm the pilot's mixture advantage. PoseBusters gating
-changes the mixture endpoint by less than 0.01 percentage point. Qwen coverage is
-66.4\% among the 17 eligible identities with an exact isomeric InChIKey match in
-its audited training export and 72.8\% among the other 27; these descriptive strata
-have wide, overlapping intervals and do not exclude scaffold or near-neighbor
-overlap.
+Shared-ligand coverage shows the budget-dependent difference between the two pure
+sources (Figure~\ref{fig:pharmacophore-mixture}A; Table~\ref{tab:pharmacophore-mixture}).
+At a cached-conformer budget of 20, LoQI covers 64.52\% of queries, compared with
+49.92\% for Qwen, a difference of 14.60 percentage points (95\% molecule-bootstrap
+interval, 2.44 to 27.65 points). The 50:50, 75:25, and 90:10 allocations cover
+65.45\%, 62.23\%, and 57.27\%, respectively. At a budget of 1,000, Qwen reaches
+92.70\% and LoQI reaches 89.85\%, whereas the three displayed mixtures span only
+93.40--93.70\%. No paired interval among these three mixture means excludes zero.
+The stronger RDKit control reaches 68.83\%; the 50:50 difference from that control
+is 24.87 points (95\% interval, 12.51 to 38.72 points).
 
-As a final allocation experiment, we asked a different question from the preceding
-protein-contact study. That study tests recovery of native contact-feature arrangements
-and extends the molecular panel; here, four CDPKit query families compare fixed source
-allocations across individual and shared feature arrangements on PLINDER-22
-(Supporting Figure~\ref{fig:cdpkit-query-families}). The families comprise individual
-and shared ligand features and corresponding interaction features derived from protein
-complexes.
-The full experiment contains 57,459 queries from 809 parent hypotheses and 2,352
-primary family--requirement--radius--allocation--budget cells. The allocation decision
-uses the two ligand-only families because they represent the intended reusable,
-target-independent library; the protein-informed families test binding-site relevance
-after generation. The main display uses the prespecified stringent requirement of
-six of six features within 0.5~\AA{}, comprising 612 queries from 21 molecules for
-the individual-ligand family and 601 queries from 19 molecules for the shared-ligand
-family. The Qwen-heavy 75:25 allocation is displayed as a secondary comparator. The
-25:75 allocation and complete condition grid remain in the Supporting Information.
-
-The ligand-only comparison shows a budget-dependent Qwen--LoQI crossover
-(Figure~\ref{fig:pharmacophore-mixture}A,B). At a cached-conformer budget of 20,
-LoQI exceeds Qwen by 9.97 percentage points for individual-ligand queries and
-14.60 points for
-shared-ligand queries, with both molecule-bootstrap intervals excluding zero.
-At a budget of 1,000, Qwen exceeds LoQI by 5.56 points for individual-ligand queries
-and 2.85 points for shared-ligand queries; only the former interval excludes zero.
-Among Qwen, LoQI, and their 50:50 allocation, the equal allocation has the highest
-mean coverage in all eight ligand-only family--budget cells. The interval for its
-advantage over the stronger pure generator excludes zero for individual-ligand
-queries at budgets 100 and 500 (Table~\ref{tab:pharmacophore-mixture}).
-At budget 1,000, the corresponding advantages over Qwen are smaller: 86.31\%
-versus 84.92\% for individual-ligand queries (+1.39 points; 95\% interval,
-$-0.54$ to 3.12) and 93.70\% versus 92.70\% for shared-ligand queries
-(+1.00 point; $-1.89$ to 4.94). Neither interval excludes zero.
-At budget 1,000, it exceeds the stronger RDKit control by 25.04 points for
-individual-ligand queries and 24.87 points for shared-ligand queries, with both
-intervals excluding zero.
-
-The Qwen-heavy 75:25 allocation is shown under the same coverage comparisons.
-At budget 20, 50:50 exceeds 75:25 by 2.53 points for individual-ligand queries
-and 3.23 points for shared-ligand queries, with both intervals excluding zero.
-From budgets 100 through 1,000, every 50:50--75:25 interval includes zero and the
-largest absolute mean difference is 1.05 points. At budget 1,000, 75:25 is only
-0.26 point above 50:50 for individual-ligand queries and 0.01 point below it for
-shared-ligand queries.
-
-Geometric breadth provides a complementary selection constraint
-(Figure~\ref{fig:pharmacophore-mixture}C). At budget 1,000, the 50:50 allocation
-has 220.5 mean clusters per molecule, compared with 100.7 for LoQI, 256.7 for 75:25, and
-279.6 for Qwen. The same ordering holds at every budget. Equal allocation therefore
-preserves substantial geometric diversity relative to LoQI while giving up some of
-Qwen's breadth; it is a coverage--diversity compromise, not the diversity maximum.
+Geometric breadth separates the allocations more clearly than shared-ligand coverage
+(Figure~\ref{fig:pharmacophore-mixture}B). At budget 1,000, Qwen produces a mean of
+279.6 clusters per molecule. The corresponding means are 273.6 for 90:10, 256.7
+for 75:25, 220.5 for 50:50, and 100.7 for LoQI. Qwen-heavy allocations therefore
+retain more of Qwen's geometric breadth, although their large-budget shared-ligand
+coverage remains close to that of equal allocation.
 
 \input{\manuscriptroot tables/pharmacophore-mixture}
 
-The protein-informed families test downstream binding-site relevance and support the
-learned-versus-RDKit separation at scale without determining the reusable-library
-allocation (Figure~\ref{fig:pharmacophore-mixture}D,E).
-At budget 1,000, the learned libraries exceed the stronger RDKit control by
-18.8--26.5 points for individual-interaction queries and 20.5--33.2 points for
-shared-protein queries. The 75:25 allocation has the highest mean in both
-protein-informed families at this budget, but these families do not determine the
-production allocation. Supporting Table~\ref{tab:cdpkit-endpoint-coverage}
-and Supporting Figure~\ref{fig:cdpkit-generator-separation} retain the full endpoint
-and condition grid.
+The individual-ligand and protein-informed families show the same large separation
+between the learned allocations and RDKit at budget 1,000, while their rankings
+among learned allocations vary. The highest learned mean exceeds the stronger RDKit
+control by 25.30 points for individual ligand, 26.46 points for individual
+interaction, and 33.24 points for shared protein. Supporting
+Figure~\ref{fig:cdpkit-all-family-coverage} and Table~\ref{tab:cdpkit-endpoint-coverage}
+report all four families and eight recipes; Supporting
+Figure~\ref{fig:cdpkit-generator-separation} retains the complete feature-requirement
+and tolerance grid.
 
 \mixturepolicyfigure

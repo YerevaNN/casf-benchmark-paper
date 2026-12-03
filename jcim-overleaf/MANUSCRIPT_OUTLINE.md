@@ -3,26 +3,23 @@
 ## Closing experiment and conclusion, 20 November 2026
 
 The Results now end with the ligand-led CDPKit allocation experiment. The
-narrative moves from the earlier protein-contact mixture pilot and its weaker
-generator-blind extension to a target-independent production-policy question.
-Individual- and shared-ligand queries determine the allocation; interaction and
-shared-protein queries are secondary validation. Main Figure 7 carries the coverage
-curves for Qwen, LoQI, 50:50, 75:25, and both RDKit controls, together with the
-allocation-level diversity curves. Table 5 gives the key paired ligand-only contrasts.
-Supporting Tables S9--S10 and Figures S11--S12 retain scope, endpoints, examples,
-and the complete primary Qwen--LoQI grid.
+narrative follows the structural benchmark's complementary Qwen/LoQI behavior with a
+target-independent production-policy question. Shared-ligand queries are primary because
+they describe reusable arrangements that recur across poses of the same ligand;
+individual-ligand queries corroborate that result, while interaction and shared-protein
+queries are secondary binding-site evaluations. Main Figure 7 carries shared-ligand
+coverage for Qwen, LoQI, 90:10, 75:25, 50:50, and minimized RDKit together with
+allocation-level diversity. Table 5 gives the corresponding simple endpoint values.
+The SI retains query scope, all families and recipes, validity attrition, paired contrasts,
+query examples, and the complete requirement/radius grid.
 
-The new Conclusions present Qwen/LoQI 50:50 as a reasonable fixed production
-choice when one fixed, untuned allocation is required. LoQI is stronger at budget
-20, Qwen gains with scale, and both learned sources exceed RDKit at budget 1,000.
-The equal allocation exceeds either pure source in all eight ligand-only family--budget
-cells, but intervals for most increments over the stronger pure source include zero. The policy
-therefore combines complementary budget profiles and retained geometric breadth,
-with 50:50 chosen for simplicity and balanced source representation. The data do
-not reliably distinguish it from 75:25 at the intended larger budgets. At budget
-1,000, 50:50 has 220.5 mean clusters, between LoQI (100.7) and Qwen (279.6), while
-75:25 has 256.7. It is not a uniquely established optimum and does not introduce a combined
-coverage/diversity or coverage/runtime score.
+The Conclusions state the robust result first: at 1,000 cached conformers, all three
+displayed mixtures reach 93.4--93.7% shared-ligand coverage, versus 68.8% for the
+stronger RDKit control. The mixtures are not reliably separated from one another.
+Qwen-heavy allocations preserve more geometric breadth (273.6 clusters for 90:10 and
+256.7 for 75:25, versus 220.5 for 50:50), while 50:50 gives equal source
+representation. A fixed mixture is therefore reasonable, but no ratio is presented as a
+unique optimum and no combined coverage/diversity or coverage/runtime score is defined.
 
 ## Verified CoordToken and Qwen training, 6 November 2026
 

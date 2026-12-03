@@ -68,14 +68,13 @@ experimental references. Complementary single-reference evaluations use CASF\cit
 Matching CASF-2016 ligands to ChEMBL3D by identity and stereochemistry, followed by eligibility
 filtering, yields a core panel of 94 entries with stored conformers for comparison; the larger
 ref panel contains 1,044 entries. We compare generators at candidate budgets matched to the
-ChEMBL3D counts and at a larger target of 1,000 candidates per molecule. As a
-protein-context sensitivity, we additionally ask whether ligand-only ensembles
-reproduce complete arrangements of protein-contact pharmacophore features in the
-22-molecule panel and in a generator-blind 48-molecule extension. We close the
-benchmark with an allocation experiment designed to turn the Qwen--LoQI tradeoff
-into a production decision. Ligand-only feature coverage and global geometric
-breadth inform the allocation across sampling budgets; protein-informed queries and
-unequal fixed allocations are retained as secondary analyses.
+ChEMBL3D counts and at a larger target of 1,000 candidates per molecule. We close
+the benchmark with a PLINDER-22 allocation experiment designed to turn the
+Qwen--LoQI tradeoff into a production decision. Coverage of pharmacophore features
+conserved across multiple ligand poses is the primary endpoint because it represents
+a recurrent ligand geometry without using protein information. Individual-pose and
+protein-informed query families, unequal fixed allocations, and the complete query
+grid provide secondary and sensitivity analyses.
 
 These experiments distinguish recovery of one bound conformation from coverage of several
 observations of the same molecule. We also measure sample precision, the proportion of generated

@@ -2,65 +2,26 @@
 
 ## Final generator-allocation result, 20 November 2026
 
-The main allocation decision uses only individual- and shared-ligand queries at the
-prespecified stringent six-of-six, 0.5 Å setting. LoQI exceeds Qwen at budget 20
-by 9.97 and 14.60 percentage points, respectively. At budget 1,000, Qwen exceeds
-LoQI by 5.56 and 2.85 points; only the individual-ligand interval excludes zero.
-The 50:50 allocation exceeds either pure source in all eight ligand-only family--budget
-cells. Its advantage over the stronger pure source excludes zero for individual-
-ligand queries at budgets 100 and 500. At budget 1,000, it exceeds the stronger
-RDKit control by 25.04 and 24.87 points in the two ligand-only families.
-At that production budget, 50:50 exceeds Qwen by only 1.39 points (interval
--0.54 to 3.12) and 1.00 point (-1.89 to 4.94), so neither increment is resolved.
+The primary endpoint is shared-ligand coverage at the prespecified stringent
+six-of-six, 0.5 Å setting. LoQI exceeds Qwen at budget 20 by 14.60 percentage
+points. At budget 1,000, Qwen exceeds LoQI by 2.85 points, but the interval includes
+zero. The 90:10, 75:25, and 50:50 mixtures reach 93.40--93.70\%, compared with
+92.70\% for Qwen and 68.83\% for minimized RDKit. No paired interval among the
+three mixture means excludes zero. The main inference is therefore the learned-versus-
+RDKit separation and a broad mixture plateau, not a uniquely optimal ratio.
 
-Show 75:25 in every main-figure panel. At budget 20, 50:50 exceeds 75:25 by
-2.53 and 3.23 points in the two ligand-only families, with both intervals excluding
-zero. At budgets 100--1,000, all paired intervals include zero; the largest absolute
-mean gap is 1.05 points. At budget 1,000, 75:25 leads both protein-informed means,
-which remain secondary validation rather than allocation criteria.
+At budget 1,000, mean cluster counts are Qwen 279.6, 90:10 273.6, 75:25
+256.7, 50:50 220.5, and LoQI 100.7. Use diversity to distinguish the otherwise
+similar high-budget mixtures: Qwen-heavy allocations retain more geometric breadth,
+while 50:50 gives equal source representation. A fixed mixture is reasonable, but
+the results do not select one allocation as universally best.
 
-At budget 1,000, mean cluster counts are Qwen 279.6, 75:25 256.7,
-50:50 220.5, and LoQI 100.7; the same order holds at every budget. Use diversity
-to frame 50:50 as preserving substantial breadth relative to LoQI while giving up
-some Qwen breadth, not as the diversity winner. Qwen or 75:25 is preferable when
-geometric breadth is the primary objective.
-
-Frame 50:50 as a reasonable fixed choice for an untuned production allocation,
-not a uniquely established optimum. Intervals for six of eight increments over the
-stronger pure mean include zero. Use simplicity and balanced source representation
-as the policy rationale; do not characterize 75:25 as overfit. The small-budget
-advantage does not establish the preferred allocation for a 1,000-conformer release.
-Protein-informed queries confirm the learned-versus-
-RDKit separation and test binding-site relevance, but do not choose the reusable-library
-allocation. Both unequal fixed ratios,
-all four families, and the complete 2,352-cell grid remain disclosed in the SI; 75:25
-is also shown in the main comparison.
-Do not introduce a coverage--runtime score without a common timing protocol.
-
-## Protein-context pharmacophore analysis, 17 November 2026
-
-Supporting Figure S10 contains the PLINDER-22 budget curves and endpoint forest,
-the generator-blind ATC48 extension curves, and the descriptive 17/27 eligible
-exact-Qwen-training-identity stratification. The primary result uses 0.5 \AA{}
-positional spheres and requested budget 1,000; all sampling probabilities are
-exact for the supplied finite pools. The pilot Qwen/LoQI mixture covers 78.1\%
-versus 71.2\% for Qwen and 73.6\% for LoQI, with a paired mixture--Qwen difference
-of 6.9 percentage points (95\% molecule-bootstrap interval, 0.3--15.4). Final
-extension coverage is 71.7\% for the mixture, 70.3\% for Qwen, 68.3\% for LoQI,
-57.3\% for minimized RDKit, and 46.7\% for raw RDKit. The paired mixture--Qwen
-difference is 1.4 points (95\% interval, $-1.8$--5.5), so the extension does not
-confirm the pilot mixture advantage. PoseBusters gating changes the mixture by less
-than 0.01 point. For Qwen, molecule-weighted candidate--query fractions are 4.7\%
-pharmacophore-only and 9.5\% RMSD-only. Source hashes, sensitivities, and rendering
-checks are archived in `results-data/pharmacophore-query/`.
-
-The extension selection is independent of generator results, but 17 of 44
-eligible identities have an exact isomeric InChIKey match in the audited Qwen
-training export. Their descriptive Qwen coverage is 66.4\%, versus 72.8\% for the 27
-without an exact match; the intervals are wide and overlapping. This does not
-exclude near-neighbor or scaffold overlap. Preserve that limitation and do not
-describe either panel as enrichment, downstream docking performance, or independent
-generalization.
+Individual-ligand coverage corroborates the primary target-independent comparison.
+Protein-informed families test binding-site relevance after generation and remain
+secondary to the allocation decision. All four families, eight recipes, and the
+complete 2,688-cell grid are disclosed in the SI. Do not introduce a combined
+coverage--diversity or coverage--runtime score; generation time was not measured
+under a common protocol.
 
 ## Current torsion procedure and PLINDER measurements, 16 November 2026
 

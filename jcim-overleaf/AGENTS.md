@@ -5,48 +5,34 @@
 Main Figure 7 and Table 5 report the ligand-led CDPKit PLINDER-22 allocation
 experiment. The main manuscript cell is the prespecified stringent six-of-six,
 0.5 Å condition, with cached-conformer budgets 20--1,000. Preserve the full-grid disclosure:
-57,459 queries, 809 parents, and 2,352 primary family/requirement/radius/recipe/
+57,459 queries, 809 parents, and 2,688 primary family/requirement/radius/recipe/
 budget cells. The compact evidence, source hashes, renderer, and exact values are
 in `results-data/cdpkit-pharmacophore-mixture/`.
 
-The paper presents Qwen/LoQI 50:50 as a **reasonable fixed production choice**,
-not a uniquely established optimum. The allocation rule uses only individual- and
-shared-ligand queries because they match the intended reusable, target-independent
-library objective; protein-informed queries test binding-site relevance. LoQI leads Qwen
-at budget 20, whereas Qwen gains at larger budgets. The 50:50 allocation exceeds
-either pure source in all eight ligand-only family--budget cells, but intervals for six
-increments over the stronger pure source include zero. Equal allocation is chosen for simplicity and
-balanced source representation, not because the data establish it as better than
-75:25 at the intended larger budgets.
-At budget 1,000, mean cluster counts are Qwen 279.6, 75:25 256.7, 50:50
-220.5, and LoQI 100.7. Diversity therefore supports 50:50 only as a compromise that
-preserves substantial breadth relative to LoQI; Qwen and 75:25 remain broader.
-The 75:25 allocation must be shown in every main-figure panel. At budget 20, 50:50
-exceeds it in both ligand-only families; larger-budget differences are unresolved.
-The small-budget advantage is relevant to small libraries but does not establish the
-preferred allocation for a 1,000-conformer release.
-Protein-informed queries are secondary validation. Both unequal ratios and the complete
-grid remain in the SI; 25:75 stays out of the main display. No combined
+Shared-ligand queries are primary because they measure reusable arrangements that recur
+across the observed poses of one ligand. Individual-ligand queries are corroborating;
+interaction and shared-protein queries are secondary binding-site evaluations. LoQI leads
+Qwen at budget 20, whereas Qwen gains with scale. At budget 1,000, the 90:10,
+75:25, and 50:50 mixtures reach 93.4--93.7% shared-ligand coverage, compared with
+92.7% for Qwen and 68.8% for the stronger RDKit control. The three mixtures differ
+by only 0.30 percentage points, and paired intervals do not distinguish them.
+
+At budget 1,000, mean cluster counts are Qwen 279.6, 90:10 273.6, 75:25
+256.7, 50:50 220.5, and LoQI 100.7. The paper therefore does not declare one
+mixture ratio optimal. A fixed mixture is reasonable; 50:50 is the simplest balanced
+allocation, whereas Qwen-heavy allocations retain more geometric breadth. Main Figure 7
+shows Qwen, LoQI, 90:10, 75:25, 50:50, and minimized RDKit in both panels.
+The complete recipe-by-family endpoint, including 25:75 and raw RDKit, remains in the
+SI. No combined
 coverage--diversity or coverage--runtime score is defined, and timing is excluded
 without a common execution protocol.
 
-Supporting Tables S9--S10 give query scope and the seven-recipe high-budget
-endpoint. Supporting Figures S11--S12 show the four query constructions and the
-complete primary Qwen--LoQI grid. The SI now contains ten tables and twelve
-figures. `conclusions.tex` is included after Discussion. Do not locally compile a
-preview unless the author explicitly requests it.
-
-## Protein-context pharmacophore analysis, 17 November 2026
-
-Supporting Figure S10 reports positional protein-contact pharmacophore-query
-coverage for the 22-molecule PLINDER panel and the generator-blind ATC48
-extension. It follows the PLINDER threshold curves (S9), bringing the current SI
-to eight tables and ten figures. The exact feature matcher, sampling semantics,
-extension selection, training-identity limitation, compact source tables, and
-figure reproduction are in `results-data/pharmacophore-query/`. Preserve the
-17/27 eligible exact-Qwen-training-identity strata as descriptive only; the audit
-does not rule out scaffold or near-neighbor overlap. Do not recast these results
-as virtual-screening enrichment or as an unseen-molecule benchmark.
+Supporting tables give query scope, the full high-budget endpoint, validity attrition,
+and paired shared-ligand contrasts. Supporting figures show the four query constructions,
+all-family coverage curves, and the complete requirement/radius grid. The older Pharmit
+protein-contact/ATC48 experiment is not included in either manuscript entry point.
+`conclusions.tex` is included after Discussion. Do not locally compile a preview unless
+the author explicitly requests it.
 
 ## Energy Figure 2
 

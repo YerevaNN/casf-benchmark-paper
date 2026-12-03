@@ -48,17 +48,19 @@ FAMILY_INFORMATION = {
 RECIPES = [
     "qwen",
     "loqi",
-    "qwen50_loqi50",
+    "qwen90_loqi10",
     "qwen75_loqi25",
+    "qwen50_loqi50",
     "qwen25_loqi75",
     "rdkit_raw",
     "rdkit_minimized",
 ]
-LEARNED_RECIPES = RECIPES[:5]
+LEARNED_RECIPES = RECIPES[:6]
 RDKIT_RECIPES = RECIPES[-2:]
 RECIPE_LABELS = {
     "qwen": "Qwen",
     "loqi": "LoQI",
+    "qwen90_loqi10": "Qwen/LoQI 90:10",
     "qwen50_loqi50": "Qwen/LoQI 50:50",
     "qwen75_loqi25": "Qwen/LoQI 75:25",
     "qwen25_loqi75": "Qwen/LoQI 25:75",
@@ -68,6 +70,7 @@ RECIPE_LABELS = {
 COLORS = {
     "qwen": "#0072B2",
     "loqi": "#E69F00",
+    "qwen90_loqi10": "#00A6A6",
     "qwen50_loqi50": "#8E44AD",
     "qwen75_loqi25": "#009E73",
     "qwen25_loqi75": "#CC79A7",
@@ -77,6 +80,7 @@ COLORS = {
 LINESTYLES = {
     "qwen": "-",
     "loqi": "-",
+    "qwen90_loqi10": "-",
     "qwen50_loqi50": "-",
     "qwen75_loqi25": "-",
     "qwen25_loqi75": "-.",
@@ -160,7 +164,7 @@ def plot_strict_coverage(strict: pd.DataFrame) -> None:
                 100 * values["coverage"],
                 marker="o",
                 markersize=4.2,
-                linewidth=1.6 if recipe == "qwen25_loqi75" else 2.2,
+                linewidth=1.6 if recipe == "qwen25_loqi75" else 2.0,
                 alpha=0.75 if recipe == "qwen25_loqi75" else 1.0,
                 color=COLORS[recipe],
                 linestyle=LINESTYLES[recipe],
@@ -279,7 +283,7 @@ def plot_diversity(diversity: pd.DataFrame) -> None:
             values["clusters"],
             marker="o",
             markersize=4.5,
-            linewidth=1.6 if recipe == "qwen25_loqi75" else 2.2,
+            linewidth=1.6 if recipe == "qwen25_loqi75" else 2.0,
             alpha=0.75 if recipe == "qwen25_loqi75" else 1.0,
             color=COLORS[recipe],
             linestyle=LINESTYLES[recipe],
@@ -314,6 +318,7 @@ def runtime_frame() -> pd.DataFrame:
     rows = []
     for recipe, qwen_fraction in [
         ("qwen", 1.00),
+        ("qwen90_loqi10", 0.90),
         ("qwen75_loqi25", 0.75),
         ("qwen50_loqi50", 0.50),
         ("qwen25_loqi75", 0.25),
@@ -454,6 +459,13 @@ def build_report(
                         - strict_1000.loc["qwen50_loqi50", family]
                     )
                 ),
+                signed_points(
+                    100
+                    * (
+                        strict_1000.loc["qwen90_loqi10", family]
+                        - strict_1000.loc["qwen75_loqi25", family]
+                    )
+                ),
                 f"{RECIPE_LABELS[best_learned]} ({100 * learned.max():.2f}%)",
                 f"{RECIPE_LABELS[best_rdkit]} ({100 * rdkit.max():.2f}%)",
                 signed_points(100 * (learned.max() - rdkit.max())),
@@ -502,6 +514,7 @@ def build_report(
                 str(molecules),
                 f"{values.loc['qwen']:.2f}%",
                 f"{values.loc['loqi']:.2f}%",
+                f"{values.loc['qwen90_loqi10']:.2f}%",
                 f"{values.loc['qwen50_loqi50']:.2f}%",
                 f"{values.loc['qwen75_loqi25']:.2f}%",
                 f"{RECIPE_LABELS[best_rdkit]} ({values.loc[best_rdkit]:.2f}%)",
@@ -544,14 +557,14 @@ def build_report(
 
     report = f"""# PLINDER-22 pharmacophore allocation experiment
 
-**Internal laboratory report · 23 November 2026**
+**Internal laboratory report · updated 3 December 2026**
 
 This study asks a practical question: when we build a reusable conformer library,
 which pure source or fixed Qwen/LoQI allocation should fill its candidate slots?
 RDKit provides the conventional controls. The experiment
-does **not** confirm that 50:50, 75:25, or any other mixture is the single best policy.
+does **not** confirm that 50:50, 75:25, 90:10, or any other mixture is the single best policy.
 It shows which conclusions are clear, which depend on library size, and where the
-two main mixtures remain almost tied.
+Qwen-heavy allocations remain close.
 
 # Start with the query hypothesis
 
@@ -594,8 +607,9 @@ queries**. It does not mean examining all conformers and keeping the best matche
 
 - Qwen at budget 1,000 uses 1,000 cached Qwen candidates.
 - LoQI at budget 1,000 uses 1,000 cached LoQI candidates.
-- 50:50 uses 500 Qwen and 500 LoQI candidates.
+- 90:10 uses 900 Qwen and 100 LoQI candidates.
 - 75:25 uses 750 Qwen and 250 LoQI candidates.
+- 50:50 uses 500 Qwen and 500 LoQI candidates.
 - 25:75 was also run as an unequal-allocation sensitivity check.
 - Each RDKit control uses 1,000 candidates from its own cache.
 
@@ -635,7 +649,7 @@ match, and every feature must be within half an ångström of its target positio
 
 - The panel contained 22 ligand identities and 1,067 experimental references.
 - Query construction produced 57,459 unique queries from 809 parent hypotheses.
-- The primary grid tested seven feature rules, three distance tolerances, seven
+- The primary grid tested seven feature rules, three distance tolerances, eight
   recipes, and four candidate budgets: 20, 100, 500, and 1,000.
 - Additional three-pose constructions were tested for the two shared-query families.
 
@@ -679,13 +693,14 @@ task, and every learned recipe is clearly above the stronger RDKit control.
 
 Each row below is one task under the same 6/6, 0.5 Å rule. There is **no averaging
 across the four task families** in this table. Positive differences favor Qwen over
-LoQI or 75:25 over 50:50.
+LoQI, 75:25 over 50:50, or 90:10 over 75:25.
 
 {markdown_table(
     [
         "Hard task",
         "Qwen − LoQI",
         "75:25 − 50:50",
+        "90:10 − 75:25",
         "Numerically highest learned recipe",
         "Stronger RDKit control",
         "Learned − RDKit",
@@ -703,6 +718,10 @@ This table supports three direct observations:
   tasks. Their differences are +0.26 points for individual ligand and −0.01 points
   for shared ligand. These numbers do not establish either mixture as the structural
   winner.
+- The new 90:10 arm is 0.33 points below 75:25 for individual ligand and 0.29 points
+  below it for shared ligand. It remains above pure Qwen by 1.32 and 0.71 points,
+  respectively, so it lies on the same Qwen-heavy coverage continuum rather than
+  establishing a new optimum.
 
 ## Full-grid sensitivity check
 
@@ -747,7 +766,7 @@ one mixture ratio is best.
 The primary shared queries were built from two poses with support required in both.
 The complete experiment also built queries from three poses. The table below keeps
 the hard 6/6, 0.5 Å, budget-1,000 setting and reports the main decision candidates.
-The 25:75 sensitivity results remain in the complete data archive.
+The 25:75 sensitivity results remain in the complete analysis tables.
 
 {markdown_table(
     [
@@ -756,6 +775,7 @@ The 25:75 sensitivity results remain in the complete data archive.
         "Molecules",
         "Qwen",
         "LoQI",
+        "90:10",
         "50:50",
         "75:25",
         "Stronger RDKit control",
@@ -783,10 +803,10 @@ At budget 1,000:
     diversity_rows,
 )}
 
-Among the tested allocation recipes, pure Qwen has the most clusters. The 75:25
-mixture retains 256.74 clusters on average, compared with 220.46 for 50:50 and
-100.68 for LoQI. Thus, 75:25 gives up some of Qwen's breadth but preserves more of
-it than 50:50.
+Among the tested allocation recipes, pure Qwen has the most clusters. The 90:10
+mixture retains 273.60 clusters on average, compared with 256.74 for 75:25, 220.46
+for 50:50, and 100.68 for LoQI. Thus, 90:10 preserves about 97.8% of Qwen's mean
+cluster count while assigning one tenth of the library to LoQI.
 
 # Simple generation-time estimate
 
@@ -807,30 +827,31 @@ change with batching, GPU memory, and parallel execution.
     runtime_rows,
 )}
 
-For 1,000 candidates, 50:50 costs 1,500 relative time units and 75:25 costs 1,250.
-Under the twofold-speed assumption, 75:25 therefore uses 16.7% less generation time,
-or produces 20% more candidates in the same time. This gives 75:25 a practical edge
-over 50:50 **if the speed assumption holds on the production hardware**. It is not
-evidence that 75:25 has better pharmacophore coverage.
+For 1,000 candidates, 50:50 costs 1,500 relative time units, 75:25 costs 1,250, and
+90:10 costs 1,100. Under the twofold-speed assumption, 90:10 therefore uses 26.7%
+less generation time than 50:50, or produces 36.4% more candidates in the same time.
+This gives Qwen-heavy allocations a practical edge **if the speed assumption holds
+on the production hardware**. It is not pharmacophore evidence.
 
 # Selection interpretation
 
 The ligand-only hard tasks are the appropriate starting point for a protein-agnostic
 library decision:
 
-- At budget 1,000, 75:25 and 50:50 differ by only +0.26 points on individual ligand
-  and −0.01 points on shared ligand.
-- Their hard-task coverage is therefore effectively tied at the precision useful for
-  this exploratory panel.
-- Diversity favors 75:25 over 50:50.
-- The simple timing estimate also favors 75:25 if Qwen is truly twice as fast.
+- At budget 1,000, 90:10, 75:25, and 50:50 span only 0.33 points on individual
+  ligand and 0.30 points on shared ligand.
+- Their hard-task coverage is therefore very close at the precision useful for this
+  exploratory panel; 90:10 does not improve the ligand-only means over 75:25.
+- Diversity favors 90:10 over 75:25 and 50:50, although pure Qwen remains highest.
+- The simple timing estimate also favors 90:10 if Qwen is truly twice as fast.
 - 50:50 remains an easy-to-explain equal-source baseline.
 
-The result is a choice between two reasonable policies, not confirmation of one
-optimum. **50:50 is the simpler balanced baseline. 75:25 is the more attractive
-operational candidate when diversity and the current timing assumption are included.**
-A controlled timing run and a larger molecular panel would be needed before calling
-either allocation the confirmed best policy.
+The result is a continuum of reasonable policies, not confirmation of one optimum.
+**50:50 is the simpler balanced baseline. The 75:25 and 90:10 allocations trade
+away progressively more balanced source representation in exchange for greater
+diversity and lower estimated generation time.** A controlled timing run and a
+larger molecular panel would be needed before calling any allocation the confirmed
+best policy.
 
 # Conclusions
 
@@ -839,8 +860,10 @@ on the difficult pharmacophore tasks at large scale. Qwen and LoQI also show dif
 sampling behavior: Qwen expands to broader coverage and greater geometric diversity,
 whereas LoQI supplies denser matching populations and stronger small-budget coverage.
 This complementarity makes a mixture reasonable. The present experiment does not
-separate 50:50 from 75:25 by hard-task coverage, but diversity and the assumed Qwen
-speed give 75:25 a practical—not yet confirmed—advantage.
+separate the Qwen-heavy allocations decisively by hard-task coverage. The new 90:10
+arm retains nearly all of Qwen's geometric diversity and has the lowest estimated
+mixture cost under the assumed Qwen speed, but it does not establish 90:10 as a
+uniquely preferred ratio.
 
 # Scope and data
 
@@ -861,14 +884,14 @@ speed give 75:25 a practical—not yet confirmed—advantage.
 
 def main() -> None:
     use_report_style()
-    coverage = pd.read_csv(ARCHIVE_DIR / "coverage-primary.csv")
-    diversity = pd.read_csv(ARCHIVE_DIR / "diversity-summary.csv")
+    full_coverage = pd.read_csv(ANALYSIS_TABLES / "coverage_summary.csv")
+    coverage = full_coverage[primary_mask(full_coverage)].copy()
+    diversity = pd.read_csv(ANALYSIS_TABLES / "diversity_summary.csv")
     scope = pd.read_csv(ARCHIVE_DIR / "query-scope.csv")
     validity = pd.read_csv(ARCHIVE_DIR / "validity-method-counts.csv")
-    full_coverage = pd.read_csv(ANALYSIS_TABLES / "coverage_summary.csv")
 
-    assert len(coverage) == 2352
-    assert len(full_coverage) == 4704
+    assert len(coverage) == 2688
+    assert len(full_coverage) == 5376
     assert int(scope["queries"].sum()) == 57459
     assert int(scope["parents"].sum()) == 809
     assert set(coverage["recipe"]) == set(RECIPES)
@@ -876,7 +899,7 @@ def main() -> None:
     strict = coverage[
         (coverage["condition"] == "6/6") & (coverage["radius_angstrom"] == 0.5)
     ]
-    assert len(strict) == 112
+    assert len(strict) == 128
 
     plot_strict_coverage(strict)
     plot_full_grid_heatmap(coverage)

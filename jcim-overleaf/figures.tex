@@ -43,16 +43,15 @@
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/figure-pharmacophore-mixture.pdf}
-\caption{Expected coverage and geometric breadth across cached-conformer budgets.
-Panels A and B show stringent individual- and shared-ligand pharmacophore queries
-used to guide generator allocation. Panel C shows molecule-averaged mean greedy
-cluster counts at a 0.5~\AA{} RMSD threshold from 20 reproducible draws per
-allocation and budget. The exploratory Qwen-heavy 75:25 allocation is shown in every
-panel. Panels D and E test binding-site relevance as secondary validation and do not
-determine the reusable-library allocation. Queries require six of six features within
-0.5~\AA{}; shaded regions are 95\% molecule-bootstrap intervals. Cached entries that
-fail downstream validity gates consume budget and are not replaced. Coverage averages
-subsets within a parent, parents within a molecule, and then molecules equally.}
+\caption{Primary pharmacophore coverage and geometric breadth across cached-conformer
+budgets. (A) Expected coverage of 601 shared-ligand queries from 19 molecules under
+the six-of-six, 0.5~\AA{} condition; shaded regions are 95\% molecule-bootstrap
+intervals. (B) Mean greedy cluster counts at a 0.5~\AA{} symmetry-aware heavy-atom
+RMSD threshold, averaged across 20 reproducible draws and 22 molecules. The main
+display includes the three evaluated mixtures between the pure sources and the
+stronger RDKit control for shared-ligand coverage. Cached entries that fail downstream
+validity gates consume budget and are not replaced. Coverage averages subsets within
+a parent, parents within a molecule, and then molecules equally.}
 \label{fig:pharmacophore-mixture}
 \end{figure*}}
 

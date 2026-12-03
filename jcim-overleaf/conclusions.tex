@@ -3,12 +3,14 @@
 
 Qwen provides broad geometric sampling and strong large-budget recovery, whereas
 LoQI concentrates more samples near the available PLINDER references. Both learned
-sources substantially exceed RDKit in the final large-budget pharmacophore comparison,
-but intervals for most increments of 50:50 over the stronger pure source include zero,
-and the data do not reliably distinguish 50:50 from 75:25 at the intended larger
-budgets. We therefore select 50\% Qwen and 50\% LoQI as a simple fixed production
-policy with balanced source representation, not as a uniquely established optimum.
-Protein-informed queries support the learned-versus-RDKit separation and assess
-binding-site relevance, while ligand-only evidence leads the reusable-library choice.
-Downstream docking, screening, and learning evaluations remain necessary before
-assigning the resulting resource an application-specific advantage.
+sources substantially exceed RDKit in the final shared-ligand pharmacophore comparison:
+at 1,000 cached conformers, the evaluated mixtures cover 93.4--93.7\% of the stringent
+queries, compared with 68.8\% for the stronger RDKit control. The 50:50, 75:25,
+and 90:10 allocations are not reliably separated at this budget, while Qwen-heavy
+allocations retain more geometric diversity. A fixed mixture is therefore a reasonable
+production policy, with 50:50 providing a simple balanced allocation and Qwen-heavy
+ratios providing greater breadth; none is established as a unique optimum. The other
+query families support the learned-versus-RDKit separation but do not replace the
+shared-ligand criterion for a reusable target-independent library. Downstream docking,
+screening, and learning evaluations remain necessary before assigning the resulting
+resource an application-specific advantage.

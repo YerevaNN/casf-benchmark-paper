@@ -2,13 +2,13 @@
 
 ## Four-family CDPKit allocation experiment, 20 November 2026
 
-The final allocation experiment reuses 1,000 accepted cached conformers per method and
+The final allocation experiment reuses up to 1,000 accepted cached conformers per method and
 PLINDER-22 molecule; no conformers are newly generated. CDPKit 1.3.0 builds four
 position-only query families: individual ligand, individual interaction, shared
 ligand after ligand-feature alignment, and shared interaction features in a
 pocket-Cα-aligned protein frame. The primary shared arm uses two construction
 PDBs/all support with a held-out PDB. The frozen grid covers seven feature
-requirements, three radii, seven recipes, and four cached-conformer budgets. Entries
+requirements, three radii, eight recipes, and four cached-conformer budgets. Entries
 that fail downstream validity gates consume budget with no refill. Exact hypergeometric no-hit probabilities are combined
 across source quotas, and aggregation is subset within parent, parent within
 molecule, then equal molecule weighting. Paired intervals use 5,000 molecule
@@ -16,49 +16,23 @@ bootstraps; diversity uses 20 fixed allocation draws and mean greedy cluster cou
 with effective cluster counts retained in the SI. The Qwen completion pass is reported
 separately: 59 additional decoding attempts yielded 53 accepted additions.
 
-The main manuscript uses the prespecified stringent six-of-six, 0.5 Å cell and
-bases the allocation only on individual- and shared-ligand queries. Protein-informed
-queries are secondary validation of binding-site relevance; ligand-only queries are
-primary because they match the intended reusable, target-independent library. The main comparison shows Qwen, LoQI, 50:50,
-75:25, and both RDKit controls. Coverage is the primary task-specific criterion; mean
+The main manuscript uses the prespecified stringent six-of-six, 0.5 Å cell.
+Shared-ligand queries are primary because they represent a recurrent ligand geometry
+without protein information; individual-ligand queries provide ligand-only corroboration,
+and protein-informed queries test binding-site relevance. The main comparison shows
+Qwen, LoQI, 90:10, 75:25, 50:50, and minimized RDKit. Coverage is the primary
+task-specific criterion; mean
 cluster count at 0.5 Å is a global secondary breadth criterion based on 20 draws per
-allocation and budget. The 25:75 ratio and complete condition grid remain in the SI.
+allocation and budget. The 25:75 ratio, raw RDKit, and complete condition grid remain in the SI.
 Generation time is not part of the decision because Qwen and LoQI were not
 timed under common hardware, batching, and parallel-execution conditions.
 
 Main Methods contains the short account; `evaluation-protocol-appendix.tex`
 contains construction, validation, sampling, gating, aggregation, uncertainty, and
 diversity details. Exact archived inputs and reproduction are in
-`results-data/cdpkit-pharmacophore-mixture/`. Preserve the distinction from the
-earlier Pharmit protein-contact experiment: this is a broader allocation-policy
-experiment using CDPKit features, not a replication of the same query definition.
-
-## Protein-context pharmacophore analysis, 17 November 2026
-
-The analysis freezes positional queries from native PLINDER ligand--protein
-complexes before generator matching. All directly contacting ligand features are
-required, queries need at least four distinct centers, and the primary radius is
-0.5 Å (0.75/1.0 Å sensitivities). Final membership exhaustively enumerates
-injective typed correspondences and applies a proper Kabsch fit; Pharmit supplies
-the pinned feature definitions but its indexed triplet search is not used for
-candidate membership. Uniform-subset probabilities are exact, queries are averaged
-within molecule, and uncertainty resamples molecules. PB failures consume budget
-without replenishment.
-
-The pilot has 932 eligible queries across 22 molecules. The generator-blind ATC48
-extension retains 48 remaining ATC/DrugBank identities and up to eight distinct-PDB
-references per identity; 311 queries across 44 molecules are eligible. Its exact
-Qwen-training-identity audit finds 20/48 identities overall and 17/44 among eligible
-molecules, so this is broader structural coverage rather than an unseen-molecule
-test. The audit does not exclude analog or scaffold overlap. Source summaries,
-hashes, compact results, and figure reproduction are in
-`results-data/pharmacophore-query/`; large membership and RMSD caches remain at the
-recorded benchmark paths.
-
-The Pharmit bibliographic record was verified against the publisher and PubMed:
-Sunseri and Koes, *Nucleic Acids Research* 2016, 44(W1), W442--W448,
-DOI 10.1093/nar/gkw287. Do not describe the present experiment as virtual-screening
-enrichment or treat pharmacophore and whole-molecule RMSD hits as interchangeable.
+`results-data/cdpkit-pharmacophore-mixture/`. This is the sole pharmacophore experiment
+included in the paper; the earlier Pharmit protein-contact study remains archived but
+is not rendered.
 
 ## Current torsion procedure and PLINDER measurements, 16 November 2026
 

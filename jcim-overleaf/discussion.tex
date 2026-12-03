@@ -91,43 +91,27 @@ neighborhood removal, because the evaluation molecules differ. Isolating that ef
 would require varying the training exclusions while holding the evaluation panel fixed.
 The external generators have not been shown to use equivalent training exclusions.
 
-The protein-contact pharmacophore analysis asks a related but distinct structural
-question. The Qwen/LoQI gain in the 22-molecule panel indicates that two libraries
-can complement one another at the level of complete bound feature arrangements,
-even when neither library uniformly dominates by whole-molecule distance. The
-candidate-level disagreements between pharmacophore and RMSD criteria are expected:
-a conformer can reproduce the required feature centers without recovering every
-heavy-atom position, or achieve a low global RMSD while missing a tight feature
-assignment. In the generator-blind extension, Qwen and LoQI retain advantages over
-both RDKit baselines, but the mixture's small increment over Qwen has a paired
-interval spanning zero; complementarity at the pilot magnitude is therefore not
-confirmed over the larger set. Exact Qwen training identity is not associated with
-higher coverage in the descriptive stratification, but the small strata, wide
-intervals, and possibility of analogue overlap preclude either a causal training-data
-interpretation or an unseen-molecule generalization claim. These coverage results
-also do not establish virtual-screening enrichment or docking performance.
+The final PLINDER-22 experiment asks whether these complementary profiles translate
+into a fixed source-allocation policy. Shared-ligand queries are the most direct
+endpoint for this decision because they represent feature arrangements conserved
+across multiple ligand poses without conditioning the library on a protein. They
+show the expected budget dependence: LoQI is stronger with 20 cached conformers, whereas
+Qwen gains more as the library expands. At 1,000 cached conformers, the clearest result is
+the approximately 25-point separation between the learned mixtures and RDKit. The
+90:10, 75:25, and 50:50 means differ by only 0.30 point, and their paired intervals
+do not distinguish them. This is evidence for a broad allocation plateau rather
+than a uniquely favorable ratio.
 
-The final experiment turns this complementarity question into a fixed allocation
-decision using evidence that matches the intended target-independent generation
-setting. The ligand-only families confirm different Qwen and LoQI budget profiles,
-while the clearest result at scale is that both learned sources substantially exceed
-the RDKit controls. Equal allocation has higher mean coverage than either pure source
-throughout the stringent comparison, but intervals for most increments include zero,
-and the larger protein-contact extension does not establish a mixture advantage.
-At the intended larger budgets, the data also do not reliably distinguish 50:50 from
-75:25. Diversity places the equal allocation between LoQI and the Qwen-heavy options,
-supporting it as a coverage--breadth compromise rather than a winner on every metric.
-
-When one fixed policy is required, we choose 50:50 for simplicity and balanced source
-representation. Its advantage over 75:25 at budget 20 is relevant to small libraries,
-but does not establish the preferred allocation for a 1,000-conformer release. The
-75:25 allocation remains a reasonable alternative when geometric breadth is prioritized,
-and pure Qwen remains the diversity maximum among the evaluated allocation recipes.
-Protein-informed queries confirm that the learned sources remain stronger than RDKit
-at scale and provide a useful test of binding-site relevance, but the production
-allocation is led by ligand-only queries because the intended output is a reusable,
-target-independent library. No combined coverage--diversity or coverage--runtime
-score is used.
+Diversity provides a separate constraint on the choice. The 90:10 allocation retains
+nearly all of Qwen's mean cluster count, 75:25 is intermediate, and 50:50 gives up
+more breadth while retaining substantially more than LoQI. Equal allocation is
+therefore a simple policy when balanced source representation is desired, but it is
+not the diversity maximum or an empirically unique optimum. Qwen-heavy allocations
+are equally defensible when geometric breadth is prioritized. The individual-ligand
+results corroborate the learned-versus-RDKit separation, and protein-informed queries
+test binding-site relevance after generation; neither changes the primary
+target-independent selection criterion. No combined coverage--diversity or
+coverage--runtime score is used.
 
 Several features of the evaluation limit generalization. CASF is restricted to the intersection
 with ChEMBL3D, and PLINDER contains a small, manually selected panel with multiple observed
@@ -136,8 +120,11 @@ Experimental references cover only part of accessible conformational space, so l
 against them does not establish that unmatched conformers are irrelevant to binding.
 CASF whole-molecule RMSD matching uses PoseBusters-filtered ensembles, whereas the
 corresponding PLINDER metrics use the supplied pools; the pharmacophore allocation
-analysis applies its own validity gates. Absolute performance levels across these
-analyses are therefore not directly comparable. Candidate
+analysis applies its own validity gates. The stringent shared-ligand endpoint also
+contains only 19 eligible molecules and approaches saturation among the learned
+allocations at the largest budget, limiting its ability to resolve small ratio
+differences. Absolute performance levels across these analyses are therefore not
+directly comparable. Candidate
 budgets also do not equalize computational cost. Generation time was not used for
 selection because Qwen and LoQI were not benchmarked under a common hardware,
 batching, and parallel-execution protocol. Training exclusions are documented

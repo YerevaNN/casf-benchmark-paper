@@ -1,14 +1,16 @@
 # JCIM manuscript
 
-## Protein-context pharmacophore analysis, 17 November 2026
+## PLINDER-22 pharmacophore allocation experiment, 20 November 2026
 
-Supporting Figure S10 adds exact positional protein-contact pharmacophore-query
-coverage for the PLINDER-22 panel and a generator-blind 48-molecule extension.
-The current SI therefore contains eight tables and ten figures. Methods, Results,
-Discussion, selection/training qualifications, compact source data, and the
-renderer are archived in
-[`results-data/pharmacophore-query/`](results-data/pharmacophore-query/README.md).
-The extension broadens structural coverage but is not an unseen-molecule test.
+The final experiment compares fixed Qwen/LoQI allocations and two RDKit controls
+using four CDPKit query families. Shared-ligand coverage is the primary endpoint;
+the individual-ligand and protein-informed families provide supporting evidence.
+Main Figure 7 and Table 5 report stringent shared-ligand coverage and geometric
+breadth for Qwen, LoQI, 90:10, 75:25, 50:50, and minimized RDKit. The SI retains
+all eight recipes, all four families, validity accounting, paired contrasts, query
+examples, and the complete condition grid. Evidence, source hashes, and reproduction
+are in [`results-data/cdpkit-pharmacophore-mixture/`](results-data/cdpkit-pharmacophore-mixture/README.md).
+The previous protein-contact/ATC48 study is no longer included in the manuscript.
 
 ## Training and reproducibility update, 6 November 2026
 

@@ -123,20 +123,19 @@ Greater geometric diversity does not consistently correspond to better recovery.
 At a target of 1,000 candidates per molecule, Qwen recovers 91.7\% of CASF ref structures
 within 0.75 \AA{}, compared with 86.3\% for the next best generator. On PLINDER,
 Qwen has the lowest mean reference matching distance, while LoQI has the highest
-coverage and sample precision at 0.75 \AA{}. In a final ligand-only pharmacophore
-experiment, LoQI is stronger at a cached-conformer budget of 20 and Qwen becomes
-stronger as the library expands. An equal Qwen/LoQI allocation has higher mean
-coverage than either pure source at every tested budget in both query families,
-although intervals for most gains over the stronger pure source include zero. At
-a budget of 1,000, the equal allocation exceeds the strongest RDKit control by
-approximately 25 percentage points and retains a mean of 220 geometric clusters
-per molecule, between LoQI (101) and Qwen (280).
+coverage and sample precision at 0.75 \AA{}. A final PLINDER-22 allocation experiment
+uses pharmacophore features conserved across multiple ligand poses. LoQI covers
+64.5\% of the stringent shared-ligand queries at a cached-conformer budget of 20,
+compared with 49.9\% for Qwen. At a budget of 1,000, Qwen reaches 92.7\%, three
+fixed Qwen/LoQI mixtures reach 93.4--93.7\%, and the stronger RDKit control reaches
+68.8\%. The mixtures are not reliably separated at this larger budget; Qwen-heavy
+allocations retain more geometric breadth.
 
 These findings guide selection of generation policies for conformational resources
 in structure-based drug design by relating experimental coverage to diversity and
-sample concentration at the intended ensemble size. We identify 50:50 as a reasonable
-fixed production choice when one untuned allocation must be used, while not
-interpreting it as a uniquely established optimum.
+sample concentration at the intended ensemble size. A fixed Qwen/LoQI mixture is
+a reasonable production policy, but the evaluated data do not establish a uniquely
+optimal allocation ratio.
 \end{abstract}
 
 % AUTHOR: supply keywords and an abbreviation list if required for submission.
@@ -179,8 +178,8 @@ generator provenance (Table~S5), completed Qwen training exposure
 (Table~\ref{tab:qwen-training}), retained ensemble sizes
 (Table~\ref{tab:supporting-ensemble-counts}), and energy summaries
 (Table~\ref{tab:energy-summary}), together with the four-family pharmacophore
-scope and high-budget endpoints (Tables~\ref{tab:cdpkit-query-scope} and
-\ref{tab:cdpkit-endpoint-coverage}). Additional methods
+scope, high-budget endpoints, validity accounting, and shared-ligand contrasts
+(Tables~\ref{tab:cdpkit-query-scope}--\ref{tab:cdpkit-shared-contrasts}). Additional methods
 document corpus preparation, CoordToken and Qwen training, benchmark exclusions,
 generation settings, validity and alignment, raw-geometry energy calculations,
 sampling-budget curves, and molecule-level analyses. Supporting figures show the
@@ -190,11 +189,11 @@ lost relative to ChEMBL3D (Figure~\ref{fig:supporting-gains-losses}), joint size
 (Figure~\ref{fig:supporting-composition}), per-molecule PLINDER coverage, precision, and validity
 (Figures~\ref{fig:supporting-plinder-coverage} and \ref{fig:supporting-plinder-validity}), matching
 distances across generators (Figure~\ref{fig:plinder-molecule-tracking}), and coverage and precision
-across RMSD thresholds (Figure~\ref{fig:plinder-thresholds}), together with protein-context
-pharmacophore-query coverage in the PLINDER-22 and extension panels
-(Figure~\ref{fig:pharmacophore-query}), representative queries from the four CDPKit
-families (Figure~\ref{fig:cdpkit-query-families}), and Qwen--LoQI separation across
-the complete primary pharmacophore grid
+across RMSD thresholds (Figure~\ref{fig:plinder-thresholds}). Pharmacophore figures
+show representative queries from the four CDPKit families
+(Figure~\ref{fig:cdpkit-query-families}), coverage for all four query families and
+eight allocation recipes (Figure~\ref{fig:cdpkit-all-family-coverage}), and Qwen--LoQI
+separation across the complete primary pharmacophore grid
 (Figure~\ref{fig:cdpkit-generator-separation}).
 The companion identity data are provided in \texttt{plinder22-molecules.csv}.
 % AUTHOR: compile supporting-information.tex as the separate SI document and

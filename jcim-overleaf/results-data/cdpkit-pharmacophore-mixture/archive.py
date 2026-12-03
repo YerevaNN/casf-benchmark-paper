@@ -78,7 +78,7 @@ def main() -> None:
         raise ValueError("The source analysis is not a complete zero-failure run")
 
     coverage = primary_arms(pd.read_csv(required["coverage_summary"], low_memory=False))
-    expected_cells = 4 * 7 * 3 * 7 * 4
+    expected_cells = 4 * 7 * 3 * 8 * 4
     if len(coverage) != expected_cells:
         raise ValueError(f"Expected {expected_cells} primary coverage rows, found {len(coverage)}")
     coverage = coverage.sort_values(
@@ -114,9 +114,9 @@ def main() -> None:
         & (paired_ligand["condition"] == "6/6")
         & (paired_ligand["radius_angstrom"] == 0.5)
     ].sort_values(["family", "budget", "left", "right"])
-    if len(paired_ligand) != 168:
+    if len(paired_ligand) != 224:
         raise ValueError(
-            f"Expected 168 stringent ligand-only paired contrasts, found {len(paired_ligand)}"
+            f"Expected 224 stringent ligand-only paired contrasts, found {len(paired_ligand)}"
         )
     paired_ligand.to_csv(HERE / "paired-ligand-only.csv", index=False)
 
@@ -170,10 +170,11 @@ def main() -> None:
         },
         "selection": (
             "Primary individual arms use construction_count=1/single_pose; primary shared arms "
-            "use construction_count=2/all. The main allocation decision uses the two ligand-only "
-            "families at the prespecified stringent 6/6-feature, 0.5-angstrom condition because "
-            "they represent the intended reusable, target-independent library; the two protein-"
-            "informed families test binding-site relevance. The complete grid and unequal "
+            "use construction_count=2/all. The main allocation decision uses the shared-ligand "
+            "family at the prespecified stringent 6/6-feature, 0.5-angstrom condition because "
+            "its feature core is supported across multiple ligand poses without using protein "
+            "information. Individual ligand provides ligand-only corroboration; the two protein-"
+            "informed families test binding-site relevance. The complete grid and all fixed "
             "allocations remain archived."
         ),
     }
