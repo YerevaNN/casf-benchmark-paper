@@ -3,14 +3,20 @@
 
 Qwen provides broad geometric sampling and strong large-budget recovery, whereas
 LoQI concentrates more samples near the available PLINDER references. Both learned
-sources substantially exceed RDKit in the final shared-ligand pharmacophore comparison:
+sources substantially exceed RDKit in the shared-ligand pharmacophore comparison:
 at 1,000 cached conformers, the evaluated mixtures cover 93.4--93.7\% of the stringent
 queries, compared with 68.8\% for the stronger RDKit control. The 50:50, 75:25,
 and 90:10 allocations are not reliably separated at this budget, while Qwen-heavy
 allocations retain more geometric diversity. A fixed mixture is therefore a reasonable
-production policy, with 50:50 providing a simple balanced allocation and Qwen-heavy
-ratios providing greater breadth; none is established as a unique optimum. The other
-query families support the learned-versus-RDKit separation but do not replace the
-shared-ligand criterion for a reusable target-independent library. Downstream docking,
-screening, and learning evaluations remain necessary before assigning the resulting
-resource an application-specific advantage.
+production policy. We carry forward 90:10 as a breadth-preserving operating point,
+while recognizing that none of the tested ratios is established as a unique optimum.
+A subsequent analysis of marginal geometric novelty assigns budgets of 10, 90, 700,
+and 1,000 to ligands with zero to two, three, four, and at least five strict rotatable
+bonds, respectively. The final value is a computational cap rather than demonstrated
+saturation. On the CASF ref composition, this adaptive schedule reduces attempted slots
+by 52.47\% relative to assigning 1,000 to every ligand, while the 90:10 mixture retains
+the Qwen state count at the median. The other query families support the
+learned-versus-RDKit separation but do not replace the shared-ligand criterion for a
+reusable target-independent library. Downstream docking, screening, and learning
+evaluations remain necessary before assigning the resulting resource an
+application-specific advantage.

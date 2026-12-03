@@ -1,5 +1,22 @@
 # Results: sources and author follow-up
 
+## CASF marginal-geometric-novelty policy, 4 December 2026
+
+The final Results now separate source allocation from total production budget. The
+PLINDER experiment supplies the source-policy evidence; 90:10 is carried forward as
+a breadth-preserving operating point within the allocation plateau. The CASF ref
+analysis uses the exact primary Qwen step-41054 pools and LoQI for all 1,044 selected
+ligands. The central tiers are 10 attempted slots for 0--2 strict rotatable bonds,
+90 for 3, 700 for 4, and a 1,000 cap for 5+. The workload is 496,230 slots, a 52.47%
+reduction from 1,044,000.
+
+At the common 900-slot budget, median state-count retention relative to Qwen is
+100.00% for the 90:10 mixture and 41.26% for LoQI. This comparison prevents LoQI's
+smaller stopping budgets from being presented as better geometric coverage. Main
+Table 6 shows the merged policy; Supporting Tables report exact-count source controls
+and population-target sensitivity. Exact compact outputs and hashes are archived in
+`results-data/casf-saturation-policy/`.
+
 ## Final generator-allocation result, 20 November 2026
 
 The primary endpoint is shared-ligand coverage at the prespecified stringent

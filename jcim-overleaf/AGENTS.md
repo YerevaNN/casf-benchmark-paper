@@ -1,5 +1,29 @@
 # Manuscript authoring
 
+## CASF flexibility-adaptive production budget, 4 December 2026
+
+The Results now continue after the PLINDER-22 source-allocation experiment with a
+CASF ref marginal-geometric-novelty analysis. The allocation experiment determines
+source composition; the CASF analysis determines total attempted slots by strict
+rotatable-bond count. The saturation analysis uses the paper's primary Qwen 1.7B FSQ
+step-41054 pools, LoQI, and their 90:10 mixture on all 1,044 ref ligands.
+
+The central rule uses a 0.75 Å state threshold and selects the smallest tested budget
+for which at least 75% of ligands add no more than five states in the next 100 attempted
+slots, sustained at every larger tested budget. The production tiers are 10 slots for
+0--2 bonds, 90 for 3, 700 for 4, and a 1,000 cap for 5+. This requires 496,230 slots,
+a 52.47% reduction from a uniform 1,000-per-ligand policy. At 900 slots, the median
+90:10/Qwen state-count ratio is 100.00%; the LoQI/Qwen median is 41.26%.
+
+Main Table 6 gives the merged production policy. Supporting tables report every exact
+bond count for Qwen, LoQI, and 90:10 and vary the population target from 50% to 95%.
+The shared Supporting Information now contains fourteen tables and twelve figures.
+Preserve the interpretation boundaries: a state is a greedy RMSD representative, not
+an energy basin; rejected-slot positions and stream order are deterministic imputations;
+the 1,000 value for 5+ is a cap, not demonstrated saturation; attempted-slot savings
+are not a generation-time estimate. Compact evidence and exact provenance are in
+`results-data/casf-saturation-policy/`.
+
 ## Final generator-allocation experiment, 20 November 2026
 
 Main Figure 7 and Table 5 report the ligand-led CDPKit PLINDER-22 allocation

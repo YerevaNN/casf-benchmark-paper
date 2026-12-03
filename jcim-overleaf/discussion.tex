@@ -91,7 +91,7 @@ neighborhood removal, because the evaluation molecules differ. Isolating that ef
 would require varying the training exclusions while holding the evaluation panel fixed.
 The external generators have not been shown to use equivalent training exclusions.
 
-The final PLINDER-22 experiment asks whether these complementary profiles translate
+The PLINDER-22 experiment asks whether these complementary profiles translate
 into a fixed source-allocation policy. Shared-ligand queries are the most direct
 endpoint for this decision because they represent feature arrangements conserved
 across multiple ligand poses without conditioning the library on a protein. They
@@ -113,6 +113,16 @@ test binding-site relevance after generation; neither changes the primary
 target-independent selection criterion. No combined coverage--diversity or
 coverage--runtime score is used.
 
+Carrying the 90:10 allocation into the CASF ref analysis separates source composition
+from total library size. The resulting schedule avoids spending a 1,000-slot budget on
+rigid ligands while preserving the cap for flexible ligands that continue to produce
+new geometries. LoQI's earlier stopping values do not indicate broader coverage: its
+state count at a common budget is substantially lower than Qwen's, whereas the 90:10
+mixture retains the Qwen state count at the median. A stopping rule must therefore be
+interpreted together with the size of the geometric set accumulated before stopping.
+For the ref composition, the adaptive policy reduces attempted slots by 52.47\%, but
+this is a workload calculation rather than a hardware-matched time or cost estimate.
+
 Several features of the evaluation limit generalization. CASF is restricted to the intersection
 with ChEMBL3D, and PLINDER contains a small, manually selected panel with multiple observed
 structures. Large and flexible molecules remain sparsely represented in parts of CASF.
@@ -124,8 +134,14 @@ analysis applies its own validity gates. The stringent shared-ligand endpoint al
 contains only 19 eligible molecules and approaches saturation among the learned
 allocations at the largest budget, limiting its ability to resolve small ratio
 differences. Absolute performance levels across these analyses are therefore not
-directly comparable. Candidate
-budgets also do not equalize computational cost. Generation time was not used for
+directly comparable. The analysis of marginal geometric novelty uses one deterministic ordering
+after assigning saved valid conformers among attempted slots, because the original
+positions of rejected outputs were not retained. Its 0.75~\AA{} state threshold,
+five-state look-ahead cutoff, 100-slot window, and 75\% population target are operating
+choices rather than universal constants. The sensitivity analysis shows that the
+three- and four-bond budgets increase under stricter population targets, and the
+1,000-slot value for five or more bonds is a cap rather than demonstrated saturation.
+Candidate budgets also do not equalize computational cost. Generation time was not used for
 selection because Qwen and LoQI were not benchmarked under a common hardware,
 batching, and parallel-execution protocol. Training exclusions are documented
 for the four Qwen size/representation configurations, but residual overlap, including

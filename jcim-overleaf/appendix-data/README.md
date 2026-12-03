@@ -4,7 +4,8 @@ The shared appendix is grouped into evaluation panels, generators and training,
 evaluation procedures, and supporting analyses. Its tables are S1 selection,
 S2--S4 PLINDER selection/statistics/identities, S5 generators, S6 training,
 S7 retained counts, and S8 energy, followed by the four pharmacophore-allocation
-tables. Existing supporting figures retain their contents and order; the final three
+tables and two marginal-geometric-novelty tables. Existing supporting figures retain
+their contents and order; the final three
 show the four CDPKit query constructions, all-family allocation coverage, and the
 complete Qwen--LoQI condition grid. Both the main review PDF and standalone SI use
 the same `supporting-content.tex`. The earlier protein-contact pharmacophore figure

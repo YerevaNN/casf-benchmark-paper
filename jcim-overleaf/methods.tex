@@ -169,6 +169,25 @@ another without combining them into a fitted score. The evaluation appendix give
 the pose selection, query construction, feature requirements, radii, allocation,
 validity, aggregation, uncertainty, and generation-attempt accounting.
 
+To determine the total production budget, we measured marginal geometric novelty for
+the primary Qwen 1.7B FSQ checkpoint at step 41,054, LoQI, and a 90:10 Qwen--LoQI
+policy on the 1,044 CASF ref ligands. The 90:10 policy is a Qwen-heavy operating point
+within the high-budget allocation plateau, not a fitted optimum. PoseBusters-passing
+conformers from each saved source pool were placed reproducibly among 1,000 attempted
+slots, with empty slots representing rejected outputs, and the mixed stream used nine
+Qwen slots per LoQI slot.
+
+Conformers were processed in stream order. A conformer started a new geometric state
+when its symmetry-aware heavy-atom RMSD was at least 0.75~\AA{} from every previously
+accepted state representative. At each tested budget $K$, marginal novelty was the
+number of new states in the next 100 attempted slots. For each exact strict RDKit
+rotatable-bond count, the central rule selected the smallest tested $K$ for which at
+least 75\% of ligands added no more than five states and the same condition remained
+satisfied at every larger tested budget. Groups that did not meet the rule retained a
+1,000-slot production cap. Population targets from 50\% to 95\% provide sensitivity
+analyses. The evaluation appendix gives the budget grid, randomization, source-specific
+controls, and interpretation limits.
+
 \subsection{Conformational landscape visualization}
 
 We used shared two-dimensional landmark multidimensional scaling (MDS) maps to visualize

@@ -1,0 +1,28 @@
+\begin{table*}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Attempted conformer slots by ligand flexibility for the 90:10 Qwen--LoQI mixture.}
+\label{tab:saturation-policy}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrll@{}}
+\toprule
+\textbf{Strict rotatable bonds} & \textbf{Ligands} & \textbf{Total slots} & \textbf{Qwen/LoQI slots} & \textbf{Interpretation} \\
+\midrule
+\rowcolor{tableShade}
+0--2 & 343 & 10 & 9/1 & Criterion met \\
+3 & 180 & 90 & 81/9 & Criterion met \\
+\rowcolor{tableShade}
+4 & 148 & 700 & 630/70 & Criterion met \\
+$\geq 5$ & 373 & 1,000 & 900/100 & Production cap; criterion not met \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+For each exact rotatable-bond count represented in a row, the criterion is the smallest
+tested budget for which at least 75\% of ligands add no more than five geometric
+states in the next 100 attempted slots and continue to satisfy that condition at
+all larger tested budgets. Exact bond counts were evaluated before adjacent counts
+with the same operational outcome were merged. The 1,000-slot value is a cap, not
+evidence that ligands with at least five rotatable bonds reached saturation.
+\end{minipage}
+\end{table*}

@@ -123,7 +123,7 @@ Greater geometric diversity does not consistently correspond to better recovery.
 At a target of 1,000 candidates per molecule, Qwen recovers 91.7\% of CASF ref structures
 within 0.75 \AA{}, compared with 86.3\% for the next best generator. On PLINDER,
 Qwen has the lowest mean reference matching distance, while LoQI has the highest
-coverage and sample precision at 0.75 \AA{}. A final PLINDER-22 allocation experiment
+coverage and sample precision at 0.75 \AA{}. A PLINDER-22 allocation experiment
 uses pharmacophore features conserved across multiple ligand poses. LoQI covers
 64.5\% of the stringent shared-ligand queries at a cached-conformer budget of 20,
 compared with 49.9\% for Qwen. At a budget of 1,000, Qwen reaches 92.7\%, three
@@ -133,9 +133,13 @@ allocations retain more geometric breadth.
 
 These findings guide selection of generation policies for conformational resources
 in structure-based drug design by relating experimental coverage to diversity and
-sample concentration at the intended ensemble size. A fixed Qwen/LoQI mixture is
-a reasonable production policy, but the evaluated data do not establish a uniquely
-optimal allocation ratio.
+sample concentration at the intended ensemble size. Using 90:10 as a
+breadth-preserving operating point, a CASF analysis of marginal geometric novelty assigns budgets
+of 10, 90, 700, and 1,000 attempted slots to ligands with zero to two, three, four,
+and at least five rotatable bonds, respectively. This schedule reduces attempted slots
+by 52.47\% on the CASF ref composition. A fixed Qwen/LoQI mixture is a reasonable
+production policy, but the evaluated data do not establish a uniquely optimal
+allocation ratio or saturation of the most flexible group.
 \end{abstract}
 
 % AUTHOR: supply keywords and an abbreviation list if required for submission.
@@ -177,9 +181,12 @@ PLINDER selection criteria, panel statistics, and molecular identities (Tables~S
 generator provenance (Table~S5), completed Qwen training exposure
 (Table~\ref{tab:qwen-training}), retained ensemble sizes
 (Table~\ref{tab:supporting-ensemble-counts}), and energy summaries
-(Table~\ref{tab:energy-summary}), together with the four-family pharmacophore
+(Table~\ref{tab:energy-summary}); the four-family pharmacophore
 scope, high-budget endpoints, validity accounting, and shared-ligand contrasts
-(Tables~\ref{tab:cdpkit-query-scope}--\ref{tab:cdpkit-shared-contrasts}). Additional methods
+(Tables~\ref{tab:cdpkit-query-scope}--\ref{tab:cdpkit-shared-contrasts}); and
+stopping budgets by source with sensitivity to the population target
+(Tables~\ref{tab:saturation-source-controls} and
+\ref{tab:saturation-coverage-sensitivity}). Additional methods
 document corpus preparation, CoordToken and Qwen training, benchmark exclusions,
 generation settings, validity and alignment, raw-geometry energy calculations,
 sampling-budget curves, and molecule-level analyses. Supporting figures show the

@@ -1,0 +1,241 @@
+policy,policy_label,rotatable_bonds_strict,ligands,coverage_target,smallest_tested_sustained_budget,maximum_tested_budget
+loqi_only,LoQI only,0,55,0.5,10,900
+loqi_only,LoQI only,0,55,0.75,10,900
+loqi_only,LoQI only,0,55,0.8,10,900
+loqi_only,LoQI only,0,55,0.9,10,900
+loqi_only,LoQI only,0,55,0.95,10,900
+loqi_only,LoQI only,1,111,0.5,10,900
+loqi_only,LoQI only,1,111,0.75,10,900
+loqi_only,LoQI only,1,111,0.8,10,900
+loqi_only,LoQI only,1,111,0.9,10,900
+loqi_only,LoQI only,1,111,0.95,10,900
+loqi_only,LoQI only,2,177,0.5,10,900
+loqi_only,LoQI only,2,177,0.75,10,900
+loqi_only,LoQI only,2,177,0.8,10,900
+loqi_only,LoQI only,2,177,0.9,10,900
+loqi_only,LoQI only,2,177,0.95,20,900
+loqi_only,LoQI only,3,180,0.5,10,900
+loqi_only,LoQI only,3,180,0.75,10,900
+loqi_only,LoQI only,3,180,0.8,10,900
+loqi_only,LoQI only,3,180,0.9,30,900
+loqi_only,LoQI only,3,180,0.95,70,900
+loqi_only,LoQI only,4,148,0.5,10,900
+loqi_only,LoQI only,4,148,0.75,50,900
+loqi_only,LoQI only,4,148,0.8,70,900
+loqi_only,LoQI only,4,148,0.9,150,900
+loqi_only,LoQI only,4,148,0.95,300,900
+loqi_only,LoQI only,5,131,0.5,30,900
+loqi_only,LoQI only,5,131,0.75,150,900
+loqi_only,LoQI only,5,131,0.8,150,900
+loqi_only,LoQI only,5,131,0.9,600,900
+loqi_only,LoQI only,5,131,0.95,,900
+loqi_only,LoQI only,6,101,0.5,150,900
+loqi_only,LoQI only,6,101,0.75,450,900
+loqi_only,LoQI only,6,101,0.8,450,900
+loqi_only,LoQI only,6,101,0.9,,900
+loqi_only,LoQI only,6,101,0.95,,900
+loqi_only,LoQI only,7,54,0.5,400,900
+loqi_only,LoQI only,7,54,0.75,800,900
+loqi_only,LoQI only,7,54,0.8,,900
+loqi_only,LoQI only,7,54,0.9,,900
+loqi_only,LoQI only,7,54,0.95,,900
+loqi_only,LoQI only,8,41,0.5,500,900
+loqi_only,LoQI only,8,41,0.75,,900
+loqi_only,LoQI only,8,41,0.8,,900
+loqi_only,LoQI only,8,41,0.9,,900
+loqi_only,LoQI only,8,41,0.95,,900
+loqi_only,LoQI only,9,16,0.5,,900
+loqi_only,LoQI only,9,16,0.75,,900
+loqi_only,LoQI only,9,16,0.8,,900
+loqi_only,LoQI only,9,16,0.9,,900
+loqi_only,LoQI only,9,16,0.95,,900
+loqi_only,LoQI only,10,11,0.5,,900
+loqi_only,LoQI only,10,11,0.75,,900
+loqi_only,LoQI only,10,11,0.8,,900
+loqi_only,LoQI only,10,11,0.9,,900
+loqi_only,LoQI only,10,11,0.95,,900
+loqi_only,LoQI only,11,8,0.5,,900
+loqi_only,LoQI only,11,8,0.75,,900
+loqi_only,LoQI only,11,8,0.8,,900
+loqi_only,LoQI only,11,8,0.9,,900
+loqi_only,LoQI only,11,8,0.95,,900
+loqi_only,LoQI only,12,5,0.5,,900
+loqi_only,LoQI only,12,5,0.75,,900
+loqi_only,LoQI only,12,5,0.8,,900
+loqi_only,LoQI only,12,5,0.9,,900
+loqi_only,LoQI only,12,5,0.95,,900
+loqi_only,LoQI only,13,4,0.5,,900
+loqi_only,LoQI only,13,4,0.75,,900
+loqi_only,LoQI only,13,4,0.8,,900
+loqi_only,LoQI only,13,4,0.9,,900
+loqi_only,LoQI only,13,4,0.95,,900
+loqi_only,LoQI only,14,1,0.5,,900
+loqi_only,LoQI only,14,1,0.75,,900
+loqi_only,LoQI only,14,1,0.8,,900
+loqi_only,LoQI only,14,1,0.9,,900
+loqi_only,LoQI only,14,1,0.95,,900
+loqi_only,LoQI only,17,1,0.5,,900
+loqi_only,LoQI only,17,1,0.75,,900
+loqi_only,LoQI only,17,1,0.8,,900
+loqi_only,LoQI only,17,1,0.9,,900
+loqi_only,LoQI only,17,1,0.95,,900
+qwen90_loqi10,90% Qwen + 10% LoQI,0,55,0.5,10,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,0,55,0.75,10,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,0,55,0.8,10,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,0,55,0.9,10,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,0,55,0.95,10,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,1,111,0.5,10,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,1,111,0.75,10,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,1,111,0.8,10,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,1,111,0.9,10,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,1,111,0.95,10,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,2,177,0.5,10,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,2,177,0.75,10,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,2,177,0.8,20,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,2,177,0.9,50,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,2,177,0.95,175,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,3,180,0.5,20,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,3,180,0.75,90,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,3,180,0.8,125,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,3,180,0.9,350,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,3,180,0.95,600,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,4,148,0.5,250,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,4,148,0.75,700,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,4,148,0.8,900,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,4,148,0.9,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,4,148,0.95,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,5,131,0.5,600,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,5,131,0.75,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,5,131,0.8,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,5,131,0.9,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,5,131,0.95,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,6,101,0.5,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,6,101,0.75,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,6,101,0.8,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,6,101,0.9,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,6,101,0.95,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,7,54,0.5,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,7,54,0.75,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,7,54,0.8,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,7,54,0.9,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,7,54,0.95,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,8,41,0.5,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,8,41,0.75,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,8,41,0.8,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,8,41,0.9,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,8,41,0.95,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,9,16,0.5,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,9,16,0.75,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,9,16,0.8,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,9,16,0.9,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,9,16,0.95,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,10,11,0.5,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,10,11,0.75,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,10,11,0.8,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,10,11,0.9,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,10,11,0.95,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,11,8,0.5,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,11,8,0.75,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,11,8,0.8,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,11,8,0.9,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,11,8,0.95,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,12,5,0.5,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,12,5,0.75,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,12,5,0.8,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,12,5,0.9,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,12,5,0.95,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,13,4,0.5,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,13,4,0.75,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,13,4,0.8,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,13,4,0.9,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,13,4,0.95,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,14,1,0.5,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,14,1,0.75,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,14,1,0.8,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,14,1,0.9,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,14,1,0.95,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,17,1,0.5,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,17,1,0.75,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,17,1,0.8,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,17,1,0.9,,1000
+qwen90_loqi10,90% Qwen + 10% LoQI,17,1,0.95,,1000
+qwen_only,Qwen only,0,55,0.5,10,900
+qwen_only,Qwen only,0,55,0.75,10,900
+qwen_only,Qwen only,0,55,0.8,10,900
+qwen_only,Qwen only,0,55,0.9,10,900
+qwen_only,Qwen only,0,55,0.95,10,900
+qwen_only,Qwen only,1,111,0.5,10,900
+qwen_only,Qwen only,1,111,0.75,10,900
+qwen_only,Qwen only,1,111,0.8,10,900
+qwen_only,Qwen only,1,111,0.9,10,900
+qwen_only,Qwen only,1,111,0.95,10,900
+qwen_only,Qwen only,2,177,0.5,10,900
+qwen_only,Qwen only,2,177,0.75,20,900
+qwen_only,Qwen only,2,177,0.8,20,900
+qwen_only,Qwen only,2,177,0.9,40,900
+qwen_only,Qwen only,2,177,0.95,175,900
+qwen_only,Qwen only,3,180,0.5,20,900
+qwen_only,Qwen only,3,180,0.75,90,900
+qwen_only,Qwen only,3,180,0.8,150,900
+qwen_only,Qwen only,3,180,0.9,350,900
+qwen_only,Qwen only,3,180,0.95,600,900
+qwen_only,Qwen only,4,148,0.5,300,900
+qwen_only,Qwen only,4,148,0.75,700,900
+qwen_only,Qwen only,4,148,0.8,900,900
+qwen_only,Qwen only,4,148,0.9,,900
+qwen_only,Qwen only,4,148,0.95,,900
+qwen_only,Qwen only,5,131,0.5,500,900
+qwen_only,Qwen only,5,131,0.75,,900
+qwen_only,Qwen only,5,131,0.8,,900
+qwen_only,Qwen only,5,131,0.9,,900
+qwen_only,Qwen only,5,131,0.95,,900
+qwen_only,Qwen only,6,101,0.5,,900
+qwen_only,Qwen only,6,101,0.75,,900
+qwen_only,Qwen only,6,101,0.8,,900
+qwen_only,Qwen only,6,101,0.9,,900
+qwen_only,Qwen only,6,101,0.95,,900
+qwen_only,Qwen only,7,54,0.5,,900
+qwen_only,Qwen only,7,54,0.75,,900
+qwen_only,Qwen only,7,54,0.8,,900
+qwen_only,Qwen only,7,54,0.9,,900
+qwen_only,Qwen only,7,54,0.95,,900
+qwen_only,Qwen only,8,41,0.5,,900
+qwen_only,Qwen only,8,41,0.75,,900
+qwen_only,Qwen only,8,41,0.8,,900
+qwen_only,Qwen only,8,41,0.9,,900
+qwen_only,Qwen only,8,41,0.95,,900
+qwen_only,Qwen only,9,16,0.5,,900
+qwen_only,Qwen only,9,16,0.75,,900
+qwen_only,Qwen only,9,16,0.8,,900
+qwen_only,Qwen only,9,16,0.9,,900
+qwen_only,Qwen only,9,16,0.95,,900
+qwen_only,Qwen only,10,11,0.5,,900
+qwen_only,Qwen only,10,11,0.75,,900
+qwen_only,Qwen only,10,11,0.8,,900
+qwen_only,Qwen only,10,11,0.9,,900
+qwen_only,Qwen only,10,11,0.95,,900
+qwen_only,Qwen only,11,8,0.5,,900
+qwen_only,Qwen only,11,8,0.75,,900
+qwen_only,Qwen only,11,8,0.8,,900
+qwen_only,Qwen only,11,8,0.9,,900
+qwen_only,Qwen only,11,8,0.95,,900
+qwen_only,Qwen only,12,5,0.5,,900
+qwen_only,Qwen only,12,5,0.75,,900
+qwen_only,Qwen only,12,5,0.8,,900
+qwen_only,Qwen only,12,5,0.9,,900
+qwen_only,Qwen only,12,5,0.95,,900
+qwen_only,Qwen only,13,4,0.5,,900
+qwen_only,Qwen only,13,4,0.75,,900
+qwen_only,Qwen only,13,4,0.8,,900
+qwen_only,Qwen only,13,4,0.9,,900
+qwen_only,Qwen only,13,4,0.95,,900
+qwen_only,Qwen only,14,1,0.5,,900
+qwen_only,Qwen only,14,1,0.75,,900
+qwen_only,Qwen only,14,1,0.8,,900
+qwen_only,Qwen only,14,1,0.9,,900
+qwen_only,Qwen only,14,1,0.95,,900
+qwen_only,Qwen only,17,1,0.5,,900
+qwen_only,Qwen only,17,1,0.75,,900
+qwen_only,Qwen only,17,1,0.8,,900
+qwen_only,Qwen only,17,1,0.9,,900
+qwen_only,Qwen only,17,1,0.95,,900

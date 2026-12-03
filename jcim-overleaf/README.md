@@ -1,5 +1,14 @@
 # JCIM manuscript
 
+## CASF production budgets by ligand flexibility, 4 December 2026
+
+The final Results now follow the PLINDER source-allocation experiment with a CASF ref
+analysis of marginal geometric novelty. Main Table 6 gives the 90:10 production policy:
+10 attempted slots for ligands with 0--2 strict rotatable bonds, 90 for 3, 700 for 4,
+and a 1,000 cap for 5+. Supporting Tables S13--S14 report exact-count source controls
+and sensitivity to the required fraction of ligands. Evidence and exact provenance are
+in [`results-data/casf-saturation-policy/`](results-data/casf-saturation-policy/README.md).
+
 ## PLINDER-22 pharmacophore allocation experiment, 20 November 2026
 
 The final experiment compares fixed Qwen/LoQI allocations and two RDKit controls
@@ -23,7 +32,7 @@ See [evidence and remaining TODOs](method-data/training-audit/README.md).
 
 The curated appendix is included at the end of the main PDF again. Both
 `acs-template.tex` and `supporting-information.tex` use `supporting-content.tex`,
-so the eight supporting tables (S1–S8) and six supporting figures (S1–S6) stay
+so the fourteen supporting tables (S1–S14) and twelve supporting figures (S1–S12) stay
 identical in either document. Keep this appendix visible in the main review
 PDF; only the obsolete 18-candidate gallery is excluded. The separate SI entry
 point remains available for eventual submission.

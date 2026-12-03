@@ -1,5 +1,25 @@
 # Methods: evidence and author follow-up
 
+## CASF marginal-geometric-novelty policy, 4 December 2026
+
+The analysis reuses saved PoseBusters-passing Qwen step-41054 and LoQI ref pools.
+Passing conformers are reproducibly assigned among 1,000 attempted slots per source;
+unfilled slots represent rejected outputs because original rejection positions were
+not retained. Qwen-only, LoQI-only, and exact-block 90:10 streams are evaluated with
+seed 20261125. A conformer becomes a new greedy representative when it is at least
+0.75 Å from every earlier representative. Marginal novelty at budget K is the number
+of new states in slots K+1 through K+100.
+
+The central stopping rule requires at least 75% of ligands at an exact strict
+rotatable-bond count to add no more than five states in the look-ahead block, sustained
+at every larger tested budget. Population targets 50%, 80%, 90%, and 95% are retained
+as sensitivities. Pure-source policies are testable through 900 and the mixture through
+1,000 because each needs the next-100 block. Missing values are unresolved by the
+available range; the 1,000 production cap is not imputed as a measured stopping point.
+The analysis script is at `YerevaNN/casf-benchmark` revision
+`900b5a9f5610ee4f0aef8c1a97428a870441fa76`; compact outputs are in
+`results-data/casf-saturation-policy/`.
+
 ## Four-family CDPKit allocation experiment, 20 November 2026
 
 The final allocation experiment reuses up to 1,000 accepted cached conformers per method and

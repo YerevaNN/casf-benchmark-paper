@@ -251,6 +251,47 @@ The reported allocation consequently reflects structural coverage and geometric
 diversity, but not generation speed; analysis runtime is not interpreted as
 generation time.
 
+\subsection*{CASF analysis of marginal geometric novelty}
+
+The production-budget analysis reuses the 1,044 selected CASF ref ligands and the
+saved PoseBusters-passing pools for the primary Qwen 1.7B FSQ step-41,054 checkpoint
+and LoQI. No conformers were generated for this analysis. The source archives do not
+retain rejected structures in their original positions. For each ligand and source,
+the passing conformers were therefore assigned reproducibly among 1,000 attempted
+slots, with the remaining slots treated as rejected outputs. This preserves useful
+geometric yield per attempted slot but imputes the order of failures. The seed was
+20261125.
+
+We evaluated Qwen alone, LoQI alone, and a 90:10 mixture. The mixed stream was built
+in blocks containing nine Qwen and one LoQI slot, with source order shuffled within
+each block. A prefix not divisible by ten can consequently differ from an exact 90:10
+integer split. The tested budgets were 10--100 in increments of 10, followed by 125,
+150, 175, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800, 900, and 1,000 attempted
+slots. Every budget requires a subsequent 100-slot look-ahead. Pure-source policies
+can therefore be evaluated through 900 using their 1,000 source slots, whereas the
+mixed policy can be evaluated through 1,000 using 990 Qwen and 110 LoQI look-ahead
+slots across the two source pools.
+
+Within each stream, the first passing conformer initializes a greedy geometric state
+set. A later conformer becomes a state representative only when its symmetry-aware
+heavy-atom RMSD is at least 0.75~\AA{} from every earlier representative. Marginal
+novelty at budget $K$ is the number of new representatives added in slots $K+1$
+through $K+100$. This state count is order-dependent and does not identify an energy
+basin. It estimates diminishing novelty within the geometries accessible to the
+evaluated generators, not saturation of all physically or thermodynamically accessible
+conformations.
+
+Strict rotatable-bond counts were calculated from the selected reference identities.
+The central stopping rule requires at least 75\% of ligands with an exact bond count
+to add no more than five states in the look-ahead block, with the criterion remaining
+satisfied at every larger tested budget. Exact counts were evaluated before adjacent
+counts with the same operational outcome were merged. Sensitivity analyses use direct
+population targets of 50\%, 80\%, 90\%, and 95\%. A missing stopping value means that
+the criterion was not demonstrated within the available range; the 1,000-slot value
+used for production accounting is then a computational cap rather than evidence of
+saturation. Workload reductions compare the resulting schedule with 1,000 attempted
+slots for every ref ligand and do not estimate hardware-matched generation time.
+
 \subsection*{Molecular size and flexibility}
 
 We stratify CASF core and ref using descriptors of the reference ligand identities.

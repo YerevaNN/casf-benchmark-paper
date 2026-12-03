@@ -1,0 +1,19 @@
+\subsection*{Production budgets by ligand flexibility}
+
+The stopping rule was evaluated for every exact strict rotatable-bond count before
+forming the production ranges in Main Table~\ref{tab:saturation-policy}. Supporting
+Table~\ref{tab:saturation-source-controls} reports Qwen, LoQI, and the 90:10 mixture
+separately. LoQI reaches smaller stopping budgets but also produces fewer states.
+At the common budget of 900 attempted slots, the median LoQI-to-Qwen state-count ratio
+is 41.26\%, whereas the median 90:10-to-Qwen ratio is 100.00\% (interquartile range,
+95.39--100.00\%). The mixture produces more states than Qwen for 228 ligands, the same
+number for 304, and fewer for 512. The stopping budget is therefore interpreted together
+with the total state yield rather than as a source-efficiency ranking.
+
+The 75\% population target is an operating choice rather than an estimated physical
+constant. Supporting Table~\ref{tab:saturation-coverage-sensitivity} shows the resulting
+budgets when the target is varied from 50\% to 95\%. The rigid groups are stable across
+these choices, whereas the three- and four-bond recommendations increase substantially
+under stricter population requirements.
+
+\input{\manuscriptroot tables/supporting-saturation-policy}

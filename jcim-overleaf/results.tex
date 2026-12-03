@@ -135,7 +135,7 @@ largest MAT-R for LoQI, whereas Amprenavir has the largest for Qwen 1.7B FSQ.
 These molecule-level differences qualify the aggregate rankings: Qwen has the lowest
 mean MAT-R on PLINDER, but other methods provide closer matches for particular molecules.
 
-The complementary Qwen and LoQI profiles motivated a final source-allocation
+The complementary Qwen and LoQI profiles motivated a source-allocation
 experiment on PLINDER-22. Four CDPKit query families represent individual or shared
 ligand features, with or without selection by the corresponding protein complexes
 (Supporting Figure~\ref{fig:cdpkit-query-families}). The full experiment contains
@@ -177,3 +177,29 @@ Figure~\ref{fig:cdpkit-generator-separation} retains the complete feature-requir
 and tolerance grid.
 
 \mixturepolicyfigure
+
+The allocation analysis determines how to divide a conformer library between sources,
+but not how large that library should be for ligands of different flexibility. We used
+the 90:10 allocation as a Qwen-heavy operating point within the high-budget plateau and
+measured marginal geometric novelty on the 1,044 CASF ref ligands. This choice retains
+a LoQI contribution while prioritizing the greater geometric breadth of Qwen; the
+allocation experiment does not establish it as a unique optimum.
+
+The required budget increases sharply with strict rotatable-bond count
+(Table~\ref{tab:saturation-policy}). Under the central rule, ligands with zero to two
+rotatable bonds require 10 attempted slots, those with three require 90, and those with
+four require 700. Ligands with at least five rotatable bonds do not meet the stopping
+criterion within 1,000 slots and therefore remain at that production cap. Applying this
+schedule to the ref composition requires 496,230 attempted slots instead of 1,044,000,
+a reduction of 52.47\%.
+
+The source controls distinguish early stopping from broad coverage of generated
+geometries. At a common budget of 900, the 90:10 mixture retains a median 100.00\% of
+the Qwen state count across ligands, with an interquartile range of 95.39--100.00\%.
+LoQI retains a median 41.26\%. Its smaller stopping budgets therefore accompany a
+smaller set of geometric states rather than demonstrating more complete coverage. Exact
+bond-count results and sensitivity to the population requirement are reported in
+Supporting Tables~\ref{tab:saturation-source-controls} and
+\ref{tab:saturation-coverage-sensitivity}.
+
+\input{\manuscriptroot tables/saturation-policy}

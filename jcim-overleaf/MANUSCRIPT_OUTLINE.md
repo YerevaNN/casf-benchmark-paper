@@ -1,5 +1,23 @@
 # JCIM manuscript outline
 
+## Flexibility-adaptive production budget, 4 December 2026
+
+The closing argument now has two linked decisions. The PLINDER-22 pharmacophore
+experiment establishes a high-budget allocation plateau and shows that Qwen-heavy
+mixtures retain more geometric breadth. The paper carries 90:10 forward as a
+breadth-preserving operating point, without declaring it a unique optimum. A CASF ref
+marginal-novelty analysis then determines the total attempted-slot budget as a function
+of strict rotatable-bond count.
+
+The central 75% rule gives 10 slots for 0--2 bonds, 90 for 3, 700 for 4, and a 1,000
+cap for 5+. It reduces the attempted-slot workload by 52.47% on the ref composition.
+Source controls are essential to the interpretation: LoQI stops earlier while producing
+substantially fewer states, whereas the 90:10 mixture retains the Qwen state count at
+the median. Main Table 6 reports the merged policy, and Supporting Tables S13--S14
+report exact-count controls and population-target sensitivity. The conclusion is
+therefore an operational schedule for generator-accessible
+geometric novelty, not proof of complete physical-space saturation or a timing optimum.
+
 ## Closing experiment and conclusion, 20 November 2026
 
 The Results now end with the ligand-led CDPKit allocation experiment. The
