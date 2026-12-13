@@ -1,0 +1,80 @@
+{
+  "source_file": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/optimization-results/FULL_MILLION_RESULTS.csv",
+  "source_sha256": "a9122432fc9b5975bcc8ae92ff570e5ca6a58404f296348d830750507500ba0d",
+  "qwen_milestones": [
+    {
+      "name": "Basic Hugging Face",
+      "attempts": 1000000,
+      "successes": 992306,
+      "cold_seconds": 6607.735832598992,
+      "preparation_seconds": 0,
+      "combined_seconds": 6607.735832598992
+    },
+    {
+      "name": "Previous vLLM + scalar decoder",
+      "attempts": 1000000,
+      "successes": 992301,
+      "cold_seconds": 1695.2822651390452,
+      "preparation_seconds": 0,
+      "combined_seconds": 1695.2822651390452
+    },
+    {
+      "name": "full_batch256_s512",
+      "attempts": 1000000,
+      "successes": 992301,
+      "cold_seconds": 845.5555969750276,
+      "preparation_seconds": 0,
+      "combined_seconds": 845.5555969750276
+    },
+    {
+      "name": "full_overlap_best",
+      "attempts": 1000000,
+      "successes": 992301,
+      "cold_seconds": 768.4595833799685,
+      "preparation_seconds": 0,
+      "combined_seconds": 768.4595833799685
+    },
+    {
+      "name": "full_backend_final_only",
+      "attempts": 1000000,
+      "successes": 992301,
+      "cold_seconds": 574.868963543966,
+      "preparation_seconds": 34.38764365197858,
+      "combined_seconds": 609.2566071959445
+    },
+    {
+      "name": "full_fast_alloc_m60_metadata8",
+      "attempts": 1000000,
+      "successes": 992301,
+      "cold_seconds": 483.0701840329566,
+      "preparation_seconds": 14.486364960030187,
+      "combined_seconds": 497.5565489929868
+    },
+    {
+      "name": "full_s2048_import_cache",
+      "attempts": 1000000,
+      "successes": 992301,
+      "cold_seconds": 471.8139554479858,
+      "preparation_seconds": 14.576675746997353,
+      "combined_seconds": 486.39063119498314
+    }
+  ],
+  "figure_environment": {
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.8"
+  },
+  "qwen_plan": {
+    "eight_gpu_ideal_hours": 85.94320803766169,
+    "ideal_gpu_hours": 687.5456643012935,
+    "payload_low_gb": 550,
+    "payload_high_gb": 850,
+    "coordinate_estimate_gb": 461.7
+  },
+  "loqi_plan": {
+    "population_gpu_hours": 86.1398323987469,
+    "bootstrap_95": [
+      73.48013850803594,
+      105.92552800666573
+    ]
+  }
+}

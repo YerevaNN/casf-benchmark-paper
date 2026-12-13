@@ -1,0 +1,116 @@
+{
+  "allocated_b200_gpu_hours": 519.4822222222223,
+  "base_v22_commit": "b83a5137c8769c7d250f616da323a4f8fc3282f2",
+  "by_generation_budget": {
+    "10": {
+      "accepted_geometries": 2416491,
+      "attempts": 2438850,
+      "molecules": 243885,
+      "molecules_with_at_least_one_accepted_geometry": 243580,
+      "terminal_model_output_failures": 22359,
+      "zero_accepted_geometry_molecules": 305
+    },
+    "100": {
+      "accepted_geometries": 21739326,
+      "attempts": 21889300,
+      "molecules": 218893,
+      "molecules_with_at_least_one_accepted_geometry": 218805,
+      "terminal_model_output_failures": 149974,
+      "zero_accepted_geometry_molecules": 88
+    },
+    "800": {
+      "accepted_geometries": 211554269,
+      "attempts": 213076000,
+      "molecules": 266345,
+      "molecules_with_at_least_one_accepted_geometry": 266302,
+      "terminal_model_output_failures": 1521731,
+      "zero_accepted_geometry_molecules": 43
+    },
+    "1000": {
+      "accepted_geometries": 1024999655,
+      "attempts": 1034806000,
+      "molecules": 1034806,
+      "molecules_with_at_least_one_accepted_geometry": 1034597,
+      "terminal_model_output_failures": 9806345,
+      "zero_accepted_geometry_molecules": 209
+    }
+  },
+  "completed_at_utc": "2026-12-03T09:48:49.725701+00:00",
+  "coordinate_atom_rows": 38379710447,
+  "coordinate_dtype": "float32",
+  "coordinate_units": "angstrom",
+  "coordinate_verifier_sha256": "a196453c3b61d816b819bd832ac1a266ffb6edd1e50b6d1a9deafdc2026e3393",
+  "coverage_and_coordinate_audit_scope": "campaign",
+  "dataset_root": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/generated_dataset",
+  "elapsed_generation_campaign_hours": 57.98888888888889,
+  "evidence_manifest": "provenance/final_evidence_manifest.json",
+  "index_version": "chembl34-parent-isomeric-explicit-encodable-stereo-v4",
+  "interpretation": "Canonical terminal attempt budgets, not total executed GPU requests or accepted-geometry targets. The failed job65 prefix and resumed tail are counted exactly once. Qualification and lost in-memory work are separate overhead. Accepted geometries are not claimed unique, minimized, physically valid or experimentally confirmed stereoisomers. Zero-accepted molecules remain valid terminal attempt records; no top-ups.",
+  "job65_recovery": {
+    "generation_gate_sha256": "21b223d16c165f2a8cf8039d4b88ff1c2fce4a9386832aa710fee5472bb28513",
+    "generation_group_cap": 1,
+    "new_ligands": 5254,
+    "preserved_prefix_ligands": 9552,
+    "scheduler_patch_commit": "0e7061b630e0a997630d1d0105cef4ce684d90b7"
+  },
+  "logical_jobs_completed": 66,
+  "main_allocations": 73,
+  "model_output_failures_by_reason": {
+    "graph_mismatch": 10866597,
+    "no_span": 74,
+    "parse_error": 633738
+  },
+  "native_base_commit": "64c7a1e4bb0bc4071349e239d8ed4aa0559e1677",
+  "owned_loops_stopped": true,
+  "payload_bytes": 480641874530,
+  "peak_allocated_gpus": 16,
+  "qwen_index_sha256": "dad7e67a62745b71065a9881614f860183be072d04b0ab54d80d90c11c54f91e",
+  "resource_scope": "Production campaign and its recoveries, including qualification inside 11716; excludes separate prelaunch qualification/optimization jobs. Main allocations only, no child-step double counting. Allocated time is not active GPU-kernel time. Failed partial job65 includes its preserved 9,552-molecule prefix and is not all wasted work.",
+  "run_id": "chembl34-qwen-v22-v4-final",
+  "scientific_policy": "Exact supplied SMILES/IDs/explicit H; modern RDKit stereo; attempts not accepted-geometry targets; no AddHs, minimization, energy ranking, repair, deduplication or model-failure top-ups; Qwen only. The recovered last 5,254 job65 molecules explicitly used the qualified stale-output compatibility overlay and one-ligand admission groups, not pristine unpatched V22. Qualification outputs and lost in-memory work are overhead, not additional canonical attempts.",
+  "shards": 896,
+  "source_reclaim": {
+    "completed_at_utc": "2026-12-03T09:46:48.755421+00:00",
+    "native_clean": true,
+    "native_source_commit": "64c7a1e4bb0bc4071349e239d8ed4aa0559e1677",
+    "owned_campaign_queue_empty": true,
+    "reclaimed_bytes": 29595810989,
+    "reclaimed_shards": 40,
+    "scope": "Only matching receipt-backed canonical copies in the two exact run spools; models, environments, caches, logs, control records and YSU data are preserved.",
+    "started_at_utc": "2026-12-03T09:39:55.994945+00:00",
+    "state": "complete"
+  },
+  "stable_receipts_sha256": "58581f5e65e57f26a96b2e49ed32d60be087b1e58836bde76bfed687fb555ac7",
+  "state": "complete",
+  "tests": {
+    "commit": "7d12ac8d9",
+    "focused": {
+      "command": "pytest -q tests/final_generation tests/b200_throughput/test_final_only_scheduler.py",
+      "exit_code": 0,
+      "passed": 87
+    },
+    "full_suite": {
+      "command": "pytest",
+      "exit_code": 1,
+      "failed": 2,
+      "known_failures": [
+        "tests/test_standalone_wiring.py::test_bundled_assets_exist",
+        "tests/test_standalone_wiring.py::test_dashboard_sqlite_has_core_tables"
+      ],
+      "passed": 546,
+      "reason": "Pre-existing missing bundled dashboard SQLite asset and resulting absent tables, unrelated to final generation.",
+      "skipped": 1
+    },
+    "recorded_at_utc": "2026-12-03 08:40:59 UTC",
+    "state": "passed_relevant_scope_with_known_unrelated_failures",
+    "test_artifact_cleanup": "Removed only the newly test-created zero-byte data/results/casf_analysis_dashboard.sqlite; no user database changed."
+  },
+  "totals": {
+    "accepted_geometries": 1260709741,
+    "attempts": 1272210150,
+    "molecules": 1763929,
+    "molecules_with_at_least_one_accepted_geometry": 1763284,
+    "terminal_model_output_failures": 11500409,
+    "zero_accepted_geometry_molecules": 645
+  }
+}

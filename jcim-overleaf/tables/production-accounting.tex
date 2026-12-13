@@ -1,0 +1,30 @@
+\begin{table*}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Executed dataset-generation budgets and saved outputs by strict rotatable-bond count.}
+\label{tab:production-accounting}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Attempts per structure} & \multicolumn{2}{c}{Saved geometries} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Strict rotatable bonds & Structures & Qwen & LoQI & Qwen & LoQI \\
+\midrule
+\rowcolor{tableShade}
+0--2 & 243,885 & 10 & 1 & 2,416,491 & 243,885 \\
+3 & 218,893 & 100 & 10 & 21,739,326 & 2,188,930 \\
+\rowcolor{tableShade}
+4 & 266,345 & 800 & 80 & 211,554,269 & 21,307,600 \\
+$\geq 5$ & 1,034,806 & 1,000 & 100 & 1,024,999,655 & 103,480,600 \\
+\midrule
+Total & 1,763,929 & --- & --- & 1,260,709,741 & 127,221,015 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+Total attempted generations were 1,272,210,150 for Qwen and 127,221,015 for LoQI.
+Saved counts reflect each generator's output-acceptance procedure, not a common
+physical-validity filter. These executed budgets are distinct from the
+CASF schedule evaluated in the main text.
+\end{minipage}
+\end{table*}

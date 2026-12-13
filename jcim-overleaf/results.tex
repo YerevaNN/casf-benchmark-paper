@@ -162,7 +162,10 @@ Geometric breadth separates the allocations more clearly than shared-ligand cove
 279.6 clusters per molecule. The corresponding means are 273.6 for 90:10, 256.7
 for 75:25, 220.5 for 50:50, and 100.7 for LoQI. Qwen-heavy allocations therefore
 retain more of Qwen's geometric breadth, although their large-budget shared-ligand
-coverage remains close to that of equal allocation.
+coverage remains close to that of equal allocation. We selected 90:10 for dataset
+construction because it retains more geometric breadth while its observed coverage
+is only 0.30 percentage points below that of 50:50. This choice concerns the larger
+budget; allocating more samples to LoQI gives higher coverage at small budgets.
 
 \input{\manuscriptroot tables/pharmacophore-mixture}
 
@@ -178,12 +181,20 @@ and tolerance grid.
 
 \mixturepolicyfigure
 
+Generation cost also supported a Qwen-heavy allocation in the reference
+implementations. The cost per million attempts was 7.34 B200 GPU-hours for Qwen
+and an estimated 12.14 for LoQI. Optimizing both implementations reduced these
+values to 0.54 and 0.64 GPU-hours, respectively
+(Supporting Figure~\ref{fig:generation-runtime}). The smaller difference after
+optimization makes runtime a secondary consideration; geometric breadth at similar
+observed coverage remains the principal basis for choosing 90:10. These timings
+describe the tested implementations, with different timing boundaries and an
+extrapolated LoQI reference value, rather than a controlled comparison of model speed.
+
 The allocation analysis determines how to divide a conformer library between sources,
-but not how large that library should be for ligands of different flexibility. We used
-the 90:10 allocation as a Qwen-heavy operating point within the high-budget plateau and
-measured marginal geometric novelty on the 1,044 CASF ref ligands. This choice retains
-a LoQI contribution while prioritizing the greater geometric breadth of Qwen; the
-allocation experiment does not establish it as a unique optimum.
+but not how large that library should be for ligands of different flexibility. To
+address the total budget, we measured marginal geometric novelty for the selected
+90:10 allocation on the 1,044 CASF ref ligands.
 
 The required budget increases sharply with strict rotatable-bond count
 (Table~\ref{tab:saturation-policy}). Under the central rule, ligands with zero to two
@@ -203,3 +214,12 @@ Supporting Tables~\ref{tab:saturation-source-controls} and
 \ref{tab:saturation-coverage-sensitivity}.
 
 \input{\manuscriptroot tables/saturation-policy}
+
+We used the selected generators to construct a conformational collection for
+1,763,929 structures from the filtered ChEMBL34 index, with 90:10 as the nominal
+source allocation. The collection contains 1,260,709,741 saved Qwen geometries and
+127,221,015 saved LoQI geometries, or approximately 1.39 billion in total.
+Production used 519.5 and 90.0 B200 GPU-hours, respectively. These are saved raw
+outputs, not counts of physically validated or unique conformers. Supporting
+Table~\ref{tab:production-accounting} records the executed budgets and output
+counts separately from the evaluated schedule in Table~\ref{tab:saturation-policy}.

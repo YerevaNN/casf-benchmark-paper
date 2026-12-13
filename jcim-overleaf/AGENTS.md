@@ -1,5 +1,20 @@
 # Manuscript authoring
 
+## Dataset construction and runtime
+
+The main narrative selects nominal 90:10 from the large-budget pharmacophore
+coverage plateau because it preserves more geometric diversity. Runtime is
+supporting operational evidence; it is not a controlled cross-model comparison.
+This supersedes the older instruction to exclude all timing discussion.
+Keep the evaluated CASF tiers (10/90/700/1,000) in the main text. Exact executed
+production budgets and attempt accounting belong in `production-appendix.tex`;
+do not attribute the evaluated schedule's savings to the production campaign.
+The appendix also contains the plain-bar reference/optimized timing figure and
+current numerical-quality qualifications. Do not relabel saved production outputs
+as PB-valid or claim the optimized implementations were used for existing benchmark
+tables. Evidence, renderer and source hashes: `results-data/generation-production/`.
+Both manuscript entry points include the new content through `supporting-content.tex`.
+
 ## CASF flexibility-adaptive production budget, 4 December 2026
 
 The Results now continue after the PLINDER-22 source-allocation experiment with a

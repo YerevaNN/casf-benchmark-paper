@@ -1,0 +1,16 @@
+{
+  "unit": "B200 GPU-hours per million attempts",
+  "reference": {
+    "qwen": 7.341928702887769,
+    "loqi_extrapolated": 12.144444444444444
+  },
+  "optimized": {
+    "qwen_including_preparation": 0.5404340346610924,
+    "loqi_allocation": 0.6355555555555555
+  },
+  "sources": [
+    "benchmark_data.json",
+    "loqi_reference_validation.json",
+    "loqi_observed_statistics.json"
+  ]
+}

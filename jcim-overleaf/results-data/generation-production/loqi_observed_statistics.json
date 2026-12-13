@@ -1,0 +1,459 @@
+{
+  "observation_date": "2026-12-03",
+  "method": "Read-only source verification receipts, sealed shard JSON metadata and file sizes, and Slurm main-allocation accounting. Coordinate payloads were not fully reread or rehashed for this reporting snapshot.",
+  "reader_spot_check": {"state":"passed","scope":"one large-complement shard, not full population","reader":"/mnt/fs2/casf-chembl34/node-runtime/b200-4c/source/2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d/src/casf_benchmark/pilot/storage.py","reader_sha256":"d92e7c3606331ae0b54bb6780b2c3cb26630028f167527b4edf8f8880ace46bd","shard":"/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b001-t00/shard-00000","attempts":96,"coordinate_atom_rows":13585,"dtype":"float32","finite":true},
+  "population_campaigns": [
+    {
+      "name": "loqi-qwen10-lt128-v1",
+      "root": "/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-lt128-v1",
+      "verification": {
+        "as_of": "2026-12-01 21:19 UTC",
+        "fully_verified": true,
+        "verified_tasks": 450,
+        "planned_tasks": 450,
+        "verified_counts": {
+          "molecules": 1759169,
+          "attempts": 126760209,
+          "successes": 126760209,
+          "shards": 7042
+        },
+        "by_budget": {
+          "1": {
+            "molecules": 243789,
+            "attempts": 243789,
+            "successes": 243789,
+            "failures": 0,
+            "shards": 976
+          },
+          "10": {
+            "molecules": 218838,
+            "attempts": 2188380,
+            "successes": 2188380,
+            "failures": 0,
+            "shards": 876
+          },
+          "80": {
+            "molecules": 266308,
+            "attempts": 21304640,
+            "successes": 21304640,
+            "failures": 0,
+            "shards": 1066
+          },
+          "100": {
+            "molecules": 1030234,
+            "attempts": 103023400,
+            "successes": 103023400,
+            "failures": 0,
+            "shards": 4124
+          }
+        }
+      },
+      "files": {
+        "HANDOVER_MENUA.md": {
+          "sha256": "bb831f4a5657ad2167ee98a36907ad8869cb1cd14b740ddff51020d839f8f926",
+          "bytes": 4309
+        },
+        "verification-summary.json": {
+          "sha256": "327cd8586d44b37610d395ee1fd5fb8a25376cfb37bd835ce22c28294e13b339",
+          "bytes": 837
+        },
+        "config.yaml": {
+          "sha256": "a2592d018b01266c3e9e439fd7520b2ea83b2198746417dae435de8e7c5d752f",
+          "bytes": 1348
+        },
+        "plans/tasks.json": {
+          "sha256": "e118f4c3098da15d912f705902fdfcf87c23995ce8b56e1b62e9eebe7fe57018",
+          "bytes": 90096
+        },
+        "generate.py": {
+          "sha256": "3b79ef7467c8abffa35f735b3b05dba18637c6b1224ffdbfed84e48a9e3c6698",
+          "bytes": 1432
+        },
+        "prepare.py": {
+          "sha256": "bb49c721fff3908658af9a4680fbe3341ee91bf1d8ab786f03cd52541c8be596",
+          "bytes": 2655
+        },
+        "verify_task.py": {
+          "sha256": "60be2d798a70804ae28ca81c3be3373850a377d159a28a3b781df6475f3b36b0",
+          "bytes": 1944
+        },
+        "engine/loqi_mk_adapter.py": {
+          "sha256": "d2f978a3e86e2f1618e4c1c931e4168ed021c95c242547f02e917fff96072f37",
+          "bytes": 10492
+        },
+        "engine/loqi_mk_engine_v7.py": {
+          "sha256": "9ba3c1c66e4e93b3a1e573c1e7c560ff2b51d2d1f0a15796a3af76cb7dd06f69",
+          "bytes": 52481
+        },
+        "engine/loqi_mk_kernels_v7.py": {
+          "sha256": "2fc2afa15337d1e04cb7dd88d0f137559827d194ac68df4bf9ef3c595787cc60",
+          "bytes": 47915
+        }
+      },
+      "current_shard_metadata_and_stat_totals": {
+        "shards": 7042,
+        "payload_bytes": 82536210986,
+        "coordinate_atom_rows": 7016995096,
+        "raw_coordinate_bytes": 84203941152,
+        "attempts": 126760209,
+        "successes": 126760209,
+        "failures": 0
+      }
+    },
+    {
+      "name": "loqi-qwen10-ge128-v1",
+      "root": "/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-ge128-v1",
+      "verification": {
+        "as_of": "2026-12-01 23:28 UTC",
+        "fully_verified": true,
+        "verified_tasks": 15,
+        "planned_tasks": 15,
+        "verified_counts": {
+          "molecules": 4760,
+          "attempts": 460806,
+          "successes": 460806,
+          "shards": 27
+        },
+        "by_budget": {
+          "1": {
+            "molecules": 96,
+            "attempts": 96,
+            "successes": 96,
+            "failures": 0,
+            "shards": 1
+          },
+          "10": {
+            "molecules": 55,
+            "attempts": 550,
+            "successes": 550,
+            "failures": 0,
+            "shards": 1
+          },
+          "80": {
+            "molecules": 37,
+            "attempts": 2960,
+            "successes": 2960,
+            "failures": 0,
+            "shards": 1
+          },
+          "100": {
+            "molecules": 4572,
+            "attempts": 457200,
+            "successes": 457200,
+            "failures": 0,
+            "shards": 24
+          }
+        }
+      },
+      "files": {
+        "HANDOVER_MENUA.md": {
+          "sha256": "59f95e0a8974a68ceb04ce0a7a9712c3b74545071fa5aa3e731cd339d70a7227",
+          "bytes": 1951
+        },
+        "verification-summary.json": {
+          "sha256": "4abcc92d15eb5b4c8b760041c12f38062bb29176680e863046089273a7591b3b",
+          "bytes": 770
+        },
+        "config.yaml": {
+          "sha256": "a2592d018b01266c3e9e439fd7520b2ea83b2198746417dae435de8e7c5d752f",
+          "bytes": 1348
+        },
+        "plans/tasks.json": {
+          "sha256": "a6e46bb39bcbd3872288442f378529463390fd05c84a3b3385a9ecb74540d608",
+          "bytes": 2521
+        },
+        "generate.py": {
+          "sha256": "965e830b7ae46fcff477a307c77b1155adb4086c185c7e6b7716de0455876b46",
+          "bytes": 1744
+        },
+        "prepare.py": {
+          "sha256": "0bd4e1ddf6b122d6cc7ac5706c11ae5ca3b8f281df6b3aad5d8ad4c7a06b0197",
+          "bytes": 6919
+        },
+        "verify_task.py": {
+          "sha256": "ed8fbd17f55f9c2074a7831b536a37047141774cc66d74358cc950a45250c4d2",
+          "bytes": 2020
+        },
+        "engine/loqi_mk_adapter.py": {
+          "sha256": "6ddacf9ab5add1998dff54c2cbedd6a883f3acd8f95dffe4dc119752f9c0edf5",
+          "bytes": 10684
+        },
+        "engine/loqi_mk_engine_v7.py": {
+          "sha256": "9478af16790b2ae27eb68cdfb43765cc68c7613b8d39e3c15396bdf0f1c60649",
+          "bytes": 55157
+        },
+        "engine/loqi_mk_kernels_v7.py": {
+          "sha256": "2fc2afa15337d1e04cb7dd88d0f137559827d194ac68df4bf9ef3c595787cc60",
+          "bytes": 47915
+        }
+      },
+      "current_shard_metadata_and_stat_totals": {
+        "shards": 27,
+        "payload_bytes": 723970009,
+        "coordinate_atom_rows": 63306685,
+        "raw_coordinate_bytes": 759680220,
+        "attempts": 460806,
+        "successes": 460806,
+        "failures": 0
+      }
+    }
+  ],
+  "combined_population": {
+    "structures": 1763929,
+    "attempts": 127221015,
+    "successes": 127221015,
+    "failures": 0,
+    "shards": 7069,
+    "payload_bytes": 83260180995,
+    "coordinate_atom_rows": 7080301781,
+    "raw_coordinate_bytes": 84963621372,
+    "by_budget": {
+      "1": {
+        "molecules": 243885,
+        "attempts": 243885,
+        "successes": 243885,
+        "failures": 0,
+        "shards": 977
+      },
+      "10": {
+        "molecules": 218893,
+        "attempts": 2188930,
+        "successes": 2188930,
+        "failures": 0,
+        "shards": 877
+      },
+      "80": {
+        "molecules": 266345,
+        "attempts": 21307600,
+        "successes": 21307600,
+        "failures": 0,
+        "shards": 1067
+      },
+      "100": {
+        "molecules": 1034806,
+        "attempts": 103480600,
+        "successes": 103480600,
+        "failures": 0,
+        "shards": 4148
+      }
+    }
+  },
+  "allocation_accounting": {
+    "query": [
+      "sacct",
+      "-X",
+      "-n",
+      "-P",
+      "-j",
+      "10639,11609",
+      "--format=JobID,State,ExitCode,ElapsedRaw,Start,End,NodeList,AllocTRES"
+    ],
+    "query_timezone": "UTC",
+    "query_output_sha256": "47fc8713c010fe1822b79f33ea165da474d74ca74ce50bddae2c174a14e778c2",
+    "groups": {
+      "10639": {
+        "allocations": 450,
+        "states": {
+          "COMPLETED": 450
+        },
+        "gpu_counts": {
+          "1": 450
+        },
+        "allocated_gpu_hours": 83.26166666666667,
+        "start_utc": "2026-11-30T23:32:20",
+        "end_utc": "2026-12-01T21:18:36",
+        "elapsed_hours": 21.77111111111111,
+        "peak_concurrent_gpus": 4,
+        "wall_seconds_by_allocated_gpus": {
+          "0": 1498,
+          "1": 220,
+          "2": 723,
+          "3": 5664,
+          "4": 70271
+        },
+        "nodes": {
+          "b200-4c": 450
+        }
+      },
+      "11609": {
+        "allocations": 15,
+        "states": {
+          "COMPLETED": 15
+        },
+        "gpu_counts": {
+          "1": 15
+        },
+        "allocated_gpu_hours": 6.706111111111111,
+        "start_utc": "2026-12-01T21:44:59",
+        "end_utc": "2026-12-01T23:27:18",
+        "elapsed_hours": 1.7052777777777777,
+        "peak_concurrent_gpus": 4,
+        "wall_seconds_by_allocated_gpus": {
+          "1": 51,
+          "2": 51,
+          "3": 159,
+          "4": 5878
+        },
+        "nodes": {
+          "b200-4c": 15
+        }
+      }
+    },
+    "combined": {
+      "allocations": 465,
+      "states": {
+        "COMPLETED": 465
+      },
+      "gpu_counts": {
+        "1": 465
+      },
+      "allocated_gpu_hours": 89.96777777777778,
+      "start_utc": "2026-11-30T23:32:20",
+      "end_utc": "2026-12-01T23:27:18",
+      "elapsed_hours": 23.91611111111111,
+      "peak_concurrent_gpus": 4,
+      "wall_seconds_by_allocated_gpus": {
+        "0": 3081,
+        "1": 271,
+        "2": 774,
+        "3": 5823,
+        "4": 76149
+      },
+      "nodes": {
+        "b200-4c": 465
+      }
+    },
+    "scope": "Generation arrays only; excludes optimization, pilot, CPU verification and structural analysis jobs; main allocation rows only, not child steps."
+  },
+  "local_evidence": [
+    {
+      "path": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-million-benchmark-v4/BENCHMARK_REPORT.json",
+      "sha256": "43b2df34631337f7628b57e469e673dc805667a7b321234f0cf090ed84a5bb5a",
+      "statistics": {
+        "comparison": {
+          "measured_wall_time_reduction": true,
+          "reference_allocated_wall_seconds": 4970,
+          "reference_job_id": "10513",
+          "speed_ratio": 1.2286773794808405,
+          "tenfold_speedup_achieved": false,
+          "wall_time_reduction_percent": 18.61167002012073
+        },
+        "format_version": 1,
+        "job_id": "10533",
+        "scheduler": {
+          "allocated_b200_count": 4,
+          "allocated_b200_hours": 4.4944444444444445,
+          "allocated_tres": "billing=64,cpu=64,gres/gpu:b200=4,gres/gpu=4,mem=128G,node=1",
+          "allocated_wall_seconds": 4045,
+          "end_utc": "2026-11-30T13:44:24",
+          "exit_code": "0:0",
+          "node": "b200-4c",
+          "start_utc": "2026-11-30T12:36:59",
+          "state": "COMPLETED"
+        },
+        "source_commit": "2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d",
+        "status": "validated",
+        "validation": {
+          "completion_audit": "MILLION_COMPLETION_AUDIT.json",
+          "completion_status": "passed",
+          "qualification": "Predeclared empirical QC/diversity gates on the same frozen 100 ligands, first 200 attempts; no claim of coordinate identity or identical quality for every ligand",
+          "quality_audit": "quality_original_upstream_vs_million_100_prefix200.json",
+          "quality_passed": true,
+          "transfer_checksum_differences": 0,
+          "unique_coordinate_hashes": 1000000
+        },
+        "workload": {
+          "attempts": 1000000,
+          "attempts_per_ligand": 1000,
+          "failures": 0,
+          "ligands": 1000,
+          "n_steps": 25,
+          "postprocessing": "none",
+          "precision": "strict_float32_no_tf32",
+          "request_chunk_size": 200,
+          "successes": 1000000
+        }
+      }
+    },
+    {
+      "path": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-million-production100-v1/BENCHMARK_REPORT.json",
+      "sha256": "e6ef3b1aa5756e45ef01c270bf606a30f03f675598a4f3d7bc65af94875160d6",
+      "statistics": {
+        "job_id": "11118",
+        "attempts": 1000000,
+        "ligands": 1000,
+        "allocated_job_seconds": 1482,
+        "allocated_b200_hours": 1.6466666666666667,
+        "million_generation_and_sealed_storage_seconds": 1365.072228193283,
+        "generator_source_commit": "c8516fa8678c1688e8e41d66311228fef6009b30",
+        "runner_source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+        "warm_900000_generation_and_storage_seconds": 1030.5166547298431,
+        "warm_attempts_per_four_gpu_second": 873.3483305380844
+      }
+    },
+    {
+      "path": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-production100-campaign-v1/FINAL_REPORT.json",
+      "sha256": "c4361f7f485bd15a318de0f6e709eb64ed3b79bcda850fc198aa812b6f5c30a0",
+      "statistics": {
+        "selected_mode": "packed-bounded-async-warm",
+        "selected_warm_makespan_seconds": 114.78026938438416,
+        "measured_attempts_per_pass": 100000,
+        "tuning_allocated_b200_hours": 6.854444444444445,
+        "source_commit": "c8516fa8678c1688e8e41d66311228fef6009b30",
+        "attempts_per_four_b200_second": 871.2298771935535,
+        "generation_package_sha256": "207553d0d680368a57198d146166099c8d899d3584903cd9d7decafd09ad655f"
+      }
+    },
+    {
+      "path": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-megakernel-10631-quality-reassessment-v1/FINAL_REPORT.json",
+      "sha256": "d72f85653e8844446d35759f4ec8042662f2125c0b50755c0406cbb0fb61154d",
+      "statistics": {
+        "status": "reassessment_complete",
+        "source_job_id": "10631",
+        "quality_screen_passed": true,
+        "candidate_attempts": 1000000,
+        "reference_attempts": 1000000,
+        "paired_totals": {
+          "core_geometry": {
+            "candidate": 999802,
+            "reference": 999800
+          },
+          "strict_qc": {
+            "candidate": 997832,
+            "reference": 997808
+          }
+        },
+        "timing": {
+          "allocated_speed_ratio_vs_previous_optimized": 2.590909090909091,
+          "allocated_speed_ratio_vs_strict_FP32": 7.071678321678322,
+          "original_scheduler_exit_code": "2:0",
+          "original_scheduler_state": "FAILED",
+          "previous_optimized_allocated_seconds": 1482,
+          "source_allocated_seconds": 572,
+          "source_b200_hours": 0.6355555555555555,
+          "source_reported_worker_makespan_seconds": 443.3389619900263
+        },
+        "limitations": [
+          "Saved-output quality reassessment, not attestation of original mixed-precision kernel execution",
+          "No energy, experimental structure, dedicated stereochemical or bitwise-equivalence validation",
+          "Geometry checks all saved attempts; diversity uses up to 80 equally sized valid conformers per ligand per mask",
+          "Analysis masks never modify or remove stored attempts; no molecules excluded",
+          "The frozen auditor generic seed-replay limitation is inapplicable to this single original million-attempt run",
+          "Original scheduler/legacy-quality failure is preserved, not reclassified as successful production"
+        ]
+      }
+    },
+    {
+      "path": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/plans/test_ge128_report.json",
+      "sha256": "75f17807946eeda8c0b7080970e45d9c7b4215719b2de67d40d468b5dadce69e",
+      "statistics": {
+        "passed": false,
+        "pilot_b100_ratio": 0.9275973174837268,
+        "n131_p50_rmsd": 0.000003624387536317213,
+        "n131_normal_p95_rmsd": 0.000028384190503361558,
+        "n131_pw_ref": 25.327963591184066,
+        "n131_pw_new": 13.994385941774926
+      }
+    }
+  ]
+}

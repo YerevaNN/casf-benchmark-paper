@@ -139,7 +139,9 @@ of 10, 90, 700, and 1,000 attempted slots to ligands with zero to two, three, fo
 and at least five rotatable bonds, respectively. This schedule reduces attempted slots
 by 52.47\% on the CASF ref composition. A fixed Qwen/LoQI mixture is a reasonable
 production policy, but the evaluated data do not establish a uniquely optimal
-allocation ratio or saturation of the most flexible group.
+allocation ratio or saturation of the most flexible group. Applying the selected
+generators to 1.76 million ChEMBL34 structures yielded approximately 1.39 billion
+raw geometries for the conformer resource.
 \end{abstract}
 
 % AUTHOR: supply keywords and an abbreviation list if required for submission.
@@ -186,7 +188,8 @@ scope, high-budget endpoints, validity accounting, and shared-ligand contrasts
 (Tables~\ref{tab:cdpkit-query-scope}--\ref{tab:cdpkit-shared-contrasts}); and
 stopping budgets by source with sensitivity to the population target
 (Tables~\ref{tab:saturation-source-controls} and
-\ref{tab:saturation-coverage-sensitivity}). Additional methods
+\ref{tab:saturation-coverage-sensitivity}); and production budgets and output counts
+(Table~\ref{tab:production-accounting}). Additional methods
 document corpus preparation, CoordToken and Qwen training, benchmark exclusions,
 generation settings, validity and alignment, raw-geometry energy calculations,
 sampling-budget curves, and molecule-level analyses. Supporting figures show the
@@ -201,7 +204,8 @@ show representative queries from the four CDPKit families
 (Figure~\ref{fig:cdpkit-query-families}), coverage for all four query families and
 eight allocation recipes (Figure~\ref{fig:cdpkit-all-family-coverage}), and Qwen--LoQI
 separation across the complete primary pharmacophore grid
-(Figure~\ref{fig:cdpkit-generator-separation}).
+(Figure~\ref{fig:cdpkit-generator-separation}). Generation timings and implementation
+qualifications accompany Figure~\ref{fig:generation-runtime}.
 The companion identity data are provided in \texttt{plinder22-molecules.csv}.
 % AUTHOR: compile supporting-information.tex as the separate SI document and
 % complete its manuscript title and author information before submission.

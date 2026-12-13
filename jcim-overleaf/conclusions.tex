@@ -17,6 +17,9 @@ saturation. On the CASF ref composition, this adaptive schedule reduces attempte
 by 52.47\% relative to assigning 1,000 to every ligand, while the 90:10 mixture retains
 the Qwen state count at the median. The other query families support the
 learned-versus-RDKit separation but do not replace the shared-ligand criterion for a
-reusable target-independent library. Downstream docking, screening, and learning
+reusable target-independent library. Applying the selected generators to 1.76 million
+ChEMBL34 structures produced approximately 1.39 billion raw geometries. Implementation
+optimization made this generation practical while narrowing the runtime difference
+between Qwen and LoQI. Downstream docking, screening, and learning
 evaluations remain necessary before assigning the resulting resource an
 application-specific advantage.

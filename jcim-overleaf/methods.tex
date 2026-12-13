@@ -253,6 +253,27 @@ FSQ exports differ in record count and tokens per record, so the comparison does
 isolate representation from training exposure or match computational cost. The appendix
 provides checkpoint identities, training settings, and molecule-level display definitions.
 
+\subsection{Dataset construction and generation cost}
+
+We generated raw ensembles with Qwen and LoQI for a shared index of 1,763,929
+ChEMBL34 structures compatible with the Qwen stereochemical representation.
+The nominal 90:10 allocation describes the selected source mixture; exact executed
+budgets, failed-output accounting, and index provenance are reported in Supporting
+Table~\ref{tab:production-accounting} and Section~\ref{sec:production-details}.
+These production settings are recorded separately from the CASF budget evaluation.
+Generation did not apply energy minimization or conformer deduplication, and failed
+Qwen attempts were not replaced. Saved-output acceptance is distinct from the
+PoseBusters gates used in the benchmark.
+
+We report reference and optimized implementation costs on four B200 GPUs,
+normalizing the recorded durations to GPU-hours per million attempts. The LoQI
+reference estimate scales a 200,000-attempt run linearly; the other reported
+timings use million-attempt runs. Production resource totals are measured separately
+from these timing runs. Supporting Figure~\ref{fig:generation-runtime} and its
+accompanying methods specify timing boundaries, implementation changes, and numerical
+qualification limits. Generation cost is supporting operational evidence, not a
+matched hardware-efficiency ranking or a combined coverage--runtime score.
+
 \subsection{Aggregation and reproducibility}
 
 Except for pooled PLINDER validity, ensemble summaries give each molecule equal weight.

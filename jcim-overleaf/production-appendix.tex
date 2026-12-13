@@ -1,0 +1,87 @@
+\subsection*{Dataset construction and runtime}
+\label{sec:production-details}
+
+\paragraph{Molecular index and output accounting.}
+Both generators used the same 1,763,929-structure ChEMBL34 index, retaining its
+canonical isomeric SMILES and resolved structure identifiers. The supplied parent
+index contains 1,769,245 structures; 5,316 are omitted because their stereochemistry
+cannot be represented by the Qwen/FSQ vocabulary. Stereochemistry was not removed
+to force compatibility. The index SHA-256 and implementation records accompany
+the manuscript in \texttt{results-data/generation-production/}.
+\textbf{[TODO: complete the upstream ChEMBL34 parent-index selection and
+stereochemical-assignment procedure, with exact filtering counts and a public
+index archive.]}
+
+Table~\ref{tab:production-accounting} reports the executed attempts and saved
+geometries. The nominal 90:10 allocation was implemented by assigning one LoQI
+attempt for every ten Qwen attempts. The CASF schedule evaluated in the main
+text remains a separate result: its 52.47\% workload
+reduction does not describe the executed production schedule. Budgets count
+attempts, not accepted or unique conformers. Qwen recorded 11,500,409 output
+failures without replacement, and 645 structures had no accepted Qwen geometry.
+LoQI recorded a finite output for every scheduled attempt. These acceptance
+definitions do not establish molecular stereochemical correctness or PoseBusters
+validity. Neither source was energy-minimized, energy-selected, or deduplicated
+by conformer geometry during production.
+
+\input{\manuscriptroot tables/production-accounting}
+
+\paragraph{Generation implementations.}
+Qwen used the primary 1.7B FSQ checkpoint at step 41,054 with vLLM 0.34.0,
+BF16 model execution, temperature 1, top-$p$ 1, top-$k$ 50, and at most 1,000 new
+tokens. Independent GPU replicas used per-attempt deterministic seeds, up to
+2,048 active sequences, 4,096 batched tokens, and FP32 FSQ decoding in batches of
+256, overlapped with generation. The reference implementation used Hugging Face
+generation and scalar decoding. LoQI retained its checkpoint and 25 diffusion
+steps, adding hydrogens during graph preparation and sampling isolated ligands
+without postprocessing. Its optimized path used custom Triton kernels and CUDA
+Graph replay with mixed precision for 1,759,169 structures with fewer than 128
+atoms including hydrogens. A separate strict-FP32 path covered the remaining
+4,760 structures. Exact checkpoint, source, seed, batching, and environment
+records are archived with the production evidence.
+
+\paragraph{Timing scope.}
+All four timing points in Figure~\ref{fig:generation-runtime} used four B200 GPUs.
+Qwen's reference run took 6,607.736~s for one million attempts; its optimized run
+took 471.814~s plus 14.577~s of metadata preparation. The LoQI reference allocation
+took 2,186~s for 200,000 attempts, giving 12.14 GPU-hours per million under linear
+extrapolation. It used eager FP32 execution with graph-preparation reuse and
+batch tuning. The optimized LoQI million-attempt allocation took 572~s. Timing
+boundaries, request composition, hydrogen handling, and output acceptance differ
+between methods, so these measurements describe implementation costs rather than
+a controlled cross-model speed comparison.
+
+Full production consumed 519.48 B200 GPU-hours for Qwen and 89.97 for LoQI.
+These totals include the recorded generation allocations, including Qwen recovery
+work, but exclude optimization, pilot qualification, and subsequent analysis.
+Qwen reached 16 concurrently allocated GPUs and LoQI four; production elapsed
+times therefore cannot be compared as equal-size GPU allocations. Saved outputs
+retain method, structure, attempt, seed, and coordinate identity. Qwen uses
+topology records with float32 coordinate arrays and Parquet metadata; LoQI uses
+topology metadata and compressed float32 coordinate arrays with per-attempt
+offsets. Their hydrogen conventions and atom order must be preserved when reading
+or combining records.
+
+\paragraph{Numerical qualification and release scope.}
+The optimized implementations are not assumed to reproduce every reference
+sample exactly. Qwen's decoder comparison found a maximum component difference
+of 0.01395~\AA{} and no robust chiral flips relative to scalar decoding; this
+is not a whole-dataset stereochemical audit. LoQI's million-attempt output passed
+a separate assessment of valid-only diversity, but did not satisfy the original
+unfiltered diversity gate. For the strict-FP32 large-molecule path, the recorded
+diversity ratio was 0.9276 against a 0.95 requirement. Full production quality
+and equivalence to the benchmark caches therefore remain unestablished.
+\textbf{[TODO: resolve the large-molecule LoQI qualification, assess validity and
+diversity of the release population, and provide the complete public dataset,
+index, checksums, pinned implementation sources, and reader instructions.]}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=\linewidth]{\manuscriptroot figures/figure-generation-runtime.pdf}
+\caption{Generation cost for the reference (A) and optimized (B) implementations.
+Bars show B200 GPU-hours per million generation attempts. The LoQI reference
+value is extrapolated from 200,000 attempts; the other values use million-attempt
+runs. All runs used four B200 GPUs. Panel scales differ. Timing boundaries and
+numerical qualification are described above.}
+\label{fig:generation-runtime}
+\end{figure*}

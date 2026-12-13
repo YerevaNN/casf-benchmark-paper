@@ -1,0 +1,42 @@
+[
+  {
+    "file": "benchmark_data.json",
+    "source": "/home/mbedrosian/.codex/worktrees/final-generation/casf-benchmark/docs/reproducibility/benchmark_data.json",
+    "sha256": "1ad1655a24626f1da5e09640ea2191cb62d3ff1561bb4cccf915410ed94b5054"
+  },
+  {
+    "file": "qwen_campaign_complete.json",
+    "source": "/home/mbedrosian/.codex/worktrees/final-generation/casf-benchmark/docs/reproducibility/qwen_campaign_complete.json",
+    "sha256": "1c20af1de8c7b0fb7fe5be340437e4638ed38e8535e35106c0fa9c202d7ce209"
+  },
+  {
+    "file": "loqi_observed_statistics.json",
+    "source": "/home/mbedrosian/.codex/worktrees/final-generation/casf-benchmark/docs/loqi_generation_evidence/observed_statistics_20261203.json",
+    "sha256": "e426af6564f86161e0a582ea95682d5b7cde3095cbd619e673c085092c416343"
+  },
+  {
+    "file": "loqi_reference_validation.json",
+    "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-200-full1k-confirmation-v1/VALIDATION_REPORT.json",
+    "sha256": "9907b52e99b0e36fbe00ccbab43f3da2ada758920075269112ef17a8a0776e75"
+  },
+  {
+    "file": "qwen_technical_appendix.md",
+    "source": "/home/mbedrosian/.codex/worktrees/final-generation/casf-benchmark/docs/reproducibility/qwen_technical_appendix.md",
+    "sha256": "376583c11b53f52ab02523495c45672570d71d9bafb37eb7fa5bb3a7ad52f117"
+  },
+  {
+    "file": "loqi_technical_appendix.md",
+    "source": "/home/mbedrosian/.codex/worktrees/final-generation/casf-benchmark/docs/reproducibility/loqi_technical_appendix.md",
+    "sha256": "99a9135275b9e0e6024b45f757c65b29e9d7bc02f2c810b2327b904f4bba7fe8"
+  },
+  {
+    "file": "qwen_production_report.md",
+    "source": "/home/mbedrosian/.codex/worktrees/final-generation/casf-benchmark/docs/final_qwen_generation_reproducibility_report.md",
+    "sha256": "cb718ee413eeaeb7920571ef7a6334baa0a74d688b02c64cd2f5dd527fd52f49"
+  },
+  {
+    "file": "loqi_production_report.md",
+    "source": "/home/mbedrosian/.codex/worktrees/final-generation/casf-benchmark/docs/loqi_generation_reproducibility_report.md",
+    "sha256": "97621cb8a728d9c106c28b668ec148c720b9ff4963dc749d7fba27e27db91f15"
+  }
+]
