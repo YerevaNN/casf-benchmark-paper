@@ -37,10 +37,10 @@ McNutt et al.\cite{mcnutt2023conformers} examined how choices in constructing an
 conformations, pharmacophore screening, and molecular docking. Their study showed that improving
 structural recovery does not necessarily improve downstream screening performance, and that the
 preferred ensemble depends on its intended use. Our study focuses on selecting a generation
-procedure for a large conformational resource. We compare a broader set of classical and learned
-methods through their structural coverage, sampling behavior, and validity. This provides evidence
-for dataset construction, while leaving performance in specific docking, screening, or learning
-tasks to separate evaluation.
+procedure for a large conformational resource. Alongside structural coverage, sampling behavior,
+and validity, we evaluate matching to pharmacophore queries derived from observed ligand
+geometries. These measurements guide dataset construction; docking performance, screening
+enrichment, and downstream model training require separate evaluation.
 
 The available conformational datasets now span large collections of molecules. GEOM\cite{axelrod2022geom} provides
 millions of energy-annotated conformers, while ChEMBL3D\cite{nikitin2025loqi} contains hundreds of millions of optimized
@@ -61,38 +61,23 @@ The comparison concerns the evaluated generation procedures, including their tra
 processing steps, rather than architecture
 alone.
 
-We evaluate coverage of multiple bound conformations using a cleaned panel of 22 molecules
-selected from PLINDER,\cite{durairaj2024plinder} an annotated collection of protein--ligand complexes from the Protein
-Data Bank. For each molecule, the same generated ensemble is compared with all retained
-experimental references. Complementary single-reference evaluations use CASF\cite{su2019casf} core and ref.
-Matching CASF-2016 ligands to ChEMBL3D by identity and stereochemistry, followed by eligibility
-filtering, yields a core panel of 94 entries with stored conformers for comparison; the larger
-ref panel contains 1,044 entries. We compare generators at candidate budgets matched to the
-ChEMBL3D counts and at a larger target of 1,000 candidates per molecule. We close
-the benchmark with two experiments that convert the Qwen--LoQI comparison into a
-production policy. A PLINDER-22 allocation experiment evaluates fixed source ratios
-using pharmacophore features conserved across multiple ligand poses. This is the
-primary allocation endpoint because it represents a recurrent ligand geometry without
-using protein information; individual-pose and protein-informed query families provide
-secondary evaluations. A subsequent CASF ref analysis measures how rapidly additional
-generation ceases to add new geometries, providing a flexibility-dependent alternative
-to generating 1,000 conformers for every ligand.
+We evaluate coverage of multiple bound conformations using 22 molecules selected from
+PLINDER,\cite{durairaj2024plinder} an annotated collection of protein--ligand complexes from
+the Protein Data Bank. Complementary single-reference evaluations use CASF,\cite{su2019casf}
+a curated dataset of protein--ligand crystal structures. Matching CASF core ligands to
+ChEMBL3D and applying eligibility filters yields 94 entries for comparison with existing
+conformer ensembles; the larger ref panel contains 1,044 entries. Together, these panels
+measure recovery of observed bound geometries across different molecules and multiple
+complexes of the same molecule, and relate recovery to ensemble diversity and validity
+under finite sampling budgets.
 
-These experiments distinguish recovery of one bound conformation from coverage of several
-observations of the same molecule. We also measure sample precision, the proportion of generated
-conformers close to at least one experimental reference, and examine how recovery relates to
-geometric diversity, energy, molecular size, and flexibility. Within Qwen, we compare two model
-sizes and two coordinate representations to examine how these choices relate to experimental
-recovery and structural validity. Recovery is measured after aligning
-ligand structures, so it describes internal conformation rather than placement within a protein.
-Experimental references provide an observed part of conformational space; a generated structure that
-does not match them is not necessarily irrelevant to binding.
-
-We use these comparisons to select a generation policy and construct a large ChEMBL34
-conformer collection for public release. The intended uses include
-structure-based drug design and learning from three-dimensional molecular structure, with
-pharmacophore-conditioned generation as one application. The benchmark evaluates the structural
-properties that support this selection and asks whether a single generator or a fixed mixed
-allocation is the more defensible default when molecule-specific tuning is unavailable, and how
-the total budget should change with ligand flexibility. Whether
-the resulting resource improves a particular downstream task remains a separate question.
+To connect these structural comparisons to library construction, we test whether individual
+generators and fixed mixtures reproduce pharmacophore features conserved across observed
+ligand poses. This evaluates the availability of relevant feature arrangements and informs
+the choice of source allocation. We then examine how geometric diversity grows with
+sampling and ligand flexibility, with generation costs providing additional context for
+production at scale. These evaluations guide a practical generation strategy that balances
+coverage of observed conformations, geometric breadth, and sampling effort. We apply the
+selected generators to ChEMBL34 to construct a large conformer collection for public release,
+providing a reusable resource for structure-based drug design and learning from
+three-dimensional molecular structure.
