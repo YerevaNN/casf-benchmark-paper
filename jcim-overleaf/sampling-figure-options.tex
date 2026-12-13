@@ -1,13 +1,13 @@
 % Sampling-budget analysis in the main figure sequence.
 \clearpage
-The sampling curves show a similar transition in both CASF panels
-(Figure~\ref{fig:sampling-budget}C,D): LoQI leads these four methods at the smallest budget,
-while Qwen overtakes it as the budget increases. Qwen continues to gain recovery
-beyond the mean ChEMBL conformer count in both panels. On PLINDER, LoQI's coverage
-advantage narrows as sampling increases, but remains at the largest budget
-(Figure~\ref{fig:sampling-budget}A). Matching distance shows a different ordering:
-LoQI has lower MAT-R at small budgets, whereas Qwen reaches the lowest MAT-R at
-1,000 conformers (Figure~\ref{fig:sampling-budget}B).
+Expected recovery curves showed a budget-dependent change in method ordering
+on both CASF panels (Figure~\ref{fig:sampling-budget}C,D). LoQI had the highest
+recovery among the four displayed methods at the smallest budget, while Qwen
+exceeded it at larger budgets and continued to improve beyond the mean ChEMBL
+conformer count. On PLINDER, LoQI's COV-R advantage narrowed with increasing
+budget but persisted at the largest budget (Figure~\ref{fig:sampling-budget}A).
+LoQI also had lower MAT-R at small budgets, whereas Qwen had the lowest MAT-R
+at 1,000 conformers (Figure~\ref{fig:sampling-budget}B).
 
 \begin{figure}[p]
 \centering

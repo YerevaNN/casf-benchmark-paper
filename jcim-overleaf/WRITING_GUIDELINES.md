@@ -1,8 +1,9 @@
 # Writing guidelines
 
 Write in clear, formal scientific English suitable for a JCIM research article.
-Sound like a researcher explaining the study to colleagues: precise, measured,
-and natural. These are the authors' style instructions, not journal rules.
+Use the reporting style of a journal article for readers unfamiliar with the
+project: precise, measured, and direct. These are the authors' style instructions,
+not journal rules.
 
 ## Language and tone
 
@@ -14,6 +15,14 @@ and natural. These are the authors' style instructions, not journal rules.
   State the observation and its interpretation directly. Avoid phrases such as
   “showing both tiers makes clear,” “these comparisons show why,” or “this
   analysis allows us to distinguish.” Keep drafting rationale in author notes.
+- Lead Results paragraphs with the observed comparison, its conditions, and relevant
+  quantitative evidence. Avoid narrating internal decisions or the order in which
+  the team performed the work. Use past tense for measured results and present tense
+  for figure contents or continuing interpretations where appropriate.
+- In Discussion, explain scientific significance, relation to prior work, and limits
+  of inference. Avoid coaching the reader, repeating the analysis plan, or presenting
+  a sequence of project decisions. Report unresolved limitations honestly; retain
+  operational action items in the supporting methods rather than the discussion prose.
 - Use active voice when responsibility matters: “We evaluated…” Use passive
   voice when the procedure or observation deserves emphasis.
 - Build connected paragraphs rather than sequences of short, standalone
