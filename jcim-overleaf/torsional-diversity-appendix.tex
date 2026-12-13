@@ -1,0 +1,35 @@
+\subsection*{Torsional organization of acetazolamide}
+
+The acetazolamide analysis illustrates the structural limitations of aggregate
+diversity measures (Supporting Figure~\ref{fig:torsional-diversity-discussion}). A broad
+range of one dihedral occurred among samples with two other dihedrals confined
+to narrow windows. An amide orientation excluded by the strict rotatable-bond
+definition also distinguished generated families. Moreover, all four references
+missed by NExT-Mol belonged to a category containing only two of its generated
+samples, whereas Qwen and Torsional Diffusion recovered all eight references in
+that category. These observations associate incomplete recovery with sparse
+sampling of a particular observed family, despite broader geometric variation
+elsewhere. They do not establish a general architectural mechanism or assign
+equilibrium populations to the geometric categories.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{figures/figure-torsional-diversity.pdf}
+\small
+\caption{Torsional organization beyond a strict rotatable-bond count.
+(A) Counted acetazolamide bonds 1 and 2, and excluded amide bond 3.
+(B) Original NExT-Mol samples within circular $\pm5^\circ$ windows of
+$180^\circ$ and $0^\circ$ for bonds 2 and 3 ($n=430$), colored by the bond 1
+dihedral. Light grey denotes remaining samples; the color scale is cyclic.
+(C--E) Supplied pools of 1,000 conformers per method, colored by the two-angle
+categories defined in the legend. Open circles mark 81 cleaned references.
+Panels B--E retain the pooled MDS frame; projected overlap does not establish
+a match. COV-R/P use original distances at the inclusive 0.75~\AA{} cutoff.
+The displayed axes retain 38.2\% of the positive MDS eigenvalue sum.
+(F) Strict and broader (NonStrict) count distributions for 22 molecules,
+using the separate grey legend.
+(G) Within-collection category proportions, using the colors in C--E.
+Geometric categories and collection frequencies do not establish thermodynamic
+states or populations.}
+\label{fig:torsional-diversity-discussion}
+\end{figure}

@@ -1,3 +1,15 @@
+## Main-text space reduction
+
+Main Tables 5 and 6 (pharmacophore allocation and flexibility-dependent budgets)
+are now Supporting tables, included by the corresponding analysis appendices.
+Keep their numerical summaries in Results and the allocation figure in the main text.
+The acetazolamide torsional case study and figure are in
+`torsional-diversity-appendix.tex`, with a brief Discussion reference. The figure
+is defined there directly so it also renders in standalone Supporting Information.
+Do not restore the sampling figure's forced page breaks. The shortened Conclusions
+state the synthesis and resource contribution without repeating the Results tiers.
+The review manuscript continues to include the full appendix.
+
 # Manuscript authoring
 
 ## Main Methods and Supporting Methods

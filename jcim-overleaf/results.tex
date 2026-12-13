@@ -139,7 +139,7 @@ for LoQI and 49.92\% for Qwen, a difference of 14.60 percentage points
 Figure~\ref{fig:pharmacophore-mixture}A). Mixtures with a larger LoQI fraction
 also had higher coverage at this budget. At 1,000 conformers, Qwen reached
 92.70\% and LoQI reached 89.85\%, while the mixtures reached 93.40--93.70\%
-(Table~\ref{tab:pharmacophore-mixture}). Intervals for paired differences among
+(Supporting Table~\ref{tab:pharmacophore-mixture}). Intervals for paired differences among
 the three mixtures included zero. All three exceeded the stronger RDKit
 control, which reached 68.83\%; the difference for 50:50 was 24.87 points
 (95\% interval, 12.51--38.72 points).
@@ -150,8 +150,6 @@ a mean of 273.6 clusters, compared with 279.6 for Qwen and 220.5 for 50:50;
 75:25 was intermediate. The 90:10 allocation was selected for dataset
 construction on the basis of this greater diversity and an observed coverage
 only 0.30 percentage points below that of 50:50.
-
-\input{\manuscriptroot tables/pharmacophore-mixture}
 
 Individual-ligand and protein-informed queries similarly separated the learned
 sources from RDKit at 1,000 conformers, although rankings among the learned
@@ -171,7 +169,7 @@ from 200,000 attempts.
 
 For the 90:10 mixture on CASF ref, the budget meeting the marginal-novelty
 criterion increased with strict rotatable-bond count
-(Table~\ref{tab:saturation-policy}). Ligands with zero to two bonds met the
+(Supporting Table~\ref{tab:saturation-policy}). Ligands with zero to two bonds met the
 criterion at 10 attempted slots, those with three at 90, and those with four
 at 700. Ligands with at least five did not meet it within 1,000 slots and
 retained that cap. The resulting schedule required 496,230 attempted slots
@@ -183,8 +181,6 @@ Qwen was 41.26\%, compared with 100.00\% for the 90:10 mixture. Results by
 exact bond count and sensitivity to the stopping criterion are provided in
 Supporting Tables~\ref{tab:saturation-source-controls} and
 \ref{tab:saturation-coverage-sensitivity}.
-
-\input{\manuscriptroot tables/saturation-policy}
 
 Generation with Qwen and LoQI produced approximately 1.39 billion raw geometries
 for 1,763,929 structures from the filtered ChEMBL34 index, with nominal 90:10
