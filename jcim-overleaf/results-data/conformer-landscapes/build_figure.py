@@ -25,8 +25,8 @@ def render():
     land = json.loads((HERE / 'landscape-data.json').read_text())
     selected = [('loqi', 'loqi_druglike'), ('flowr', 'flowr_druglike'), ('qwen_v2_c17', QWEN)]
     norm = Normalize(0, 3)
-    fig = plt.figure(figsize=(6.5, 6.3), layout='constrained')
-    grid = fig.add_gridspec(5, 3, height_ratios=[.14, 1, .14, 1, .09])
+    fig = plt.figure(figsize=(6.5, 5.5), layout='constrained')
+    grid = fig.add_gridspec(5, 3, height_ratios=[.09, 1, .09, 1, .065])
     for row, name in enumerate(['Staurosporine', 'Actinonin']):
         m = next(m for m in land['molecules'] if m['name'] == name)
         s, d = m['smiles'], m['dedup']
@@ -75,10 +75,12 @@ def render():
                 bar.set_ticks([0, .75, 1.5, 3])
                 bar.ax.tick_params(labelsize=7, length=2)
                 bar.set_label('Nearest-reference RMSD (Å)', fontsize=7.5)
-    fig.suptitle('Grey diamonds: experimental references', fontsize=8)
     target = PAPER / 'figures/figure-conformer-landscapes'
     for suffix in ['pdf', 'png', 'svg']:
-        fig.savefig(target.with_suffix('.' + suffix), dpi=300)
+        path = target.with_suffix('.' + suffix)
+        fig.savefig(path, dpi=300)
+        if suffix == 'svg':
+            path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines()) + '\n')
     plt.close(fig)
 
 

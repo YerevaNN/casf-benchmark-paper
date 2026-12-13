@@ -45,8 +45,8 @@ all_strata=casf
 all_strata.to_csv(OUT/'figure5-strata.csv',index=False)
 
 def sizefigure(cohorts):
-    fig,axes=plt.subplots(len(cohorts),2,figsize=(7.2,5.8),squeeze=False)
-    fig.subplots_adjust(left=.24,right=.98,top=.86,bottom=.19,hspace=.64,wspace=.23)
+    fig,axes=plt.subplots(len(cohorts),2,figsize=(7.2,4.9),squeeze=False)
+    fig.subplots_adjust(left=.24,right=.98,top=.93,bottom=.16,hspace=.54,wspace=.23)
     labels={'size':['<20','20–29','30–39','≥40'],'rotors':['0–3','4–6','7–8','≥9']}
     for i,cohort in enumerate(cohorts):
         for j,descriptor in enumerate(groups):
@@ -73,10 +73,7 @@ def sizefigure(cohorts):
             ax.set_title(f'{chr(65+2*i+j)}   CASF {cohort} · '+('Heavy atoms' if j==0 else 'Rotatable bonds'),loc='left',fontsize=8.2,pad=9)
             ax.axhline(keys.index('chembl3d_gt_pb')-.5,color=ink,ls=(0,(3,2)),lw=.85,zorder=6)
             for spine in ax.spines.values():spine.set_visible(False)
-    fig.suptitle('Recovery by molecular size and flexibility',x=.24,y=.98,ha='left',fontsize=10)
-    fig.text(.24,.94,'RMSD ≤ 0.75 Å · 1,000-candidate target',fontsize=8,color='#626C78')
-    cax=fig.add_axes([.40,.095,.42,.012]);fig.colorbar(mesh,cax=cax,orientation='horizontal',label='Recovery (%)')
-    fig.text(.24,.015,'* Fewer than five ligands.',fontsize=7.2,color='#626C78')
+    cax=fig.add_axes([.40,.065,.42,.012]);fig.colorbar(mesh,cax=cax,orientation='horizontal',label='Recovery (%)')
     return fig
 
 fig = sizefigure(['core','ref'])

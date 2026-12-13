@@ -8,7 +8,7 @@ budget but persisted at the largest budget (Figure~\ref{fig:sampling-budget}A).
 LoQI also had lower MAT-R at small budgets, whereas Qwen had the lowest MAT-R
 at 1,000 conformers (Figure~\ref{fig:sampling-budget}B).
 
-\begin{figure}[p]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/figure-budget-combined.pdf}
 \caption{Sampling performance of Qwen, LoQI, FlowR, and NExT-Mol. (A,B) Expected COV-R at 0.75 \AA{} and MAT-R on the 22-molecule PLINDER panel. (C,D) Expected recovery within 0.75 \AA{} on CASF core and ref. Higher coverage and lower MAT-R are better. PLINDER uses supplied ensembles without a common PoseBusters filter; CASF counts rejected candidates against the budget. Budgets are capped at each available pool. Horizontal dashed lines show stored ChEMBL3D-PB recovery; vertical dashed lines mark the mean unfiltered ChEMBL counts (81.2 on core and 68.9 on ref), rather than the entry-specific targets of the ChEMBL-count experiment. Endpoint labels give values at the largest budget.}

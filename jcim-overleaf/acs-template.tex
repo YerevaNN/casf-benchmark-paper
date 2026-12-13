@@ -68,6 +68,13 @@
 \graphicspath{{\manuscriptroot}}
 \usepackage{amsmath}
 \usepackage{float}
+% Compact figures can share pages with text without changing their aspect ratios.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.65}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
 \usepackage{longtable,booktabs,array}
 \usepackage[table]{xcolor}
 \definecolor{tableShade}{HTML}{F5F7F8}

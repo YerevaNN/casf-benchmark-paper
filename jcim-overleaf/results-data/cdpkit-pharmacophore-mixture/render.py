@@ -442,7 +442,7 @@ def save_figure(figure: plt.Figure, basename: Path) -> list[Path]:
 
 
 def render_main_figure(reference: pd.DataFrame, diversity: pd.DataFrame) -> list[Path]:
-    figure, axes = plt.subplots(1, 2, figsize=(10.2, 4.25))
+    figure, axes = plt.subplots(1, 2, figsize=(7.2, 3.2))
     plot_coverage(
         axes[0],
         reference,
@@ -476,9 +476,9 @@ def render_main_figure(reference: pd.DataFrame, diversity: pd.DataFrame) -> list
         ncol=3,
         frameon=False,
         fontsize=8.1,
-        bbox_to_anchor=(0.5, 1.02),
+        bbox_to_anchor=(0.53, 1.0),
     )
-    figure.subplots_adjust(left=0.075, right=0.985, bottom=0.15, top=0.80, wspace=0.25)
+    figure.subplots_adjust(left=0.09, right=0.985, bottom=0.16, top=0.78, wspace=0.32)
     outputs = save_figure(figure, FIGURE_BASENAME)
     plt.close(figure)
     return outputs

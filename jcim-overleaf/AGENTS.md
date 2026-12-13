@@ -1,3 +1,14 @@
+## Main-figure layout
+
+The seven main figures use compact native canvas dimensions in their existing
+renderers. Redundant overall titles and protocol footers are in the captions;
+retain panel labels, units, method colors, numerical annotations, and legends
+needed to interpret the data. The landscape maps retain equal coordinate scaling.
+Main figures use flexible text-page placement, with aspect ratios preserved.
+The layout was checked in a local Tectonic 0.17.0 / Biber 2.17 compile: pages
+before the appendix decreased from 17 to 15, with no data or table changes.
+Do not restore oversized canvases when rebuilding from archived measurements.
+
 ## Main-text space reduction
 
 Main Tables 5 and 6 (pharmacophore allocation and flexibility-dependent budgets)

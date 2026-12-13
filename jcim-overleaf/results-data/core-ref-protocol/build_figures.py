@@ -66,13 +66,12 @@ with plt.rc_context():
 # Figure 3: every endpoint is available in current Table 3.
 fixed = table3.loc[table3.cohort.eq('core') & table3.budget.eq('fixed')]
 methods = fixed.sort_values('distance', ascending=False).method.tolist() + ['ChEMBL3D-PB']
-fig, axes = plt.subplots(2, 2, figsize=(8.5, 9.4))
-fig.subplots_adjust(left=.215, right=.965, top=.865, bottom=.18, hspace=.55, wspace=.28)
+fig, axes = plt.subplots(2, 2, figsize=(7.6, 5.6))
+fig.subplots_adjust(left=.235, right=.98, top=.93, bottom=.18, hspace=.50, wspace=.30)
 for i, cohort in enumerate(['core', 'ref']):
     for j, metric in enumerate(['recovery', 'clusters']):
         ax = axes[i, j]
-        title = 'Experimental recovery' if j == 0 else 'Geometric diversity'
-        ax.set_title(f'{chr(65+2*i+j)}   {TITLES[cohort]}\n{title}', loc='left', pad=12)
+        ax.set_title(f'{chr(65+2*i+j)}   {TITLES[cohort]}', loc='left', pad=8, fontsize=9)
         row_axis(ax, methods, show_names=j == 0)
         ax.set_xlim((58, 100) if j == 0 else (0, 330))
         ax.set_xticks([60, 70, 80, 90, 100] if j == 0 else [0, 100, 200, 300])
@@ -92,8 +91,7 @@ for i, cohort in enumerate(['core', 'ref']):
 handles = [Line2D([], [], marker='o', color='#697581', mfc='white', ls='none', label='ChEMBL-count target'),
            Line2D([], [], marker='o', color='#697581', ls='none', label='1,000-candidate target'),
            Line2D([], [], marker='h', color='#333A43', ls='none', label='Stored ChEMBL3D-PB')]
-fig.suptitle('Candidate targets · recovery and geometric diversity', x=.215, ha='left', y=.974, fontsize=11)
-fig.legend(handles=handles, loc='lower center', bbox_to_anchor=(.55, .07), ncol=3,
+fig.legend(handles=handles, loc='lower center', bbox_to_anchor=(.55, .015), ncol=3,
            frameon=False, fontsize=8, columnspacing=1.1, handletextpad=.5)
 save(fig, 'figure-3-sampling-budget')
 table3.to_csv(OUT/'figure4-source-values.csv', index=False)

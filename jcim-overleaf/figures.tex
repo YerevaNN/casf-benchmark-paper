@@ -1,6 +1,6 @@
 % Figures transferred from the working Results; sources are in results-data/.
 \newcommand{\diversityfigure}{%
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/figure-diversity-proximity.pdf}
 \caption{Geometric diversity and proximity to observed bound conformations. (A) PLINDER supplied ensembles: mean cluster count at 0.5 \AA{} versus MAT-R. (B,C) CASF core and ref at the ChEMBL-count target: mean cluster count at 0.5 \AA{} versus Best RMSD. Each point represents one pipeline or, on CASF, ChEMBL3D-PB. Lower matching distances indicate closer agreement with the references. Axes differ across datasets; dashed guides mark the stored ChEMBL3D-PB ensemble within each CASF panel.}
@@ -8,41 +8,41 @@
 \end{figure}}
 
 \newcommand{\energyfigure}{%
-\begin{figure}[p]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/figure-energy-dispersion.pdf}
+\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{figures/figure-energy-dispersion.pdf}
 \caption{Geometric diversity and energy dispersion on PLINDER (A,B), CASF core (C,D), and CASF ref (E,F). Left: mean cluster count at 0.5 \AA{}. Right: median within-ensemble population energy SD. PLINDER clusters use full supplied pools and energies use their PoseBusters-passing subsets; both bars use 21 molecules for FlowR and 22 for the other methods. CASF uses retained ChEMBL-count ensembles. Panel B has a logarithmic axis; other axes are linear. Dashed lines separate ChEMBL3D-PB. Supporting Table~\ref{tab:energy-summary} gives energy summaries.}
 \label{fig:energy-dispersion}
 \end{figure}}
 
 \newcommand{\recoveryfigure}{%
-\begin{figure}[p]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{figures/figure-3-sampling-budget.pdf}
+\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{figures/figure-3-sampling-budget.pdf}
 \caption{Recovery and diversity at two candidate targets on CASF core (A--B) and ref (C--D). Open circles denote the ChEMBL-count target, filled circles the 1,000-candidate target, and hexagons ChEMBL3D-PB. (A, C) Recovery at 0.75 \AA{}. (B, D) Mean cluster count at 0.5 \AA{}. Rows follow Table~\ref{tab:recovery}. Lines join the two evaluated targets.}
 \label{fig:recovery}
 \end{figure}}
 
 \newcommand{\sizefigure}{%
-\begin{figure}[p]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.79\textheight,keepaspectratio]{figures/figure-4-size-flexibility.pdf}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{figures/figure-4-size-flexibility.pdf}
 \caption{Recovery by molecular size and flexibility in CASF core (A--B) and ref (C--D), at 0.75 \AA{}. Cells show recovery percentages rounded to whole numbers at the 1,000-candidate target; color uses unrounded percentages. Group sizes appear below the panels; dashes denote empty groups. Dashed horizontal lines separate ChEMBL3D-PB. Asterisks mark groups with fewer than five entries. Exact recovered and total counts are retained in the companion data.}
 \label{fig:size}
 \end{figure}}
 
 \newcommand{\conformerlandscapefigure}{%
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{figures/figure-conformer-landscapes.pdf}
+\includegraphics[width=\linewidth,height=0.64\textheight,keepaspectratio]{figures/figure-conformer-landscapes.pdf}
 \caption{Generated ensembles relative to experimental reference collections with contrasting geometric breadth. Panels compare LoQI (orange), FlowR (green), and Qwen (blue) for staurosporine (A--C) and actinonin (D--F). Grey diamonds denote cleaned references; darker shading indicates greater aligned heavy-atom RMSD to the nearest reference. Reference cluster counts average 20 greedy clustering orders at 0.5 \AA{}; $N$ is the supplied generated-conformer count. Panels use the same pooled landmark-MDS frame and axis limits within each molecule; frames and scales differ between molecules. COV-R and COV-P use the primary evaluation distances at 0.75 \AA{}, independently of the projection. The two axes retain 38.9\% and 38.8\% of the positive MDS eigenvalue sum for staurosporine and actinonin, respectively; projected overlap is not a recovery criterion.}
 \label{fig:conformer-landscapes}
 \end{figure}}
 
 \newcommand{\mixturepolicyfigure}{%
-\begin{figure*}[htbp]
+\begin{figure*}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/figure-pharmacophore-mixture.pdf}
+\includegraphics[width=0.94\linewidth]{figures/figure-pharmacophore-mixture.pdf}
 \caption{Primary pharmacophore coverage and geometric breadth across cached-conformer
 budgets. (A) Expected coverage of 601 shared-ligand queries from 19 molecules under
 the six-of-six, 0.5~\AA{} condition; shaded regions are 95\% molecule-bootstrap

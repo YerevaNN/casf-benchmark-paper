@@ -48,14 +48,13 @@ assert points.groupby('cohort').size().to_dict()=={'core':11,'ref':11}
 assert points.n_defined.eq(points.n_distance).all()
 assert np.isfinite(points[['clusters_0p5','distance']]).all().all()
 points.to_csv(HERE/'casf-points.csv',index=False)
-fig=plt.figure(figsize=(12,9.4))
-grid=fig.add_gridspec(2,2,left=.08,right=.97,top=.88,bottom=.13,hspace=.63,wspace=.30)
+fig=plt.figure(figsize=(9.0,6.1))
+grid=fig.add_gridspec(2,2,left=.10,right=.98,top=.94,bottom=.10,hspace=.58,wspace=.39)
 axes=[fig.add_subplot(grid[0,:]),fig.add_subplot(grid[1,0]),fig.add_subplot(grid[1,1])]
-fig.suptitle('Geometric diversity and proximity to observed bound conformations',x=.08,y=.975,ha='left',fontsize=13)
 for ax in axes:
  ax.grid(color='#E7EBEE',lw=.6);ax.set_axisbelow(True);ax.tick_params(length=3,width=.6)
 a=axes[0]
-a.set_title('A   PLINDER · 22 molecules · supplied ensembles',loc='left',pad=14)
+a.set_title('A   PLINDER · 22 molecules · supplied ensembles',loc='left',pad=8)
 offsets={'RDKit minimized':(-8,7),'Torsion minimized':(10,-12),'RDKit raw':(10,7),'Torsion raw':(-10,12),'LoQI':(10,8),
          'Torsional Diffusion':(10,-15),'MCF drugs-L':(10,17),
          'NExT-Mol DMT-L':(10,5),'FlowR':(-12,7),'Qwen 1.7B FSQ':(-12,-10)}
@@ -70,24 +69,41 @@ for r in plinder_points.itertuples():
 a.set(xlim=(0,480),ylim=(.33,.70),xlabel='Mean geometric clusters at 0.5 Å',
       ylabel='MAT-R (Å; lower is better)')
 a.set_xticks([100,200,300,400]);a.set_yticks([.35,.40,.45,.50,.55,.60,.65,.70])
-offsets = {
+# Label anchors are in data coordinates; points retain their measured positions.
+label_positions = {
     'core': {
-        'ChEMBL3D-PB':(10,-20), 'RDKit raw':(10,3), 'RDKit minimized':(12,4),
-        'Torsion raw':(-12,8), 'Torsion minimized':(10,8), 'LoQI':(-10,13),
-        'Torsional Diffusion':(10,7), 'MCF drugs-L':(12,9),
-        'NExT-Mol DMT-L':(12,-9), 'FlowR':(-12,-4), 'Qwen 1.7B FSQ':(-12,-17)},
+        'Torsion minimized': (26, .667, 'left'),
+        'RDKit minimized': (26, .625, 'left'),
+        'RDKit raw': (33, .646, 'left'),
+        'Torsional Diffusion': (42, .589, 'left'),
+        'FlowR': (53, .653, 'right'),
+        'Torsion raw': (50, .704, 'right'),
+        'MCF drugs-L': (31, .578, 'right'),
+        'NExT-Mol DMT-L': (35, .548, 'left'),
+        'LoQI': (25, .508, 'left'),
+        'Qwen 1.7B FSQ': (48, .482, 'right'),
+        'ChEMBL3D-PB': (24, .460, 'left'),
+    },
     'ref': {
-        'ChEMBL3D-PB':(10,-20), 'RDKit raw':(10,-28), 'RDKit minimized':(10,-9),
-        'Torsion raw':(10,7), 'Torsion minimized':(10,6), 'LoQI':(10,-16),
-        'Torsional Diffusion':(10,-20), 'MCF drugs-L':(10,12),
-        'NExT-Mol DMT-L':(-10,-13), 'FlowR':(12,8), 'Qwen 1.7B FSQ':(10,-17)},
+        'Torsion raw': (46, .725, 'left'),
+        'MCF drugs-L': (30, .703, 'left'),
+        'Torsion minimized': (24, .677, 'left'),
+        'NExT-Mol DMT-L': (30, .653, 'left'),
+        'FlowR': (47, .675, 'left'),
+        'RDKit minimized': (25, .606, 'left'),
+        'RDKit raw': (44, .620, 'left'),
+        'Torsional Diffusion': (38, .589, 'left'),
+        'LoQI': (24, .581, 'left'),
+        'ChEMBL3D-PB': (25, .530, 'left'),
+        'Qwen 1.7B FSQ': (43, .487, 'left'),
+    },
 }
 casf_styles={name:(color,marker) for name,color,marker in styles.values()}
 annotations=[]
 for ax, cohort, title, subtitle in zip(axes[1:], ['core','ref'],
         ['B   CASF core · 94 entries','C   CASF ref · 1,044 entries'],
         ['ChEMBL-count target','ChEMBL-count target']):
-    ax.set_title(title,loc='left',pad=29,fontsize=11)
+    ax.set_title(title,loc='left',pad=24,fontsize=10)
     ax.text(0,1.035,subtitle,transform=ax.transAxes,ha='left',fontsize=8,color='#626C78')
     ax.grid(True,color='#E7EBEE',linewidth=.6,zorder=0);ax.set_axisbelow(True)
     ax.tick_params(length=3,width=.6)
@@ -96,10 +112,10 @@ for ax, cohort, title, subtitle in zip(axes[1:], ['core','ref'],
         color,marker=casf_styles[r.method]
         ax.scatter(r.clusters_0p5,r.distance,s=65,marker=marker,color=color,
                    edgecolor='white',linewidth=.65,zorder=5)
-        dx,dy=offsets[cohort][r.method]
+        tx,ty,align=label_positions[cohort][r.method]
         name=r.method
-        annotation=ax.annotate(name,(r.clusters_0p5,r.distance),xytext=(dx,dy),
-            textcoords='offset points',fontsize=8,ha='right' if dx<0 else 'left',
+        annotation=ax.annotate(name,(r.clusters_0p5,r.distance),xytext=(tx,ty),
+            textcoords='data',fontsize=8,ha=align,
             va='bottom',color=color,
             arrowprops={'arrowstyle':'-','color':color,'lw':.55,'alpha':.6})
         annotations.append((cohort,r.method,annotation))
@@ -110,7 +126,6 @@ for ax, cohort, title, subtitle in zip(axes[1:], ['core','ref'],
     ax.axhline(baseline.distance,color='#7B838D',lw=.85,ls=(0,(4,3)),zorder=1)
     ax.set_xlabel('Mean geometric clusters at 0.5 Å',labelpad=9)
 
-fig.text(.52,.035,'Axes differ across datasets. Dashed guides: stored ChEMBL3D-PB within each CASF panel.',ha='center',fontsize=8,color='#626C78')
 def save(fig,name):
  for ext in ['png','pdf','svg']:
   fig.savefig(OUT/f'{name}.{ext}',dpi=300)

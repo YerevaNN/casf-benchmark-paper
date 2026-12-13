@@ -16,14 +16,14 @@ core=pd.read_csv(PAPER/'energy-data/summary.csv')
 ref=pd.read_csv(PAPER/'results-data/core-ref-protocol/ref/summary.csv')
 plinder=pd.read_csv(HERE/'summary.csv')
 order=core.label.tolist()
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.titlesize':10.5,
- 'axes.labelsize':9.5,'xtick.labelsize':8.5,'ytick.labelsize':9,
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8.5,'axes.titlesize':9,
+ 'axes.labelsize':8,'xtick.labelsize':7.5,'ytick.labelsize':8,
  'axes.edgecolor':'#8B929A','axes.labelcolor':'#29323C','text.color':'#29323C',
  'xtick.color':'#535D68','ytick.color':'#535D68','axes.linewidth':.65,
  'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'svg.fonttype':'none',
  'savefig.facecolor':'white','figure.facecolor':'white'})
-fig,axes=plt.subplots(3,2,figsize=(9.5,10.2))
-fig.subplots_adjust(left=.235,right=.97,top=.90,bottom=.11,hspace=.58,wspace=.33)
+fig,axes=plt.subplots(3,2,figsize=(8.0,7.2))
+fig.subplots_adjust(left=.23,right=.98,top=.95,bottom=.065,hspace=.52,wspace=.37)
 points=[]
 for i,(cohort,data,title) in enumerate([
  ('plinder',plinder,'PLINDER · supplied ensembles'),
@@ -35,7 +35,7 @@ for i,(cohort,data,title) in enumerate([
   ax.grid(axis='x',color='#E7EBEE',lw=.6);ax.set_axisbelow(True)
   if cohort!='plinder':ax.axhline(len(methods)-1.5,color='#7B838D',lw=.7,ls=(0,(4,3)))
   panel_title='PLINDER · PB-passing subsets' if cohort=='plinder' and j==1 else title
-  ax.set_title(f'{chr(65+2*i+j)}   {panel_title}',loc='left',pad=12)
+  ax.set_title(f'{chr(65+2*i+j)}   {panel_title}',loc='left',pad=8)
   if j==0:
    ax.set_xlim(0,500 if cohort=='plinder' else 66)
    ax.set_xticks([0,100,200,300,400,500] if cohort=='plinder' else [0,20,40,60])
@@ -51,12 +51,8 @@ for i,(cohort,data,title) in enumerate([
    r=data[data.label.eq(m)].iloc[0];value=float(r[metric]);left=1 if cohort=='plinder' and j==1 else 0
    ax.barh(k,value-left,left=left,color=colors[m],height=.58,zorder=3)
    offset=value*1.13 if left else value+(.9 if cohort!='plinder' else 7)
-   ax.text(offset,k,f'{value:,.1f}',va='center',fontsize=8.5)
+   ax.text(offset,k,f'{value:,.1f}',va='center',fontsize=7.5)
    points.append(dict(cohort=cohort,method=m,metric=metric,value=value,n_molecules=int(r.n_molecules)))
-fig.suptitle('Geometric diversity and energy dispersion',x=.235,ha='left',y=.978,fontsize=13)
-fig.text(.235,.944,'Common hydrogen preparation · MMFF94s · no coordinate optimization',fontsize=9,color='#626C78')
-fig.text(.235,.055,'PLINDER clusters: full supplied pools; energies: PoseBusters-passing subsets.',fontsize=8.5,color='#626C78')
-fig.text(.235,.032,'Paired molecule sets: 21 for FlowR, 22 for other PLINDER methods. Panel axes differ.',fontsize=8.5,color='#626C78')
 outputs=[]
 for ext in ['pdf','png','svg']:
  path=PAPER/'figures'/f'figure-energy-dispersion.{ext}';fig.savefig(path,dpi=260);outputs.append(path)
