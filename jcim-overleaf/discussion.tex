@@ -2,162 +2,118 @@
 \section{Discussion}
 \label{sec:discussion}
 
-Selecting a generator for a conformational library requires balancing coverage of observed
-bound geometries with the distribution of the generated samples. The present comparisons
-show that geometric breadth, experimental recovery, and sample concentration favor different
-methods, and that their ordering depends on the sampling budget and matching tolerance.
-Coverage and precision are particularly useful together: an ensemble can represent many
-experimental references while placing only a small fraction of its samples near them.
-G{\"u}nther et al.\cite{gunther2006representation} established the value of finite conformer
-libraries for representing the multiple bound shapes of a drug. Our results extend this
-question to modern generation procedures by examining both the references reached and the
-conformations supplied around them.
+The benchmark shows why geometric diversity and recovery of observed bound
+conformations need to be considered together when constructing a conformer
+library. Methods that explore many shapes do not consistently recover more
+experimental references, and similar reference coverage can accompany different
+sample precision. G{\"u}nther et al.\cite{gunther2006representation} established the
+value of finite ensembles for representing the multiple bound shapes of a drug.
+Our comparisons extend this question to modern generators by examining both the
+references reached and the distribution of the generated samples.
 
-The acetazolamide landscapes illustrate how diversity can arise both within and
-between torsional families (Figure~\ref{fig:torsional-diversity-discussion}). Among
-430 NExT-Mol samples with two C--N dihedrals confined to narrow angular windows,
-the ring--sulfonyl C--S dihedral still spans a broad range along a curved branch.
-The other two angles are approximately constant in this selected subset, rather
-than fixed by a controlled rotation experiment. This pattern is consistent with
-substantial geometric variation along one torsional coordinate within an
-otherwise similar orientation family.
+Qwen combines broad geometric sampling with strong recovery at larger budgets,
+whereas LoQI places a greater proportion of its PLINDER samples near observed
+conformations. These differences make them useful complementary sources for a
+conformational library. They also show why selection depends on the intended
+ensemble size: a method that performs well with a small pool need not retain
+that advantage when more samples are available. Additional generation can expand
+recovery beyond the stored ChEMBL3D ensembles while still missing some of their
+hits. Combining stored and newly generated conformers may therefore be useful,
+but that combination was not evaluated here.
 
-A strict rotatable-bond count does not fully describe this organization.
-Acetazolamide has two counted bonds, but an additional amide orientation,
-excluded by the strict RDKit definition, distinguishes generated families.
-A broader structural count increases for 10 of the 22 druglike molecules,
-although the median remains five under both definitions. The additional bonds
-identify further dihedrals to inspect, without establishing free rotation or
-independent conformational degrees of freedom.
+The pharmacophore experiment gives an application-oriented basis for choosing
+between pure and mixed ensembles. Shared-ligand queries test whether the library
+contains feature arrangements that recur across observed poses, without
+conditioning generation on a protein. At the larger budget, the mixtures achieve
+similar coverage while retaining different amounts of geometric diversity. This
+supports selecting 90:10 when broad sampling is a priority, rather than treating
+the small difference in query coverage as evidence for a uniquely best ratio.
+LoQI's advantage at small budgets remains relevant for applications using fewer
+conformers. Generation cost also supported a Qwen-heavy allocation, but the
+smaller runtime difference after optimization makes geometric diversity the
+stronger basis for this choice.
 
-Generators also allocate samples differently among these families. NExT-Mol
-concentrates in three angular categories, whereas Torsional Diffusion and Qwen
-populate all four; their diffuse projections retain recognizable torsional
-organization. All four acetazolamide references missed by NExT-Mol belong to
-the category containing only two of its generated samples. The other two
-generators recover all eight references in that category. This association
-suggests that geometric breadth can coexist with insufficient representation
-of particular observed shapes. For library construction, torsional analysis
-therefore complements reference recovery and sample concentration. This selected
-case does not establish an architectural mechanism, equilibrium populations,
-energy basins, or conformational pathways.
+The flexibility analysis addresses a separate decision: how much to generate
+for each molecule. It supports spending fewer attempts on ligands that add few
+new geometries and retaining larger budgets for those that continue to explore.
+LoQI's earlier stopping values illustrate why this decision must account for
+the number of states accumulated: sampling can stop adding new states because
+a method repeatedly visits a small set. The evaluated schedule reduces attempted
+slots on the CASF ref composition, but it does not demonstrate preservation of
+experimental recovery under that schedule or complete conformational coverage
+at the 1,000-slot cap.
+
+The acetazolamide example illustrates some of the geometric variation underlying
+these aggregate measures (Figure~\ref{fig:torsional-diversity-discussion}). Even
+among samples with two dihedrals confined to narrow angular windows, another
+dihedral spans a broad range. An amide orientation excluded by the strict
+rotatable-bond definition also separates generated families. Rotatable-bond
+count is therefore a useful guide to sampling demand, but it does not fully
+describe the conformations available to a molecule.
+
+The same example shows how broad sampling can coexist with poor representation
+of a particular observed family. All four acetazolamide references missed by
+NExT-Mol belong to a category containing only two of its generated samples;
+Qwen and Torsional Diffusion recover all eight references in that category.
+This association helps explain the limits of a total cluster count, without
+establishing a general mechanism for the differences between generators.
+The maps and angular categories describe geometric organization, not equilibrium
+populations or energy basins.
 
 \torsionaldiversityfigure
 
-Among single generators, Qwen's recovery at the larger CASF budget, low matching
-distances, and broad geometric sampling make it a strong candidate for large-library
-construction. LoQI's higher PLINDER precision favors it when concentration near the available
-observations is the main objective, and these complementary profiles motivate evaluating
-a fixed mixed allocation. This tradeoff should be assessed at the intended ensemble
-size: the budget-dependent ordering shows that performance with a small pool does not fully
-predict performance with a larger one. Additional sampling also complements the stored
-ChEMBL3D resource without reproducing every conformation that it already covers. Retaining
-useful stored conformers alongside new generations is therefore worth evaluating, although
-we have not assessed a combined library or its storage and computational costs.
+Postprocessing also affects the choice of generator. McNutt et
+al.\cite{mcnutt2023conformers} found benefits from minimization while showing that
+selecting only the lowest-energy conformers was insufficient for the best
+recovery of bound geometries. Our paired RDKit comparison similarly shows that
+the effect of minimization depends on the required matching tolerance. The
+torsion comparison involves separately sampled pipelines and does not isolate
+minimization of identical conformers. Energy spread adds a different description
+of the ensembles: broad geometric sampling can coexist with a narrower typical
+spread, but a small spread alone does not establish low strain or physical
+plausibility. The single-point force-field calculations do not measure binding
+free energies.
 
-Postprocessing is part of this choice because it changes the conformational distribution.
-The different responses to minimization at the two matching tolerances show that its value
-depends on the required geometric agreement. McNutt et al.\cite{mcnutt2023conformers} found
-benefits from minimization while also showing that selecting only the lowest-energy
-conformers was insufficient for the best retrieval of bound geometries. Our paired PLINDER RDKit
-comparison similarly supports evaluating postprocessing against the intended structural
-criterion. The torsion comparison concerns separately sampled pipelines and does not
-isolate the effect of minimization on identical conformers.
-The energy analysis provides a complementary description: broad geometric sampling can
-coexist with a narrower typical energy spread. Qwen's reference-matching performance
-on PLINDER does not imply the narrowest energy distribution, supporting separate
-evaluation of these properties. A smaller spread alone, however, does not
-establish lower strain or physical plausibility, and the single-point force-field energies
-do not identify occupied energy basins or measure binding free energies.
+The Qwen size and representation comparisons suggest that matching experimental
+geometry and improving validity can respond differently to model configuration
+(Supporting Figure~\ref{fig:qwen-size-representation}). The FSQ configurations
+show a more consistent matching advantage, whereas increasing model size gives a
+clearer validity benefit. These comparisons concern the evaluated checkpoints;
+training exports and token exposure differ between representations, and training
+runs were not replicated. The shared exclusion policy removes molecular matches
+and specified similarity neighborhoods around core and PLINDER ligands, while
+ref adds identity exclusions only. Similar recovery across CASF panels does not
+isolate the effect of these exclusions because the evaluation molecules differ.
+Equivalent exclusions have not been established for the external generators,
+and residual overlap, including tokenizer development data, requires verification.
 
-The Qwen comparisons (Supporting Figure~\ref{fig:qwen-size-representation}) suggest
-that matching experimental geometry and improving structural
-validity can respond differently to model configuration. The more consistent matching
-advantage of the tested FSQ configurations motivates further evaluation of the coordinate
-representation, while the clearer validity benefit from increasing model size supports
-assessing these outcomes separately when scaling models. Training exports and token exposure
-differ across representations, so the comparison does not isolate an encoding effect.
-The concentration of some PLINDER differences in particular molecules also limits how broadly
-an average improvement can be interpreted. These findings concern the evaluated checkpoints;
-replicated training runs would be needed to establish their stability.
+The evaluation panels also limit how broadly the findings can be applied. CASF
+is restricted to its intersection with ChEMBL3D, and PLINDER is a small, manually
+selected panel. The primary pharmacophore condition contains 19 eligible molecules
+and approaches full coverage at the largest budget, making small allocation
+differences difficult to resolve. Experimental references sample only part of
+accessible conformational space, so low precision does not establish that
+unmatched conformers are irrelevant to binding. Filtering differs between the
+CASF, PLINDER, and pharmacophore analyses; their absolute performance levels
+are not directly comparable.
 
-The four Qwen configurations share a training exclusion policy: normalized molecular
-matches and specified similarity neighborhoods are removed around core and PLINDER
-ligands, while ref adds normalized identity exclusions only. Ref analogues can still
-be removed through the core or PLINDER exclusions. Under this shared policy, the
-primary Qwen model has the highest recovery among generators at 0.75 \AA{} on both
-CASF panels. Similar recovery rates across these panels do not measure the effect of
-neighborhood removal, because the evaluation molecules differ. Isolating that effect
-would require varying the training exclusions while holding the evaluation panel fixed.
-The external generators have not been shown to use equivalent training exclusions.
+The budget and runtime analyses have further practical limits. The stopping
+analysis uses one deterministic ordering with imputed positions for rejected
+outputs, and its thresholds are operating choices rather than universal constants.
+The sensitivity analysis shows that stricter population requirements increase
+the budgets for moderately flexible ligands. Attempted-slot savings are not
+equivalent to time savings, and the runtime measurements have different workload,
+timing, and acceptance conditions. The benchmark measurements also describe the
+evaluated caches rather than the full production collection or its optimized
+implementations.
 
-The PLINDER-22 experiment asks whether these complementary profiles translate
-into a fixed source-allocation policy. Shared-ligand queries are the most direct
-endpoint for this decision because they represent feature arrangements conserved
-across multiple ligand poses without conditioning the library on a protein. They
-show the expected budget dependence: LoQI is stronger with 20 cached conformers, whereas
-Qwen gains more as the library expands. At 1,000 cached conformers, the clearest result is
-the approximately 25-point separation between the learned mixtures and RDKit. The
-90:10, 75:25, and 50:50 means differ by only 0.30 point, and their paired intervals
-do not distinguish them. This is evidence for a broad allocation plateau rather
-than a uniquely favorable ratio.
-
-Diversity provides a separate constraint on the choice. The 90:10 allocation retains
-nearly all of Qwen's mean cluster count, 75:25 is intermediate, and 50:50 gives up
-more breadth while retaining substantially more than LoQI. We therefore selected
-90:10 as a practical compromise between coverage and geometric breadth. Generation
-cost provided additional support, although optimization substantially narrowed the
-runtime difference between the two implementations. The selection does not establish
-a universally optimal allocation, particularly at small budgets. The individual-ligand
-results corroborate the learned-versus-RDKit separation, and protein-informed queries
-test binding-site relevance after generation; neither changes the primary
-target-independent selection criterion. No combined coverage--diversity or
-coverage--runtime score is used.
-
-Carrying the 90:10 allocation into the CASF ref analysis separates source composition
-from total library size. The resulting schedule avoids spending a 1,000-slot budget on
-rigid ligands while preserving the cap for flexible ligands that continue to produce
-new geometries. LoQI's earlier stopping values do not indicate broader coverage: its
-state count at a common budget is substantially lower than Qwen's, whereas the 90:10
-mixture retains the Qwen state count at the median. A stopping rule must therefore be
-interpreted together with the size of the geometric set accumulated before stopping.
-For the ref composition, the adaptive policy reduces attempted slots by 52.47\%, but
-this is a workload calculation rather than a hardware-matched time or cost estimate.
-
-Several features of the evaluation limit generalization. CASF is restricted to the intersection
-with ChEMBL3D, and PLINDER contains a small, manually selected panel with multiple observed
-structures. Large and flexible molecules remain sparsely represented in parts of CASF.
-Experimental references cover only part of accessible conformational space, so low precision
-against them does not establish that unmatched conformers are irrelevant to binding.
-CASF whole-molecule RMSD matching uses PoseBusters-filtered ensembles, whereas the
-corresponding PLINDER metrics use the supplied pools; the pharmacophore allocation
-analysis applies its own validity gates. The stringent shared-ligand endpoint also
-contains only 19 eligible molecules and approaches saturation among the learned
-allocations at the largest budget, limiting its ability to resolve small ratio
-differences. Absolute performance levels across these analyses are therefore not
-directly comparable. The analysis of marginal geometric novelty uses one deterministic ordering
-after assigning saved valid conformers among attempted slots, because the original
-positions of rejected outputs were not retained. Its 0.75~\AA{} state threshold,
-five-state look-ahead cutoff, 100-slot window, and 75\% population target are operating
-choices rather than universal constants. The sensitivity analysis shows that the
-three- and four-bond budgets increase under stricter population targets, and the
-1,000-slot value for five or more bonds is a cap rather than demonstrated saturation.
-Candidate budgets also do not equalize computational cost. The recorded B200 timings
-support production planning, but differences in workload, timing boundaries, and
-output acceptance prevent interpreting them as a controlled cross-model comparison.
-The benchmark coverage and diversity results concern the evaluated caches, not a
-direct measurement of the full production collection or its optimized implementations.
-Training exclusions are documented
-for the four Qwen size/representation configurations, but residual overlap, including
-tokenizer development data, requires verification. These records do not
-establish evaluation on unseen molecules for every model.
-
-The benchmark provides a basis for choosing a procedure to construct a reusable conformational
-resource for structure-based drug design and learning molecular geometry, including
-pharmacophore-conditioned generation. We have applied the selected generators to a
-large ChEMBL34 collection; the resulting dataset still needs its own assessment of
-molecular coverage, validity, diversity, and energy distributions. Its value for docking,
-screening, or model training must also be tested directly. McNutt et al.\cite{mcnutt2023conformers}
-showed that larger ensembles can improve structural recovery without improving screening
-performance. The structural advantages measured here therefore motivate downstream evaluation
-but do not establish its outcome.
+We applied the selected generators to ChEMBL34 to provide a reusable collection
+for learning molecular geometry and structure-based drug design, including
+pharmacophore-conditioned generation. Its molecular coverage,
+validity, diversity, and energy distributions still need assessment on the
+actual release population, including resolution of the LoQI production
+qualification described in the Supporting Information. No downstream model
+was trained in this study. McNutt et al.\cite{mcnutt2023conformers} showed that
+improved structural recovery need not improve screening performance; likewise,
+the structural and query-coverage results here motivate downstream evaluation
+without establishing an advantage in docking, screening, or model training.

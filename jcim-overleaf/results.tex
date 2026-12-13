@@ -112,114 +112,99 @@ LoQI maintains higher sample precision than Qwen 1.7B FSQ at both and at the pri
 
 \input{\manuscriptroot tables/druglike}
 
-The conformational maps relate generated ensembles to reference collections with
-contrasting geometric breadth (Figure~\ref{fig:conformer-landscapes}). Staurosporine has
-117 references in a mean of 3.1 geometric clusters at 0.5 \AA{}, whereas actinonin has
-82 references in 34.9 clusters. Reference counts alone therefore do not describe the
-variation among the observed bound geometries.
+The conformational maps show how reference coverage and sample precision differ
+between individual molecules (Figure~\ref{fig:conformer-landscapes}). Staurosporine
+has 117 references in a mean of 3.1 geometric clusters at 0.5 \AA{}, whereas
+actinonin has 82 references in 34.9 clusters. More experimental structures
+therefore do not necessarily represent a wider range of bound shapes.
 
-For staurosporine, all three displayed methods recover every reference, but sample
-precision ranges from 28.5\% to 93.8\%. For actinonin, LoQI and Qwen recover 67.1\%
-and 42.7\% of references, respectively, whereas FlowR recovers none at the same cutoff;
-sample precision is low for all three. Distance-based shading locates generated conformers
-relative to the observations without treating projected overlap as a match. These cases
-illustrate different relationships between reference recovery and sample concentration,
-rather than their prevalence across the panel. Unmatched conformers are not thereby
-classified as physically inaccessible.
+All three displayed methods recover every staurosporine reference, but their
+sample precision ranges from 28.5\% to 93.8\%. Actinonin is more difficult:
+LoQI and Qwen recover 67.1\% and 42.7\% of its references, respectively, while
+FlowR recovers none at the same cutoff. Sample precision is low for all three.
+The maps locate generated conformers relative to the observations; recovery
+is determined from the original RMSD comparisons rather than proximity in the
+projection.
 
 \conformerlandscapefigure
 
-The molecule-level distances show that different molecules account for the largest
-errors across methods (Supporting Figure~\ref{fig:plinder-molecule-tracking}). Imatinib has the
-largest MAT-R for LoQI, whereas Amprenavir has the largest for Qwen 1.7B FSQ.
-These molecule-level differences qualify the aggregate rankings: Qwen has the lowest
-mean MAT-R on PLINDER, but other methods provide closer matches for particular molecules.
+Different molecules also account for the largest matching errors across methods
+(Supporting Figure~\ref{fig:plinder-molecule-tracking}). Imatinib has the largest
+MAT-R for LoQI, whereas Amprenavir has the largest for Qwen. Although Qwen has the
+lowest mean MAT-R across PLINDER, it does not provide the closest matches for
+every molecule.
 
-The complementary Qwen and LoQI profiles motivated a source-allocation
-experiment on PLINDER-22. Four CDPKit query families represent individual or shared
-ligand features, with or without selection by the corresponding protein complexes
-(Supporting Figure~\ref{fig:cdpkit-query-families}). The full experiment contains
-57,459 queries from 809 parent hypotheses and 2,688 primary
-family--requirement--radius--allocation--budget cells. Shared-ligand queries provide
-the primary endpoint because they retain feature arrangements supported across
-multiple ligand poses without using protein information. The prespecified stringent
-cell requires six of six features within 0.5~\AA{} and contains 601 shared-ligand
-queries from 19 molecules.
+These differences motivated testing whether a mixture of Qwen and LoQI could
+cover more pharmacophore arrangements than either source alone. We used
+shared-ligand queries, which describe feature arrangements supported across
+multiple experimental poses without using protein information. The prespecified primary
+comparison requires six of six features within 0.5~\AA{} and includes 601 queries
+from 19 molecules. The other query families and the full evaluation grid are
+reported in the Supporting Information
+(Figure~\ref{fig:cdpkit-query-families}; Table~\ref{tab:cdpkit-query-scope}).
 
-Shared-ligand coverage shows the budget-dependent difference between the two pure
-sources (Figure~\ref{fig:pharmacophore-mixture}A; Table~\ref{tab:pharmacophore-mixture}).
-At a cached-conformer budget of 20, LoQI covers 64.52\% of queries, compared with
-49.92\% for Qwen, a difference of 14.60 percentage points (95\% molecule-bootstrap
-interval, 2.44 to 27.65 points). The 50:50, 75:25, and 90:10 allocations cover
-65.45\%, 62.23\%, and 57.27\%, respectively. At a budget of 1,000, Qwen reaches
-92.70\% and LoQI reaches 89.85\%, whereas the three displayed mixtures span only
-93.40--93.70\%. No paired interval among these three mixture means excludes zero.
-The stronger RDKit control reaches 68.83\%; the 50:50 difference from that control
-is 24.87 points (95\% interval, 12.51 to 38.72 points).
+At a budget of 20 cached conformers, LoQI covers more shared-ligand queries than
+Qwen: 64.52\% versus 49.92\%, a difference of 14.60 percentage points
+(95\% molecule-bootstrap interval, 2.44--27.65 points;
+Figure~\ref{fig:pharmacophore-mixture}A). Allocating more samples to LoQI also
+gives higher coverage among the displayed mixtures at this budget. At 1,000
+conformers, Qwen reaches 92.70\% and LoQI reaches 89.85\%, while the mixtures
+reach 93.40--93.70\% (Table~\ref{tab:pharmacophore-mixture}). Paired intervals
+do not distinguish the three mixtures. All three exceed the stronger RDKit
+control, which reaches 68.83\%; the difference for 50:50 is 24.87 points
+(95\% interval, 12.51--38.72 points).
 
-Geometric breadth separates the allocations more clearly than shared-ligand coverage
-(Figure~\ref{fig:pharmacophore-mixture}B). At budget 1,000, Qwen produces a mean of
-279.6 clusters per molecule. The corresponding means are 273.6 for 90:10, 256.7
-for 75:25, 220.5 for 50:50, and 100.7 for LoQI. Qwen-heavy allocations therefore
-retain more of Qwen's geometric breadth, although their large-budget shared-ligand
-coverage remains close to that of equal allocation. We selected 90:10 for dataset
-construction because it retains more geometric breadth while its observed coverage
-is only 0.30 percentage points below that of 50:50. This choice concerns the larger
-budget; allocating more samples to LoQI gives higher coverage at small budgets.
+Geometric diversity separates the mixtures more clearly than query coverage
+(Figure~\ref{fig:pharmacophore-mixture}B). At 1,000 conformers, the 90:10 mixture
+produces a mean of 273.6 clusters, close to Qwen's 279.6, compared with 220.5 for
+50:50. The 75:25 mixture is intermediate. We selected 90:10 for dataset
+construction because it retains more geometric diversity while its observed
+query coverage is only 0.30 percentage points below that of 50:50.
 
 \input{\manuscriptroot tables/pharmacophore-mixture}
 
-The individual-ligand and protein-informed families show the same large separation
-between the learned allocations and RDKit at budget 1,000, while their rankings
-among learned allocations vary. The highest learned mean exceeds the stronger RDKit
-control by 25.30 points for individual ligand, 26.46 points for individual
-interaction, and 33.24 points for shared protein. Supporting
+The individual-ligand and protein-informed queries show the same broad separation
+between the learned sources and RDKit at 1,000 conformers, although the ordering
+of the learned allocations varies. Supporting
 Figure~\ref{fig:cdpkit-all-family-coverage} and Table~\ref{tab:cdpkit-endpoint-coverage}
-report all four families and eight recipes; Supporting
-Figure~\ref{fig:cdpkit-generator-separation} retains the complete feature-requirement
-and tolerance grid.
+report all four query families and eight recipes. The full feature-requirement
+and tolerance comparison is shown in Supporting
+Figure~\ref{fig:cdpkit-generator-separation}.
 
 \mixturepolicyfigure
 
-Generation cost also supported a Qwen-heavy allocation in the reference
-implementations. The cost per million attempts was 7.34 B200 GPU-hours for Qwen
-and an estimated 12.14 for LoQI. Optimizing both implementations reduced these
-values to 0.54 and 0.64 GPU-hours, respectively
-(Supporting Figure~\ref{fig:generation-runtime}). The smaller difference after
-optimization makes runtime a secondary consideration; geometric breadth at similar
-observed coverage remains the principal basis for choosing 90:10. These timings
-describe the tested implementations, with different timing boundaries and an
-extrapolated LoQI reference value, rather than a controlled comparison of model speed.
+Generation cost also favored Qwen in the reference implementations. The cost per
+million attempts was 7.34 B200 GPU-hours for Qwen and an estimated 12.14 for LoQI.
+After optimization, the corresponding costs were 0.54 and 0.64 GPU-hours
+(Supporting Figure~\ref{fig:generation-runtime}). Optimization therefore reduced
+both costs substantially and narrowed their difference. These implementation
+measurements use different timing boundaries, and the LoQI reference value is
+extrapolated from 200,000 attempts.
 
-The allocation analysis determines how to divide a conformer library between sources,
-but not how large that library should be for ligands of different flexibility. To
-address the total budget, we measured marginal geometric novelty for the selected
-90:10 allocation on the 1,044 CASF ref ligands.
+Having selected the source mixture, we examined how many attempts to assign to
+ligands of different flexibility. On the 1,044 CASF ref ligands, the 90:10
+mixture reaches the specified stopping criterion at smaller budgets for rigid
+molecules (Table~\ref{tab:saturation-policy}). Ligands with zero to two strict
+rotatable bonds meet the criterion at 10 attempted slots, those with three at
+90, and those with four at 700. Ligands with at least five do not meet it within
+1,000 slots and remain at that cap. Applying this schedule to the ref composition
+uses 496,230 attempted slots, a reduction of 52.47\% from a uniform 1,000-slot
+budget.
 
-The required budget increases sharply with strict rotatable-bond count
-(Table~\ref{tab:saturation-policy}). Under the central rule, ligands with zero to two
-rotatable bonds require 10 attempted slots, those with three require 90, and those with
-four require 700. Ligands with at least five rotatable bonds do not meet the stopping
-criterion within 1,000 slots and therefore remain at that production cap. Applying this
-schedule to the ref composition requires 496,230 attempted slots instead of 1,044,000,
-a reduction of 52.47\%.
-
-The source controls distinguish early stopping from broad coverage of generated
-geometries. At a common budget of 900, the 90:10 mixture retains a median 100.00\% of
-the Qwen state count across ligands, with an interquartile range of 95.39--100.00\%.
-LoQI retains a median 41.26\%. Its smaller stopping budgets therefore accompany a
-smaller set of geometric states rather than demonstrating more complete coverage. Exact
-bond-count results and sensitivity to the population requirement are reported in
+LoQI reaches the stopping criterion earlier but also produces fewer geometric
+states. At a common budget of 900, its median state count relative to Qwen is
+41.26\%, compared with 100.00\% for the 90:10 mixture. Earlier stopping therefore
+does not imply broader coverage of generated geometries. Results by exact
+rotatable-bond count and sensitivity to the stopping criterion are reported in
 Supporting Tables~\ref{tab:saturation-source-controls} and
 \ref{tab:saturation-coverage-sensitivity}.
 
 \input{\manuscriptroot tables/saturation-policy}
 
-We used the selected generators to construct a conformational collection for
-1,763,929 structures from the filtered ChEMBL34 index, with 90:10 as the nominal
-source allocation. The collection contains 1,260,709,741 saved Qwen geometries and
-127,221,015 saved LoQI geometries, or approximately 1.39 billion in total.
-Production used 519.5 and 90.0 B200 GPU-hours, respectively. These are saved raw
-outputs, not counts of physically validated or unique conformers. Supporting
-Table~\ref{tab:production-accounting} records the executed budgets and output
-counts separately from the evaluated schedule in Table~\ref{tab:saturation-policy}.
+We used Qwen and LoQI to generate ensembles for 1,763,929 structures from the
+filtered ChEMBL34 index, with 90:10 as the nominal source allocation. The
+collection contains approximately 1.39 billion saved raw geometries. Production
+used 519.5 B200 GPU-hours for Qwen and 90.0 for LoQI. Supporting
+Table~\ref{tab:production-accounting} gives the exact output counts and executed
+budgets, which differ from the evaluated CASF schedule. These totals describe
+saved outputs rather than physically validated or unique conformers.
