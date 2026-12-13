@@ -59,6 +59,14 @@ ensemble when generators receive the larger allowance. Candidate selection is re
 fixed seeds; the comparisons do not match retained ensemble sizes or computational cost.
 PLINDER uses the supplied generated ensembles and is not included in this two-target comparison.
 
+CASF structural metrics use only conformers passing the molecular identity,
+stereochemistry, and intramolecular geometry checks below. PLINDER whole-molecule
+coverage and clustering instead use the full supplied pools, with PoseBusters
+validity reported separately. The PLINDER pass rate pools passing and supplied
+conformers across all molecules. The pharmacophore analysis applies its own
+downstream validity gates, as specified in its subsection. These filtering
+conditions must be retained when interpreting or reproducing each comparison.
+
 \subsection*{Validity checks and aligned distances}
 
 The configured PoseBusters assessment checks loading, sanitization, InChI conversion,
@@ -88,6 +96,66 @@ for each evaluation, including the energy-check random seed and any
 runtime overrides. Count index-mapping fallbacks and failed pairwise alignments,
 and report the symmetry-search limits and rotatable-bond descriptor option for
 those versions.]}
+
+\subsection*{Geometric diversity and reference matching}
+
+For each nonempty ensemble, greedy clustering processes conformers in saved order.
+The first conformer initializes the representative set. Each subsequent conformer
+is assigned to its nearest representative if the aligned heavy-atom RMSD is
+strictly below the clustering radius; otherwise it starts a new cluster.
+Representatives are not updated. If no finite comparison to an existing
+representative is available, the implementation starts a new cluster. The main
+comparison reports cluster counts at 0.5 and 1.0~\AA{} and the largest-cluster
+fraction at 1.0~\AA{}, defined as that cluster's membership divided by the ensemble
+size. Counts and fractions are averaged across molecules with defined measurements.
+Empty ensembles have undefined cluster summaries. These counts depend on pool size
+and order; they do not identify occupied energy basins. The randomized orderings
+used for reference landscapes and allocation-level diversity are specified in
+their respective subsections.
+
+For CASF, each retained conformer is aligned to the entry's experimental ligand.
+The minimum finite RMSD defines that entry's best match. Hit@0.5 and Hit@0.75
+are the fractions of all entries with a match at or below the corresponding
+cutoff. Empty, missing, or wholly unmeasurable outputs count as misses. Best RMSD
+is the arithmetic mean of the per-entry minima with defined measurements, not
+the mean over every generated conformer. ChEMBL3D-PB is evaluated against the
+same experimental reference using its retained stored ensemble.
+
+For PLINDER, the reference-by-generated RMSD matrix supplies a nearest-generated
+distance for each experimental reference and a nearest-reference distance for
+each generated conformer. COV-R is the fraction of references with a generated
+match at or below the cutoff; COV-P is the fraction of generated conformers with
+a reference match at or below it. MAT-R and MAT-P are the means of these nearest
+distances in the reference and generated directions, respectively. Metrics are
+calculated within each molecule and then averaged equally across the 22 molecules.
+Reference representatives receive equal weight within a molecule, regardless of
+how many source records they represent. The primary cutoff is 0.75~\AA{}, with
+0.5~\AA{} and threshold curves reported additionally. All nearest distances used
+in the reported metrics are finite. Failed individual pairwise alignments do not
+become zero-distance matches; their handling is described above and in the
+sampling-curve subsection. Experimental reference collections are incomplete, so
+an unmatched generated conformer is not automatically irrelevant to binding.
+
+\subsection*{Aggregation, missing outputs, and uncertainty}
+
+Unless explicitly stated otherwise, summaries weight molecules equally. CASF hit
+rates retain all 94 core or 1,044 ref entries in their denominators, including
+missing and empty outputs. Continuous summaries use finite measurements, and
+retained-conformer means include zeros. The principal PLINDER PoseBusters rate
+is pooled across conformers rather than averaged across molecules. Energy plots
+compare cluster and energy summaries over the same measurable molecules for each
+method; undefined energy values are counted separately. Defined entry counts
+accompany the archived table data and retained-pool summaries.
+
+Means, paired changes, and rankings are calculated before rounding. Table
+highlighting identifies the best and second-best distinct values among generated
+methods, with ties sharing a rank; ChEMBL3D-PB remains an unranked baseline.
+Whole-molecule structural comparisons are descriptive and have no confidence
+intervals. Pharmacophore intervals instead resample molecules, preserving paired
+comparisons between recipes; the bootstrap procedure is specified below. Qwen
+training runs were not replicated. Source manifests, per-molecule measurements,
+and input hashes accompany the figures and tables; unresolved execution records
+remain marked as TODOs in the relevant methods.
 
 \subsection*{Common-hydrogen energy calculation}
 
@@ -243,15 +311,13 @@ the Supporting Information additionally reports the effective cluster count, def
 as the exponential of Shannon entropy over cluster occupancies. No combined
 coverage--diversity score is constructed.
 
-Generation time is not included in the allocation criterion. This experiment reuses
-saved caches and therefore measures coverage at fixed cached-conformer counts rather
-than generation-attempt counts or hardware-matched throughput. Qwen and LoQI use different implementations,
-and their wall times can respond differently to batching, accelerator memory, and
-parallel execution. Without a common hardware and execution protocol, wall time or
-cost per conformer would combine generator behavior with implementation choices.
-The reported allocation consequently reflects structural coverage and geometric
-diversity, but not generation speed; analysis runtime is not interpreted as
-generation time.
+This experiment measures coverage at fixed cached-conformer counts rather than
+generation-attempt counts or matched computational cost. Its analysis runtime is
+not generation time, and no coverage--runtime score is fitted. Separate reference
+and optimized generation timings provide operational evidence for production
+planning (Supporting Figure~\ref{fig:generation-runtime}); their workload and timing
+boundaries are documented under Dataset construction and runtime. Those timings
+do not establish a hardware-matched speed ranking for the evaluated caches.
 
 \subsection*{CASF analysis of marginal geometric novelty}
 
@@ -307,6 +373,17 @@ empty groups remain unreported. Supporting Figure~\ref{fig:supporting-compositio
 descriptors using the same group boundaries and panel denominators.
 
 \subsection*{Molecule-level displays}
+
+The size and representation comparison uses only the four current Qwen
+configurations: 0.6B and 1.7B with binned coordinates or FSQ tokens. All use
+exports from the jointly filtered training collection and complete one epoch.
+Within each representation, the two sizes share the training export and schedule;
+between representations, record counts and token exposure differ. CASF ref uses
+PoseBusters-passing members of the 1,000-candidate pools, whereas PLINDER uses
+full supplied pools with validity assessed separately. These comparisons do not
+isolate encoding from training exposure or match training compute. Checkpoint
+identities and completed exposure are given in the training appendix and
+Table~\ref{tab:qwen-training}.
 
 The trajectories in Supporting Figure~\ref{fig:plinder-molecule-tracking} identify the union of
 molecules with the largest MAT-R or MAT-P for any displayed method; the other

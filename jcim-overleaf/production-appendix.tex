@@ -19,8 +19,11 @@ text remains a separate result: its 52.47\% workload
 reduction does not describe the executed production schedule. Budgets count
 attempts, not accepted or unique conformers. Qwen recorded 11,500,409 output
 failures without replacement, and 645 structures had no accepted Qwen geometry.
-LoQI recorded a finite output for every scheduled attempt. These acceptance
-definitions do not establish molecular stereochemical correctness or PoseBusters
+LoQI recorded a finite output for every scheduled attempt. Qwen's saved-output
+checks require a parsed, decoded geometry with the requested molecular graph and
+finite coordinates; integrity checks also verify atom counts and coordinate offsets.
+LoQI success records describe coordinate output for its prepared molecular graph.
+These acceptance definitions do not establish molecular stereochemical correctness or PoseBusters
 validity. Neither source was energy-minimized, energy-selected, or deduplicated
 by conformer geometry during production.
 
@@ -42,6 +45,9 @@ records are archived with the production evidence.
 
 \paragraph{Timing scope.}
 All four timing points in Figure~\ref{fig:generation-runtime} used four B200 GPUs.
+We multiply each recorded duration in hours by four and normalize by the number
+of attempts in millions. Full-production GPU-hours instead sum the recorded
+allocation durations weighted by their allocated GPU counts.
 Qwen's reference run took 6,607.736~s for one million attempts; its optimized run
 took 471.814~s plus 14.577~s of metadata preparation. The LoQI reference allocation
 took 2,186~s for 200,000 attempts, giving 12.14 GPU-hours per million under linear

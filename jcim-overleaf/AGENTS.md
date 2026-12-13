@@ -1,5 +1,17 @@
 # Manuscript authoring
 
+## Main Methods and Supporting Methods
+
+Keep `methods.tex` as a short overview of the evaluation design, generator/training
+scope, metric meanings, filtering differences, pharmacophore matching, adaptive
+budgets, and production. Exact settings and procedures belong in the selection,
+training, evaluation-protocol, and production appendices. The evaluation appendix
+now defines structural metrics and aggregation independently of the main text.
+Preserve the distinctions between cached candidates, attempted slots, PB-passing
+conformers, and production outputs. All current Results analyses must have a
+brief main-text method and a detailed supporting account; do not duplicate full
+procedures in both. Retain unresolved provenance/qualification TODOs.
+
 ## Dataset construction and runtime
 
 The main narrative selects nominal 90:10 from the large-budget pharmacophore

@@ -1,288 +1,108 @@
-% Current Methods; detailed procedures and outstanding records are in Supporting Information.
+% Main Methods summarizes the design; detailed procedures are in Supporting Information.
 \section{Methods}
 \label{sec:methods}
 
 \subsection{Evaluation design and reference panels}
 
-Each method generates conformers from a ligand identity without receiving a protein
-or binding-site structure. PLINDER assesses coverage of multiple observed bound
-conformations; CASF core and ref compare ensembles with individual experimental
-references and stored ChEMBL3D\cite{nikitin2025loqi} conformers. We measure geometric
-diversity, experimental recovery, energy dispersion, and sampling-budget behavior
-across PLINDER and CASF. Recovery concerns internal ligand geometry after
-alignment, not placement within a binding pocket.
+Each method generates conformers from a ligand identity without receiving a
+protein structure. We compare internal ligand geometries after alignment, using
+PLINDER for multiple observed conformations and CASF for individual experimental
+references and stored ChEMBL3D\cite{nikitin2025loqi} ensembles. Matching ligand
+identity and stereochemistry to ChEMBL3D and applying eligibility checks yields
+94 entries from CASF-2016 core\cite{su2019casf} and 1,044 from a supplied ref
+archive. The manually selected PLINDER\cite{durairaj2024plinder} panel contains
+22 molecules and 1,067 cleaned reference conformations. Selection, filtering,
+reference deduplication, and molecular identities are documented in the Supporting
+Information under Evaluation panels (Tables~\ref{tab:selection-counts}--\ref{tab:plinder23-molecules}).
 
-The core panel contains 94 of the 285 protein--ligand complexes in
-CASF-2016.\cite{su2019casf} Ligands are matched to ChEMBL3D by canonical heavy-atom
-isomeric SMILES, with coordinate-based stereochemical checks. We require a readable
-reference, a matching ChEMBL3D topology, and a bond eligible for torsional sampling.
-Applying the same criteria to a separately supplied ref archive, followed by selecting
-one crystal per ligand identity, yields 1,044 complexes. Selection is independent of
-model outputs. The comparison therefore concerns molecules represented in ChEMBL3D,
-rather than the full CASF chemical space. Supporting Table~\ref{tab:selection-counts}
-and the selection appendix give the exclusion counts, identity rules, and unresolved
-source provenance.
+\subsection{Generators and training}
 
-The multiple-reference panel derives from PLINDER release 2024-06/v2,\cite{durairaj2024plinder}
-an annotated collection of protein--ligand complexes from the Protein Data Bank.
-Physicochemical screening, ranking by distinct PDB entries, and manual review produced
-an exploratory shortlist of 23 ligands. After excluding bortezomib because of covalent
-annotations and removing three reference records with inverted stereochemistry, the
-cleaned panel contains 22 molecules and 1,067 reference conformations. The supplied
-references were deduplicated at 0.05 \AA{} symmetry-aware RMSD. Retained representatives
-receive equal weight within each molecule; they are not assumed to define distinct
-biological states. This is a manually curated panel, not a random sample or an official
-PLINDER split. Supporting Tables S2--S4 and the selection appendix provide the frozen
-identities, screening criteria, coordinate counts, and outstanding cleaning details.
+We compare RDKit ETKDGv3\cite{wang2020etkdg} and random torsion sampling, each
+with and without MMFF94s\cite{halgren1999mmff94s} minimization; Torsional
+Diffusion,\cite{jing2022torsional} LoQI,\cite{nikitin2025loqi}
+MCF,\cite{wang2024mcf} NExT-Mol,\cite{liu2025nextmol} and
+FlowR;\cite{cremer2025flowr} and autoregressive Qwen. The primary Qwen model uses
+Qwen3-1.7B-Base\cite{yang2025qwen3} with CoordToken\cite{geikyan2026coordtoken}
+finite scalar quantization (FSQ). A supporting comparison evaluates 0.6B and
+1.7B models with FSQ or binned coordinates. Their training excludes molecular
+matches and specified similarity neighborhoods around core and PLINDER ligands;
+ref adds identity exclusions only. Equivalent exclusions are not assumed for
+external models. The comparison concerns complete generation pipelines, including
+their preparation and postprocessing. Supporting Table~\ref{tab:generators} and
+the training and evaluation appendices give initialization, minimization,
+checkpoint, training, and exclusion procedures.
 
-\subsection{Conformer generators}
+\subsection{Structural comparison and validity}
 
-The main comparison includes four classical pipelines, five external learned generators,
-and Qwen. RDKit ETKDGv3\cite{wang2020etkdg} embeds molecular graphs using distance geometry
-and experimental torsional preferences. Random torsion sampling perturbs eligible
-bonds and rejects severe clashes. Both are evaluated with and without
-MMFF94s\cite{halgren1999mmff94s} minimization. CASF torsion sampling starts from matched
-ChEMBL3D topology coordinates; PLINDER torsion sampling starts from one ETKDGv3
-conformer per molecule. Neither uses the experimental reference coordinates. Raw and
-minimized torsion pools are sampled separately from the same starting geometry,
-with clash checks before and after minimization. The PLINDER RDKit comparison instead
-minimizes the saved raw conformers; the CASF RDKit pools are sampled separately.
+CASF candidates are sampled from saved pools up to either the matching ChEMBL3D
+conformer count or a target of 1,000, before PoseBusters\cite{buttenschoen2024posebusters}
+filtering. Rejected candidates are not replaced. CASF recovery uses passing
+conformers; PLINDER whole-molecule coverage and clustering use the supplied pools,
+with validity reported separately. These analyses therefore have different
+filtering conditions. Supporting Methods under Candidate targets and retained
+pools and Validity checks and aligned distances specify the checks and failure
+handling.
 
-Torsional Diffusion\cite{jing2022torsional} updates torsion angles;
-LoQI\cite{nikitin2025loqi} learns low-energy geometries from ChEMBL3D through coordinate
-diffusion; MCF\cite{wang2024mcf} models coordinates as fields over a graph; and
-NExT-Mol DMT-L\cite{liu2025nextmol} uses a coordinate diffusion transformer without its
-optional MoLlama component. FlowR\cite{cremer2025flowr} uses ligand-only flow matching
-with the molecular graph fixed, followed by force-field cleanup and stereochemical
-checks. Supporting Table S5 and the evaluation appendix document preparation and
-sampling settings. The comparison evaluates complete generation pipelines, which
-differ in training data and processing as well as architecture.
+Conformers are compared by aligned heavy-atom RMSD. Geometric diversity is
+described by greedy cluster counts at 0.5 and 1.0~\AA{}
+and the largest-cluster fraction. CASF recovery is the fraction of entries with
+a retained conformer within the RMSD cutoff; Best RMSD averages the minimum
+distance for each measurable entry. PLINDER COV-R measures the fraction of
+experimental references covered, while COV-P measures the fraction of generated
+conformers near a reference. MAT-R and MAT-P average nearest-match distances in
+these respective directions. The primary recovery cutoff is 0.75~\AA{}, with
+0.5~\AA{} and threshold curves also reported. Supporting Methods under Geometric
+diversity and reference matching defines alignment, clustering, and metric
+aggregation. Empty CASF outputs count as recovery failures; continuous metrics
+use defined measurements. Summaries generally weight molecules equally, except
+for pooled PLINDER validity and explicitly stated alternatives.
 
-Qwen generates a coordinate-enriched sequence from a SMILES prompt. The primary model
-initializes from Qwen3-1.7B-Base\cite{yang2025qwen3} and uses CoordToken,\cite{geikyan2026coordtoken}
-which represents geometry through finite scalar quantization (FSQ), with one code per
-atom and one molecular code. Its decoder reconstructs coordinates from these codes
-and the molecular graph.
+\subsection{Energy, sampling, and molecular variation}
 
-\subsection{Training and benchmark exclusions}
+Energy dispersion is the median across molecules of their within-ensemble
+MMFF94s energy standard deviations. Energies use PoseBusters-passing conformers
+with hydrogens rebuilt consistently and no coordinate optimization. Sampling
+curves calculate exact expected recovery within uniformly selected subsets of
+the saved pools, without extrapolating beyond them. CASF recovery is also
+stratified by molecular size and flexibility. Shared landmark-MDS maps and an
+acetazolamide torsional analysis illustrate geometric variation relative to
+experimental references; projections do not determine recovery. Supporting
+Methods under Common-hydrogen energy calculation, Expected recovery across
+sampling budgets, Molecular size and flexibility, and Conformational landscape
+visualization give the procedures and display settings. Molecule-level displays
+also describes the four-model Qwen comparison.
 
-CoordToken is trained to reconstruct centered heavy-atom coordinates from molecular
-SMILES and discrete codes. The tokenizer is trained for two epochs on the filtered
-conformer collection. Qwen then learns the molecular sequences by next-token prediction
-while the geometry tokenizer remains fixed. The four size/representation configurations
-complete one epoch without
-subsequent task-specific fine-tuning.
+\subsection{Pharmacophore matching and source allocation}
 
-The training collection combines computed conformers and ligand structures from protein
-complexes. Source splits are reconciled by molecular identity, with a predefined
-conformation-test exception, and exact duplicate coordinate-enriched strings are removed.
-Benchmark exclusions then remove normalized molecular matches and specified similarity
-neighborhoods around all 285 CASF core ligands and the 23 shortlisted PLINDER identities.
-Neighborhoods use ECFP4 Tanimoto similarity strictly greater than 0.4, including matching
-protonation and tautomer variants. Ref adds normalized identity exclusions only, without
-a separate similarity screen. All four size/representation configurations use exports from this jointly filtered
-collection; some ref analogues may also be removed by the core or PLINDER exclusions.
-The training appendix defines normalization, neighborhood expansion, split handling,
-removal counts, tokenizer development data, and completed training exposure
-(Table~\ref{tab:qwen-training}).
+We compare pure Qwen and LoQI, fixed mixtures, and RDKit controls using PLINDER-22
+pharmacophore queries at matched cached-conformer budgets. Shared-ligand queries
+provide the primary endpoint because they retain arrangements supported across
+experimental poses without using protein information. The primary condition
+requires six of six features within 0.5~\AA{}. Matching preserves candidate
+internal geometries, and failed validity checks consume budget without replacement.
+Coverage is evaluated alongside geometric diversity, with uncertainty estimated
+by resampling molecules. Supporting Methods under PLINDER-22 pharmacophore
+allocation experiment gives query construction, secondary families, cache
+preparation, matching, allocation, and bootstrap procedures.
 
-External pretrained models are evaluated as supplied; equivalent training exclusions across methods
-are not assumed.
+\subsection{Flexibility-dependent sampling budgets}
 
-\subsection{Sampling targets and structural validity}
-
-For CASF, the ChEMBL-count target draws candidates without replacement up to the stored
-conformer count for the matching stereoisomer; the larger target uses up to 1,000
-candidates per molecule. Both select from existing pools after each generator's own
-preparation. They count available candidates, not all attempted generations, and are
-defined before PoseBusters\cite{buttenschoen2024posebusters} filtering. Rejected conformers
-are not replaced. ChEMBL3D-PB remains the same finite stored ensemble at either target.
-Retained counts and computational cost are not equalized.
-
-CASF ensembles retain conformers passing the specified molecular identity,
-stereochemistry, and intramolecular geometry checks. These include bond geometry,
-clashes, planarity, and strain relative to internally generated conformers; no receptor
-contact tests are used. Recovery includes every panel entry, counting empty, missing,
-or unmeasurable outputs as failures. Continuous metrics use entries with defined
-measurements; mean retained counts include zeros.
-
-The whole-molecule PLINDER coverage and clustering metrics use the full supplied
-pools, with PoseBusters validity assessed separately. Its pass rate is pooled across
-all supplied conformers, rather than averaged across molecules. The panels therefore
-have different filtering conditions, and their absolute performance levels are not
-directly comparable. Supporting Table~\ref{tab:supporting-ensemble-counts} and the
-evaluation appendix give retained counts, validity settings, sampling procedures,
-and failure handling.
-
-\subsection{Geometric diversity and experimental recovery}
-
-We compare conformations by aligned heavy-atom RMSD, allowing equivalent atom mappings.
-The CASF evaluation attempts an index-based mapping if symmetry-aware alignment
-fails; the frequency of this fallback has not been quantified. Unresolved comparisons
-are unmeasurable.
-Greedy clustering processes conformers in saved order, assigning each to its nearest
-fixed representative when RMSD is strictly below the radius, or starting a new cluster
-otherwise. We report cluster counts at 0.5 and 1.0 \AA{} and the fraction of conformers
-in the largest cluster at 1.0 \AA{}, averaging each measure equally across molecules.
-Counts depend on pool size and order and do not measure occupied energy basins.
-
-For CASF, Hit@0.75 is the fraction of all panel entries with at least one retained
-conformer within 0.75 \AA{} of the experimental reference. Hit@0.5 uses the tighter
-0.5 \AA{} cutoff. Best RMSD is the mean of the per-entry minimum distances, not the
-mean distance over all conformers or the single smallest distance in the panel.
-
-For PLINDER, COV-R is the fraction of experimental references with a generated
-conformer within 0.75 \AA{}; COV-P is the fraction of generated conformers with a
-reference within the same cutoff. MAT-R averages the distance from each reference
-to its nearest generated conformer, while MAT-P averages distances in the reverse
-direction. Metrics are calculated per molecule and averaged equally across the 22
-molecules. We also report COV-R at 0.5 \AA{} and threshold curves. Recovery cutoffs
-are inclusive in both panels. All reported PLINDER nearest distances are finite.
-Because experimental references are incomplete, unmatched generated conformers are
-not automatically physically inaccessible.
-
-To compare fixed Qwen/LoQI production allocations for a reusable, target-independent
-conformer library, we constructed four CDPKit query families on PLINDER-22 from
-individual or shared ligand poses, either with ligand features alone or with features
-selected by the corresponding protein complexes. Shared-ligand queries retain a
-supported feature core across multiple poses and provide the primary endpoint because
-they represent a recurrent ligand geometry without using protein information.
-Individual-ligand queries provide ligand-only corroboration; individual-interaction
-and shared-protein queries test binding-site relevance after generation.
-
-Existing caches were used to compare Qwen, LoQI, Qwen/LoQI allocations of 90:10,
-75:25, 50:50, and 25:75, and two RDKit controls at cached-conformer budgets of 20,
-100, 500, and 1,000. A 50:50 library at budget 1,000 therefore contains 500 cached
-Qwen conformers and 500 cached LoQI conformers, not 1,000 generation attempts.
-Candidate internal geometries are not changed during matching. Entries that fail
-the subsequent PoseBusters or identity gates consume budget and are not replaced.
-The primary comparison requires six of six features within 0.5~\AA{}. Exact
-without-replacement calculations give the probability that at least one assigned
-candidate covers a query. Queries are averaged within parent and molecule before
-equal weighting across molecules, and paired intervals resample molecules.
-
-We characterize geometric breadth by drawing 20 reproducible libraries per budget,
-clustering valid conformers at 0.5~\AA{}, and reporting the molecule-averaged mean
-greedy cluster count. The exponential-Shannon effective cluster count is retained
-in the Supporting Information. Coverage and diversity are interpreted alongside one
-another without combining them into a fitted score. The evaluation appendix gives
-the pose selection, query construction, feature requirements, radii, allocation,
-validity, aggregation, uncertainty, and generation-attempt accounting.
-
-To determine the total production budget, we measured marginal geometric novelty for
-the primary Qwen 1.7B FSQ checkpoint at step 41,054, LoQI, and a 90:10 Qwen--LoQI
-policy on the 1,044 CASF ref ligands. The 90:10 policy is a Qwen-heavy operating point
-within the high-budget allocation plateau, not a fitted optimum. PoseBusters-passing
-conformers from each saved source pool were placed reproducibly among 1,000 attempted
-slots, with empty slots representing rejected outputs, and the mixed stream used nine
-Qwen slots per LoQI slot.
-
-Conformers were processed in stream order. A conformer started a new geometric state
-when its symmetry-aware heavy-atom RMSD was at least 0.75~\AA{} from every previously
-accepted state representative. At each tested budget $K$, marginal novelty was the
-number of new states in the next 100 attempted slots. For each exact strict RDKit
-rotatable-bond count, the central rule selected the smallest tested $K$ for which at
-least 75\% of ligands added no more than five states and the same condition remained
-satisfied at every larger tested budget. Groups that did not meet the rule retained a
-1,000-slot production cap. Population targets from 50\% to 95\% provide sensitivity
-analyses. The evaluation appendix gives the budget grid, randomization, source-specific
-controls, and interpretation limits.
-
-\subsection{Conformational landscape visualization}
-
-We used shared two-dimensional landmark multidimensional scaling (MDS) maps to visualize
-generated conformers relative to experimental references. Each molecule has a pooled frame;
-selecting methods for display does not change it. Reference points are overlaid on each
-method's panel, and shading indicates nearest-reference RMSD. Staurosporine and actinonin
-illustrate contrasting reference breadth and sampling outcomes, rather than the prevalence
-of those outcomes across the panel. Coverage and precision annotations use the existing
-PLINDER distances independently of the projection. The evaluation appendix describes
-landmark selection, the interactive companion, reference clustering, and projection limits.
-
-For acetazolamide, we additionally colored the pooled frame by molecular
-dihedrals and their angular categories to interpret torsional organization.
-Narrow circular angle windows selected samples with approximately constant
-values of two dihedrals, without modifying their coordinates. We compared strict
-RDKit rotatable-bond counts with a broader count of non-ring single bonds
-connecting nonterminal heavy atoms across the 22 druglike molecules. The
-evaluation appendix defines the atom quartets, selection windows, counting
-rules, and reference-level recovery comparisons.
-
-\subsection{Energy and sampling-budget analyses}
-
-We use MMFF94s single-point energies for the PoseBusters-passing PLINDER conformers
-and retained CASF ChEMBL-count ensembles.
-Existing hydrogens are removed and rebuilt consistently across methods; neither
-hydrogen nor heavy-atom positions are optimized. For each molecule, we calculate the
-population standard deviation of energy. The principal dispersion summary is
-the median standard deviation across molecules, limiting the influence of extreme
-spreads. Cluster counts are averaged over the same molecules with defined energy SD;
-PLINDER clustering uses the full supplied pools, whereas CASF clustering uses the retained
-ensembles. Undefined energies are omitted and counted separately; all finite values
-are retained. Supporting Table~\ref{tab:energy-summary} and the evaluation appendix give additional
-summaries and calculation settings. These energies do not represent binding free
-energies.
-
-Sampling curves describe uniformly selected subsets without replacement from saved
-ensembles. CASF curves use the candidate pools.
-For each budget, we calculate the exact probability of including at least one qualifying
-conformer, without repeatedly drawing subsets. Rejected candidates consume budget but
-cannot produce hits, and empty retained pools contribute zero. We report expected
-recovery at 0.75 \AA{}. ChEMBL3D-PB supplies a fixed recovery reference, and the
-mean ChEMBL conformer count before filtering marks a reference budget for each panel.
-PLINDER curves use the supplied ensembles without a common PoseBusters filter.
-We calculate expected COV-R at 0.75 \AA{} and expected MAT-R, averaging first over
-references within each molecule and then equally over the 22 molecules.
-Budgets are capped at available pool sizes. The appendix records the budget
-grid and exact calculation procedures. No extrapolation beyond the saved pools is made.
-
-\subsection{Molecular complexity and Qwen comparisons}
-
-We stratify CASF recovery at 1,000 candidates by reference-ligand heavy-atom count and
-rotatable-bond count, using the same assignments for all generators. Group boundaries,
-counts, and treatment of sparse groups are reported with Figure~\ref{fig:size}
-and in the appendix. Size and flexibility are analyzed separately, without adjusting
-for their association.
-
-The size and representation comparison evaluates 0.6B and 1.7B Qwen models with binned
-coordinates or FSQ tokens on the same ref and PLINDER panels. CASF uses PoseBusters-passing
-members of the 1,000-candidate pools; PLINDER uses full supplied pools and assesses
-validity separately. Within each
-representation, both sizes share a training export and one-epoch schedule. Binned and
-FSQ exports differ in record count and tokens per record, so the comparison does not
-isolate representation from training exposure or match computational cost. The appendix
-provides checkpoint identities, training settings, and molecule-level display definitions.
+For Qwen, LoQI, and the 90:10 mixture, we measure how additional attempted slots
+add geometric states on CASF ref. A stopping rule groups ligands by strict
+rotatable-bond count and selects budgets with sustained low marginal novelty,
+subject to a 1,000-slot cap. Supporting Methods under CASF analysis of marginal
+geometric novelty specifies state assignment, rejected-slot handling, the
+stopping criterion, and sensitivity analyses. This analysis concerns generated
+geometric variation rather than saturation of all accessible conformations.
 
 \subsection{Dataset construction and generation cost}
 
-We generated raw ensembles with Qwen and LoQI for a shared index of 1,763,929
-ChEMBL34 structures compatible with the Qwen stereochemical representation.
-The nominal 90:10 allocation describes the selected source mixture; exact executed
-budgets, failed-output accounting, and index provenance are reported in Supporting
-Table~\ref{tab:production-accounting} and Section~\ref{sec:production-details}.
-These production settings are recorded separately from the CASF budget evaluation.
-Generation did not apply energy minimization or conformer deduplication, and failed
-Qwen attempts were not replaced. Saved-output acceptance is distinct from the
-PoseBusters gates used in the benchmark.
-
-We report reference and optimized implementation costs on four B200 GPUs,
-normalizing the recorded durations to GPU-hours per million attempts. The LoQI
-reference estimate scales a 200,000-attempt run linearly; the other reported
-timings use million-attempt runs. Production resource totals are measured separately
-from these timing runs. Supporting Figure~\ref{fig:generation-runtime} and its
-accompanying methods specify timing boundaries, implementation changes, and numerical
-qualification limits. Generation cost is supporting operational evidence, not a
-matched hardware-efficiency ranking or a combined coverage--runtime score.
-
-\subsection{Aggregation and reproducibility}
-
-Except for pooled PLINDER validity, ensemble summaries give each molecule equal weight.
-CASF hit rates retain the full panel denominator, while continuous metrics use defined
-measurements. Paired diversity and energy summaries use the same entries for each
-method. Means, paired changes, and rankings use unrounded records; ChEMBL3D-PB remains
-an unranked baseline. The earlier whole-molecule structural comparisons are descriptive
-and do not display confidence intervals; the pharmacophore analyses instead report
-molecule-level bootstrap intervals. Qwen training runs were not replicated. Source
-manifests, per-molecule measurements, and input hashes accompany the tables and
-figures. The appendix retains detailed procedures and identifies incomplete execution
-records and provenance.
+We generate raw Qwen and LoQI ensembles for a shared ChEMBL34 index with nominal
+90:10 source allocation. Production budgets count attempts, without minimization,
+conformer deduplication, or replacement of failed Qwen outputs. Saved-output
+acceptance differs from benchmark validity. Runtime is reported in B200 GPU-hours
+per million attempts, separately from production resource totals. Supporting
+Methods under Dataset construction and runtime, Table~\ref{tab:production-accounting},
+and Figure~\ref{fig:generation-runtime} give the executed budgets, index provenance,
+implementation settings, timing boundaries, and qualification limits. Source
+manifests and unresolved reproducibility records accompany the detailed methods.
