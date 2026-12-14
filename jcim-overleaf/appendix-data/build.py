@@ -103,7 +103,7 @@ for ax,cohort,letter in zip(axes,['core','ref'],['A','B']):
         ax.barh(y,r.gained,color=color,height=.63)
         ax.text(-r.lost-pad,y,str(r.lost),ha='right',va='center',fontsize=8)
         ax.text(r.gained+pad,y,str(r.gained),ha='left',va='center',fontsize=8)
-    ax.set_title(f'{letter}   CASF {cohort} ({int(d.n.iloc[0]):,})',loc='left',pad=12)
+    ax.set_title(f'{letter}   {dict(core="CASF", ref="PDBbind")[cohort]} {cohort} ({int(d.n.iloc[0]):,})',loc='left',pad=12)
     ax.axvline(0,color=INK,lw=.8)
     ax.set_xlim(-d.lost.max()-5*pad,d.gained.max()+5*pad)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x,pos:f'{abs(x):g}'))
@@ -125,7 +125,7 @@ for ax,cohort,letter in zip(axes,['core','ref'],['A','B']):
         ax.text(x,y,f'{value:.1f}%' if count else '—',ha='center',va='center',fontsize=9,color='white' if value>27 else INK)
         if 0<count<5:
             ax.add_patch(Rectangle((x-.5,y-.5),1,1,fill=False,edgecolor='#CE6428',ls='--',lw=1,clip_on=False))
-    ax.set_title(f'{letter}   CASF {cohort} ({counts.to_numpy().sum():,})',loc='left',pad=11)
+    ax.set_title(f'{letter}   {dict(core="CASF", ref="PDBbind")[cohort]} {cohort} ({counts.to_numpy().sum():,})',loc='left',pad=11)
     ax.set_xticks(range(4),[f'{label}\n(n={n})' for label,n in zip(['<20','20–29','30–39','≥40'],counts.sum(axis=0))])
     ax.set_yticks(range(4),[f'{label} (n={n})' for label,n in zip(['0–3','4–6','7–8','≥9'],counts.sum(axis=1))])
     ax.set_xlabel('Heavy atoms');ax.set_ylabel('Rotatable bonds')
@@ -197,7 +197,7 @@ cax=fig.add_axes([.43,.045,.32,.015]);fig.colorbar(im,cax=cax,orientation='horiz
 save(fig,'plinder-validity')
 
 # Retained ensemble sizes are supporting evidence not shown in the main budget table.
-lines=[r'% Rebuild with appendix-data/build.py.',r'\begin{table}[htbp]',r'\centering\small',r'\caption{Mean retained ensemble sizes at the two CASF candidate targets.}',r'\label{tab:supporting-ensemble-counts}',r'\begin{tabular}{lrrrr}',r'\toprule',r' & \multicolumn{2}{c}{CASF core (94)} & \multicolumn{2}{c}{CASF ref (1,044)} \\',r'\cmidrule(lr){2-3}\cmidrule(l){4-5}',r'Method & ChEMBL count & 1,000 & ChEMBL count & 1,000 \\',r'\midrule']
+lines=[r'% Rebuild with appendix-data/build.py.',r'\begin{table}[htbp]',r'\centering\small',r'\caption{Mean retained ensemble sizes at the two candidate targets.}',r'\label{tab:supporting-ensemble-counts}',r'\begin{tabular}{lrrrr}',r'\toprule',r' & \multicolumn{2}{c}{CASF core (94)} & \multicolumn{2}{c}{PDBbind ref (1,044)} \\',r'\cmidrule(lr){2-3}\cmidrule(l){4-5}',r'Method & ChEMBL count & 1,000 & ChEMBL count & 1,000 \\',r'\midrule']
 for key in keys+[REF]:
     label=styles[key][0];cells=[]
     if key==REF:lines.append(r'\hdashline')

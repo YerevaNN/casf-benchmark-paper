@@ -27,7 +27,7 @@ fig.subplots_adjust(left=.23,right=.98,top=.95,bottom=.065,hspace=.52,wspace=.37
 points=[]
 for i,(cohort,data,title) in enumerate([
  ('plinder',plinder,'PLINDER · supplied ensembles'),
- ('core',core,'CASF core · C-count target'),('ref',ref,'CASF ref · C-count target')]):
+ ('core',core,'CASF core · C-count target'),('ref',ref,'PDBbind ref · C-count target')]):
  methods=[m for m in order if m in set(data.label)]
  for j,metric in enumerate(['mean_clusters_0p5','median_energy_std']):
   ax=axes[i,j];ax.set_ylim(len(methods)-.4,-.6)

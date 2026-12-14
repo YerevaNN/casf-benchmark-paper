@@ -101,7 +101,7 @@ label_positions = {
 casf_styles={name:(color,marker) for name,color,marker in styles.values()}
 annotations=[]
 for ax, cohort, title, subtitle in zip(axes[1:], ['core','ref'],
-        ['B   CASF core · 94 entries','C   CASF ref · 1,044 entries'],
+        ['B   CASF core · 94 entries','C   PDBbind ref · 1,044 entries'],
         ['ChEMBL-count target','ChEMBL-count target']):
     ax.set_title(title,loc='left',pad=24,fontsize=10)
     ax.text(0,1.035,subtitle,transform=ax.transAxes,ha='left',fontsize=8,color='#626C78')

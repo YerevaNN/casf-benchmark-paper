@@ -3,7 +3,7 @@
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\caption{Energy summaries after common hydrogen preparation for PLINDER and the CASF core/ref ChEMBL-count ensembles. All energy values are in kcal/mol.}
+\caption{Energy summaries after common hydrogen preparation for PLINDER and the core/ref ChEMBL-count ensembles. All energy values are in kcal/mol.}
 \label{tab:energy-summary}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
@@ -37,7 +37,7 @@ Qwen 1.7B FSQ & 94 & 15.7 & 41.9 & 57.2 & +18.0 \\
 \hdashline
 ChEMBL3D-PB & 94 & 2.7 & 3.5 & 42.5 & +0.0 \\
 \midrule
-\multicolumn{6}{l}{\textbf{CASF ref}} \\
+\multicolumn{6}{l}{\textbf{PDBbind ref}} \\
 \midrule
 RDKit minimized & 1043 & 3.1 & 106.8 & 38.5 & -6.5 \\
 Torsion minimized & 1043 & 3.2 & 4.3 & 37.7 & -7.0 \\
@@ -55,7 +55,7 @@ ChEMBL3D-PB & 1044 & 2.8 & 3.4 & 41.3 & +0.0 \\
 \end{tabular*}
 \par\smallskip
 \begin{minipage}{\linewidth}
-$n$: ensembles with defined energy SD. PLINDER energies use the PoseBusters-passing subsets; one FlowR molecule has an empty subset. Energy SD: within-ensemble population standard deviation. Mean-energy and paired-difference columns apply to CASF only. Paired energy differences are relative to ChEMBL3D-PB for the same molecule; positive values indicate higher mean energy.
+$n$: ensembles with defined energy SD. PLINDER energies use the PoseBusters-passing subsets; one FlowR molecule has an empty subset. Energy SD: within-ensemble population standard deviation. Mean-energy and paired-difference columns apply to core and ref only. Paired energy differences are relative to ChEMBL3D-PB for the same molecule; positive values indicate higher mean energy.
 
 Finite energies were obtained for 192,356 of 192,356 PoseBusters-passing PLINDER conformers, and for 78,058 of 78,058 retained core conformers and 734,951 of 734,952 retained ref conformers. The undefined energy belongs to FlowR. Finite extreme values are retained in the energy summaries.
 \end{minipage}

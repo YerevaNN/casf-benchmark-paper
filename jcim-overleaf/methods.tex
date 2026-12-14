@@ -6,11 +6,11 @@
 
 Each method generates conformers from a ligand identity without receiving a
 protein structure. We compare internal ligand geometries after alignment, using
-PLINDER for multiple observed conformations and CASF for individual experimental
+PLINDER for multiple observed conformations and core/ref panels for individual experimental
 references and stored ChEMBL3D\cite{nikitin2025loqi} ensembles. Matching ligand
 identity and stereochemistry to ChEMBL3D and applying eligibility checks yields
-94 entries from CASF-2016 core\cite{su2019casf} and 1,044 from a supplied ref
-archive. The manually selected PLINDER\cite{durairaj2024plinder} panel contains
+94 entries from CASF-2016 core\cite{su2019casf} and 1,044 from a frozen subset of
+the PDBbind v2020 refined set\cite{liu2017pdbbind,pdbbind2020release} (the ref panel). The manually selected PLINDER\cite{durairaj2024plinder} panel contains
 22 molecules and 1,067 cleaned reference conformations. Selection, filtering,
 reference deduplication, and molecular identities are documented in the Supporting
 Information under Evaluation panels (Tables~\ref{tab:selection-counts}--\ref{tab:plinder23-molecules}).
@@ -34,9 +34,9 @@ checkpoint, training, and exclusion procedures.
 
 \subsection{Structural comparison and validity}
 
-CASF candidates are sampled from saved pools up to either the matching ChEMBL3D
+Core/ref candidates are sampled from saved pools up to either the matching ChEMBL3D
 conformer count or a target of 1,000, before PoseBusters\cite{buttenschoen2024posebusters}
-filtering. Rejected candidates are not replaced. CASF recovery uses passing
+filtering. Rejected candidates are not replaced. Core/ref recovery uses passing
 conformers; PLINDER whole-molecule coverage and clustering use the supplied pools,
 with validity reported separately. These analyses therefore have different
 filtering conditions. Supporting Methods under Candidate targets and retained
@@ -45,7 +45,7 @@ handling.
 
 Conformers are compared by aligned heavy-atom RMSD. Geometric diversity is
 described by greedy cluster counts at 0.5 and 1.0~\AA{}
-and the largest-cluster fraction. CASF recovery is the fraction of entries with
+and the largest-cluster fraction. Core/ref recovery is the fraction of entries with
 a retained conformer within the RMSD cutoff; Best RMSD averages the minimum
 distance for each measurable entry. PLINDER COV-R measures the fraction of
 experimental references covered, while COV-P measures the fraction of generated
@@ -53,7 +53,7 @@ conformers near a reference. MAT-R and MAT-P average nearest-match distances in
 these respective directions. The primary recovery cutoff is 0.75~\AA{}, with
 0.5~\AA{} and threshold curves also reported. Supporting Methods under Geometric
 diversity and reference matching defines alignment, clustering, and metric
-aggregation. Empty CASF outputs count as recovery failures; continuous metrics
+aggregation. Empty core/ref outputs count as recovery failures; continuous metrics
 use defined measurements. Summaries generally weight molecules equally, except
 for pooled PLINDER validity and explicitly stated alternatives.
 
@@ -63,7 +63,7 @@ Energy dispersion is the median across molecules of their within-ensemble
 MMFF94s energy standard deviations. Energies use PoseBusters-passing conformers
 with hydrogens rebuilt consistently and no coordinate optimization. Sampling
 curves calculate exact expected recovery within uniformly selected subsets of
-the saved pools, without extrapolating beyond them. CASF recovery is also
+the saved pools, without extrapolating beyond them. Core/ref recovery is also
 stratified by molecular size and flexibility. Shared landmark-MDS maps and a
 supporting acetazolamide torsional analysis illustrate geometric variation relative
 to experimental references; projections do not determine recovery. Supporting
@@ -88,9 +88,9 @@ preparation, matching, allocation, and bootstrap procedures.
 \subsection{Flexibility-dependent sampling budgets}
 
 For Qwen, LoQI, and the 90:10 mixture, we measure how additional attempted slots
-add geometric states on CASF ref. A stopping rule groups ligands by strict
+add geometric states on PDBbind ref. A stopping rule groups ligands by strict
 rotatable-bond count and selects budgets with sustained low marginal novelty,
-subject to a 1,000-slot cap. Supporting Methods under CASF analysis of marginal
+subject to a 1,000-slot cap. Supporting Methods under Ref analysis of marginal
 geometric novelty specifies state assignment, rejected-slot handling, the
 stopping criterion, and sensitivity analyses. This analysis concerns generated
 geometric variation rather than saturation of all accessible conformations.

@@ -49,7 +49,7 @@ for i,(cohort,curves,n) in enumerate([('core',core,94),('ref',ref,1044)],2):
  ax=axes[i];ends=[]
  for m,col in zip(methods,colors):
   c=curves[curves.method.eq(m)&curves.threshold.eq(.75)];ax.plot(c.budget,100*c.recovery,lw=1.9,color=col);ends.append(100*c.loc[c.budget.eq(1000),'recovery'].iloc[0])
- ax.set_title(f'{chr(65+i)}   CASF {cohort} · {n:,} entries',loc='left',pad=25,fontsize=9)
+ ax.set_title(f'{chr(65+i)}   {dict(core="CASF", ref="PDBbind")[cohort]} {cohort} · {n:,} entries',loc='left',pad=25,fontsize=9)
  ax.set_ylabel('Expected recovery (%)');ax.set_xlabel('Candidate budget')
  mean=counts[counts.cohort.eq(cohort)].chembl_count.mean()
  ax.axvline(mean,color='#626C78',ls=(0,(3,3)),lw=1.1)
@@ -72,4 +72,4 @@ outputs=[P/'figures'/f'figure-budget-combined.{ext}' for ext in ['pdf','png','sv
  'inputs':{str(path.relative_to(P)):hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs},
  'outputs':{str(path.relative_to(P)):hashlib.sha256(path.read_bytes()).hexdigest() for path in outputs}
 },indent=2)+'\n')
-print('Rendered Figure 4: PLINDER COV-R/MAT-R and CASF core/ref recovery.')
+print('Rendered Figure 4: PLINDER COV-R/MAT-R and core/ref recovery.')

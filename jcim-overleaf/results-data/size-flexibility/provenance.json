@@ -8,7 +8,7 @@
   },
   "datasets": [
     "CASF core94",
-    "CASF ref1044"
+    "PDBbind ref1044"
   ],
   "aggregation": "CASF: Hit@0.75 at PB-filtered fixed target; stored baseline unchanged.",
   "qwen": "Qwen 1.7B FSQ v2 CoordToken step41054.",

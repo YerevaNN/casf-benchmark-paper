@@ -210,3 +210,11 @@ for name,digest in json.loads((tracking/'paper-artifacts.json').read_text()).ite
 for text in [main,si]:
     assert 'CASF-dedup' not in text and '64000' not in text and '64,000' not in text
 print('Verified four v2 checkpoint identities and shared filtered exports, 176 tracking records, and exclusion of the step-64000 comparison.')
+
+# Ref source attribution: frozen subset of official PDBbind v2020 ligands.
+import importlib.util
+source_audit = PAPER/'method-data/selection-audit/ref-source/verify_source.py'
+spec = importlib.util.spec_from_file_location('verify_ref_source', source_audit)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+module.main()

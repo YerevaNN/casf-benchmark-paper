@@ -23,7 +23,7 @@ plt.rcParams.update({
     'svg.hashsalt': 'qwen-main-two-row',
 })
 metrics = [
-    ('ref', 'best_rmsd', 'CASF ref · 1,044 ligands', 'Mean best RMSD (Å) ↓', (.31, .39)),
+    ('ref', 'best_rmsd', 'PDBbind ref · 1,044 ligands', 'Mean best RMSD (Å) ↓', (.31, .39)),
     ('plinder', 'best_rmsd', 'PLINDER · 22 molecules', 'Mean MAT-R (Å) ↓', (.37, .45)),
     ('plinder', 'pb', 'PLINDER · 22 molecules', 'PoseBusters pass (%) ↑', (50, 100)),
 ]

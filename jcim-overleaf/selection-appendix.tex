@@ -1,13 +1,21 @@
 \subsection{Selection of the core and ref evaluation panels}
 
-The core panel contains 94 ChEMBL parent compounds and the ref panel contains
-1,042. They share 17 parent compounds but no crystal-complex identifiers. All 285
-core inputs parsed successfully. The ref panel contains one crystal per
-canonical heavy-atom isomeric SMILES identity, giving 1,044 complexes.
+The core panel derives from CASF-2016 and contains 94 ChEMBL parent compounds.
+The ref panel derives from a frozen 4,838-entry subset of the PDBbind v2020
+refined set\cite{liu2017pdbbind,pdbbind2020release} and contains 1,042 ChEMBL parent compounds.
+All 4,838 input MOL2 files are byte-identical to the corresponding official v2020
+ligand files, retaining their coordinates, atom ordering, hydrogens, and bond records.
+The official refined-set index contains 5,316 complexes. The frozen subset omits
+all 266 CASF-2016 core entries present in that index and 212 additional entries.
+Its complete membership and file hashes are provided in the companion selection
+records. The two evaluation panels share 17 ChEMBL parent compounds but no
+crystal-complex identifiers. All 285 core inputs parsed successfully. Selecting
+one crystal per canonical heavy-atom isomeric SMILES identity gives 1,044 ref complexes.
 
 Table~\ref{tab:selection-counts} summarizes selection of the evaluation structures.
-Exclusions are sequential and mutually exclusive; a structure rejected
-at an earlier stage is not counted again. These are panel-selection counts, before
+The first rows describe membership of the frozen ref subset; subsequent exclusions
+are sequential and mutually exclusive, so a structure rejected at an earlier stage
+is not counted again. These are panel-selection counts, before
 generation or PoseBusters filtering of conformer ensembles.
 
 \begin{table}[htbp]
@@ -18,6 +26,10 @@ number removed at that step; retained rows give the number remaining.}
 \begin{tabular}{@{}p{0.70\linewidth}rr@{}}
 \toprule
 Selection step & Core & Ref \\
+\midrule
+PDBbind v2020 refined-set entries & --- & 5,316 \\
+Absent from input subset: CASF core entries & --- & 266 \\
+Other entries absent from input subset & --- & 212 \\
 \midrule
 Input ligand structures & 285 & 4,838 \\
 Excluded: parsing or preparation failure & 0 & 11 \\
@@ -50,5 +62,6 @@ the crystal identifier breaking ties. The seed is
 this selection. The complete candidate list, selected crystal identifiers, and ranking
 metadata are retained in the selection manifest.
 
-\textbf{[TODO: establish the source, release, and preparation of the supplied ref archive,
-including any exclusions before its 4,838 input structures.]}
+\textbf{[TODO: document the selection rationale for the 212 additional PDBbind
+refined-set entries absent from the frozen input subset. Their identities are
+recorded; the source release and all retained ligand files have been verified.]}

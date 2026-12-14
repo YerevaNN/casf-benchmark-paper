@@ -15,7 +15,7 @@ PAPER = OUT.parents[1]
 DATA = PAPER / 'results-data/three-dataset-tables'
 STYLE = json.loads((PAPER / 'sampling-data/palette.json').read_text())
 KEYS = {value[0]: key for key, value in STYLE.items()}
-TITLES = {'core': 'CASF core · 94 entries', 'ref': 'CASF ref · 1,044 entries'}
+TITLES = {'core': 'CASF core · 94 entries', 'ref': 'PDBbind ref · 1,044 entries'}
 INK, MUTED = '#29323C', '#626C78'
 plt.rcParams.update({
     'font.family': 'DejaVu Sans', 'font.size': 9, 'axes.titlesize': 10,

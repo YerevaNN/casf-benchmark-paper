@@ -5,15 +5,15 @@
     "results-data/three-dataset-tables/table1.csv": "7edf79a626bf0c07b5e629439c1847d515a0a637c47ea8e59b2dcefdd939adea",
     "results-data/three-dataset-tables/table2.csv": "7dc6d10eb3801012c35b156719b9e626e4668a14011294c020a34d63329f97bd",
     "sampling-data/palette.json": "52f6eb61c157dda74efdd3466e35d9817d49cb86e359a3c0475b81fd0fdf6227",
-    "results-data/diversity-combined/render.py": "3771142a70b82405ca5a9971e1b248373cafe98ee5f9a3530ad70f7831f53216"
+    "results-data/diversity-combined/render.py": "3562ed29b4fe16c395e63e2a9960e8f660722113a30e9aaddee8531dcc2f4eca"
   },
   "outputs": {
-    "figures/figure-diversity-proximity.png": "31de96ab367119c767de594597f3ca0609d290eb8c84447a59affac0ef9003f7",
-    "figures/figure-diversity-proximity.pdf": "ee7e5267a9d738c1cb3d8262081721022ec2356cb841134a688fb9203546b26e",
-    "figures/figure-diversity-proximity.svg": "a10ae308145ac04f54096c04a3dd712c1ce325f5cc72a7c226ad4fdbe586b39a",
+    "figures/figure-diversity-proximity.png": "f5e3d5347a01f023efa1d39eeafb749a9e7fdf8437b289dc6e6a853471cb24a9",
+    "figures/figure-diversity-proximity.pdf": "174cb8a396dfa6bc4624850b7d3868935c14137b6c1e3ef0a1e45eee9a3dbc4a",
+    "figures/figure-diversity-proximity.svg": "61a44289b46f473ee389b610bb293ecdb307c29cecfaf4ba8eae1d6464ed4f16",
     "figures/supporting/plinder-thresholds.png": "83f7ade98796d322e2a3843e938b326ccb25b021127f72866f4d8209a0894bf0",
-    "figures/supporting/plinder-thresholds.pdf": "74ca2a012cf8139b44e62cfa8ee6cc48283804f8f306e1505acd410b7582a616",
-    "figures/supporting/plinder-thresholds.svg": "f0aea252d3a02b92f4d56ab826281e0e5205b9ab98c16e449a26ca3fdab2d2cf"
+    "figures/supporting/plinder-thresholds.pdf": "631e9fdf9a0cc97babdea57f624e52bdd7d8476f753e33a60ade6ab995c45209",
+    "figures/supporting/plinder-thresholds.svg": "3c62230f335d4e6fb33d7203d63835fd4ad220ab3a20ecf902cf073fc8e2dbb6"
   },
   "description": "Main Figure 1 combines PLINDER diversity/MAT-R and CASF diversity/Best RMSD. Supporting Figure S8 shows PLINDER COV-R/P versus threshold. All values unchanged."
 }

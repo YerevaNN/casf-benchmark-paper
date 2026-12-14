@@ -41,7 +41,7 @@ not sufficient evidence of efficient conformational coverage: LoQI reached the
 criterion with fewer accumulated states than Qwen or the mixture. The schedule
 therefore characterizes diminishing novelty within the sampled distributions,
 not exhaustion of accessible conformational space. Its workload reduction on
-CASF ref does not establish preservation of experimental recovery under adaptive
+PDBbind ref does not establish preservation of experimental recovery under adaptive
 sampling, and the 1,000-slot cap for flexible ligands does not demonstrate
 saturation.
 
@@ -70,19 +70,19 @@ attributing the former solely to coordinate representation, and the absence of
 replicated training limits conclusions about stability. Although the four
 configurations share a benchmark-exclusion policy, core and PLINDER exclusions
 include similarity neighborhoods while ref adds identity exclusions only.
-Comparable recovery across the CASF panels cannot isolate the effect of those
+Comparable recovery across the core/ref panels cannot isolate the effect of those
 policies because the evaluation molecules differ. Equivalent exclusions have
 not been established for external generators, and residual overlap with training
 or tokenizer development data remains to be verified.
 
-The scope of the reference panels imposes additional limitations. CASF is
+The scope of the reference panels imposes additional limitations. The core and ref panels are
 restricted to the ChEMBL3D intersection, and PLINDER comprises a small, manually
 selected panel. Only 19 molecules contribute to the primary pharmacophore
 condition, whose high coverage at the largest budget limits resolution of small
 allocation differences. Experimental structures incompletely sample accessible
 conformations, so low precision relative to these references does not establish
 that unmatched samples are irrelevant to binding. The different filtering
-conditions used for CASF, PLINDER, and pharmacophore matching also preclude
+conditions used for core/ref, PLINDER, and pharmacophore matching also preclude
 direct comparison of their absolute performance levels.
 
 The stopping analysis depends on a deterministic ordering with imputed positions

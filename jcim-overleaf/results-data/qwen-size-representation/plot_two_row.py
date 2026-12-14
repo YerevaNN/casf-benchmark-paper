@@ -49,7 +49,7 @@ statistics, points = [], []
 for col, (cohort, w) in enumerate(panels.items()):
     # Preserve the same limits between rows, retaining every outlier.
     limits = (-.78, 1.52) if cohort == 'ref' else (-.30, .68)
-    title = 'CASF ref · 1,044 ligands' if cohort == 'ref' else 'PLINDER · 22 molecules'
+    title = 'PDBbind ref · 1,044 ligands' if cohort == 'ref' else 'PLINDER · 22 molecules'
     effects = [
         ('representation', w.binned06 - w.fsq06, w.binned17 - w.fsq17,
          'FSQ improvement at 0.6B (Å)', 'FSQ improvement at 1.7B (Å)',

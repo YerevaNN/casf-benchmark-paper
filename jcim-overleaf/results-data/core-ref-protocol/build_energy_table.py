@@ -24,13 +24,13 @@ lines = [r'''\begin{table}[p]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.0}
-\caption{Energy summaries after common hydrogen preparation for PLINDER and the CASF core/ref ChEMBL-count ensembles. All energy values are in kcal/mol.}
+\caption{Energy summaries after common hydrogen preparation for PLINDER and the core/ref ChEMBL-count ensembles. All energy values are in kcal/mol.}
 \label{tab:energy-summary}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
 Method & $n$ & \shortstack{Median\\energy SD} & \shortstack{Mean\\energy SD} & \shortstack{Median\\mean energy} & \shortstack{Median paired\\energy difference} \\
 \midrule''']
-for label, data in [('PLINDER', plinder), ('CASF core', core), ('CASF ref', ref)]:
+for label, data in [('PLINDER', plinder), ('CASF core', core), ('PDBbind ref', ref)]:
     lines.append(r'\multicolumn{6}{l}{\textbf{' + label + r'}} \\')
     lines.append(r'\midrule')
     for row in data.itertuples():
@@ -40,14 +40,14 @@ for label, data in [('PLINDER', plinder), ('CASF core', core), ('CASF ref', ref)
                   number(row.mean_energy_std), '---' if label == 'PLINDER' else number(row.median_mean_energy),
                   '---' if label == 'PLINDER' else number(row.median_mean_energy_delta_chembl, signed=True)]
         lines.append(' & '.join(values) + r' \\')
-    lines.append(r'\midrule' if label != 'CASF ref' else r'\bottomrule')
+    lines.append(r'\midrule' if label != 'PDBbind ref' else r'\bottomrule')
 core_per = pd.read_csv(PAPER / 'energy-data/per_molecule.csv')
 ref_per = pd.read_csv(HERE / 'ref/per_molecule.csv')
 completeness = f'Finite energies were obtained for {int(plinder.n_conformers.sum()):,} of {int(plinder.n_pb_pass.sum()):,} PoseBusters-passing PLINDER conformers, and for {int(core_per.n_energy.sum()):,} of {int(core_per.n_retained.sum()):,} retained core conformers and {int(ref_per.n_energy.sum()):,} of {int(ref_per.n_retained.sum()):,} retained ref conformers.'
 lines.append(r'''\end{tabular*}
 \par\smallskip
 \begin{minipage}{\linewidth}
-$n$: ensembles with defined energy SD. PLINDER energies use the PoseBusters-passing subsets; one FlowR molecule has an empty subset. Energy SD: within-ensemble population standard deviation. Mean-energy and paired-difference columns apply to CASF only. Paired energy differences are relative to ChEMBL3D-PB for the same molecule; positive values indicate higher mean energy.
+$n$: ensembles with defined energy SD. PLINDER energies use the PoseBusters-passing subsets; one FlowR molecule has an empty subset. Energy SD: within-ensemble population standard deviation. Mean-energy and paired-difference columns apply to core and ref only. Paired energy differences are relative to ChEMBL3D-PB for the same molecule; positive values indicate higher mean energy.
 
 ''' + completeness + r''' The undefined energy belongs to FlowR. Finite extreme values are retained in the energy summaries.
 \end{minipage}

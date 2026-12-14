@@ -1,3 +1,15 @@
+## Verified ref source
+
+The ref input is a frozen 4,838-entry subset of PDBbind v2020 refined, verified
+byte-for-byte against official ligand files. It is not a CASF-2016 release.
+Use “CASF core” and “PDBbind ref” in display labels, and core/ref for their shared
+protocol. Preserve internal cohort keys and existing source paths. All 1,044 final
+ref entries and all scores are unchanged. Exact membership, official archive URLs,
+hashes, and reproduction are in `method-data/selection-audit/ref-source/`.
+The official refined index has 5,316 entries; the subset omits 266 CASF-2016 core
+entries and 212 others. Only the rationale for the latter omissions remains TODO.
+This verified attribution supersedes earlier source uncertainty and “CASF ref” labels.
+
 ## Supporting Information organization
 
 The current SI has eight numbered sections, a concise contents list, sixteen tables,

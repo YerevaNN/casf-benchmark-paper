@@ -9,7 +9,7 @@ both the embedded coordinates and a pipeline that adds MMFF94s\cite{halgren1999m
 minimization. The random torsion baseline samples displacements uniformly within
 $\pm120^\circ$ around eligible torsions and rejects severe steric clashes.
 
-Torsion candidates are sampled from one starting geometry per molecule. CASF uses the
+Torsion candidates are sampled from one starting geometry per molecule. Core/ref sampling uses the
 matched ChEMBL3D topology coordinates, whereas PLINDER embeds the molecular graph
 from isomeric SMILES with ETKDGv3. Neither uses experimental reference coordinates.
 Every candidate begins from the same seed geometry, with all eligible torsions
@@ -39,13 +39,13 @@ The PLINDER RDKit comparison instead minimizes the 1,000 saved raw conformers pe
 in their original order. Reference coordinates are removed before embedding from the molecular
 graph. Hydrogens are rebuilt before MMFF94s optimization, with a 500-iteration limit,
 and removed afterward. All outputs, including those reaching the iteration limit, are
-retained without replacement sampling or an additional clash check. The CASF RDKit
+retained without replacement sampling or an additional clash check. The core/ref RDKit
 raw and minimized pools are sampled separately. All four PLINDER classical pools are
 evaluated against the same cleaned references, with PoseBusters validity assessed separately.
 
 \subsection{Candidate targets and retained pools}
 
-For CASF core and ref, we use two sampling targets to reflect different aspects of dataset construction. At the
+For core and ref, we use two sampling targets to reflect different aspects of dataset construction. At the
 ChEMBL-count target, each method is assigned the stored conformer count for the corresponding
 ChEMBL3D stereoisomer. The subset is drawn without replacement from the available candidate pool and
 capped at the pool size. The second target uses a pool of up to 1,000 candidates per molecule. These
@@ -60,7 +60,7 @@ ensemble when generators receive the larger allowance. Candidate selection is re
 fixed seeds; the comparisons do not match retained ensemble sizes or computational cost.
 PLINDER uses the supplied generated ensembles and is not included in this two-target comparison.
 
-CASF structural metrics use only conformers passing the molecular identity,
+Core/ref structural metrics use only conformers passing the molecular identity,
 stereochemistry, and intramolecular geometry checks below. PLINDER whole-molecule
 coverage and clustering instead use the full supplied pools, with PoseBusters
 validity reported separately. The PLINDER pass rate pools passing and supplied
@@ -83,7 +83,7 @@ unoptimized MMFF94s energy analysis reported in the Results. The inspected confi
 is archived as \texttt{posebusters-config.json}; no receptor-contact tests are included.
 
 RMSD calculations use RDKit's \texttt{GetBestRMS} after removing hydrogens, without
-explicitly overriding its symmetry-search defaults. CASF comparisons that raise an
+explicitly overriding its symmetry-search defaults. Core/ref comparisons that raise an
 alignment exception attempt an index-based atom mapping; failures of both procedures
 are unmeasurable. The PLINDER matching routine instead records failed alignments as
 undefined. All nearest-reference and nearest-generated distances used in the reported
@@ -114,7 +114,7 @@ and order; they do not identify occupied energy basins. The randomized orderings
 used for reference landscapes and allocation-level diversity are specified in
 their respective subsections.
 
-For CASF, each retained conformer is aligned to the entry's experimental ligand.
+For core and ref, each retained conformer is aligned to the entry's experimental ligand.
 The minimum finite RMSD defines that entry's best match. Hit@0.5 and Hit@0.75
 are the fractions of all entries with a match at or below the corresponding
 cutoff. Empty, missing, or wholly unmeasurable outputs count as misses. Best RMSD
@@ -139,7 +139,7 @@ an unmatched generated conformer is not automatically irrelevant to binding.
 
 \subsection{Aggregation, missing outputs, and uncertainty}
 
-Unless explicitly stated otherwise, summaries weight molecules equally. CASF hit
+Unless explicitly stated otherwise, summaries weight molecules equally. Core/ref hit
 rates retain all 94 core or 1,044 ref entries in their denominators, including
 missing and empty outputs. Continuous summaries use finite measurements, and
 retained-conformer means include zeros. The principal PLINDER PoseBusters rate
@@ -158,9 +158,9 @@ remain marked as TODOs in the relevant methods.
 
 \subsection{Common-hydrogen energy calculation}
 
-We evaluate the PoseBusters-passing PLINDER subsets and retained CASF core/ref
+We evaluate the PoseBusters-passing PLINDER subsets and retained core/ref
 ChEMBL-count ensembles with MMFF94s, using a common hydrogen preparation for every method.
-The CASF calculation uses RDKit 2025.09.6; PLINDER uses the saved common-hydrogen
+The core/ref calculation uses RDKit 2025.09.6; PLINDER uses the saved common-hydrogen
 energy summaries from its evaluation pipeline. Existing hydrogens are removed and rebuilt with assigned coordinates, and a single-point
 energy is calculated without optimizing either hydrogen or heavy-atom positions. This preserves the conformations used for
 clustering and recovery and avoids differences arising from whether a generator supplied
@@ -177,10 +177,10 @@ energies use the PoseBusters-passing subsets. FlowR has no passing conformers fo
 4-hydroxytamoxifen, so its two summaries use 21 molecules; other PLINDER methods use
 all 22. All 192,356 passing PLINDER conformers have finite energy evaluations.
 Panel B uses a logarithmic energy axis to display the large spread across methods;
-the CASF axes remain linear.
+the core/ref axes remain linear.
 This summary limits the influence of molecules with exceptionally large energy spreads.
 Supporting Table~\ref{tab:energy-summary} also gives the mean of the standard deviations.
-For CASF, it additionally reports the median of per-molecule mean energies and the
+For core and ref, it additionally reports the median of per-molecule mean energies and the
 median paired difference in mean energy relative to the ChEMBL3D ensemble of the same molecule. Undefined energies are omitted from the energy moments and counted separately in Supporting
 Table~\ref{tab:energy-summary}; all finite values, including extreme values, remain in the summaries.
 Energy spread describes dispersion under this force field; it is neither a count of energy
@@ -188,7 +188,7 @@ basins nor a binding free energy.
 
 \subsection{Expected recovery across sampling budgets}
 
-To examine how recovery changes with candidate budget, we evaluated each CASF panel at 63
+To examine how recovery changes with candidate budget, we evaluated each core/ref panel at 63
 candidate budgets from 10 to 1,000 using the saved fixed-target pools.
 Main Figure 4 shows Qwen, LoQI, FlowR, and NExT-Mol. For each entry and budget,
 we calculated the exact probability that a uniformly selected subset without replacement would
@@ -318,9 +318,9 @@ planning (Section~\ref{sec:production-details}); their workload and timing
 boundaries are documented under Dataset construction and runtime. Those timings
 do not establish a hardware-matched speed ranking for the evaluated caches.
 
-\subsection{CASF analysis of marginal geometric novelty}
+\subsection{Ref analysis of marginal geometric novelty}
 
-The production-budget analysis reuses the 1,044 selected CASF ref ligands and the
+The production-budget analysis reuses the 1,044 selected PDBbind ref ligands and the
 saved PoseBusters-passing pools for the primary Qwen 1.7B FSQ step-41,054 checkpoint
 and LoQI. No conformers were generated for this analysis. The source archives do not
 retain rejected structures in their original positions. For each ligand and source,
@@ -361,10 +361,10 @@ slots for every ref ligand and do not estimate hardware-matched generation time.
 
 \subsection{Molecular size and flexibility}
 
-We stratify CASF core and ref using descriptors of the reference ligand identities.
+We stratify core and ref using descriptors of the reference ligand identities.
 Heavy-atom groups are fewer than 20, 20--29, 30--39, and at least 40 atoms. Flexibility
 uses RDKit's rotatable-bond count, grouped as 0--3, 4--6, 7--8, and at least 9. The same
-reference-derived group assignment is used for every generator. CASF group recovery at the
+reference-derived group assignment is used for every generator. Core/ref group recovery at the
 1,000-candidate target is accompanied by recovered and total counts. Size and flexibility
 are analyzed separately; neither analysis adjusts for the other descriptor or establishes an
 independent cause of difficulty. Groups with fewer than five entries are marked;
@@ -374,7 +374,7 @@ descriptors using the same group boundaries and panel denominators.
 \subsection{Molecule-level displays}
 
 The four Qwen configurations and their unequal training exposure are described in
-Section~\ref{sec:qwen-training-details}. Their CASF ref comparison uses
+Section~\ref{sec:qwen-training-details}. Their PDBbind ref comparison uses
 PoseBusters-passing members of the 1,000-candidate pools; PLINDER uses full
 supplied pools with validity assessed separately.
 
@@ -394,7 +394,7 @@ no improvement. All molecules are included.
 
 The PLINDER threshold curves use the same nearest-distance records as the main
 recovery tables, evaluated from 0 to 1.5 \AA{} in increments of 0.005 \AA{}.
-Supporting Figure~\ref{fig:supporting-gains-losses} compares each fixed-target CASF ensemble with ChEMBL3D-PB on
+Supporting Figure~\ref{fig:supporting-gains-losses} compares each fixed-target core/ref ensemble with ChEMBL3D-PB on
 the same ligands, counting entries recovered only by the generator and those recovered
 only by the stored ensemble. At the ChEMBL-count target, 92--94 core and
 1,032--1,044 ref ensembles have defined measurements, depending on the method.
@@ -402,7 +402,7 @@ Mean retained counts include zero-sized ensembles (Supporting Table~\ref{tab:sup
 Energy-pool counts and calculation completeness are given in Supporting Table~\ref{tab:energy-summary}.
 
 \textbf{[TODO: confirm the executed seed for selecting ChEMBL-count subsets and
-complete the CASF classical run manifests, including executed retry limits and
+complete the core/ref classical run manifests, including executed retry limits and
 random seeds. These records must identify the evaluated runs.]}
 
 \subsection{Conformational landscape visualization}

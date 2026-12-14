@@ -1,4 +1,4 @@
-"""Rebuild Figure 5 from archived CASF core and ref strata."""
+"""Rebuild Figure 5 from archived core and ref strata."""
 from pathlib import Path
 import hashlib
 import json
@@ -13,7 +13,7 @@ PAPER = OUT.parents[1]
 styles = json.loads((PAPER/'sampling-data/palette.json').read_text())
 name_to_key = {v[0]:k for k,v in styles.items()}
 ink = '#29323C'
-TITLES = {'core':'CASF core (94)', 'ref':'CASF ref (1,044)'}
+TITLES = {'core':'CASF core (94)', 'ref':'PDBbind ref (1,044)'}
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':7.4,'pdf.fonttype':42,
                     'svg.fonttype':'none','svg.hashsalt':'size-flexibility-three-datasets',
                     'text.color':ink,'axes.labelcolor':ink,'savefig.facecolor':'white'})
@@ -70,7 +70,7 @@ def sizefigure(cohorts):
             ax.set_yticks(range(len(keys)),[styles[k][0] for k in keys] if j==0 else [],fontsize=7.4)
             ax.tick_params(which='both',length=0)
             ax.set_xticks(np.arange(-.5,4),minor=True);ax.set_yticks(np.arange(-.5,len(keys)),minor=True);ax.grid(which='minor',color='white',lw=.9)
-            ax.set_title(f'{chr(65+2*i+j)}   CASF {cohort} · '+('Heavy atoms' if j==0 else 'Rotatable bonds'),loc='left',fontsize=8.2,pad=9)
+            ax.set_title(f'{chr(65+2*i+j)}   {dict(core="CASF", ref="PDBbind")[cohort]} {cohort} · '+('Heavy atoms' if j==0 else 'Rotatable bonds'),loc='left',fontsize=8.2,pad=9)
             ax.axhline(keys.index('chembl3d_gt_pb')-.5,color=ink,ls=(0,(3,2)),lw=.85,zorder=6)
             for spine in ax.spines.values():spine.set_visible(False)
     cax=fig.add_axes([.40,.065,.42,.012]);fig.colorbar(mesh,cax=cax,orientation='horizontal',label='Recovery (%)')
@@ -89,9 +89,9 @@ sources = [OUT/'casf-size-source.csv', OUT/'casf-flexibility-source.csv',
            PAPER/'sampling-data/palette.json', PAPER/'results-data/three-dataset-tables/table1.csv']
 (OUT/'provenance.json').write_text(json.dumps({
     'sources':{str(p.relative_to(PAPER)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
-    'datasets':['CASF core94','CASF ref1044'],
+    'datasets':['CASF core94','PDBbind ref1044'],
     'aggregation':'CASF: Hit@0.75 at PB-filtered fixed target; stored baseline unchanged.',
     'qwen':'Qwen 1.7B FSQ v2 CoordToken step41054.',
     'checks':['All 88 current CASF core cells reproduced','CASF group denominators sum to 94/1044']
 },indent=2)+'\n')
-print('Built Figure 5 for CASF core/ref; all 88 current core cells reproduced.')
+print('Built Figure 5 for core/ref; all 88 current core cells reproduced.')

@@ -7,7 +7,7 @@
 
 Conformational diversity and recovery of experimental ligand geometries varied
 across generators and evaluation panels. The PLINDER comparison used multiple
-bound conformations per molecule, whereas CASF core and ref provided individual
+bound conformations per molecule, whereas core and ref provided individual
 experimental references and matched ChEMBL3D ensembles.
 
 FlowR and raw torsion sampling produced the largest numbers of clusters on
@@ -18,7 +18,7 @@ the highest cluster count at 1.0~\AA{} in all three.
 \input{\manuscriptroot tables/diversity}
 
 FlowR also had the smallest mean largest-cluster fraction in each panel.
-LoQI and the minimized CASF torsion baseline showed greater concentration in a
+LoQI and the minimized core/ref torsion baseline showed greater concentration in a
 single cluster. The stored ChEMBL3D ensembles contained relatively few clusters
 but were less concentrated than these two methods.
 
@@ -29,7 +29,7 @@ Reference matching yielded a different ordering of methods
 
 Qwen achieved the lowest mean PLINDER MAT-R, followed by LoQI, whereas LoQI
 had the highest reference coverage at both cutoffs. Coverage at 0.75~\AA{}
-was 91.0\% for Qwen and 91.8\% for LoQI. On CASF, LoQI led the generated
+was 91.0\% for Qwen and 91.8\% for LoQI. On core and ref, LoQI led the generated
 ensembles at the tighter cutoff, while Qwen had the highest recovery at
 0.75~\AA{} and the lowest Best RMSD; the mean distances for Qwen and LoQI on
 core were nearly identical. ChEMBL3D exceeded every generator's recovery on
@@ -45,7 +45,7 @@ at the two tolerances.
 
 Higher cluster counts did not consistently correspond to closer reference
 matching (Figure~\ref{fig:diversity-recovery}). On PLINDER, FlowR produced
-more clusters than LoQI but had a higher MAT-R. On CASF, raw torsion sampling
+more clusters than LoQI but had a higher MAT-R. On core and ref, raw torsion sampling
 and FlowR produced similar or greater cluster counts than Qwen but had higher
 Best RMSD. LoQI and ChEMBL3D approached the references with fewer clusters.
 
@@ -56,7 +56,7 @@ Energy dispersion also differed among geometrically diverse ensembles
 largest median within-molecule energy standard deviation, followed by Torsional
 Diffusion and Qwen. FlowR combined the highest cluster count with a lower median
 energy standard deviation than these methods; LoQI and the minimized baselines
-had smaller values still. On both CASF panels, Qwen and FlowR had lower median
+had smaller values still. On both single-reference panels, Qwen and FlowR had lower median
 energy standard deviations than raw torsion sampling and Torsional Diffusion.
 Mean standard deviations exceeded the medians substantially for several methods,
 including raw torsion sampling, Torsional Diffusion, and Qwen on PLINDER,
@@ -65,7 +65,7 @@ reflecting the influence of ensembles with extreme energy dispersion
 
 \energyfigure
 
-Increasing the CASF candidate target from the ChEMBL count to 1,000 improved
+Increasing the core/ref candidate target from the ChEMBL count to 1,000 improved
 recovery and reduced Best RMSD for every generator in both panels
 (Table~\ref{tab:recovery}). On ref, Qwen's recovery increased from 75.6\% to
 91.7\%, and Best RMSD decreased from 0.551 to 0.328~\AA{}, compared with
@@ -85,7 +85,7 @@ ligands but missed 15 recovered by the stored ensemble
 
 \input{\manuscriptroot sampling-figure-options}
 
-Recovery generally decreased with molecular size and flexibility on CASF core
+Recovery generally decreased with molecular size and flexibility on core
 and ref, with different degrees of decline across methods
 (Figure~\ref{fig:size}). The larger ref panel provided more populated groups;
 rankings in the sparse core groups were less well supported
@@ -167,7 +167,7 @@ Optimization reduced both costs and narrowed their difference. Timing boundaries
 differ between implementations, and the LoQI reference value is extrapolated
 from 200,000 attempts.
 
-For the 90:10 mixture on CASF ref, the budget meeting the marginal-novelty
+For the 90:10 mixture on PDBbind ref, the budget meeting the marginal-novelty
 criterion increased with strict rotatable-bond count
 (Supporting Table~\ref{tab:saturation-policy}). Ligands with zero to two bonds met the
 criterion at 10 attempted slots, those with three at 90, and those with four
@@ -186,6 +186,6 @@ Generation with Qwen and LoQI produced approximately 1.39 billion raw geometries
 for 1,763,929 structures from the filtered ChEMBL34 index, with nominal 90:10
 source allocation. Production consumed 519.5 B200 GPU-hours for Qwen and 90.0
 for LoQI. Exact output counts and executed budgets, which differ from the
-evaluated CASF schedule, are reported in Supporting
+evaluated ref schedule, are reported in Supporting
 Table~\ref{tab:production-accounting}. These counts represent saved outputs
 before a common physical-validity or conformer-uniqueness assessment.

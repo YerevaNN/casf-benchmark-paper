@@ -54,7 +54,7 @@ def write(name, caption, ref, columns, head, body, notes):
 
 rank_note = 'Bold/underlined: best/second best. '
 group_head = [
-    r' & \multicolumn{3}{c}{\textcolor{plinderTeal}{\textbf{PLINDER (22)}}} & \multicolumn{3}{c}{\textbf{CASF core (94)}} & \multicolumn{3}{c}{\textbf{CASF ref (1,044)}} \\',
+    r' & \multicolumn{3}{c}{\textcolor{plinderTeal}{\textbf{PLINDER (22)}}} & \multicolumn{3}{c}{\textbf{CASF core (94)}} & \multicolumn{3}{c}{\textbf{PDBbind ref (1,044)}} \\',
     r'\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}',
 ]
 columns = r'@{\extracolsep{\fill}}lrrr@{\hspace{8pt}}rrr@{\hspace{8pt}}rrr@{}'
@@ -79,7 +79,7 @@ for index, method in enumerate(methods):
                    for m in ('clusters_0p5', 'clusters_1p0', 'largest_percent')]
     body.append(' & '.join([label(method, True)] + values) + r' \\')
 notes = (r'C0.5/C1.0: mean cluster counts at 0.5/1.0 \AA{}. Largest: mean largest-cluster '
-         r'share at 1.0 \AA{} (\%). CASF uses the ChEMBL-count target. '
+         r'share at 1.0 \AA{} (\%). Core and ref use the ChEMBL-count target. '
          'Generators are ordered by increasing PLINDER C0.5. Dashes: unavailable. '
          + rank_note.replace('best/second best.', 'best/second best among generators.'))
 write('diversity.tex', 'Geometric diversity across three evaluation sets.', 'tab:diversity', columns, head, body, notes)
@@ -106,7 +106,7 @@ for index, method in enumerate(methods):
                    for m in ('recovery_0p5', 'recovery_0p75', 'distance')]
     body.append(' & '.join([label(method, True)] + values) + r' \\')
 notes = (r'COV-R/Hit are percentages; cutoffs and distances are in \AA{}. '
-         'CASF uses the ChEMBL-count target. Generators are ordered by decreasing PLINDER MAT-R. '
+         'Core and ref use the ChEMBL-count target. Generators are ordered by decreasing PLINDER MAT-R. '
          'Dashes: unavailable. ' + rank_note.replace('best/second best.', 'best/second best among generators.'))
 write('count-recovery.tex', 'Recovery of observed bound conformations across three evaluation sets.',
       'tab:count-recovery', columns, head, body, notes)
@@ -114,7 +114,7 @@ write('count-recovery.tex', 'Recovery of observed bound conformations across thr
 data = read(3)
 fixed = [r for r in data if r['cohort'] == 'core' and r['budget'] == 'fixed']
 methods = [r['method'] for r in sorted(fixed, key=lambda r: number(r, 'distance'), reverse=True)] + [BASELINE]
-head = [r' & & \multicolumn{3}{c}{\textbf{CASF core (94)}} & \multicolumn{3}{c}{\textbf{CASF ref (1,044)}} \\',
+head = [r' & & \multicolumn{3}{c}{\textbf{CASF core (94)}} & \multicolumn{3}{c}{\textbf{PDBbind ref (1,044)}} \\',
         r'\cmidrule(lr){3-5}\cmidrule(l){6-8}',
         r'\textbf{Method} & \textbf{Target} & ' + ' & '.join([r'Best RMSD $\downarrow$',
                              r'Hit@0.75 $\uparrow$', r'C0.5 $\uparrow$'] * 2) + r' \\']
@@ -138,5 +138,5 @@ for index, method in enumerate(methods):
 notes = ("Targets count candidates before filtering. C-count matches each ligand's ChEMBL3D conformer count. "
          r'Baseline denotes the ChEMBL3D ensemble after PoseBusters filtering. Best RMSD is in \AA{}; '
          r'Hit@0.75 is a percentage; C0.5 is the mean cluster count at 0.5 \AA{}. ' + rank_note)
-write('recovery.tex', 'Recovery and geometric diversity at two candidate targets on CASF core and ref.',
+write('recovery.tex', 'Recovery and geometric diversity at two candidate targets on core and ref.',
       'tab:recovery', r'@{\extracolsep{\fill}}llrrr@{\hspace{8pt}}rrr@{}', head, body, notes)
