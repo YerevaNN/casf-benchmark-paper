@@ -1,4 +1,4 @@
-\section{Dataset construction and runtime}
+\section{Dataset construction, validation, and runtime}
 \label{sec:production-details}
 
 \paragraph{Molecular index and output accounting.}
@@ -67,15 +67,48 @@ times therefore cannot be compared as equal-size GPU allocations. Output identif
 saved geometries; storage details are archived in
 \path{results-data/generation-production/output-format-notes.md}.
 
+\paragraph{Structural validation of the production collection.}
+All saved geometries from Qwen and both LoQI components were evaluated with the
+same 16-check profile using PoseBusters 0.6.5 and RDKit 2026.3.5. The identity
+reference was the input molecular graph without coordinates; stereochemistry
+was inferred from the generated geometry. The composite required finite coordinates;
+successful loading of generated and reference molecules; sanitization; InChI
+conversion; connected atoms; absence of radicals; matching molecular formula,
+bonds, tetrahedral chirality, and double-bond stereochemistry; acceptable bond
+lengths and angles; absence of internal clashes; and planar aromatic rings and
+double bonds. Geometry checks ignored hydrogens. The profile used InChI option
+\texttt{w}, relative bond-length and bond-angle tolerance 0.25, van der Waals
+clash threshold 0.30, and planarity tolerance 0.25~\AA{}. The energy-ratio test
+was excluded. The frozen configuration and software records accompany the code.
+
+A conformer passed only if every primary check passed. Missing checks and
+validator exceptions counted as failures of the composite; the 58 Qwen
+validator-error records were retained in the denominator. Conditional validity
+uses saved geometries as its denominator, whereas end-to-end valid yield uses
+all generation attempts. Molecule coverage is the fraction of indexed molecules
+with at least one passing conformer. LoQI totals sum its disjoint components,
+which together cover the same molecular population as Qwen; their budgets differ
+by design. Combined molecule coverage across generators was not calculated.
+
+\input{\manuscriptroot tables/production-validity}
+
+For LoQI molecules with at least 128 total atoms, only 107,057 of 460,806
+conformers passed tetrahedral-chirality agreement (23.23\%), compared with
+92,700 passing the complete composite (20.12\%). This is a structural failure,
+not a generation failure: all scheduled conformers were produced. Individual
+check failures overlap and are not additive. Per-check outcomes and molecular
+strata are supplied with the analysis records.
+
 \paragraph{Numerical qualification and release scope.}
-The optimized implementations are not assumed to reproduce every reference
-sample exactly. Qwen's decoder comparison found a maximum component difference
-of 0.01395~\AA{} and no robust chiral flips relative to scalar decoding; this
-is not a whole-dataset stereochemical audit. LoQI's million-attempt output passed
-a separate assessment of valid-only diversity, but did not satisfy the original
-unfiltered diversity gate. For the strict-FP32 large-molecule path, the recorded
-diversity ratio was 0.9276 against a 0.95 requirement. Full production quality
-and equivalence to the benchmark caches therefore remain unestablished.
-\textbf{[TODO: resolve the large-molecule LoQI qualification, assess validity and
-diversity of the release population, and provide the complete public dataset,
-index, checksums, pinned implementation sources, and reader instructions.]}
+Structural validation does not establish equivalence between optimized production
+and benchmark sampling. Qwen's decoder comparison found a maximum coordinate
+component difference of 0.01395~\AA{} and no robust chiral flips relative to
+scalar decoding. LoQI's implementation comparison passed a valid-only diversity
+assessment but not its unfiltered diversity criterion; the large-molecule path
+had a diversity ratio of 0.9276 against a 0.95 requirement. These implementation
+comparisons are separate from the completed production validity assessment.
+Dataset-wide energy, ensemble diversity, and experimental-reference recovery
+were not measured by that assessment. Validation outcomes are stored separately
+from the unchanged raw geometries.
+\textbf{[TODO: provide permanent public dataset and index links, checksums,
+pinned implementation sources, and reader instructions.]}

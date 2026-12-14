@@ -1,0 +1,154 @@
+{
+  "generators": {
+    "__all__": {
+      "conditional_structural_validity": 0.9488339199566955,
+      "end_to_end_valid_yield": 0.9488339199566955,
+      "failed_generations": 0,
+      "generation_success_rate": 1.0,
+      "molecule_coverage": 0.9785074657409265,
+      "molecule_ensembles": 1759169,
+      "molecule_level": {
+        "mean_conditional_structural_validity": {
+          "ci_high": 0.9479121877289789,
+          "ci_low": 0.9473736391657083,
+          "mean": 0.947647347980779,
+          "molecules": 1759169
+        },
+        "mean_end_to_end_valid_yield": {
+          "ci_high": 0.9479222808468089,
+          "ci_low": 0.9473777228410112,
+          "mean": 0.947647347980779,
+          "molecules": 1759169
+        },
+        "mean_generation_success_fraction": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "molecules": 1759169
+        },
+        "molecule_coverage": {
+          "ci_high": 0.9787212314450744,
+          "ci_low": 0.9783016583398183,
+          "mean": 0.9785074657409265,
+          "molecules": 1759169
+        },
+        "zero_valid_rate": {
+          "ci_high": 0.021705163062787032,
+          "ci_low": 0.021283344579173462,
+          "mean": 0.02149253425907346,
+          "molecules": 1759169
+        }
+      },
+      "molecules_with_any_valid": 1721360,
+      "molecules_with_zero_valid": 37809,
+      "requested_attempts": 126760209,
+      "structurally_valid_conformers": 120274386,
+      "successful_generations": 126760209,
+      "unique_ligands": 1759169,
+      "validator_error_rows": 0,
+      "zero_valid_rate": 0.02149253425907346
+    },
+    "loqi": {
+      "conditional_structural_validity": 0.9488339199566955,
+      "end_to_end_valid_yield": 0.9488339199566955,
+      "failed_generations": 0,
+      "generation_success_rate": 1.0,
+      "molecule_coverage": 0.9785074657409265,
+      "molecule_ensembles": 1759169,
+      "molecule_level": {
+        "mean_conditional_structural_validity": {
+          "ci_high": 0.9479215384152962,
+          "ci_low": 0.9473884725188426,
+          "mean": 0.947647347980779,
+          "molecules": 1759169
+        },
+        "mean_end_to_end_valid_yield": {
+          "ci_high": 0.9479159810328057,
+          "ci_low": 0.9473661508644137,
+          "mean": 0.947647347980779,
+          "molecules": 1759169
+        },
+        "mean_generation_success_fraction": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "molecules": 1759169
+        },
+        "molecule_coverage": {
+          "ci_high": 0.9787212172338189,
+          "ci_low": 0.9782891666462973,
+          "mean": 0.9785074657409265,
+          "molecules": 1759169
+        },
+        "zero_valid_rate": {
+          "ci_high": 0.021703429289624817,
+          "ci_low": 0.021292994021609064,
+          "mean": 0.02149253425907346,
+          "molecules": 1759169
+        }
+      },
+      "molecules_with_any_valid": 1721360,
+      "molecules_with_zero_valid": 37809,
+      "requested_attempts": 126760209,
+      "structurally_valid_conformers": 120274386,
+      "successful_generations": 126760209,
+      "unique_ligands": 1759169,
+      "validator_error_rows": 0,
+      "zero_valid_rate": 0.02149253425907346
+    }
+  },
+  "molecule_ensembles": 1759169,
+  "paired_comparison": {
+    "eligible_pairs": 0,
+    "left_generator": "loqi",
+    "metrics": {
+      "conditional_structural_validity": {
+        "eligible_pairs": 0,
+        "left_wins": 0,
+        "mean_difference": null,
+        "mean_difference_ci_high": null,
+        "mean_difference_ci_low": null,
+        "median_difference": null,
+        "right_wins": 0,
+        "ties": 0
+      },
+      "end_to_end_valid_yield": {
+        "eligible_pairs": 0,
+        "left_wins": 0,
+        "mean_difference": null,
+        "mean_difference_ci_high": null,
+        "mean_difference_ci_low": null,
+        "median_difference": null,
+        "right_wins": 0,
+        "ties": 0
+      },
+      "generation_success_fraction": {
+        "eligible_pairs": 0,
+        "left_wins": 0,
+        "mean_difference": null,
+        "mean_difference_ci_high": null,
+        "mean_difference_ci_low": null,
+        "median_difference": null,
+        "right_wins": 0,
+        "ties": 0
+      },
+      "valid_conformer_count": {
+        "eligible_pairs": 0,
+        "left_wins": 0,
+        "mean_difference": null,
+        "mean_difference_ci_high": null,
+        "mean_difference_ci_low": null,
+        "median_difference": null,
+        "right_wins": 0,
+        "ties": 0
+      }
+    },
+    "right_generator": "qwen_1p7b_fsq"
+  },
+  "state": "complete",
+  "statistics_config_sha256": "7acb6a5a4354fe51cf4653f523bd5b2de443259b66ad7746fabd6882c6a092fa",
+  "statistics_profile": "generated_conformer_statistics_v1",
+  "unique_ligands": 1759169,
+  "validation_profile": "generated_conformer_structural_validity_v1",
+  "validation_profile_sha256": "b330338cdff8a305f102b76cf5f9e0c3735f1f59d22d478ef5d41564136b3de5"
+}

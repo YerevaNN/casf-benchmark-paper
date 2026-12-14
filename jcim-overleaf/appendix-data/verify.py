@@ -51,7 +51,7 @@ def expand(path):
         return expand(PAPER/(name if name.endswith('.tex') else name+'.tex'))
     return re.sub(r'\\input\{([^}]+)\}',include,text)
 si=expand(PAPER/'supporting-information.tex')
-expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','energy-summary','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting']
+expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','energy-summary','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting','production-validity']
 tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
@@ -73,7 +73,7 @@ for source in [main,si]:
     for name in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',source):
         assert (PAPER/name.replace(r'\manuscriptroot','').strip()).is_file(),name
 print('Verified current source/artwork hashes, 20 paired recovery comparisons, retained counts, 220 PLINDER and 88 v2 validity records.')
-print('Current SI: sixteen tables and twelve figures; no historical review gallery or removed tables included.')
+print('Current SI: seventeen tables and twelve figures; no historical review gallery or removed tables included.')
 print('SI table order:',tables)
 print('SI figure order:',figures)
 
@@ -218,3 +218,20 @@ spec = importlib.util.spec_from_file_location('verify_ref_source', source_audit)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 module.main()
+
+# Completed production structural validation is distinct from the benchmark PB gate.
+validation_dir = PAPER/'results-data/production-validation'
+spec = importlib.util.spec_from_file_location('production_validation', validation_dir/'build.py')
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+production = module.summaries()
+assert production['qwen']['structurally_valid_conformers'] == 1125474049
+assert production['loqi']['structurally_valid_conformers'] == 120367086
+assert production['qwen']['structurally_valid_conformers'] + production['loqi']['structurally_valid_conformers'] == 1245841135
+production_table = (PAPER/'tables/production-validity.tex').read_text()
+for name in ['qwen', 'loqi', 'loqi-lt128', 'loqi-ge128']:
+    row = production[name]
+    assert f"{row['structurally_valid_conformers']:,}" in production_table
+    assert f"{100*row['conditional_structural_validity']:.2f}" in production_table
+assert 'assess validity and' not in (PAPER/'production-appendix.tex').read_text()
+print('Verified full production validity counts, pooled rates and supporting table.')

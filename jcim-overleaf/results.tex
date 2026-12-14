@@ -190,5 +190,14 @@ structure, with budgets increasing with molecular flexibility. Production consum
 519.5 B200 GPU-hours for Qwen and 90.0
 for LoQI. Exact output counts and executed budgets, which differ from the
 evaluated ref schedule, are reported in Supporting
-Table~\ref{tab:production-accounting}. These counts represent saved outputs
-before a common physical-validity or conformer-uniqueness assessment.
+Table~\ref{tab:production-accounting}.
+
+Across the full production collection, 89.27\% of saved Qwen geometries and
+94.61\% of saved LoQI geometries passed the common 16-check structural-validity
+profile, giving 1,245,841,135 passing conformers in total
+(Supporting Table~\ref{tab:production-validity}). At least one conformer passed
+for 98.54\% of Qwen molecules and 97.83\% of LoQI molecules. LoQI validity
+was 94.88\% below 128 total atoms (including hydrogens) but 20.12\% at
+or above that size;
+tetrahedral-chirality disagreement was the largest source of failure in the
+larger molecules. These counts do not imply geometrically unique conformers.

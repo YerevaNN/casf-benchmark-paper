@@ -1,3 +1,15 @@
+## Completed production structural validation
+
+The complete Qwen campaign and both LoQI components have been evaluated with the
+same 16-check profile (energy ratio excluded): 1,125,474,049 Qwen and 120,367,086
+LoQI passing conformers. Do not restore statements that production validity is
+pending. Sources, profile, per-check summaries, and the reproducible SI table are
+in `results-data/production-validation/`. Supporting Table `production-validity`
+follows `production-accounting`; SI now has seventeen tables and twelve figures.
+LoQI's >=128-total-atom subset has 20.12% validity; this is an observed limitation,
+not an unrun test. Structural validity does not establish ensemble diversity,
+energy quality, experimental coverage, or combined molecule coverage across sources.
+
 ## Concise training and release documentation
 
 Cite CoordToken for its architecture and tokenizer training methodology. Keep only
@@ -6,8 +18,8 @@ and sampling essentials in the SI. Do not restore corpus-audit narratives or
 operational archiving TODOs to the paper. Available execution records and remaining
 packaging gaps belong in `method-data/generation-records/README.md`. Retain material
 limitations, especially different filtering protocols and unvalidated production
-quality. The author will handle release-population validation later; do not launch
-it as part of manuscript editing. Results includes total structures, source output
+quality. Full production structural validation is complete; use the archived results
+without rerunning it during manuscript editing. Results includes total structures, source output
 counts, and mean saved ensemble size; the SI gives flexibility strata and failures.
 
 ## Verified ref source
@@ -24,7 +36,7 @@ This verified attribution supersedes earlier source uncertainty and â€œCASF refâ
 
 ## Supporting Information organization
 
-The current SI has eight numbered sections, a concise contents list, sixteen tables,
+The current SI has eight numbered sections, a concise contents list, seventeen tables,
 and twelve figures. Structural analyses precede the separate Qwen comparison;
 pharmacophore allocation, sampling budgets, and production each have their own section.
 Do not restore the dataset overview figure, redundant compact pharmacophore endpoint
@@ -46,7 +58,7 @@ mixture renderer and shows the 1,000-conformer endpoint for both query coverage
 and valid matching conformers per cached conformer. Its original PDF remains an
 archived numerical reference. The 3D query examples retain their coordinate views.
 Avoid reintroducing forced page breaks between short supporting analyses.
-`appendix-data/verify.py` checks the current sixteen tables and twelve figures.
+`appendix-data/verify.py` checks the current seventeen tables and twelve figures.
 
 ## Main-figure layout
 

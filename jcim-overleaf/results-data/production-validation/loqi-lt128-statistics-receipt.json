@@ -1,0 +1,16 @@
+{
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261203,
+  "completed_at_utc": "2026-12-11T18:34:34.372038+00:00",
+  "rows": {
+    "check_summary": 32,
+    "molecule_summary": 1759169,
+    "paired_generator_summary": 0,
+    "stratum_summary": 40
+  },
+  "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-lt128-v1/structural_validation_v1/summary/per_molecule.parquet",
+  "source_sha256": "a941e04040469341ef5281b331d9d3c9790c0504a41346e308a1355cd69119c6",
+  "state": "complete",
+  "statistics_config_sha256": "7acb6a5a4354fe51cf4653f523bd5b2de443259b66ad7746fabd6882c6a092fa",
+  "validation_profile_sha256": "b330338cdff8a305f102b76cf5f9e0c3735f1f59d22d478ef5d41564136b3de5"
+}

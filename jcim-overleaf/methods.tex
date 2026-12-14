@@ -100,8 +100,13 @@ geometric variation rather than saturation of all accessible conformations.
 We generate raw Qwen and LoQI ensembles for a shared ChEMBL34 index with nominal
 90:10 source allocation. Production budgets count attempts, without minimization,
 conformer deduplication, or replacement of failed Qwen outputs. Saved-output
-acceptance differs from benchmark validity. Runtime is reported in B200 GPU-hours
+acceptance differs from benchmark validity. All saved production geometries are
+assessed with a common 16-check profile for molecular identity, stereochemistry,
+and local geometry. This production profile excludes the energy-ratio test;
+validity is reported among saved geometries and as valid yield per attempted
+generation. Runtime is reported in B200 GPU-hours
 per million attempts, separately from production resource totals. Supporting
 Section~\ref{sec:production-details} and Table~\ref{tab:production-accounting} give the executed budgets, index provenance,
-implementation settings, timing boundaries, and qualification limits. Generation
+implementation settings, timing boundaries, and production validation
+(Table~\ref{tab:production-validity}). Generation
 metadata and evaluation records accompany the analysis code.

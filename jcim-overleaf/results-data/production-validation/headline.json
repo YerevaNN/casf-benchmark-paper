@@ -1,0 +1,66 @@
+{
+  "qwen": {
+    "conditional_structural_validity": 0.8927305091711828,
+    "end_to_end_valid_yield": 0.8846604855337776,
+    "failed_generations": 11500409,
+    "generation_success_rate": 0.9909602914266955,
+    "molecule_coverage": 0.9854427247355194,
+    "molecule_ensembles": 1763929,
+    "molecule_level": {
+      "mean_conditional_structural_validity": {
+        "ci_high": 0.8967088331513526,
+        "ci_low": 0.8961686360008835,
+        "mean": 0.8964279592052197,
+        "molecules": 1763284
+      },
+      "mean_end_to_end_valid_yield": {
+        "ci_high": 0.8901407232377274,
+        "ci_low": 0.889587836468333,
+        "mean": 0.8898648862851051,
+        "molecules": 1763929
+      },
+      "mean_generation_success_fraction": {
+        "ci_high": 0.9913358153304359,
+        "ci_low": 0.9911522882015089,
+        "mean": 0.9912444612283147,
+        "molecules": 1763929
+      },
+      "molecule_coverage": {
+        "ci_high": 0.9856179018543263,
+        "ci_low": 0.9852550754593864,
+        "mean": 0.9854427247355194,
+        "molecules": 1763929
+      },
+      "zero_valid_rate": {
+        "ci_high": 0.014739297896910817,
+        "ci_low": 0.01438377054858784,
+        "mean": 0.0145572752644806,
+        "molecules": 1763929
+      }
+    },
+    "molecules_with_any_valid": 1738251,
+    "molecules_with_zero_valid": 25678,
+    "requested_attempts": 1272210150,
+    "structurally_valid_conformers": 1125474049,
+    "successful_generations": 1260709741,
+    "unique_ligands": 1763929,
+    "validator_error_rows": 58,
+    "zero_valid_rate": 0.0145572752644806
+  },
+  "loqi": {
+    "unique_ligands": 1763929,
+    "requested_attempts": 127221015,
+    "successful_generations": 127221015,
+    "failed_generations": 0,
+    "structurally_valid_conformers": 120367086,
+    "molecules_with_any_valid": 1725616,
+    "molecules_with_zero_valid": 38313,
+    "validator_error_rows": 0,
+    "conditional_structural_validity": 0.9461258110540935,
+    "end_to_end_valid_yield": 0.9461258110540935,
+    "molecule_coverage": 0.9782797380166662
+  },
+  "combined_structurally_valid_conformers": 1245841135,
+  "combined_molecule_coverage": null,
+  "scope": "Structural validity only; raw geometry records retained, no ensemble deduplication."
+}

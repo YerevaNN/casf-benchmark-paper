@@ -90,17 +90,20 @@ for rejected outputs and on specified geometric and population thresholds.
 Sensitivity to stricter population requirements was greatest for moderately
 flexible ligands. Attempted-slot savings should not be interpreted as equivalent
 runtime savings; the timing measurements differ in workload, timing boundaries,
-and output acceptance. Likewise, benchmark performance on the evaluated caches
-is not a direct assessment of the production collection. Changes in numerical
-execution and the unmet diversity criterion for LoQI's large-molecule
-implementation further limit transfer of the benchmark findings to the
-production outputs (Supporting Information).
+and output acceptance. Benchmark performance on the evaluated caches does not
+establish the same conformational coverage in the production collection,
+particularly after changes in numerical execution (Supporting Information).
 
 The ChEMBL34 collection provides generated geometries for studying molecular
 structure and developing models for structure-based drug design, including
-pharmacophore-conditioned generation. Assessment of its molecular coverage,
-validity, diversity, and energy distributions at production scale remains
-necessary. No downstream model was trained in this study. As McNutt et
+pharmacophore-conditioned generation. Full-population validation identifies
+structurally valid subsets and molecules for which successful generation does
+not guarantee a valid geometry. The low validity
+in LoQI's large-molecule subset supports retaining validation flags and
+size-dependent quality summaries with the resource. These checks establish
+identity and local geometric consistency, but do not establish low energy,
+conformational diversity, or biological relevance. No downstream model was
+trained in this study. As McNutt et
 al.\cite{mcnutt2023conformers} demonstrated, improved structural recovery need
 not improve screening performance. The structural and pharmacophore results
 support the selection of the generation policy, while the collection's value

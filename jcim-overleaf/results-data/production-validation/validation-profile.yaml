@@ -1,0 +1,151 @@
+schema_version: 1
+profile_name: generated_conformer_structural_validity_v1
+description: >-
+  Paper-grade structural validation for topology-conditioned conformer generation.
+  The coordinate-free isomeric input molecule is the identity reference, so
+  stereochemistry is inferred independently from every generated 3D conformer.
+
+primary_composite:
+  - coordinate_finite
+  - file_loads
+  - reference_loads
+  - sanitisation
+  - inchi_convertible
+  - all_atoms_connected
+  - no_radicals
+  - molecular_formula
+  - bonds
+  - tetrahedral_chirality
+  - double_bond_stereochemistry
+  - bond_lengths
+  - bond_angles
+  - internal_steric_clash
+  - planar_aromatic_rings
+  - planar_double_bonds
+
+secondary_analyses:
+  energy:
+    part_of_primary_composite: false
+    policy: mmff94s_single_point_on_unmodified_generated_coordinates
+  ensemble_diversity:
+    part_of_primary_composite: false
+    policy: symmetry_corrected_heavy_atom_rmsd_on_structurally_valid_conformers
+
+posebusters:
+  modules:
+    - name: Loading
+      function: loading
+      chosen_binary_test_output:
+        - mol_pred_loaded
+        - mol_true_loaded
+      rename_outputs:
+        mol_pred_loaded: File loads
+        mol_true_loaded: Reference loads
+
+    - name: Chemistry
+      function: rdkit_sanity
+      chosen_binary_test_output:
+        - passes_rdkit_sanity_checks
+      rename_outputs:
+        passes_rdkit_sanity_checks: Sanitisation
+
+    - name: Chemistry
+      function: inchi_convertible
+      chosen_binary_test_output:
+        - inchi_convertible
+      rename_outputs:
+        inchi_convertible: InChI convertible
+
+    - name: Chemistry
+      function: atoms_connected
+      chosen_binary_test_output:
+        - all_atoms_connected
+      rename_outputs:
+        all_atoms_connected: All atoms connected
+
+    - name: Chemistry
+      function: check_radicals
+      chosen_binary_test_output:
+        - no_radicals
+      rename_outputs:
+        no_radicals: No radicals
+
+    - name: Chemistry
+      function: identity
+      parameters:
+        inchi_options: w
+      chosen_binary_test_output:
+        - formula
+        - connections
+        - stereo_tetrahedral
+        - stereo_dbond
+      rename_outputs:
+        formula: Molecular formula
+        connections: Bonds
+        stereo_tetrahedral: Tetrahedral chirality
+        stereo_dbond: Double bond stereochemistry
+
+    - name: Geometry
+      function: distance_geometry
+      parameters:
+        bound_matrix_params:
+          set15bounds: true
+          scaleVDW: true
+          doTriangleSmoothing: true
+          useMacrocycle14config: false
+        threshold_bad_bond_length: 0.25
+        threshold_bad_angle: 0.25
+        threshold_clash: 0.30
+        ignore_hydrogens: true
+        sanitize: true
+      chosen_binary_test_output:
+        - bond_lengths_within_bounds
+        - bond_angles_within_bounds
+        - no_internal_clash
+      rename_outputs:
+        bond_lengths_within_bounds: Bond lengths
+        bond_angles_within_bounds: Bond angles
+        no_internal_clash: Internal steric clash
+
+    - name: Ring flatness
+      function: flatness
+      parameters:
+        flat_systems:
+          aromatic_5_membered_rings_sp2: "[ar5^2]1[ar5^2][ar5^2][ar5^2][ar5^2]1"
+          aromatic_6_membered_rings_sp2: "[ar6^2]1[ar6^2][ar6^2][ar6^2][ar6^2][ar6^2]1"
+        threshold_flatness: 0.25
+      chosen_binary_test_output:
+        - flatness_passes
+      rename_outputs:
+        flatness_passes: Planar aromatic rings
+
+    - name: Double bond flatness
+      function: flatness
+      parameters:
+        flat_systems:
+          trigonal_planar_double_bonds: "[C;X3;^2](*)(*)=[C;X3;^2](*)(*)"
+        threshold_flatness: 0.25
+      chosen_binary_test_output:
+        - flatness_passes
+      rename_outputs:
+        flatness_passes: Planar double bonds
+
+  loading:
+    mol_pred:
+      cleanup: false
+      sanitize: false
+      add_hs: false
+      assign_stereo: false
+      load_all: true
+    mol_true:
+      cleanup: false
+      sanitize: false
+      add_hs: false
+      assign_stereo: false
+      load_all: true
+    mol_cond:
+      cleanup: false
+      sanitize: false
+      add_hs: false
+      assign_stereo: false
+      proximityBonding: false

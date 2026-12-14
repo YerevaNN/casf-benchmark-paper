@@ -25,7 +25,8 @@ not additional manuscript experiments.
 
 `qwen_campaign_complete.json` and `loqi_observed_statistics.json` support output
 counts and allocated compute. Total saved outputs: 1,387,930,756. Combined terminal
-attempts: 1,399,431,165. No common full-population PB acceptance is implied.
+attempts: 1,399,431,165. These are pre-validation saved-output counts. Completed full-population structural
+validation and passing counts are archived in `../production-validation/`.
 Production uses one LoQI attempt per ten Qwen attempts, labeled nominal 90:10 in
 main text. The exact budget table is in the SI. The evaluated CASF schedule remains
 10/90/700/1,000 total slots; it must not be described as the executed schedule.
@@ -40,10 +41,13 @@ comparison; earlier resumed production records are not used as a clean timing po
 ## Outstanding release work
 
 - Supply the upstream index construction/filtering details and permanent data location.
-- Resolve LoQI large-molecule diversity qualification; do not infer whole-dataset
-  quality from generation completion or pilot tests.
+- Structural validation is complete, including the large-molecule LoQI subset.
+  Its low validity is reported in `../production-validation/`. Implementation-level
+  diversity qualification remains distinct from the structural-validity assessment.
 - Publish the immutable index, output data, readers, source capsule and checksums.
-  Full LoQI offload was not established by the archived reporting snapshot.
+  Both LoQI components now have completed validation releases, identified in
+  `../production-validation/sources.json`; these original generation receipts
+  are not the current validation-status record.
 
 `source-manifest.json` records absolute source paths and SHA-256 digests for every
 copied record. The files are archived verbatim; historical text in them is provenance,

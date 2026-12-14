@@ -4,7 +4,8 @@ These are companion repository records, not additional manuscript sections.
 The paper specifies the scientific protocol and cites CoordToken for the FSQ
 method. Execution details, machine-readable measurements, and packaging follow-up
 belong here. This index describes the current study and does not require a new
-training-data audit or release-population validation to edit the manuscript.
+training-data audit. Completed production structural validation is archived in
+[production-validation](../../results-data/production-validation/).
 
 ## Generation records found
 
@@ -51,9 +52,10 @@ locations. The source archives distinguish current inputs from other experiments
   benchmark decoding defaults, and PB environment/overrides. Current adapter
   defaults or production settings do not prove what an earlier benchmark run used.
   If a setting was not recorded, state that in the release notes instead of guessing.
-- Full release-population validity/diversity assessment and final dataset deposition
-  are deferred to the author. Existing output counts describe saved geometries,
-  not physically validated or geometrically unique conformers.
+- Full production structural validation is complete. Its passing counts and
+  per-source molecule coverage are archived in `../../results-data/production-validation/`.
+  Dataset-wide diversity/energy and downstream utility are separate analyses;
+  permanent dataset deposition remains a publication task.
 
 Ref input provenance is resolved in [the source verification](../selection-audit/ref-source/README.md).
 The only upstream ref selection gap is the rationale for 212 additional omissions;

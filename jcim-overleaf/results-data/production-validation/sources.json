@@ -1,0 +1,88 @@
+{
+  "validation-profile.yaml": {
+    "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/config/generated_conformer_validation_v1.yaml",
+    "sha256": "b21283dd73a63c4656070f7822133238930b8f143c4a7d409595984606a9f4d3"
+  },
+  "qwen-summary.json": {
+    "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/qwen_v22_paper_validation_release_v1/statistics/generated_conformer_structural_validity_v1-b330338cdff8a305f102b76cf5f9e0c3735f1f59d22d478ef5d41564136b3de5/dataset_summary.json",
+    "sha256": "d118879ff180942b67a17e18018f53fd5c74c19d0f1355b08c96c008227f95da"
+  },
+  "qwen-statistics-receipt.json": {
+    "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/qwen_v22_paper_validation_release_v1/statistics/generated_conformer_structural_validity_v1-b330338cdff8a305f102b76cf5f9e0c3735f1f59d22d478ef5d41564136b3de5/receipt.json",
+    "sha256": "a42a458aad73fcafa6c24b179fa80a9d4ea534f1247b974e33aad14d8da3a9dd"
+  },
+  "qwen-checks.json": {
+    "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/qwen_v22_structural_validation_v1/summary/summary.json",
+    "sha256": "5aeb36e68dc1c3e119a8d8b4802147aa589de1f86cfa60392c7319e1fd3aee8a"
+  },
+  "qwen-execution": {
+    "release_root": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/qwen_v22_paper_validation_release_v1",
+    "completion_marker": true,
+    "validation_shards": 896,
+    "software": [
+      {
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "posebusters": "0.6.5",
+        "pyarrow": "25.0.1",
+        "rdkit": "2026.3.5"
+      }
+    ],
+    "receipt_inventory_sha256": "223ba33d329e6d26f1f559b7283b51b106e5ec27449c08da8b2f59894c82734c"
+  },
+  "loqi-lt128-summary.json": {
+    "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-lt128-v1/paper_dataset_v1/statistics/generated_conformer_structural_validity_v1-b330338cdff8a305f102b76cf5f9e0c3735f1f59d22d478ef5d41564136b3de5/dataset_summary.json",
+    "sha256": "97a7b2ca593b04634377f5f42741284904fd3a44c8f196d52bad5a0295981692"
+  },
+  "loqi-lt128-statistics-receipt.json": {
+    "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-lt128-v1/paper_dataset_v1/statistics/generated_conformer_structural_validity_v1-b330338cdff8a305f102b76cf5f9e0c3735f1f59d22d478ef5d41564136b3de5/receipt.json",
+    "sha256": "99fdb8dbf8f2e6db1fce688c77559d38b19b5f911a5156d0500de5ce2242cf41"
+  },
+  "loqi-lt128-checks.json": {
+    "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-lt128-v1/structural_validation_v1/summary/summary.json",
+    "sha256": "6bf37a94bd54094a88d0d9fda7a3c7174712ca45d0c396249194caeb68bb0e60"
+  },
+  "loqi-lt128-execution": {
+    "release_root": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-lt128-v1/paper_dataset_v1",
+    "completion_marker": true,
+    "validation_shards": 7042,
+    "software": [
+      {
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "posebusters": "0.6.5",
+        "pyarrow": "25.0.1",
+        "rdkit": "2026.3.5"
+      }
+    ],
+    "receipt_inventory_sha256": "b57efbccbaab2b988f2c4127c1a5c8a6ef5fedd52227ffd9cf628081ae60beb9"
+  },
+  "loqi-ge128-summary.json": {
+    "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/paper_dataset_v1/statistics/generated_conformer_structural_validity_v1-b330338cdff8a305f102b76cf5f9e0c3735f1f59d22d478ef5d41564136b3de5/dataset_summary.json",
+    "sha256": "47cd8b18d45a8720a9ae856a9dd419ddd2a2b3bae76c1236f43c7ea12ed4f9b8"
+  },
+  "loqi-ge128-statistics-receipt.json": {
+    "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/paper_dataset_v1/statistics/generated_conformer_structural_validity_v1-b330338cdff8a305f102b76cf5f9e0c3735f1f59d22d478ef5d41564136b3de5/receipt.json",
+    "sha256": "af45dbac8e619cc9bc459b5364df287ec8edc84cb467f105e69ccc9fb4e7cd42"
+  },
+  "loqi-ge128-checks.json": {
+    "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/summary/summary.json",
+    "sha256": "63b53ba1a897f0b38726c91cb12c7f4773a3bb676e64a92d66a39d519a345802"
+  },
+  "loqi-ge128-execution": {
+    "release_root": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/paper_dataset_v1",
+    "completion_marker": true,
+    "validation_shards": 27,
+    "software": [
+      {
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "posebusters": "0.6.5",
+        "pyarrow": "25.0.1",
+        "rdkit": "2026.3.5"
+      }
+    ],
+    "receipt_inventory_sha256": "c6e627f4e463a2f652ec75f3c51f437cb11c58a3d8e996e71dc07562901e2ec2"
+  },
+  "validation_profile_sha256": "b330338cdff8a305f102b76cf5f9e0c3735f1f59d22d478ef5d41564136b3de5"
+}

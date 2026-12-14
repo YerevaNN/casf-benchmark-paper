@@ -1,0 +1,303 @@
+{
+  "checks": {
+    "all_atoms_connected": {
+      "fail": 0,
+      "missing": 0,
+      "pass": 460806
+    },
+    "bond_angles": {
+      "fail": 55672,
+      "missing": 0,
+      "pass": 405134
+    },
+    "bond_lengths": {
+      "fail": 50943,
+      "missing": 0,
+      "pass": 409863
+    },
+    "bonds": {
+      "fail": 0,
+      "missing": 0,
+      "pass": 460806
+    },
+    "coordinate_finite": {
+      "fail": 0,
+      "missing": 0,
+      "pass": 460806
+    },
+    "double_bond_stereochemistry": {
+      "fail": 15412,
+      "missing": 0,
+      "pass": 445394
+    },
+    "file_loads": {
+      "fail": 0,
+      "missing": 0,
+      "pass": 460806
+    },
+    "generation_succeeded": {
+      "fail": 0,
+      "missing": 0,
+      "pass": 460806
+    },
+    "inchi_convertible": {
+      "fail": 0,
+      "missing": 0,
+      "pass": 460806
+    },
+    "internal_steric_clash": {
+      "fail": 12432,
+      "missing": 0,
+      "pass": 448374
+    },
+    "molecular_formula": {
+      "fail": 0,
+      "missing": 0,
+      "pass": 460806
+    },
+    "no_radicals": {
+      "fail": 0,
+      "missing": 0,
+      "pass": 460806
+    },
+    "planar_aromatic_rings": {
+      "fail": 24068,
+      "missing": 0,
+      "pass": 436738
+    },
+    "planar_double_bonds": {
+      "fail": 80688,
+      "missing": 0,
+      "pass": 380118
+    },
+    "reference_loads": {
+      "fail": 0,
+      "missing": 0,
+      "pass": 460806
+    },
+    "sanitisation": {
+      "fail": 0,
+      "missing": 0,
+      "pass": 460806
+    },
+    "structural_valid": {
+      "fail": 368106,
+      "missing": 0,
+      "pass": 92700
+    },
+    "tetrahedral_chirality": {
+      "fail": 353749,
+      "missing": 0,
+      "pass": 107057
+    }
+  },
+  "completed_at_utc": "2026-12-03T18:35:22.476321+00:00",
+  "per_molecule": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/summary/per_molecule.parquet",
+  "result_manifest": [
+    {
+      "attempts": 96,
+      "molecules": 96,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b001-t00__shard-00000.parquet",
+      "result_sha256": "1ef2ac6f34c3a79ad8cd8685c033ba2f0fd7ef07a3b1c30016b9c9ca1fad2a03",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b001-t00/shard-00000"
+    },
+    {
+      "attempts": 550,
+      "molecules": 55,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b010-t00__shard-00000.parquet",
+      "result_sha256": "f77d627eed3ac68e035ddfb2666d5e1177796ce6c747323cddb297bca0cea57d",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b010-t00/shard-00000"
+    },
+    {
+      "attempts": 2960,
+      "molecules": 37,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b080-t00__shard-00000.parquet",
+      "result_sha256": "8e710210c6cf6e33fecc02c15b3253f62dae294d582f57dfe86b4931e39fb049",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b080-t00/shard-00000"
+    },
+    {
+      "attempts": 25600,
+      "molecules": 256,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t00__shard-00000.parquet",
+      "result_sha256": "93e8a915c6ebe9b24a5afcee8b8bbfb062ec7dedb7c49bd6d5248d177de6ba37",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t00/shard-00000"
+    },
+    {
+      "attempts": 12500,
+      "molecules": 125,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t00__shard-00256.parquet",
+      "result_sha256": "4e1afd3c98b5c09fc3ac022e1a1759959d9c4dc0c56d33849563c1ce79bd7591",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t00/shard-00256"
+    },
+    {
+      "attempts": 25600,
+      "molecules": 256,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t01__shard-00000.parquet",
+      "result_sha256": "3099e73cde1e20b6bc86af1fdb9951730a5cfebeb81a846a3f88c04f316a9962",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t01/shard-00000"
+    },
+    {
+      "attempts": 12500,
+      "molecules": 125,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t01__shard-00256.parquet",
+      "result_sha256": "2a04289c40b6fb120648f48a0c3b8b03873ccada738ea1b6ce5c8706c9142fa8",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t01/shard-00256"
+    },
+    {
+      "attempts": 25600,
+      "molecules": 256,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t02__shard-00000.parquet",
+      "result_sha256": "f5f6e7222d968bb8a9e23501be3dafe46fb6fa543efa048c2391e2c05544a487",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t02/shard-00000"
+    },
+    {
+      "attempts": 12500,
+      "molecules": 125,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t02__shard-00256.parquet",
+      "result_sha256": "80f7a81d915eb32a32b9ade1f323448816a8fadd4c2e9780a07ebabddded3102",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t02/shard-00256"
+    },
+    {
+      "attempts": 25600,
+      "molecules": 256,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t03__shard-00000.parquet",
+      "result_sha256": "f4fbe2bd67f7d9aff7fc9b3a76fe804e9ea788dc56cc32df4fa77b21405a4de8",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t03/shard-00000"
+    },
+    {
+      "attempts": 12500,
+      "molecules": 125,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t03__shard-00256.parquet",
+      "result_sha256": "c066030b4632769fd53435efd4cf09dfdf7a24adcbf84c44798b344ce57d045b",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t03/shard-00256"
+    },
+    {
+      "attempts": 25600,
+      "molecules": 256,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t04__shard-00000.parquet",
+      "result_sha256": "e3fe50fd27118763a487e78a7496964027a4396a75bf6b3d962d8e8e47c4ef1a",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t04/shard-00000"
+    },
+    {
+      "attempts": 12500,
+      "molecules": 125,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t04__shard-00256.parquet",
+      "result_sha256": "7260eb790e481073e439c9fd18bf929d103162e5a0d4f5550c1a8722c922cae4",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t04/shard-00256"
+    },
+    {
+      "attempts": 25600,
+      "molecules": 256,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t05__shard-00000.parquet",
+      "result_sha256": "933de24f05fc499f332a376e18a3db2651afb98328c8e65af677af4032e9f6c0",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t05/shard-00000"
+    },
+    {
+      "attempts": 12500,
+      "molecules": 125,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t05__shard-00256.parquet",
+      "result_sha256": "ff7a17901c5dcb348b460b13467308ca45afe35f74b766b0b737486899d81672",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t05/shard-00256"
+    },
+    {
+      "attempts": 25600,
+      "molecules": 256,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t06__shard-00000.parquet",
+      "result_sha256": "a041e191ffee884923b3a26e59981ba4878c0ab4848f10d5c3bab1432f56e1e8",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t06/shard-00000"
+    },
+    {
+      "attempts": 12500,
+      "molecules": 125,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t06__shard-00256.parquet",
+      "result_sha256": "85824b02fc8051e63e862f135241f0ec158c4da15930f077357e8aa278aaaee1",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t06/shard-00256"
+    },
+    {
+      "attempts": 25600,
+      "molecules": 256,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t07__shard-00000.parquet",
+      "result_sha256": "45db3e7993ba13586cc0157b695b7c88f42c3f2f31c42ec3e98bf66b45c528eb",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t07/shard-00000"
+    },
+    {
+      "attempts": 12500,
+      "molecules": 125,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t07__shard-00256.parquet",
+      "result_sha256": "352c51f642dfb547eedb9e5a1cea2e7cd1905f37f9e95851ca6b5b280042f09a",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t07/shard-00256"
+    },
+    {
+      "attempts": 25600,
+      "molecules": 256,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t08__shard-00000.parquet",
+      "result_sha256": "b5ecf3c75654643218b6c44f6dd0907f5fe0f4f838fcf70d73fa861e5176e433",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t08/shard-00000"
+    },
+    {
+      "attempts": 12500,
+      "molecules": 125,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t08__shard-00256.parquet",
+      "result_sha256": "f7349bbee4d3b40739215b65c7963f04da0346565af6b8015637b3a3a14a5a80",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t08/shard-00256"
+    },
+    {
+      "attempts": 25600,
+      "molecules": 256,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t09__shard-00000.parquet",
+      "result_sha256": "a09f0734a0e14dd7d670e1a3b634abd19bde5d7bde7fd6a06a95df1d06bcce45",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t09/shard-00000"
+    },
+    {
+      "attempts": 12500,
+      "molecules": 125,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t09__shard-00256.parquet",
+      "result_sha256": "fe3c3f99ac19580b85cbf1cb42cb79ef137b4d79e7bea02aa08c06062e01cd7d",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t09/shard-00256"
+    },
+    {
+      "attempts": 25600,
+      "molecules": 256,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t10__shard-00000.parquet",
+      "result_sha256": "9d7dee0f9ad45759c325ff1f5a99815608488d7917087b98f40da501ee79c53c",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t10/shard-00000"
+    },
+    {
+      "attempts": 12500,
+      "molecules": 125,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t10__shard-00256.parquet",
+      "result_sha256": "eb2f73e9b8407fb3cd6a551a0f0678e5570f3cae518e0c0594951d1decf59203",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t10/shard-00256"
+    },
+    {
+      "attempts": 25600,
+      "molecules": 256,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t11__shard-00000.parquet",
+      "result_sha256": "28d0bb10c082538fd9f9e1f27905a20aa0cc8b684ce077c38b529d79f6686d24",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t11/shard-00000"
+    },
+    {
+      "attempts": 12500,
+      "molecules": 125,
+      "result": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/structural_validation_v1/results/ge128-b100-t11__shard-00256.parquet",
+      "result_sha256": "4db05537cd70668f6046da37a18588cdebc58d049e3e512e6de9071f72c19279",
+      "source_shard": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/outputs/ge128-b100-t11/shard-00256"
+    }
+  ],
+  "run_id": "loqi-qwen10-ge128-v1",
+  "state": "complete",
+  "totals": {
+    "attempts": 460806,
+    "generation_succeeded": 460806,
+    "generation_success_rate": 1.0,
+    "molecule_any_valid_rate": 0.8941176470588236,
+    "molecules": 4760,
+    "molecules_with_any_structural_valid": 4256,
+    "source_shards": 27,
+    "structural_valid": 92700,
+    "structural_valid_fraction_of_successful": 0.20116925560865093,
+    "validator_error_rows": 0
+  },
+  "validation_profile": "generated_conformer_structural_validity_v1",
+  "validation_profile_sha256": "b330338cdff8a305f102b76cf5f9e0c3735f1f59d22d478ef5d41564136b3de5"
+}
