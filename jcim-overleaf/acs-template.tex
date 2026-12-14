@@ -119,26 +119,26 @@
 \maketitle
 
 \begin{abstract}
-Small molecules can adopt different conformations across protein complexes. We benchmark
-classical and learned conformer generators to guide construction of a large molecular
-library without conditioning generation on a protein structure. Using a 22-molecule
-PLINDER panel and complementary CASF/PDBbind evaluations, we assess recovery of observed bound
-geometries, geometric diversity, energy dispersion, and structural validity.
+Selecting only the lowest-energy conformations of an isolated molecule can
+exclude shapes observed in protein complexes. To build a diverse dataset for
+structure-based drug design, we evaluated classical and learned conformer
+generators on PLINDER, CASF, and PDBbind ligands. We assessed recovery of
+bound conformations, geometric diversity, energy dispersion, and structural
+validity without using protein structures during generation.
 
-Greater geometric diversity does not consistently correspond to better recovery.
-Qwen combines broad geometric sampling with the lowest mean reference matching distance
-on PLINDER, while LoQI achieves the highest coverage and sample precision at 0.75 \AA{}.
-Pharmacophore queries built from features conserved across observed ligand poses provide
-a further comparison of individual generators and mixed ensembles. At a budget of
-1,000 cached conformers per molecule, three Qwen/LoQI mixtures cover 93.4--93.7\% of
-these queries under stringent matching conditions, compared with 68.8\% for minimized
-RDKit. The mixtures are not reliably distinguished by query coverage, but Qwen-heavy
-allocations retain greater geometric diversity, supporting a 90:10 allocation for
-dataset construction. Sampling analysis relates gains in geometric diversity to ligand
-flexibility and informs generation budgets. Applying the selected
-generators to 1.76 million ChEMBL34 structures yielded approximately 1.39 billion raw
-geometries, including 1.25 billion passing structural-validity checks, for public
-release and use in structure-based drug design and learning molecular geometry.
+Greater geometric diversity did not consistently correspond to better recovery.
+Across 22 PLINDER ligands, mean coverage within 0.75~\AA{} was 91.0\% for Qwen
+and 91.8\% for LoQI. Qwen ensembles showed greater geometric diversity and
+energy dispersion than LoQI ensembles. Qwen achieved the lowest mean distance
+from experimental structures to their nearest generated conformers, while LoQI
+had the highest precision at 0.75~\AA{}. At 1,000 conformers per molecule, three Qwen/LoQI
+mixtures covered 93.4--93.7\% of pharmacophore queries derived from bound
+conformations of 19 ligands, compared with 68.8\% for minimized RDKit. We selected
+the 90:10 mixture for its greater geometric diversity at similar query coverage
+and varied sampling budgets with molecular flexibility. We generated approximately
+1.39 billion conformers for 1.76 million ChEMBL34 structures and retained them
+without further energy minimization. Of these, 1.25 billion passed structural
+validity checks.
 \end{abstract}
 
 % AUTHOR: supply keywords and an abbreviation list if required for submission.

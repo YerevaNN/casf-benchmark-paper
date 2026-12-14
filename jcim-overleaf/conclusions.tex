@@ -1,14 +1,17 @@
 \section{Conclusions}
 \label{sec:conclusions}
 
-Coverage of observed bound conformations, geometric diversity, and sample precision
-provide complementary criteria for selecting conformer generators. Qwen's broad
-sampling and LoQI's concentration near experimental references support their use in
-mixed ensembles. Similar pharmacophore coverage among the evaluated mixtures, together
-with greater geometric breadth for Qwen-heavy allocations, motivated the 90:10 choice
-for dataset construction. Sampling analyses further informed budgets according to
-ligand flexibility. Applying the selected generators to 1.76 million ChEMBL34 structures
-produced approximately 1.39 billion raw geometries for public release, of which
-1.25 billion passed the production structural-validity checks. These findings
-support the generation strategy; the collection's value for docking, screening, and
-model training requires direct evaluation.
+The energy of an isolated ligand cannot by itself determine which conformations
+to retain for structure-based drug design. We used experimental structures to
+assess how well each ensemble represented the shapes observed upon binding.
+Ensembles with similar coverage differed substantially in geometric diversity
+and energy dispersion. We selected a 90:10 mixture of Qwen
+and LoQI because it retained the greatest geometric diversity among the three
+mixtures at similar pharmacophore coverage. Sampling budgets varied with
+molecular flexibility.
+
+We retained approximately 1.39 billion conformers for 1.76 million ChEMBL34
+structures without further energy minimization. Of these, 1.25 billion passed
+structural validity checks. Coverage of bound conformations across the full
+dataset and its value for docking, screening, and model training remain to be
+evaluated.
