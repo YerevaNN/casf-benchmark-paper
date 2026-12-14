@@ -21,13 +21,16 @@ the revised Results.
 | Display | Evidence |
 | --- | --- |
 | Figure 1 | Fixed-target PDBbind ref rows of `../three-dataset-tables/table3.csv`, with the existing method colors. |
-| Figure 2 | `../../sampling-data/` for core and `../core-ref-protocol/ref/` for ref. Each curve uses all 63 archived budgets. The horizontal references use the stored ensembles. |
+| Figure 2A–B | The 22 points in `../diversity-combined/casf-points.csv` use each ligand's ChEMBL3D count as the candidate target. Only the label positions are specified by hand. |
+| Figure 2C–D | `../../sampling-data/` for core and `../core-ref-protocol/ref/` for ref. Each curve uses all 63 archived budgets. The horizontal references use the stored ensembles. |
+| Figure 3 | Original size and flexibility heatmaps from `../size-flexibility/figure5-strata.csv`. The generated pools have a 1,000-candidate target. ChEMBL3D-PB uses the stored counts. |
 | Table 1 | Means in `../druglike_means.csv` and totals in `../druglike_selected.csv`. PoseBusters failures equal the sum of supplied counts minus passing counts. |
-| Figures 3 and 4 | Existing conformational landscapes and pharmacophore allocation artwork, unchanged. |
-| Figure 5 | Exact bond groups from `../casf-saturation-policy/policy-summary.csv` and paired changes by tier from `contrasts.csv`. |
+| Figure 4A | `../diversity-combined/plinder-points.csv` gives mean cluster counts and MAT-R across 22 molecules for all ten generators. |
+| Figure 4B–C | `../plinder-sampling/plinder-curves.csv` uses supplied ensembles and caps sampling at each available count. |
+| Figures 5 and 6 | Existing conformational landscapes and pharmacophore allocation artwork, unchanged. |
+| Figure 7 | Exact bond groups from `../casf-saturation-policy/policy-summary.csv` and paired changes by tier from `contrasts.csv`. |
 | Table 2 | `schedule.csv` reports the expected percentage of ref entries recovered at each RMSD cutoff. The last row applies the production quotas to the same benchmark pools. |
 | Table 3 | `production.csv` combines the three archived production summaries with `production-overlap.csv` to count distinct ligand identifiers covered by either generator. |
-| Supporting PLINDER curves | `../plinder-sampling/plinder-curves.csv` uses supplied ensembles and caps sampling at each available count. |
 
 ## Exploratory comparisons
 

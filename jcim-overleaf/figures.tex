@@ -15,12 +15,45 @@ geometry. Both panels order generators by cluster count.}
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/reference-budget.pdf}
-\caption{Expected recovery of bound conformations within 0.75~\AA{} on
-(A) PDBbind ref and (B) CASF core. Symbols mark 10, 100, and 1,000 candidates
-on logarithmic axes. Rejected candidates consume budget. The horizontal
-line gives recovery by the fixed ChEMBL3D-PB ensembles, whose sizes
-vary across ligands.}
+\caption{Geometric breadth and reference matching on CASF core (A,C)
+and PDBbind ref (B,D). (A,B) Each generator received a candidate target
+equal to each ligand's ChEMBL3D conformer count. Points show the mean
+cluster count at 0.5~\AA{} and the mean minimum RMSD to the bound
+geometry across entries with measurable results after filtering. Dashed guides
+mark the filtered stored ensemble (ChEMBL3D-PB). (C,D) Expected recovery
+within 0.75~\AA{} for four generators over a common range of candidate
+budgets. Rejected candidates consume budget. Symbols mark 10, 100, and
+1,000 candidates on logarithmic axes. Horizontal dashed lines show
+recovery by the unchanged stored ensembles.}
 \label{fig:sampling-budget}
+\end{figure}}
+
+\newcommand{\sizefigure}{%
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/figure-4-size-flexibility.pdf}
+\caption{Recovery within 0.75~\AA{} by heavy-atom count (A,C) and
+rotatable-bond count (B,D) on CASF core and PDBbind ref. Generators
+received a target of 1,000 candidates per ligand. The row below the
+dashed line shows the stored ChEMBL3D-PB ensembles at their original
+sizes. Colors encode unrounded percentages. Labels give group sizes,
+and asterisks mark groups with fewer than five ligands.}
+\label{fig:size}
+\end{figure}}
+
+\newcommand{\plinderfigure}{%
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/plinder-budget.pdf}
+\caption{Geometric diversity and recovery of multiple bound conformations
+for 22 PLINDER molecules. (A) Mean cluster count and mean distance from
+each reference to its nearest generated conformer (MAT-R) for the full
+supplied pools of ten generators. (B,C) Expected coverage at 0.75~\AA{}
+and expected MAT-R for uniform subsets from four generators. Each molecule
+receives equal weight. Symbols mark 10, 100, and 1,000 conformers on
+logarithmic axes. Sampling stops at the available pool size. All panels
+use supplied conformers before structural filtering.}
+\label{fig:plinder-budget}
 \end{figure}}
 
 \newcommand{\conformerlandscapefigure}{%

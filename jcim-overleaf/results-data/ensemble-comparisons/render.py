@@ -89,32 +89,145 @@ def log_scale(ax):
     ax.grid()
 
 
+# Locations for the method labels only. All points use the archived coordinates.
+# The last field controls which edge of the label faces its marker.
+LABEL_POSITIONS = {
+    "core": {
+        "Torsion raw": (51, 0.714, "right"),
+        "Torsion minimized": (26, 0.676, "left"),
+        "RDKit minimized": (24, 0.636, "left"),
+        "RDKit raw": (36, 0.612, "left"),
+        "FlowR": (52, 0.656, "right"),
+        "Torsional Diffusion": (59, 0.570, "right"),
+        "MCF drugs-L": (31, 0.586, "right"),
+        "NExT-Mol DMT-L": (35, 0.501, "left"),
+        "LoQI": (26, 0.507, "left"),
+        "Qwen 1.7B FSQ": (56, 0.491, "right"),
+        "ChEMBL3D-PB": (18, 0.469, "left"),
+    },
+    "ref": {
+        "Torsion raw": (47, 0.727, "left"),
+        "MCF drugs-L": (30, 0.692, "left"),
+        "Torsion minimized": (17, 0.719, "left"),
+        "NExT-Mol DMT-L": (31, 0.665, "left"),
+        "FlowR": (47, 0.686, "left"),
+        "RDKit minimized": (24.5, 0.602, "left"),
+        "RDKit raw": (41.5, 0.601, "left"),
+        "Torsional Diffusion": (41.5, 0.629, "left"),
+        "LoQI": (26, 0.579, "left"),
+        "ChEMBL3D-PB": (25, 0.530, "left"),
+        "Qwen 1.7B FSQ": (58, 0.500, "right"),
+    },
+    "plinder": {
+        "RDKit minimized": (94, 0.534, "right"),
+        "RDKit raw": (156, 0.585, "left"),
+        "Torsion minimized": (133, 0.530, "left"),
+        "Torsion raw": (347, 0.670, "right"),
+        "LoQI": (122, 0.446, "left"),
+        "Torsional Diffusion": (279, 0.410, "right"),
+        "MCF drugs-L": (199, 0.499, "left"),
+        "NExT-Mol DMT-L": (207, 0.457, "left"),
+        "FlowR": (413, 0.493, "right"),
+        "Qwen 1.7B FSQ": (336, 0.372, "left"),
+    },
+}
+
+
+def proximity(ax, cohort):
+    archive = DATA / "diversity-combined"
+    if cohort == "plinder":
+        points = pd.read_csv(archive / "plinder-points.csv").rename(
+            columns={"name": "display", "mat_r": "distance"}
+        )
+        ax.set(xlim=(0, 470), ylim=(0.34, 0.705), ylabel="MAT-R (Å)", xticks=[0, 100, 200, 300, 400])
+    else:
+        points = pd.read_csv(archive / "casf-points.csv").rename(columns={"method": "display"})
+        points = points[points.cohort == cohort]
+        baseline = points[points.display == "ChEMBL3D-PB"].iloc[0]
+        ax.axvline(baseline.clusters_0p5, color="#819199", ls="--", lw=0.9)
+        ax.axhline(baseline.distance, color="#819199", ls="--", lw=0.9)
+        ax.set(xlim=(15, 62), ylim=(0.45, 0.755), ylabel="Best RMSD (Å)", xticks=[20, 30, 40, 50, 60])
+    ax.set_xlabel("Mean clusters at 0.5 Å")
+    ax.grid()
+    positions = LABEL_POSITIONS[cohort]
+    assert set(points.display) == positions.keys() and len(points) == len(positions)
+    styles = {name: (color, marker) for name, color, marker in PALETTE.values()}
+    for r in points.itertuples():
+        color, marker = styles[r.display]
+        ax.scatter(
+            r.clusters_0p5,
+            r.distance,
+            s=43,
+            color=color,
+            marker=marker,
+            edgecolor="white",
+            linewidth=0.65,
+            zorder=4,
+        )
+        x, y, alignment = positions[r.display]
+        name = r.display.replace("NExT-Mol DMT-L", "NExT-Mol").replace("Qwen 1.7B FSQ", "Qwen")
+        ax.annotate(
+            name,
+            (r.clusters_0p5, r.distance),
+            xytext=(x, y),
+            ha=alignment,
+            va="center",
+            fontsize=8,
+            color=INK,
+            bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.45},
+            arrowprops={"arrowstyle": "-", "color": color, "lw": 0.75, "shrinkB": 3},
+        )
+
+
 def curves(plinder=False):
-    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.1))
-    fig.subplots_adjust(left=0.085, right=0.966, top=0.86, bottom=0.295, wspace=0.33)
-    sources = [DATA / "core-ref-protocol/ref/recovery_curves.csv", SAMPLING / "recovery_curves.csv"]
-    for j, ax in enumerate(axes):
+    fig = plt.figure(figsize=(7.6, 6.05 if plinder else 6.45))
+    grid = fig.add_gridspec(
+        2, 2, left=0.092, right=0.963, top=0.932, bottom=0.148, hspace=0.48, wspace=0.34
+    )
+    if plinder:
+        top = fig.add_subplot(grid[0, :])
+        top.set_title("A   PLINDER  ·  22 molecules", loc="left", pad=8)
+        proximity(top, "plinder")
+        d = pd.read_csv(DATA / "plinder-sampling/plinder-curves.csv")
+        names = [
+            METHODS[0].removesuffix("_fixed"),
+            "loqi_druglike",
+            "flowr_druglike",
+            "nextmol_dmt_l_druglike",
+        ]
+    else:
+        sources = [
+            SAMPLING / "recovery_curves.csv",
+            DATA / "core-ref-protocol/ref/recovery_curves.csv",
+        ]
+        names = METHODS
+        for j, cohort in enumerate(["core", "ref"]):
+            top = fig.add_subplot(grid[0, j])
+            top.set_title(
+                ["A   CASF core  ·  94 entries", "B   PDBbind ref  ·  1,044 entries"][j],
+                loc="left",
+                pad=8,
+            )
+            proximity(top, cohort)
+
+    for j in range(2):
+        ax = fig.add_subplot(grid[1, j])
         log_scale(ax)
         if plinder:
-            d = pd.read_csv(DATA / "plinder-sampling/plinder-curves.csv")
-            names = [
-                METHODS[0].removesuffix("_fixed"),
-                "loqi_druglike",
-                "flowr_druglike",
-                "nextmol_dmt_l_druglike",
-            ]
-            ax.set_title(["A   Reference coverage", "B   Nearest distance"][j], loc="left")
-            ax.set(xlabel="Supplied conformers sampled", ylabel=["Coverage (%)", "MAT-R (Å)"][j])
+            ax.set_title(["B   Reference coverage", "C   Nearest distance"][j], loc="left", pad=8)
+            ax.set(
+                xlabel="Supplied conformers sampled",
+                ylabel=["Expected coverage (%)", "Expected MAT-R (Å)"][j],
+            )
             col = ["coverage", "mat_r"][j]
         else:
             d = pd.read_csv(sources[j]).query("threshold == 0.75")
-            names = METHODS
-            ax.set_title(["A   PDBbind ref  (1,044)", "B   CASF core  (94)"][j], loc="left")
+            ax.set_title(["C   CASF core", "D   PDBbind ref"][j], loc="left", pad=8)
             ax.set(xlabel="Candidates per ligand", ylabel="Expected recovery (%)", ylim=(39, 98))
             col = "recovery"
         for i, name in enumerate(names):
             x = d[d.method == name].sort_values("budget")
-            assert len(x) == 63
+            assert len(x) == x.budget.nunique() == 63
             y = x[col] * (1 if col == "mat_r" else 100)
             ax.plot(
                 x.budget,
@@ -123,9 +236,9 @@ def curves(plinder=False):
                 color=COLORS[i],
                 label=LABELS[i],
                 linestyle=["-", "-", "--", "-."][i],
-                marker=["o", "s", "^", "D"][i],
+                marker=PALETTE[METHODS[i].removesuffix("_fixed")][2],
                 markevery=np.where(x.budget.isin([10, 100, 1000]))[0].tolist(),
-                ms=4.6,
+                ms=5,
                 clip_on=False,
             )
         if not plinder:
@@ -139,7 +252,7 @@ def curves(plinder=False):
                 zorder=1,
             )
     fig.legend(
-        *axes[0].get_legend_handles_labels(),
+        *ax.get_legend_handles_labels(),
         loc="lower center",
         ncol=5,
         fontsize=9,

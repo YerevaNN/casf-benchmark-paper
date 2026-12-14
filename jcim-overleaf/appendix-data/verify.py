@@ -56,7 +56,7 @@ tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
-assert figures==['energy-dispersion','size','plinder-budget','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-molecule-tracking','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation'],figures
+assert figures==['energy-dispersion','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-molecule-tracking','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation'],figures
 assert 'figures/candidates/' not in si
 for forbidden in ['Mean median','tab:supporting-druglike','tab:size','tab:supporting-rmsd','fig:datasets','fig:generation-runtime','tab:pharmacophore-mixture']:
     assert forbidden not in si
@@ -73,7 +73,7 @@ for source in [main,si]:
     for name in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',source):
         assert (PAPER/name.replace(r'\manuscriptroot','').strip()).is_file(),name
 print('Verified current source/artwork hashes, 20 paired recovery comparisons, retained counts, 220 PLINDER and 88 v2 validity records.')
-print('Current SI: twenty tables and fifteen figures; no historical review gallery or removed tables included.')
+print('Current SI: twenty tables and thirteen figures; no historical review gallery or removed tables included.')
 print('SI table order:',tables)
 print('SI figure order:',figures)
 
@@ -240,8 +240,27 @@ print('Verified full production validity counts, pooled rates and supporting tab
 article = main.split(r'\printbibliography')[0]
 assert re.findall(r'\\label\{tab:([^}]+)\}', article) == ['druglike', 'budget-comparison', 'collection']
 assert re.findall(r'\\label\{fig:([^}]+)\}', article) == [
-    'diversity-recovery', 'sampling-budget', 'conformer-landscapes', 'pharmacophore-mixture', 'novelty'
+    'diversity-recovery', 'sampling-budget', 'size', 'plinder-budget',
+    'conformer-landscapes', 'pharmacophore-mixture', 'novelty'
 ]
+# Each point in the revised Figures 2 and 4 must match the source tables.
+diversity = PAPER/'results-data/diversity-combined'
+tables_dir = PAPER/'results-data/three-dataset-tables'
+index = ['cohort','method']
+measurements = pd.read_csv(tables_dir/'table1.csv').merge(
+    pd.read_csv(tables_dir/'table2.csv'), on=index, validate='one_to_one')
+single = pd.read_csv(diversity/'casf-points.csv')
+multi = pd.read_csv(diversity/'plinder-points.csv').rename(
+    columns={'method':'key','name':'method','mat_r':'distance'}).assign(cohort='plinder')
+columns = ['clusters_0p5','distance']
+plotted = pd.concat([single,multi]).set_index(index, verify_integrity=True)[columns]
+assert (len(single),len(multi)) == (22,10)
+expected = measurements.set_index(index)[columns]
+# No ChEMBL3D-PB result was available for the PLINDER subset.
+assert expected.loc[('plinder','ChEMBL3D-PB')].isna().all()
+expected = expected.drop(index=('plinder','ChEMBL3D-PB'))
+pd.testing.assert_frame_equal(plotted.sort_index(), expected.sort_index())
+
 plinder_table = (PAPER/'tables/plinder-agreement.tex').read_text()
 raw = pd.read_csv(PAPER/'results-data/druglike_selected.csv')
 for row in pd.read_csv(PAPER/'results-data/druglike_means.csv').itertuples():
@@ -261,4 +280,4 @@ for row in pd.read_csv(comparisons/'schedule.csv').itertuples():
 collection = (PAPER/'tables/collection.tex').read_text()
 for row in pd.read_csv(comparisons/'production.csv', index_col=0).values:
     assert ' & '.join(f'{value:,}' for value in row) in collection
-print('Verified main display order and numerical rows of all three main tables.')
+print('Verified main display order, 32 scatter points and numerical rows of all three main tables.')
