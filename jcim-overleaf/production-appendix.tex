@@ -1,17 +1,35 @@
 \section{Dataset construction, validation, and runtime}
 \label{sec:production-details}
 
-\paragraph{Molecular index and output accounting.}
-Both generators used the same 1,763,929-structure ChEMBL34 index, retaining its
-canonical isomeric SMILES and resolved structure identifiers. The supplied parent
-index contains 1,769,245 structures; 5,316 are omitted because their stereochemistry
-cannot be represented by the Qwen/FSQ vocabulary. Stereochemistry was not removed
-to force compatibility. The index SHA-256 and implementation records accompany
-the manuscript in \texttt{results-data/generation-production/}.
-\textbf{[TODO: complete the upstream ChEMBL34 parent-index selection and
-stereochemical-assignment procedure, with exact filtering counts and a public
-index archive.]}
+\paragraph{Selection of ChEMBL structures.}
+Of 1,921,044 small-molecule records in ChEMBL release 34,\cite{chembl34release}
+1,814,406 were parent records with structure type \texttt{MOL} or \texttt{BOTH}
+and a canonical SMILES string. We required a single connected structure
+without radicals, 5--70 heavy atoms, at most 20 rotatable bonds (RDKit strict
+definition), and a molecular weight of at most 1,000~Da. We also checked
+element and atomic charge support, the LoQI limit of 255 atoms including
+hydrogens, and the Qwen vocabulary and 218-token limit. These checks excluded
+33,703 records. Merging 115 duplicates by canonical isomeric SMILES left
+1,780,588 distinct structures.
 
+\paragraph{Stereochemical assignment.}
+We preserved specified stereochemistry and used RDKit 2026.09.2 to enumerate
+up to 64 alternatives per pass at unassigned sites. We selected the candidate
+with the fewest unresolved sites after rereading its SMILES, breaking ties
+using a hash of the source identifier and candidate SMILES.
+We retained explicit hydrogens where needed to specify stereochemistry.
+The new assignments define generator inputs and do not establish which
+stereoisomer was assayed.
+
+This procedure changed 461,246 SMILES strings. Merging 11,343 resulting duplicates
+left 1,769,245 structures. The Qwen vocabulary check excluded 5,314 structures with
+unsupported stereochemical tokens and two with unsupported ring-closure notation.
+Both generators used the same canonical isomeric SMILES and identifiers for
+the remaining 1,763,929 structures. For 466 of these,
+RDKit flagged potential stereochemical sites for which it could not retain a
+distinct assignment in SMILES. We recorded these sites as unresolved.
+
+\paragraph{Output accounting.}
 Table~\ref{tab:production-accounting} reports the executed attempts and saved
 geometries. The nominal 90:10 allocation was implemented by assigning one LoQI
 attempt for every ten Qwen attempts. The ref schedule evaluated in the main

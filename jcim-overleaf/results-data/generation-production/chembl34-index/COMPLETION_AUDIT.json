@@ -1,0 +1,58 @@
+{
+  "assignment_counts": {
+    "nonrepresentable_potential_stereoelements": 478,
+    "rdkit_seeded_explicit_h_new_perception": 461246,
+    "source": 1319342,
+    "source_records": 1780588,
+    "source_records_qwen_incompatible": 5370,
+    "source_records_with_nonrepresentable_potential_stereo": 466
+  },
+  "collapsed_duplicates": 11343,
+  "elapsed_seconds": 1470.3045838791877,
+  "encodable_unresolved_stereo": 0,
+  "exports": {
+    "compatibility_rows": 1769245,
+    "exclusion_rows": 33703,
+    "generation_index_rows": 1769245,
+    "generation_smiles_rows": 1769245,
+    "parent_alias_rows": 1780703,
+    "source_record_mapping_rows": 1780588
+  },
+  "index_version": "chembl34-parent-isomeric-explicit-encodable-stereo-v4",
+  "integrity_check": "ok",
+  "parent_aliases": 1780703,
+  "policy": {
+    "candidate_cap": 64,
+    "index_version": "chembl34-parent-isomeric-explicit-encodable-stereo-v4",
+    "max_rounds": 8,
+    "rdkit_version": "2026.09.2",
+    "seed_namespace": "chembl34-explicit-encodable-stereo-v4"
+  },
+  "provenance": {
+    "builder_source_sha256": "9a67c191e9f7a5c9b71e068382266ea2eb0526a70e099d4ce44c6cbd668c79f8",
+    "python_executable": "/mnt/weka/mbedrosian/data/enveda-casmi-2026/CASMI_Experiment_028/uvpython/cpython-3.13.12-linux-x86_64-gnu/bin/python3.13",
+    "python_version": "3.13.12 (main, Mar 24 2026, 22:49:35) [Clang 22.1.1 ]",
+    "slurm_job_id": "408312",
+    "source_commit": null,
+    "sqlite_version": "3.50.4",
+    "strict_stereo_source_sha256": "e2c22eb6931ca9016fb26b041936c34da873d9d8265ff51a9d35dbd7ec8c238c"
+  },
+  "rdkit_version": "2026.09.2",
+  "records_independently_audited": 1780588,
+  "residual_nonrepresentable_records": 466,
+  "residual_nonrepresentable_stereoelements": 478,
+  "source_records": 1780588,
+  "source_unchanged": true,
+  "status": "passed",
+  "stereo_status_distribution": {
+    "fully_specified": 935051,
+    "none": 833728,
+    "partially_specified": 188,
+    "unspecified": 278
+  },
+  "unique_ligands": 1769245,
+  "unique_qwen_compatible": 1763929,
+  "unique_qwen_incompatible": 5316,
+  "unique_residual_nonrepresentable_records": 466,
+  "unique_residual_nonrepresentable_stereoelements": 478
+}

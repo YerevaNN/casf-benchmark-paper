@@ -31,7 +31,13 @@ Production uses one LoQI attempt per ten Qwen attempts, labeled nominal 90:10 in
 main text. The exact budget table is in the SI. The evaluated CASF schedule remains
 10/90/700/1,000 total slots; it must not be described as the executed schedule.
 
-Input index SHA-256:
+The [ChEMBL 34 selection records](chembl34-index/README.md) document the
+parent filters, assignment of unspecified stereochemistry, both deduplication
+steps and final vocabulary check. The final check excluded 5,314 structures
+with unsupported stereo tokens and two with a ring-closure token. This corrects
+the attribution of all 5,316 exclusions to stereo in the original reports.
+
+Both generators used the following input index SHA-256
 `dad7e67a62745b71065a9881614f860183be072d04b0ab54d80d90c11c54f91e`.
 The technical appendices preserve environment, source/checkpoint, seed, sampler,
 arithmetic, output formats, and current quality limitations. The narrative report
@@ -40,7 +46,6 @@ comparison; earlier resumed production records are not used as a clean timing po
 
 ## Outstanding release work
 
-- Supply the upstream index construction/filtering details and permanent data location.
 - Structural validation is complete, including the large-molecule LoQI subset.
   Its low validity is reported in `../production-validation/`. Implementation-level
   diversity qualification remains distinct from the structural-validity assessment.

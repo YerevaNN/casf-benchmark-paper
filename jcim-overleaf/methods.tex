@@ -99,8 +99,11 @@ geometric variation rather than saturation of all accessible conformations.
 
 \subsection{Dataset construction and generation cost}
 
-We generate raw Qwen and LoQI ensembles for a shared ChEMBL34 index with nominal
-90:10 source allocation. Production budgets count attempts, without minimization,
+Qwen and LoQI generate conformers for the same 1,763,929 structures from
+ChEMBL release 34\cite{chembl34release} with a nominal 90:10 allocation.
+We preserve the stereochemistry specified in ChEMBL and use a deterministic
+procedure to select one assignment where RDKit can resolve unspecified sites.
+Production budgets count attempts, without minimization,
 conformer deduplication, or replacement of failed Qwen outputs. Saved-output
 acceptance differs from benchmark validity. All saved production geometries are
 assessed with a common 16-check profile for molecular identity, stereochemistry,

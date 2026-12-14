@@ -1,0 +1,43 @@
+allowed_elements:
+- As
+- B
+- Br
+- C
+- Cl
+- F
+- H
+- I
+- N
+- O
+- P
+- S
+- Se
+- Si
+index_version: chembl34-parent-isomeric-explicit-encodable-stereo-v4
+loqi_allowed_atom_formal_charges:
+- -2
+- -1
+- 0
+- 1
+- 2
+- 3
+max_heavy_atoms: 70
+max_molecular_weight: 1000.0
+max_rotatable_bonds: 20
+max_total_atoms_with_hydrogen: 255
+min_heavy_atoms: 5
+molecule_types:
+- Small molecule
+qwen_fsq_max_tokens: 218
+reject_disconnected: true
+reject_radicals: true
+source_release: ChEMBL 34
+structure_types:
+- MOL
+- BOTH
+strict_stereo_completion:
+  index_version: chembl34-parent-isomeric-explicit-encodable-stereo-v4
+  seed_namespace: chembl34-explicit-encodable-stereo-v4
+  candidate_cap: 64
+  max_rounds: 8
+  rdkit_version: 2026.09.2
