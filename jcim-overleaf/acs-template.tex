@@ -111,7 +111,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \usepackage{authblk}
 \author{[TODO: authors and affiliations]}
-\title{Beyond Low-Energy Conformations: A Diverse Conformer Dataset for Structure-Based Drug Design}
+\title{Designing a Geometrically Diverse Conformer Library Guided By Experimental Ligand Structures}
 \date{[TODO: corresponding author email]}
 
 \begin{document}
@@ -119,26 +119,26 @@
 \maketitle
 
 \begin{abstract}
-Selecting only the lowest-energy conformations of an isolated molecule can
-exclude shapes observed in protein complexes. To build a diverse dataset for
-structure-based drug design, we evaluated classical and learned conformer
-generators on PLINDER, CASF, and PDBbind ligands. We assessed recovery of
-bound conformations, geometric diversity, energy dispersion, and structural
-validity without using protein structures during generation.
+Small molecules can adopt different conformations when bound to different
+proteins. However, many existing conformational datasets focus on low-energy
+structures of molecules in isolation. Interactions with a protein can stabilize
+conformations that are less favorable for the isolated molecule, raising the
+question of how well these datasets represent the shapes observed upon binding.
 
-Greater geometric diversity did not consistently correspond to better recovery.
-Across 22 PLINDER ligands, mean coverage within 0.75~\AA{} was 91.0\% for Qwen
-and 91.8\% for LoQI. Qwen ensembles showed greater geometric diversity and
-energy dispersion than LoQI ensembles. Qwen achieved the lowest mean distance
-from experimental structures to their nearest generated conformers, while LoQI
-had the highest precision at 0.75~\AA{}. At 1,000 conformers per molecule, three Qwen/LoQI
-mixtures covered 93.4--93.7\% of pharmacophore queries derived from bound
-conformations of 19 ligands, compared with 68.8\% for minimized RDKit. We selected
-the 90:10 mixture for its greater geometric diversity at similar query coverage
-and varied sampling budgets with molecular flexibility. We generated approximately
-1.39 billion conformers for 1.76 million ChEMBL34 structures and retained them
-without further energy minimization. Of these, 1.25 billion passed structural
-validity checks.
+We investigate how to construct a conformer library that combines broad geometric
+diversity with coverage of experimentally observed bound conformations. We
+evaluated classical and learned generators on PLINDER, CASF, and PDBbind ligands
+without using protein structures during generation. Greater geometric diversity
+did not consistently correspond to better recovery. Across 22 PLINDER ligands,
+mean coverage at 0.75~\AA{} was 91.0\% for Qwen and 91.8\% for LoQI. Qwen
+ensembles showed greater geometric diversity and energy dispersion. At 1,000
+conformers per molecule, three Qwen/LoQI mixtures covered similar fractions of
+pharmacophore queries derived from experimental ligand structures. We selected
+the 90:10 mixture for its greater geometric diversity and varied sampling budgets
+with molecular flexibility. The resulting library contains approximately
+1.39 billion conformers for 1.76 million ChEMBL34 structures, retained without
+further energy minimization. Of these, 1.25 billion passed structural validity
+checks.
 \end{abstract}
 
 % AUTHOR: supply keywords and an abbreviation list if required for submission.
