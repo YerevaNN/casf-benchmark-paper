@@ -1,3 +1,10 @@
+> **Current manuscript scope:** CoordToken supplies the method citation. The paper
+> retains study-specific benchmark exclusions, Qwen training exposure and sampling,
+> while detailed corpus/tokenizer receipts stay in this directory. This evidence
+> archive is not a requirement for another training-data audit. The current release
+> checklist is [generation-records/README.md](../generation-records/README.md);
+> it supersedes the older open-item list below, including the resolved ref source.
+
 # Training and evaluation evidence, 6 November 2026
 
 The scientific account is split deliberately:

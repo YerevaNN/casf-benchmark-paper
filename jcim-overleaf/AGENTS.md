@@ -1,3 +1,15 @@
+## Concise training and release documentation
+
+Cite CoordToken for its architecture and tokenizer training methodology. Keep only
+study-specific training, benchmark exclusions, representation-comparison exposure,
+and sampling essentials in the SI. Do not restore corpus-audit narratives or
+operational archiving TODOs to the paper. Available execution records and remaining
+packaging gaps belong in `method-data/generation-records/README.md`. Retain material
+limitations, especially different filtering protocols and unvalidated production
+quality. The author will handle release-population validation later; do not launch
+it as part of manuscript editing. Results includes total structures, source output
+counts, and mean saved ensemble size; the SI gives flexibility strata and failures.
+
 ## Verified ref source
 
 The ref input is a frozen 4,838-entry subset of PDBbind v2020 refined, verified

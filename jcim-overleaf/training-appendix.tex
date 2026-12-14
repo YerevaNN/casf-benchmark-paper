@@ -1,149 +1,58 @@
 \subsection{CoordToken and Qwen training}
 \label{sec:qwen-training-details}
 
-\subsubsection{Corpus splitting and exact deduplication}
+\subsubsection{Representation and training collection}
 
-A common parser and RDKit 2025.09.6 validated molecular strings, finite coordinate triplets, and
-agreement between atom and coordinate counts. Molecular identity for split assignment
-was the full Standard InChIKey of the sanitized decoded SMILES, retaining encoded
-stereochemistry and isotopes. No additional salt stripping, stereochemistry removal,
-or scaffold matching was applied. Unresolved identity failures were quarantined,
-rather than treated as new molecules; nine records were excluded. Counts describe
-the prepared source collections used in this study.
+We use the CoordToken finite scalar quantization representation described by
+Geikyan et al.\cite{geikyan2026coordtoken} to encode centered heavy-atom coordinates
+in SMILES atom order. It transmits one discrete code per atom and one molecular
+code; the fixed decoder reconstructs Cartesian coordinates. The tokenizer used
+here was trained for two epochs on the benchmark-filtered collection of
+187,398,101 conformer records. Architecture and tokenizer training methodology
+are described in the CoordToken paper; checkpoint and corpus records accompany
+the analysis code.
 
-For sources with predefined splits, test identities took precedence over validation,
-and validation over training. Additional holdouts used whole InChIKey groups,
-with seed 42 and targets of 0.5\% of source records for validation and test.
-Protected identities were excluded from lower-priority splits. The predefined
-nablaDFT conformation test retained its intended molecular overlap with training;
-its structure and scaffold tests were protected by exact identity matching.
-These exclusions do not establish scaffold separation. Source-specific allocation
-rules and the separate GEOM-Revisited test accounting are archived in
-\path{method-data/training-audit/corpus-preparation-details.md}.
+The collection combines public molecular-geometry resources, primarily PubChem3D,
+ZINC, nablaDFT, GEOM, and ChEMBL3D. Corpus splits use molecular identity, with
+exact duplicate records removed before benchmark exclusions. Source counts,
+splitting rules, and export details are supplied in the companion repository.
 
-Exact duplicate removal compared complete coordinate-enriched strings without
-rounding or alignment, confirming hash candidates by full-string equality and
-retaining the first occurrence. It removed 1,734,217 training, 7,102 validation,
-and 7,557 test records, leaving 189,792,028, 1,802,906, and 5,553,421 records,
-respectively. No identical strings remain within or across the merged splits.
-This procedure does not remove all geometrically equivalent conformers or
-near-duplicates; benchmark-specific molecular exclusions are applied separately.
+\subsubsection{Benchmark exclusions}
 
-\subsubsection{Training collection and benchmark exclusions}
-
-The source collection contains 189,792,028 training records. After benchmark
-exclusions, its largest components are PubChem3D (92,818,460 records), ZINC
-(73,082,070), nablaDFT (8,623,394), GEOM (5,016,456), and ChEMBL3D (1,398,651).
-Other records come from the OMol25 biological- and small-molecule collections,
-SAIR, BindingNet, Binding MOAD, CrossDocked2020, HiQBind, DAVIS-3D, KIBA-3D,
-Kinodata-3D, PLINDER, and SPINDR. Counts refer to conformer records, not distinct
-molecular identities. The complete source counts before and after filtering are
-provided in the companion \texttt{filter-per-source.csv}.
-
-For exclusion matching, temporary molecular copies are uncharged using RDKit's
-protonation-only mode and converted to canonical tautomers. Two keys are compared:
-the connectivity block of the normalized InChIKey and a stereochemistry-independent
-\texttt{HetAtomProtomer} hash. A match under either key is sufficient. The original
-coordinates, charges, and stereochemistry of retained records are not rewritten.
-For the 285 CASF core and 23 shortlisted PLINDER queries, the ligands and their matching
-molecules found in training and validation form an expanded query set. Molecules with
-ECFP4 Tanimoto similarity strictly greater than 0.4 to this set are identified using 2,048-bit radius-2 Morgan fingerprints
-without chirality, calculated on the original molecular forms. Their normalized
-identity matches are also excluded, along with the original full InChIKeys of the
-similarity hits, so that normalization cannot return a flagged molecule to training.
-The exclusion set also includes matches from plain-identity and canonical-tautomer
-screens. This procedure extends
-beyond exact stereoisomer matching and does not apply a recursive similarity expansion.
-For the 1,236 ref ligands, only the normalized identity exclusion is added: there is
-no separate search for similar molecules around ref. Some ref analogues can nevertheless
-be excluded through their relationship to a core or PLINDER ligand. The same filtered
-training population serves all three evaluation panels.
-
-Filtering removes 2,201,663 core-related records, 163,118 additional PLINDER-related
-records, and 29,146 additional ref-related records. These
-categories are mutually exclusive in that order, leaving 187,398,101 records.
-For core, 197,631 records matched benchmark ligands directly under the normalized
-rule, 1,944,085 were removed at the similarity stage, 59,940 matched those similar
-molecules, and seven were excluded only by the plain-identity and tautomer screens.
-These mutually exclusive stages sum to the core-related removal category.
-
-The overall removal fraction masks different effects on the source composition:
-25.99\% of Binding MOAD and 22.25\% of PLINDER records were excluded, compared with
-0.97\% of PubChem3D and 0.25\% of ZINC.
-
-The tokenizer and FSQ training export use 187,398,101 records; the binned export
-contains 183,835,937 records. Table~\ref{tab:qwen-training} reports the exposure for
-each configuration.
-
-The benchmark exclusions apply to training. Similarity removal sets include hits
-from both training and validation; corpus test files are not benchmark-filtered.
-Validation is disabled for the four size/representation Qwen configurations.
-CoordToken monitoring uses a fixed subset of the corpus validation collection;
-benchmark overlap in this subset remains to be audited.
-
-The benchmark filter recomputes identity after removing hydrogens and assigning
-stereochemistry. Corpus split assignment uses the stored decoded molecule.
-
-\textbf{[TODO: reconcile the 3,562,164-record difference between the binned and FSQ
-exports, including conversion exclusions; verify source release identifiers and
-redistribution terms. Complete a residual-overlap report for the final core94,
-ref1044, and PLINDER22 identities against the training exports and tokenizer
-development data.]}
-
-\subsubsection{Geometry representation and tokenizer training}
-
-CoordToken\cite{geikyan2026coordtoken} encodes canonical isomeric SMILES together
-with centered heavy-atom coordinates. Coordinates follow the SMILES atom order;
-non-atom tokens retain their graph information but carry no coordinate target.
-The encoder and decoder each have eight transformer layers, width 1,024, 16 attention
-heads, and feed-forward width 4,096. A 12-dimensional bottleneck quantizes each scalar
-to two levels, giving 4,096 possible codes without a learned vector codebook.
-One code is transmitted for each atom, together with one learned molecular register
-code. The decoder receives these codes and SMILES identities and predicts Cartesian
-coordinates. Training minimizes coordinate mean squared error over atom positions,
-masking non-atom tokens and padding.
-
-The tokenizer is trained for two epochs on the same 187,398,101 filtered conformer
-records. Its checkpoint SHA-256 begins \texttt{37e5aa88c6e3de1d}. Training begins from random
-initialization and uses eight H100 GPUs, global batch 512, AdamW with peak learning
-rate $5\times10^{-5}$, $\beta_1=0.9$, $\beta_2=0.999$, dropout 0.05, and gradient
-clipping at norm 0.1. Weight decay is 0.01 for matrix parameters and zero for biases
-and normalization parameters. The first epoch warms up over 1,024,000 examples,
-maintains the peak rate until 90\% of the epoch, and then decays to zero by a cosine
-schedule. The second epoch resumes the model and optimizer state, restores the peak
-rate, and decays over its final 20\%. Each epoch contains 366,012 updates. The initial
-seed is 123 and the second-epoch shuffle seed is 124. Computation uses bfloat16 with
-FP32 coordinate and quantization operations. Training uses PyTorch
-2.6.0 with CUDA 12.4. Monitoring uses a fixed 4,952-record development cohort.
-Full checkpoint and data hashes are archived with the training records.
+Exclusion matching uses temporary molecular copies that are uncharged and
+converted to canonical tautomers. A match in either the connectivity block of
+the normalized InChIKey or the stereochemistry-independent \texttt{HetAtomProtomer}
+hash is sufficient; retained molecular records and coordinates are unchanged.
+For the 285 CASF core and 23 shortlisted PLINDER ligands, the benchmark molecules
+and their identity matches in the source collection form an expanded query set.
+Molecules with Morgan-fingerprint Tanimoto similarity strictly greater than 0.4
+are excluded, together with their normalized identity matches. Fingerprints use
+radius 2, 2,048 bits, and no chirality; similarity expansion is not recursive.
+Plain-identity and canonical-tautomer screens supply additional exclusions.
+For the 1,236 ref candidates, only normalized identity exclusions are added,
+without a separate similarity-neighborhood screen. All four Qwen configurations
+use this jointly filtered population. These are training exclusions; they do
+not establish equivalent separation for external models or tokenizer development
+data.
 
 \subsubsection{Language-model training and generation}
 
-The four size/representation configurations initialize from Qwen3-0.6B-Base or Qwen3-1.7B-Base.\cite{yang2025qwen3}
-Molecular records pair a SMILES prompt with a coordinate-enriched SMILES sequence.
-Binned records place three coordinate symbols and a delimiter after each atom,
-using 256 interior bins over $-12$ to $12$ \AA{} and lower/upper overflow symbols.
-FSQ records place one molecular code before the enriched SMILES and one code after
-each atom. Geometry symbols are atomic tokens in the language-model vocabulary.
-The geometry tokenizer remains fixed during language-model training.
+The four configurations initialize from Qwen3-0.6B-Base or
+Qwen3-1.7B-Base.\cite{yang2025qwen3} Binned coordinates use 256 interior bins over
+$-12$ to $12$~\AA{} and two overflow symbols. FSQ sequences use the fixed CoordToken
+encoder and decoder. Both representations pair a SMILES prompt with a
+coordinate-enriched SMILES sequence.
 
-Training minimizes next-token cross-entropy over SMILES and geometry tokens in complete
-records packed into contexts of 4,096 tokens. Padding and the final prediction position of each record are
-excluded from the loss, preventing a record from targeting the next packed record.
-The effective batch is 144 packed sequences, using nine sequences per device,
-two accumulation steps, and eight data-parallel workers. AdamW uses learning rate
-$8\times10^{-4}$, $\beta_1=0.9$, $\beta_2=0.95$, $\epsilon=10^{-8}$, and weight decay
-0.1, with gradient clipping at norm 1.0. The rate warms up for 500 updates, stays constant, and decays linearly to zero
-over the last 6,606 updates for binned coordinates or 4,106 updates for FSQ.
-The data seed is 2025. Computation uses bfloat16 model operations and FP32
-master weights, optimizer states, and gradient reduction. All four evaluated
-checkpoints complete one epoch without subsequent task-specific fine-tuning. The primary generator is the 1.7B FSQ checkpoint
-at step 41,054. Within each representation, the two sizes share an export and
-schedule; binned and FSQ checkpoints finish at steps 66,057 and 41,054,
-respectively. Between representations, record counts, token exposure, and
-computational cost differ (Table~\ref{tab:qwen-training}), so their comparison
-does not isolate encoding alone. All four use the benchmark-filtered collection
-and the same experimental evaluation references.
+Training minimizes next-token cross-entropy in packed contexts of 4,096 tokens,
+masking padding and predictions across record boundaries. AdamW uses a peak
+learning rate of $8\times10^{-4}$ and an effective batch of 144 packed sequences.
+The rate warms up for 500 updates and decays linearly over the final 10\% of
+training. All four checkpoints complete one epoch without task-specific
+fine-tuning. The primary model is the 1.7B FSQ checkpoint at step 41,054.
+Within each representation, the two sizes share an export and schedule.
+Training exposure differs between representations (Table~\ref{tab:qwen-training}),
+so the comparison does not isolate encoding alone. Full training configurations
+are supplied with the code.
 
 \begin{table}[htbp]
 \centering
@@ -165,21 +74,9 @@ Model & Records & Updates & Input tokens & Supervised targets \\
 \end{tabular}
 \end{table}
 
-Generation uses temperature 1.0, top-$p$ 1.0, and 1,000 requested
-samples per molecule for all four models. Core and PLINDER use seed 42; ref uses
-four shards of 261 molecules with seeds 42--45. The inspected generation routine
-limits continuations to 1,000 new tokens and rejects incomplete conformer blocks,
-molecular-graph mismatches, and decoding failures. The FSQ decoder is bound to the
-same filtered tokenizer checkpoint used for the training export. Sampling failures
-are recorded separately from subsequent PoseBusters failures.
-
-\textbf{[TODO: archive the fully resolved generation configuration and environment for
-each run, including inherited top-$k$ and stopping settings, and confirm the
-1,000-token limit against the executed source revision. The saved metadata establish
-temperature, top-$p$, sample count, and seeds, but do not record every library default.
-Add external generators' executed settings and checkpoint
-hashes; adapter defaults in Table~\ref{tab:generators} are not a substitute for these records.]}
-
-\textbf{[TODO: confirm the final public bibliographic record for the supplied CoordToken
-manuscript and provide permanent links for the filtered tokenizer and four evaluated
-Qwen checkpoints.]}
+Generation requests 1,000 samples per molecule at temperature 1.0 and top-$p$ 1.0.
+Core and PLINDER use seed 42; ref uses four shards with seeds 42--45.
+Incomplete conformer blocks, molecular-graph mismatches, and decoding failures
+are rejected before subsequent PoseBusters assessment. The FSQ decoder is the
+same checkpoint used for the training export. Available run metadata and the
+remaining gaps in execution records are documented in the companion repository.

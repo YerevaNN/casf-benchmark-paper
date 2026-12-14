@@ -1,0 +1,90 @@
+[
+  {
+    "archive": "loqi-core-manifest.tsv.gz",
+    "source": "/mnt/weka/mbedrosian/codex_dir/loqi/generations/casf16_core_loqi_1k/generation/manifest.tsv",
+    "source_sha256": "0663d3a965fe305066a3c84f769ecaa0168e9dbe49716faa7bb1988d219326c5",
+    "archive_sha256": "1dd01a6de27a4085c227426b8f452b961e044cbd2cc1cfc8b148a669beacf09b",
+    "source_rows": 282,
+    "selected_rows": 282,
+    "selected_molecules": 94,
+    "count_pairs_checked": 188,
+    "count_mismatches": []
+  },
+  {
+    "archive": "loqi-ref-manifest.tsv.gz",
+    "source": "/mnt/weka/mbedrosian/codex_dir/loqi/generations/casf16_ref_loqi_1k/generation/manifest.tsv",
+    "source_sha256": "182886230fb1be0f3951ce99bc9c784ec35aea7f1a76f01b03276d9e9e402520",
+    "archive_sha256": "fae2106f4adfbb9e1e45461ea15a25b79a754965d6ae89b1260789ebb594c55e",
+    "source_rows": 3708,
+    "selected_rows": 3132,
+    "selected_molecules": 1044,
+    "count_pairs_checked": 2088,
+    "count_mismatches": []
+  },
+  {
+    "archive": "torsional_diffusion-core-manifest.tsv.gz",
+    "source": "/mnt/weka/mbedrosian/codex_dir/torsional_diffusion/generations/casf16_core_torsional_diffusion_1k/generation/manifest.tsv",
+    "source_sha256": "397e117192772f35fa014590ad967623180492ac2a27458d6dffe2d193a86366",
+    "archive_sha256": "af75fa473cbe1bba6fb0ea3f64dfd064c66cc25ae3874618895d6ec6043b09f3",
+    "source_rows": 282,
+    "selected_rows": 282,
+    "selected_molecules": 94,
+    "count_pairs_checked": 188,
+    "count_mismatches": []
+  },
+  {
+    "archive": "torsional_diffusion-ref-manifest.tsv.gz",
+    "source": "/mnt/weka/mbedrosian/codex_dir/torsional_diffusion/generations/casf16_ref_torsional_diffusion_1k/generation/manifest.tsv",
+    "source_sha256": "a4f86cd9ecc7ee5b6bee48080f74cce35cb8ccfa1fb7e62065a21157e38e5983",
+    "archive_sha256": "2d2dd138bc174cba00850208eaed64f9583879c8000e1e1af6cd7387c7ab6dcc",
+    "source_rows": 3708,
+    "selected_rows": 3132,
+    "selected_molecules": 1044,
+    "count_pairs_checked": 2088,
+    "count_mismatches": []
+  },
+  {
+    "archive": "mcf_drugs_l-core-manifest.tsv.gz",
+    "source": "/mnt/weka/mbedrosian/codex_dir/mcf_drugs_l/generations/casf16_core_mcf_drugs_l_1k/generation/manifest.tsv",
+    "source_sha256": "0bcdb7d5bc65095ede636c34aba2e0fd4aaae4a3f0ee444c06b8623f91e964e7",
+    "archive_sha256": "f3616c0d3f0a3ae628eec272a667bc445f715ff94aef706fd1767094fb4adf9c",
+    "source_rows": 282,
+    "selected_rows": 282,
+    "selected_molecules": 94,
+    "count_pairs_checked": 188,
+    "count_mismatches": []
+  },
+  {
+    "archive": "mcf_drugs_l-ref-manifest.tsv.gz",
+    "source": "/mnt/weka/mbedrosian/codex_dir/mcf_drugs_l/generations/casf16_ref_mcf_drugs_l_1k/generation/manifest.tsv",
+    "source_sha256": "bc6d4bfb07ccb3b2a44a32c426f488bceb847f1e1c05d24d70d4fc3e421e5355",
+    "archive_sha256": "fceaf9ba188fa7c5917dc182383f28ecfd6488659564d710b44694dffb88c21f",
+    "source_rows": 3708,
+    "selected_rows": 3132,
+    "selected_molecules": 1044,
+    "count_pairs_checked": 2088,
+    "count_mismatches": []
+  },
+  {
+    "archive": "nextmol_dmt_l-core-manifest.tsv.gz",
+    "source": "/mnt/weka/mbedrosian/codex_dir/nextmol_dmt_l/generations/casf16_core_nextmol_dmt_l_1k/generation/manifest.tsv",
+    "source_sha256": "5b71ca9a7b1c55e41187d663344d5ddc474ccc02b235cb5190d864eaca93f8c9",
+    "archive_sha256": "4d4fd556f97f3f90bfbb19c449728c2df03fee02e04ab64323293d1554f47061",
+    "source_rows": 282,
+    "selected_rows": 282,
+    "selected_molecules": 94,
+    "count_pairs_checked": 188,
+    "count_mismatches": []
+  },
+  {
+    "archive": "nextmol_dmt_l-ref-manifest.tsv.gz",
+    "source": "/mnt/weka/mbedrosian/codex_dir/nextmol_dmt_l/generations/casf16_ref_nextmol_dmt_l_1k/generation/manifest.tsv",
+    "source_sha256": "ce30e65385d905fff6e3c7560a87ead4a5299b83eae868b303139b0cd7ea9ce0",
+    "archive_sha256": "4ecb8f79446aeb7fdee2e21a8c97311ae8865c9637902de4df010fc7ec0bb96b",
+    "source_rows": 3708,
+    "selected_rows": 3132,
+    "selected_molecules": 1044,
+    "count_pairs_checked": 2088,
+    "count_mismatches": []
+  }
+]
