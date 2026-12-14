@@ -42,6 +42,10 @@ in the article. Existing compact records support the reported figures and tables
 large coordinate pools and full per-conformer records need permanent release
 locations. The source archives distinguish current inputs from other experiments.
 
+[Evaluation settings and alignment checks](../evaluation-settings/README.md)
+identify the verified PoseBusters settings, available runtime evidence, and
+the reference distance checks for all three panels.
+
 ## Remaining release work
 
 - Package the exact evaluated coordinate pools and analysis environment with the

@@ -1,0 +1,30 @@
+{
+  "ref_materialization": {
+    "qwen_0p6b_v2_binned_pm12_step66057": {
+      "log": "qwen_0p6b_v2_binned_pm12_step66057_ref.log",
+      "sha256": "1b7445c177975ed82a4a5dea11534e18724de672e1ef0171c80790cd25d3596d",
+      "settings": "sharding 1236 ligands, parallel=32 pb_workers=2",
+      "version_in_log": "RDKIT: 2026.03.5"
+    },
+    "qwen_1p7b_v2_binned_pm12_step66057": {
+      "log": "qwen_1p7b_v2_binned_pm12_step66057_ref.log",
+      "sha256": "8f6fd1b4f1f1714c074ff28189f6c215bfc31e24b62bbdd3c9cf910a81dca7a8",
+      "settings": "sharding 1044 ligands, parallel=32 pb_workers=2",
+      "version_in_log": "RDKIT: 2026.03.5"
+    },
+    "qwen_0p6b_v2_fsq_step41054": {
+      "log": "qwen_0p6b_v2_fsq_step41054_ref.log",
+      "sha256": "f55f878f160d82e9a90a987c6d3e91702a98348e6fe103a0e539056cb5619da3",
+      "settings": "sharding 1236 ligands, parallel=32 pb_workers=2"
+    },
+    "qwen_1p7b_v2_coordtoken_step41054": {
+      "log": "qwen_1p7b_v2_coordtoken_step41054_ref.log",
+      "sha256": "c9de587af55975c7963b26d3d7aca01c83a51e6dbe3cc96b096b6b545720f354",
+      "settings": "sharding 1044 ligands, parallel=32 pb_workers=2"
+    }
+  },
+  "posebusters_config_sha256": "a6e2cc55b29992426391758ba61d23f83537fbf398a20c9c0cebf6b3bb22675e",
+  "posebusters_0.6.5_energy_module_sha256": "e86c474746135ce8f7933cf12dc76e82877e4effcdb417b15d79664fd96b8734",
+  "coordinate_manifest_sha256": "b1c32af94e28f6b7764fa6d83630dbcffc9a5104245029f1a5e9aa1f5148d065",
+  "replay_rdkit": "2025.09.6"
+}

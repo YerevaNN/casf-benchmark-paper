@@ -77,26 +77,25 @@ configured tolerances of 0.25 for bond lengths and angles and 0.3 for internal c
 The bounds matrix enables 1--5 bounds, van der Waals scaling, and triangle smoothing,
 and disables the macrocycle 1--4 option. Aromatic five- and six-membered rings and
 trigonal carbon--carbon double bonds have a maximum deviation from planarity of
-0.25 \AA{}. The energy-ratio threshold is 100, with 50 internally generated comparison
-conformers. This validity calculation is separate from the common-hydrogen,
-unoptimized MMFF94s energy analysis reported in the Results. The inspected configuration
-is archived as \texttt{posebusters-config.json}; no receptor-contact tests are included.
+0.25 \AA{}. The energy-ratio check compares the candidate's UFF energy
+with the mean energy of 50 UFF-minimized ETKDGv3 conformers of the same
+molecule. PoseBusters 0.6.5 uses random starting coordinates and seed 42 for
+this ensemble. The ratio must be at most 100. This check is separate from the
+MMFF94s single-point analysis. No receptor-contact tests are included.
 
-RMSD calculations use RDKit's \texttt{GetBestRMS} after removing hydrogens, without
-explicitly overriding its symmetry-search defaults. Core/ref comparisons that raise an
-alignment exception attempt an index-based atom mapping; failures of both procedures
-are unmeasurable. The PLINDER matching routine instead records failed alignments as
-undefined. All nearest-reference and nearest-generated distances used in the reported
-PLINDER metrics are finite, which does not establish that every pairwise comparison
-succeeded. For the classical PLINDER baselines, atom ordering is matched to the reference
-topology before validity checking. Greedy cluster representatives remain fixed in
-saved conformer order.
+We calculated heavy-atom RMSDs with RDKit's \texttt{GetBestRMS}, using up to
+1,000,000 atom mappings and treating conjugated terminal groups as symmetric.
+For core and ref, an alignment exception triggers a second attempt using
+corresponding atom indices. When we repeated reference matching with RDKit
+2025.09.6 on the retained core and ref pools, all 11,514,749 comparisons in
+the main analysis succeeded without this fallback. Both hit rates and all
+per-entry minima agreed with the reported results to numerical precision.
 
-\textbf{[TODO: archive the executed RDKit and PoseBusters versions and configurations
-for each evaluation, including the energy-check random seed and any
-runtime overrides. Count index-mapping fallbacks and failed pairwise alignments,
-and report the symmetry-search limits and rotatable-bond descriptor option for
-those versions.]}
+For PLINDER, we excluded undefined distances when selecting the nearest
+match. Across the ten methods in the main comparison, 54 of 10,641,172
+pairwise distances were undefined. Every experimental and generated conformer
+had a finite nearest match. For the classical PLINDER baselines, atoms were
+reordered to match the reference topology before validity checking.
 
 \subsection{Geometric diversity and reference matching}
 
@@ -131,10 +130,8 @@ distances in the reference and generated directions, respectively. Metrics are
 calculated within each molecule and then averaged equally across the 22 molecules.
 Reference representatives receive equal weight within a molecule, regardless of
 how many source records they represent. The primary cutoff is 0.75~\AA{}, with
-0.5~\AA{} and threshold curves reported additionally. All nearest distances used
-in the reported metrics are finite. Failed individual pairwise alignments do not
-become zero-distance matches; their handling is described above and in the
-sampling-curve subsection. Experimental reference collections are incomplete, so
+0.5~\AA{} and threshold curves reported additionally.
+Experimental reference collections are incomplete, so
 an unmatched generated conformer is not automatically irrelevant to binding.
 
 \subsection{Aggregation, missing outputs, and uncertainty}
@@ -152,9 +149,9 @@ Means and paired changes are calculated before rounding.
 Whole-molecule structural comparisons are descriptive and have no confidence
 intervals. Pharmacophore intervals instead resample molecules, preserving paired
 comparisons between recipes; the bootstrap procedure is specified below. Qwen
-training runs were not replicated. Source manifests, per-molecule measurements,
-and input hashes accompany the figures and tables; unresolved execution records
-remain marked as TODOs in the relevant methods.
+training runs were not replicated. The companion repository provides the evaluation
+configuration, available software versions, and alignment checks. The original
+runs did not record every package version or runtime override.
 
 \subsection{Common-hydrogen energy calculation}
 
@@ -218,8 +215,9 @@ conformers and weight each distance by the probability that its rank is the smal
 selected rank. Both expectations are averaged first across references within each
 molecule, then equally across the 22 molecules.
 
-Five nonfinite pairwise distances (four for LoQI and one for NExT-Mol) are treated
-as infinite. Each affected reference has only one such pair, so every subset of at
+For these four methods, we treated the five undefined distances (four for LoQI
+and one for NExT-Mol) as infinite. Each affected reference has only one such
+pair, so every subset of at
 least 10 conformers contains a finite match; no reference is excluded. Full-pool
 COV-R and MAT-R reproduce the reported molecule-level results. These are exact
 expectations within the saved pools, not repeated generation runs or extrapolations.
@@ -363,7 +361,8 @@ slots for every ref ligand and do not estimate hardware-matched generation time.
 
 We stratify core and ref using descriptors of the reference ligand identities.
 Heavy-atom groups are fewer than 20, 20--29, 30--39, and at least 40 atoms. Flexibility
-uses RDKit's rotatable-bond count, grouped as 0--3, 4--6, 7--8, and at least 9. The same
+uses RDKit's strict rotatable-bond count after hydrogen removal,
+grouped as 0--3, 4--6, 7--8, and at least 9. The same
 reference-derived group assignment is used for every generator. Core/ref group recovery at the
 1,000-candidate target is accompanied by recovered and total counts. Size and flexibility
 are analyzed separately; neither analysis adjusts for the other descriptor or establishes an
