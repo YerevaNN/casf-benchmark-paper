@@ -106,7 +106,11 @@ uses saved geometries as its denominator, whereas end-to-end valid yield uses
 all generation attempts. Molecule coverage is the fraction of indexed molecules
 with at least one passing conformer. LoQI totals sum its disjoint components,
 which together cover the same molecular population as Qwen; their budgets differ
-by design. Combined molecule coverage across generators was not calculated.
+by design. For combined molecule coverage we joined the two sets of validation
+records one-to-one by ligand identifier after checking that both covered
+the complete index and used the same validation profile. Both generators
+produced passing geometries for 1,723,693 molecules. An additional 14,558
+had a passing geometry only from Qwen and 1,923 only from LoQI.
 
 \input{\manuscriptroot tables/production-validity}
 

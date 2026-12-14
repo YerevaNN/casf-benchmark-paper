@@ -92,7 +92,11 @@ preparation, matching, allocation, and bootstrap procedures.
 For Qwen, LoQI, and the 90:10 mixture, we measure how additional attempted slots
 add geometric states on PDBbind ref. A stopping rule groups ligands by strict
 rotatable-bond count and selects budgets with sustained low marginal novelty,
-subject to a 1,000-slot cap. Supporting Methods under Ref analysis of marginal
+subject to a 1,000-slot cap. We estimated recovery from the same ref pools
+under these budgets, a nearly even allocation of the same attempts,
+1,000 attempts per ligand, and the executed production quotas. Exploratory intervals
+for structural comparisons use paired resampling of ligands.
+Supporting Methods under Ref analysis of marginal
 geometric novelty specifies state assignment, rejected-slot handling, the
 stopping criterion, and sensitivity analyses. This analysis concerns generated
 geometric variation rather than saturation of all accessible conformations.
@@ -100,7 +104,8 @@ geometric variation rather than saturation of all accessible conformations.
 \subsection{Dataset construction and generation cost}
 
 Qwen and LoQI generate conformers for the same 1,763,929 structures from
-ChEMBL release 34\cite{chembl34release} with a nominal 90:10 allocation.
+ChEMBL release 34\cite{chembl34release} with ten Qwen attempts per LoQI
+attempt.
 We preserve the stereochemistry specified in ChEMBL and use a deterministic
 procedure to select one assignment where RDKit can resolve unspecified sites.
 Production budgets count attempts, without minimization,
@@ -109,8 +114,10 @@ acceptance differs from benchmark validity. All saved production geometries are
 assessed with a common 16-check profile for molecular identity, stereochemistry,
 and local geometry. This production profile excludes the energy-ratio test;
 validity is reported among saved geometries and as valid yield per attempted
-generation. Runtime is reported in B200 GPU-hours
-per million attempts, separately from production resource totals. Supporting
+generation. We matched validation records by ligand identifier to count
+molecules with a passing geometry from either source. Runtime is reported in
+B200 GPU-hours per million attempts, separately from production resource
+totals. Supporting
 Section~\ref{sec:production-details} and Table~\ref{tab:production-accounting} give the executed budgets, index provenance,
 implementation settings, timing boundaries, and production validation
 (Table~\ref{tab:production-validity}). Generation

@@ -3,201 +3,231 @@
 \label{sec:results}
 \input{\manuscriptroot figures}
 
-% The primary Qwen comparisons use the 1.7B FSQ v2 step-41054 checkpoint.
+\subsection{Geometric diversity at a common candidate budget}
 
-Conformational diversity and recovery of experimental ligand geometries varied
-across generators and evaluation panels. The PLINDER comparison used multiple
-bound conformations per molecule, whereas core and ref provided individual
-experimental references and matched ChEMBL3D ensembles.
+When the binding partner is unknown, sampling a wider range of ligand
+geometries could increase the chance of including a bound conformation.
+We first compared the breadth of the ensembles that ten generation
+procedures produced at a common target of 1,000 candidates per ligand.
+Across 1,044 PDBbind ref entries, the mean number of clusters at a
+radius of 0.5~\AA{} ranged from 65.0 for minimized RDKit to 292.3 for
+FlowR (Figure~\ref{fig:diversity-recovery}A).
+Raw torsion sampling and Qwen also produced more than 250 clusters per
+ligand, whereas LoQI produced 87.9. The three broadest ensembles
+on ref also had the most clusters on CASF core (Supporting Table~\ref{tab:recovery}).
 
-FlowR and raw torsion sampling produced the largest numbers of clusters on
-PLINDER at both clustering radii, with Qwen ranking third at 0.5~\AA{}
-(Table~\ref{tab:diversity}). Although rankings varied across panels, FlowR had
-the highest cluster count at 1.0~\AA{} in all three.
+A larger retained ensemble could contain fewer distinct geometries.
+LoQI retained more conformers per ligand than FlowR after filtering
+(996 versus 901 on ref) but produced fewer than one-third as many
+clusters (Supporting Table~\ref{tab:supporting-ensemble-counts}).
+We used each ligand's experimental structure to assess whether the
+additional clusters corresponded to better recovery.
 
-\input{\manuscriptroot tables/diversity}
+\subsection{Geometric breadth and recovery of bound conformations}
 
-FlowR also had the smallest mean largest-cluster fraction in each panel.
-LoQI and the minimized core/ref torsion baseline showed greater concentration in a
-single cluster. The stored ChEMBL3D ensembles contained relatively few clusters
-but were less concentrated than these two methods.
-
-Reference matching yielded a different ordering of methods
-(Table~\ref{tab:count-recovery}).
-
-\input{\manuscriptroot tables/count-recovery}
-
-Qwen achieved the lowest mean PLINDER MAT-R, followed by LoQI, whereas LoQI
-had the highest reference coverage at both cutoffs. Coverage at 0.75~\AA{}
-was 91.0\% for Qwen and 91.8\% for LoQI. On core and ref, LoQI led the generated
-ensembles at the tighter cutoff, while Qwen had the highest recovery at
-0.75~\AA{} and the lowest Best RMSD; the mean distances for Qwen and LoQI on
-core were nearly identical. ChEMBL3D exceeded every generator's recovery on
-ref at the ChEMBL-count target. Thus, the method ordering depended on both
-the matching tolerance and whether performance was expressed as reference
-coverage or mean nearest distance.
-
-The minimized classical pipelines on PLINDER produced fewer clusters and
-higher coverage at 0.75~\AA{} than their raw counterparts. At 0.5~\AA{},
-coverage decreased for RDKit and changed little for torsion sampling. Reduced
-geometric diversity was therefore accompanied by different recovery outcomes
-at the two tolerances.
-
-Higher cluster counts did not consistently correspond to closer reference
-matching (Figure~\ref{fig:diversity-recovery}). On PLINDER, FlowR produced
-more clusters than LoQI but had a higher MAT-R. On core and ref, raw torsion sampling
-and FlowR produced similar or greater cluster counts than Qwen but had higher
-Best RMSD. LoQI and ChEMBL3D approached the references with fewer clusters.
+Despite the difference in cluster counts, FlowR and LoQI recovered
+similar proportions of bound conformations. On ref, LoQI recovered the
+observed geometry within 0.75~\AA{} for 86.3\% of ligands, compared
+with 85.2\% for FlowR (Figure~\ref{fig:diversity-recovery}B). Qwen and raw
+torsion sampling both generated broad ensembles, yet Qwen recovered
+91.7\% of ref ligands compared with 76.5\% for raw torsion sampling.
+Qwen also had the highest recovery on core (92.6\%).
 
 \diversityfigure
 
-Energy dispersion also differed among geometrically diverse ensembles
-(Figure~\ref{fig:energy-dispersion}). On PLINDER, raw torsion sampling had the
-largest median within-molecule energy standard deviation, followed by Torsional
-Diffusion and Qwen. FlowR combined the highest cluster count with a lower median
-energy standard deviation than these methods; LoQI and the minimized baselines
-had smaller values still. On both single-reference panels, Qwen and FlowR had lower median
-energy standard deviations than raw torsion sampling and Torsional Diffusion.
-Mean standard deviations exceeded the medians substantially for several methods,
-including raw torsion sampling, Torsional Diffusion, and Qwen on PLINDER,
-reflecting the influence of ensembles with extreme energy dispersion
-(Supporting Table~\ref{tab:energy-summary}).
+Recovery varied with the flexibility of the ligand. On ref, Qwen recovered
+520 of 523 ligands with up to three rotatable bonds, but only 16 of 46
+with nine or more. Recovery also generally declined with molecular size.
+Size and flexibility covaried, and several groups in the 94-entry
+core panel contained fewer than five observations (Supporting
+Figures~\ref{fig:size} and~\ref{fig:supporting-composition}).
 
-\energyfigure
+\subsection{Recovery depends on the number of candidates sampled}
 
-Increasing the core/ref candidate target from the ChEMBL count to 1,000 improved
-recovery and reduced Best RMSD for every generator in both panels
-(Table~\ref{tab:recovery}). On ref, Qwen's recovery increased from 75.6\% to
-91.7\%, and Best RMSD decreased from 0.551 to 0.328~\AA{}, compared with
-78.3\% recovery for the stored ChEMBL3D ensemble. Qwen had the highest recovery
-among generators at the larger target in both panels, reaching 92.6\% on core.
-FlowR retained the highest cluster counts.
+A single close match suffices for recovery at 1,000 candidates, even if
+that geometry occurs rarely. At smaller budgets, a generator that samples
+near the reference more frequently has a greater chance of recovering it.
+We estimated recovery over uniformly drawn subsets of each candidate pool
+(Figure~\ref{fig:sampling-budget}).
 
-\input{\manuscriptroot tables/recovery}
+At 10 candidates per ligand on ref, expected recovery was 60.9\% for
+LoQI and 56.5\% for Qwen. By 100 candidates, Qwen had reached 79.9\%
+and LoQI 77.1\%. Over the full range from 10 to 1,000 candidates, Qwen
+gained 9.75 percentage points more than LoQI (paired 95\% bootstrap
+interval, 7.54 to 12.00). The ordering also reversed on core, where LoQI
+led at 10 candidates and Qwen led at 1,000.
 
-Several generators exceeded ChEMBL3D recovery at the larger target
-(Figure~\ref{fig:recovery}), although their recovered ligand sets did not fully
-contain those recovered by ChEMBL3D. On ref, Qwen recovered 155 additional
-ligands but missed 15 recovered by the stored ensemble
-(Supporting Figure~\ref{fig:supporting-gains-losses}).
+\samplingfigure
 
-\recoveryfigure
+The comparison with an existing library also depended on the sampling
+budget. At a candidate target equal to each ref ligand's stored ChEMBL3D
+conformer count, the highest recovery among generators was 75.6\% for
+Qwen. The stored ensembles recovered 78.3\% after filtering (ChEMBL3D-PB).
+At the tighter 0.5~\AA{} cutoff, LoQI led the generators on both
+panels at these entry-specific targets (Supporting
+Table~\ref{tab:count-recovery}). Increasing the target to 1,000 improved
+recovery at 0.75~\AA{} for every generator. At that budget, Qwen recovered
+155 ref ligands missed by ChEMBL3D-PB and missed 15 that the stored
+ensemble recovered (Supporting Figure~\ref{fig:supporting-gains-losses}).
 
-\input{\manuscriptroot sampling-figure-options}
+\FloatBarrier
+\subsection{Coverage and sample precision across multiple bound conformations}
 
-Recovery generally decreased with molecular size and flexibility on core
-and ref, with different degrees of decline across methods
-(Figure~\ref{fig:size}). The larger ref panel provided more populated groups;
-rankings in the sparse core groups were less well supported
-(Supporting Figure~\ref{fig:supporting-composition}).
+A match to one crystal structure leaves open how well an ensemble
+represents the other shapes observed for the same ligand. For 22 PLINDER
+molecules with 1,067 distinct experimental references, we measured agreement
+in both directions. Coverage gives the fraction of observed conformations
+recovered by the ensemble. Sample precision gives the fraction of generated
+conformers near any of those observations. Here we used the full supplied
+pools and assessed structural validity separately (Table~\ref{tab:druglike}).
 
-\sizefigure
+LoQI and Qwen covered 91.8\% and 91.0\% of references at 0.75~\AA{},
+respectively. The paired difference was imprecisely estimated across these
+22 molecules (LoQI minus Qwen, 0.83 percentage points, 95\% interval,
+$-10.80$ to $12.75$). The corresponding difference in sample precision
+was considerably larger. On average, 60.5\% of LoQI conformers and 44.8\%
+of Qwen conformers were close to a reference, a difference of 15.67
+percentage points (95\% interval, 7.25 to 24.15).
 
-Despite their similar PLINDER reference coverage at 0.75~\AA{}, LoQI and Qwen
-differed in sample precision: 60.5\% and 44.8\%, respectively
-(Table~\ref{tab:druglike}). The minimized torsion pipeline also had higher
-precision than raw torsion sampling, 55.0\% versus 37.7\%, despite producing
-fewer clusters. Molecule-level coverage and precision varied across the panel
-(Supporting Figure~\ref{fig:supporting-plinder-coverage}).
+\input{\manuscriptroot tables/plinder-agreement}
 
-The relative coverage of Qwen and LoQI changed with matching tolerance
-(Supporting Figure~\ref{fig:plinder-thresholds}). LoQI had higher coverage at
-0.5~\AA{}, whereas Qwen had higher coverage at 1.0~\AA{}. LoQI maintained
-higher sample precision at both cutoffs and at the primary 0.75~\AA{} cutoff.
+As the budget increased, the coverage gap between LoQI and Qwen narrowed
+(Supporting Figure~\ref{fig:plinder-budget}). The ordering also depended
+on the matching tolerance. LoQI covered more references at 0.5~\AA{} and Qwen at 1.0~\AA{}, while LoQI retained
+higher precision at both thresholds (Supporting
+Figure~\ref{fig:plinder-thresholds}). Qwen had the smallest mean distance
+from a reference to its nearest generated conformer (MAT-R), although LoQI
+had a smaller distance for 15 of the 22 molecules. For imatinib, the mean
+distance was 1.69~\AA{} lower for Qwen (Supporting
+Figure~\ref{fig:plinder-molecule-tracking}).
 
-\input{\manuscriptroot tables/druglike}
+\subsection{Variation in the breadth of experimental ensembles}
 
-The conformational maps revealed contrasting distributions of experimental
-and generated structures for staurosporine and actinonin
-(Figure~\ref{fig:conformer-landscapes}). Staurosporine's 117 references formed
-a mean of 3.1 clusters at 0.5~\AA{}, compared with 34.9 clusters for actinonin's
-82 references. All three displayed methods recovered every staurosporine
-reference, but sample precision ranged from 28.5\% to 93.8\%. For actinonin,
-LoQI and Qwen recovered 67.1\% and 42.7\% of references, respectively, while
-FlowR recovered none at the same cutoff; precision was low for all three.
-These annotations use the original RMSD measurements independently of the
-projection.
+Staurosporine and actinonin illustrate how the distribution of experimental
+references affects the interpretation of coverage (Figure~\ref{fig:conformer-landscapes}).
+The 117 staurosporine references formed only 3.1 clusters on average
+at 0.5~\AA{}. LoQI, FlowR, and Qwen each recovered every reference at
+0.75~\AA{}, yet the fractions of generated conformers near those references
+ranged from 28.5\% to 93.8\%.
+
+Actinonin had fewer references (82) but more clusters (34.9). LoQI
+recovered 67.1\% of these references and Qwen 42.7\%.
+FlowR recovered none. Sample precision was low for all three methods.
+Both measures varied across the 22 molecules (Supporting
+Figure~\ref{fig:supporting-plinder-coverage}). Whole-ligand RMSD can
+also obscure local similarities. A conformer outside the cutoff could
+still reproduce an arrangement of chemical features shared by several
+bound structures.
 
 \conformerlandscapefigure
 
-The largest molecule-level matching errors also differed between generators
-(Supporting Figure~\ref{fig:plinder-molecule-tracking}). Imatinib had the largest
-MAT-R for LoQI, whereas Amprenavir had the largest for Qwen. Qwen's lowest
-panel-wide mean MAT-R therefore did not imply the closest matching for every
-molecule.
+\FloatBarrier
+\subsection{Pharmacophore coverage and the choice of generators}
 
-Fixed Qwen/LoQI mixtures were evaluated against shared-ligand pharmacophore
-queries representing feature arrangements supported across experimental poses.
-The prespecified primary condition required six of six features within
-0.5~\AA{} and included 601 queries from 19 molecules. The query families and
-full evaluation scope are documented in Supporting
-Figure~\ref{fig:cdpkit-query-families} and Table~\ref{tab:cdpkit-query-scope}.
+Qwen sampled a broad range of geometries, while LoQI placed a larger
+fraction of its samples near observed structures. We tested whether
+combining these generators improved coverage of chemical features that
+recurred across distinct bound conformations. A match to such a
+pharmacophore requires the selected features to align even when the
+rest of the ligand adopts a different geometry.
+The primary comparison required all six features to match within 0.5~\AA{}
+and included 601 shared-ligand queries from 19 PLINDER molecules
+(Supporting Table~\ref{tab:cdpkit-query-scope}).
 
-At a budget of 20 cached conformers, shared-ligand query coverage was 64.52\%
-for LoQI and 49.92\% for Qwen, a difference of 14.60 percentage points
-(95\% molecule-bootstrap interval, 2.44--27.65 points;
-Figure~\ref{fig:pharmacophore-mixture}A). Mixtures with a larger LoQI fraction
-also had higher coverage at this budget. At 1,000 conformers, Qwen reached
-92.70\% and LoQI reached 89.85\%, while the mixtures reached 93.40--93.70\%
-(Supporting Table~\ref{tab:cdpkit-endpoint-coverage}). Intervals for paired differences among
-the three mixtures included zero. All three exceeded the stronger RDKit
-control, which reached 68.83\%; the difference for 50:50 was 24.87 points
-(95\% interval, 12.51--38.72 points).
+At 20 cached conformers per molecule, LoQI covered 64.5\% of queries
+and Qwen 49.9\% (difference, 14.60 percentage points, 95\% interval,
+2.44 to 27.65). At 1,000 conformers, Qwen reached 92.70\% and LoQI 89.85\%
+(Figure~\ref{fig:pharmacophore-mixture}A). The three Qwen/LoQI mixtures
+containing at least 50\% Qwen covered 93.4--93.7\%, compared with 68.8\%
+for minimized RDKit. Paired intervals for differences
+between these mixtures and for each comparison with Qwen included zero
+(Supporting Table~\ref{tab:cdpkit-shared-contrasts}). For the 90:10 mixture,
+the estimated gain over Qwen was 0.71 percentage points (95\% interval,
+$-0.38$ to $2.19$).
 
-The mixtures differed more in geometric diversity than in query coverage
-(Figure~\ref{fig:pharmacophore-mixture}B). At 1,000 conformers, 90:10 produced
-a mean of 273.6 clusters, compared with 279.6 for Qwen and 220.5 for 50:50;
-75:25 was intermediate. The 90:10 allocation was selected for dataset
-construction on the basis of this greater diversity and an observed coverage
-only 0.30 percentage points below that of 50:50.
-
-Individual-ligand and protein-informed queries similarly separated the learned
-sources from RDKit at 1,000 conformers, although rankings among the learned
-allocations varied (Supporting Figure~\ref{fig:cdpkit-all-family-coverage} and
-Table~\ref{tab:cdpkit-endpoint-coverage}). The dependence on feature requirements
-and matching tolerance is reported in Supporting
-Figure~\ref{fig:cdpkit-generator-separation}.
+At this budget, the mixtures differed more clearly in geometric breadth
+(Figure~\ref{fig:pharmacophore-mixture}B). The mean cluster count rose
+from 220.5 for 50:50 to 256.7 for 75:25 and 273.6 for 90:10, close to
+the 279.6 clusters obtained with Qwen alone. Among the mixtures, we
+chose 90:10 because it retained the most geometric breadth at similar
+observed query coverage. Other query families and matching conditions
+gave different orderings among the learned sources (Supporting
+Table~\ref{tab:cdpkit-endpoint-coverage} and
+Figures~\ref{fig:cdpkit-all-family-coverage} and~\ref{fig:cdpkit-generator-separation}).
 
 \mixturepolicyfigure
 
-Reference implementation costs were 7.34 B200 GPU-hours per million attempts
-for Qwen and an estimated 12.14 for LoQI. The corresponding optimized costs
-were 0.54 and 0.64 GPU-hours (Supporting Section~\ref{sec:production-details}).
-Optimization reduced both costs and narrowed their difference. Timing boundaries
-differ between implementations, and the LoQI reference value is extrapolated
-from 200,000 attempts.
+\FloatBarrier
+\subsection{Allocating sampling effort by ligand flexibility}
 
-For the 90:10 mixture on PDBbind ref, the budget meeting the marginal-novelty
-criterion increased with strict rotatable-bond count
-(Supporting Table~\ref{tab:saturation-policy}). Ligands with zero to two bonds met the
-criterion at 10 attempted slots, those with three at 90, and those with four
-at 700. Ligands with at least five did not meet it within 1,000 slots and
-retained that cap. The resulting schedule required 496,230 attempted slots
-for the ref panel, 52.47\% fewer than a uniform 1,000-slot budget.
+The source ratio leaves open how many attempts to allocate to each
+ligand. For the 90:10 mixture on PDBbind ref, we measured how often
+further sampling added a distinct geometry.
+A conformer counted as a new state if its RMSD from every earlier
+representative was at least 0.75~\AA{}. We selected the first budget
+at which at least 75\% of ligands with a given rotatable-bond count
+added five or fewer states in the next 100 attempts, provided this
+condition persisted at all larger tested budgets (Figure~\ref{fig:novelty}A).
 
-LoQI met the stopping criterion at smaller budgets but accumulated fewer
-geometric states. At 900 attempted slots, its median state count relative to
-Qwen was 41.26\%, compared with 100.00\% for the 90:10 mixture. Results by
-exact bond count and sensitivity to the stopping criterion are provided in
-Supporting Tables~\ref{tab:saturation-source-controls} and
-\ref{tab:saturation-coverage-sensitivity}.
+For ligands with up to two strict rotatable bonds, the stopping criterion
+was met after 10 attempts. Ligands with three and four bonds required
+90 and 700 attempts, respectively. No group with five or more bonds met
+the criterion within the tested range, so we capped their budgets at
+1,000 (Supporting Table~\ref{tab:saturation-policy}). LoQI alone reached
+the criterion earlier for several groups but generated fewer states.
+At 900 attempts, the median state count relative to Qwen was 41.3\%
+for LoQI and 100.0\% for the mixture. The budgets for three and four
+bonds were sensitive to the required fraction of ligands (Supporting
+Tables~\ref{tab:saturation-source-controls} and~\ref{tab:saturation-coverage-sensitivity}).
 
-Generation with Qwen and LoQI produced approximately 1.39 billion raw geometries
-for 1,763,929 structures from the filtered ChEMBL34 index, with nominal 90:10
-source allocation: 1.261 billion Qwen and 127.2 million LoQI geometries.
-The combined collection contains an average of 786.8 saved geometries per
-structure, with budgets increasing with molecular flexibility. Production consumed
-519.5 B200 GPU-hours for Qwen and 90.0
-for LoQI. Exact output counts and executed budgets, which differ from the
-evaluated ref schedule, are reported in Supporting
-Table~\ref{tab:production-accounting}.
+Even a single additional state could recover a previously missed
+experimental geometry. In an exploratory analysis of the same ref pools, we
+estimated the change in recovery under the proposed budgets
+(Table~\ref{tab:budget-comparison}). Relative to 1,000 attempts per ligand,
+the schedule saved 52.47\% of attempts and reduced expected recovery
+at 0.75~\AA{} by 2.55 percentage points (95\% interval for the loss,
+1.93 to 3.23).
 
-Across the full production collection, 89.27\% of saved Qwen geometries and
-94.61\% of saved LoQI geometries passed the common 16-check structural-validity
-profile, giving 1,245,841,135 passing conformers in total
-(Supporting Table~\ref{tab:production-validity}). At least one conformer passed
-for 98.54\% of Qwen molecules and 97.83\% of LoQI molecules. LoQI validity
-was 94.88\% below 128 total atoms (including hydrogens) but 20.12\% at
-or above that size;
-tetrahedral-chirality disagreement was the largest source of failure in the
-larger molecules. These counts do not imply geometrically unique conformers.
+\input{\manuscriptroot tables/budget-comparison}
+
+Distributing the same 496,230 attempts nearly evenly across ligands gave
+similar overall recovery at 0.75~\AA{} (tiered minus even, $-0.08$
+percentage points, 95\% interval, $-0.86$ to $0.68$). The average concealed
+opposing changes (Figure~\ref{fig:novelty}B). Allocating more attempts to
+flexible molecules improved recovery by 5.68 points for ligands with at
+least five rotatable bonds, at a cost of 5.21 points for ligands with
+up to two. At 0.5~\AA{}, the nearly even allocation had a 2.87-point
+advantage overall.
+
+\noveltyfigure
+
+\FloatBarrier
+\subsection{Construction and structural validation of the ChEMBL34 collection}
+
+For the ChEMBL34 collection, we retained the four flexibility groups
+and allocated more attempts to the more flexible molecules. Production used ten Qwen attempts
+for each LoQI attempt, giving total budgets of 11, 110, 880, and 1,100
+across the four flexibility groups (Supporting
+Table~\ref{tab:production-accounting}). These quotas differed from the
+90:10 schedule evaluated on ref. Generation consumed 519.5 B200 GPU-hours
+for Qwen and 90.0 for LoQI (Supporting Section~\ref{sec:production-details}).
+
+Across 1,763,929 indexed structures, the two generators produced
+1.39 billion saved geometries, of which 1.25 billion passed all 16
+structural checks (Table~\ref{tab:collection}).
+At least one geometry passed for 98.65\% of indexed molecules. For
+1,923 molecules, only LoQI produced a passing geometry.
+Neither source yielded a passing geometry for 23,755 molecules.
+
+\input{\manuscriptroot tables/collection}
+
+Structural failures were particularly frequent among large molecules.
+For LoQI, the pass rate among saved geometries fell from 94.88\% below
+128 total atoms, including hydrogens, to 20.12\% at or above that size.
+Disagreement in tetrahedral chirality was the largest source of failure
+in the latter group (Supporting Table~\ref{tab:production-validity}).
+The validation counts include repeated geometries and describe the
+structurally consistent subset of the collection. The extent to which
+these ensembles recover bound conformations across ChEMBL34 remains
+unknown.
+\FloatBarrier

@@ -25,7 +25,7 @@ are recomputed from those counts. It has no inferred joint bootstrap interval.
 Qwen and LoQI cover the same input population, but budgets differ by design.
 Their valid-conformer counts can be added; the number of distinct molecules with
 at least one valid conformer across either source requires a separate keyed join
-and is not reported. Passing counts do not imply geometrically unique conformers.
+which is now reported in [the ensemble comparisons](../ensemble-comparisons/README.md). Passing counts do not imply geometrically unique conformers.
 
 The common profile tests identity, stereochemistry, and local geometry. Energy,
 ensemble diversity, and experimental-conformation recovery are outside its scope.

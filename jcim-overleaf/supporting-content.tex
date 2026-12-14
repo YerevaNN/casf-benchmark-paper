@@ -1,5 +1,6 @@
 % Shared by the main review manuscript and standalone Supporting Information.
 \providecommand{\manuscriptroot}{}
+\providecolor{plinderTeal}{HTML}{00866B}
 \setcounter{section}{0}
 \setcounter{secnumdepth}{3}
 \setlength{\emergencystretch}{2em}
@@ -41,7 +42,26 @@ Section & & Page \\
 ChEMBL3D-PB denotes the stored comparison ensemble after PoseBusters filtering.
 \input{\manuscriptroot tables/supporting-ensemble-counts}
 \clearpage
+\subsection{Geometric breadth and reference agreement}
+Tables~\ref{tab:diversity} and~\ref{tab:count-recovery} compare supplied
+PLINDER ensembles and the core/ref experiments at entry-specific targets.
+Table~\ref{tab:recovery} also gives the 1,000-candidate measurements on core
+and ref. PLINDER recovery uses the full supplied pools. Core and ref use
+only passing conformers after sampling. On PLINDER, minimizing the
+RDKit conformers reduced mean cluster counts and increased coverage at
+0.75~\AA{} from 70.3\% to 84.0\%, while coverage at 0.5~\AA{} fell
+from 54.3\% to 51.8\%. The raw and minimized torsion pipelines used
+independently sampled candidates.
+\begingroup
+\ifdefined\standaloneSI\let\footnotesize\scriptsize\fi
+\input{\manuscriptroot tables/diversity}
+\input{\manuscriptroot tables/count-recovery}
+\input{\manuscriptroot tables/recovery}
+\endgroup
+\clearpage
 \input{\manuscriptroot tables/energy-summary}
+\clearpage
+\input{\manuscriptroot supporting-structural-figures}
 \clearpage
 \input{\manuscriptroot supporting-analyses}
 \input{\manuscriptroot molecule-tracking-appendix}

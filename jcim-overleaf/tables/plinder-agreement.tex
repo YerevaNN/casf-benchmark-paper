@@ -1,0 +1,40 @@
+% Supplied counts and PoseBusters failures are summed in results-data/druglike_selected.csv.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Reference coverage and sample precision for 22 PLINDER molecules.}
+\label{tab:druglike}
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Generator & \shortstack{Coverage\\(\%)} & \shortstack{Precision\\(\%)} &
+\shortstack{MAT-R\\(\AA{})} & \shortstack{Conformers\\supplied} &
+\shortstack{PoseBusters\\failures} \\
+\midrule
+\rowcolor{tableShade}
+RDKit raw & 70.3 & 46.9 & 0.557 & 22,000 & 0 \\
+RDKit minimized & 84.0 & 56.5 & 0.509 & 22,000 & 1 \\
+\rowcolor{tableShade}
+Torsion raw & 66.3 & 37.7 & 0.654 & 22,000 & 43 \\
+Torsion minimized & 78.0 & 55.0 & 0.562 & 22,000 & 1 \\
+\midrule
+\rowcolor{tableShade}
+Torsional Diffusion & 80.2 & 44.4 & 0.439 & 22,000 & 3,635 \\
+MCF drugs-L & 85.0 & 40.6 & 0.463 & 22,000 & 7,619 \\
+\rowcolor{tableShade}
+NExT-Mol DMT-L & 84.7 & 38.3 & 0.447 & 22,000 & 7,945 \\
+FlowR & 85.4 & 38.2 & 0.466 & 21,120 & 3,764 \\
+\rowcolor{tableShade}
+LoQI & 91.8 & 60.5 & 0.417 & 22,000 & 2,052 \\
+Qwen 1.7B FSQ & 91.0 & 44.8 & 0.396 & 21,947 & 1,651 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Coverage and precision use a 0.75~\AA{} RMSD cutoff. MAT-R averages the
+distance from each reference to its nearest generated conformer. All three
+measures use unfiltered pools and weight molecules equally. The last two
+columns give totals across molecules.
+\end{minipage}
+\end{table}

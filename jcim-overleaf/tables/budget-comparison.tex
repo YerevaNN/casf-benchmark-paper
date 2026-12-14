@@ -1,0 +1,29 @@
+% Exact subset expectations from results-data/ensemble-comparisons/schedule.csv.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\caption{Expected recovery under four allocations of attempts across 1,044 PDBbind ref ligands.}
+\label{tab:budget-comparison}
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Attempts per ligand & Qwen/LoQI & Total attempts &
+\shortstack{Hit at 0.5~\AA{}\\(\%)} & \shortstack{Hit at 0.75~\AA{}\\(\%)} \\
+\midrule
+\rowcolor{tableShade}
+Uniform, 1,000 & 90:10 & 1,044,000 & 79.79 & 92.33 \\
+Nearly even, 470 or 480 & 90:10 & 496,230 & 75.60 & 89.86 \\
+\rowcolor{tableShade}
+By flexibility, 10--1,000 & 90:10 & 496,230 & 72.73 & 89.78 \\
+Production quotas on ref & 10:1 & 564,113 & 73.81 & 90.31 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+The two middle rows use the same total attempts from each generator.
+All four estimates use the saved ref pools, with rejected and missing
+attempts counted as misses. The last row applies the executed ChEMBL34
+quotas to ref ligands. It gives no estimate of recovery on ChEMBL34.
+\end{minipage}
+\end{table}

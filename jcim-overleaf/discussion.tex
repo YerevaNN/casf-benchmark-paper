@@ -39,11 +39,14 @@ The flexibility-dependent schedule offers a way to reduce generation for
 ligands that contribute few additional geometric states. Earlier stopping is
 not sufficient evidence of efficient conformational coverage: LoQI reached the
 criterion with fewer accumulated states than Qwen or the mixture. The schedule
-therefore characterizes diminishing novelty within the sampled distributions,
-not exhaustion of accessible conformational space. Its workload reduction on
-PDBbind ref does not establish preservation of experimental recovery under adaptive
-sampling, and the 1,000-slot cap for flexible ligands does not demonstrate
-saturation.
+therefore characterizes diminishing novelty within the sampled distributions.
+The cap for flexible ligands leaves their saturation point unresolved.
+The reduced budget lowered expected recovery relative to 1,000 attempts
+per ligand. At equal total attempt counts, the main effect at 0.75~\AA{} was to shift
+recovery toward flexible ligands, while the tighter 0.5~\AA{} criterion
+favored nearly even sampling overall. The same ref entries informed and
+evaluated the schedule, so its transfer to other ligand populations remains
+uncertain.
 
 The acetazolamide case illustrates how broad variation in one dihedral can coexist
 with sparse sampling of an observed conformational family (Supporting

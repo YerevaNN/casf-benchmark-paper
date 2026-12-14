@@ -51,12 +51,12 @@ def expand(path):
         return expand(PAPER/(name if name.endswith('.tex') else name+'.tex'))
     return re.sub(r'\\input\{([^}]+)\}',include,text)
 si=expand(PAPER/'supporting-information.tex')
-expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','energy-summary','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting','production-validity']
+expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','diversity','count-recovery','recovery','energy-summary','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting','production-validity']
 tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
-assert figures==['supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-molecule-tracking','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation'],figures
+assert figures==['energy-dispersion','size','plinder-budget','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-molecule-tracking','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation'],figures
 assert 'figures/candidates/' not in si
 for forbidden in ['Mean median','tab:supporting-druglike','tab:size','tab:supporting-rmsd','fig:datasets','fig:generation-runtime','tab:pharmacophore-mixture']:
     assert forbidden not in si
@@ -73,7 +73,7 @@ for source in [main,si]:
     for name in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',source):
         assert (PAPER/name.replace(r'\manuscriptroot','').strip()).is_file(),name
 print('Verified current source/artwork hashes, 20 paired recovery comparisons, retained counts, 220 PLINDER and 88 v2 validity records.')
-print('Current SI: seventeen tables and twelve figures; no historical review gallery or removed tables included.')
+print('Current SI: twenty tables and fifteen figures; no historical review gallery or removed tables included.')
 print('SI table order:',tables)
 print('SI figure order:',figures)
 
@@ -235,3 +235,30 @@ for name in ['qwen', 'loqi', 'loqi-lt128', 'loqi-ge128']:
     assert f"{100*row['conditional_structural_validity']:.2f}" in production_table
 assert 'assess validity and' not in (PAPER/'production-appendix.tex').read_text()
 print('Verified full production validity counts, pooled rates and supporting table.')
+
+# Main tables in the revised Results. Compare displayed precision to archived values.
+article = main.split(r'\printbibliography')[0]
+assert re.findall(r'\\label\{tab:([^}]+)\}', article) == ['druglike', 'budget-comparison', 'collection']
+assert re.findall(r'\\label\{fig:([^}]+)\}', article) == [
+    'diversity-recovery', 'sampling-budget', 'conformer-landscapes', 'pharmacophore-mixture', 'novelty'
+]
+plinder_table = (PAPER/'tables/plinder-agreement.tex').read_text()
+raw = pd.read_csv(PAPER/'results-data/druglike_selected.csv')
+for row in pd.read_csv(PAPER/'results-data/druglike_means.csv').itertuples():
+    selected = raw[raw.label == row.label]
+    assert len(selected) == 22
+    supplied = selected.n_generated.sum()
+    failed = supplied - selected.n_pb_pass.sum()
+    expected_row = [row.display_label, f'{100*row.cov_r_075:.1f}', f'{100*row.cov_p_075:.1f}',
+                    f'{row.mat_r:.3f}', f'{supplied:,}', f'{failed:,}']
+    assert ' & '.join(expected_row) in plinder_table, row.label
+
+comparisons = PAPER/'results-data/ensemble-comparisons'
+budgets = (PAPER/'tables/budget-comparison.tex').read_text()
+for row in pd.read_csv(comparisons/'schedule.csv').itertuples():
+    ratio = '10:1' if row.policy == 'production' else '90:10'
+    assert f'{ratio} & {row.attempts:,} & {row.hits_050:.2f} & {row.hits_075:.2f}' in budgets
+collection = (PAPER/'tables/collection.tex').read_text()
+for row in pd.read_csv(comparisons/'production.csv', index_col=0).values:
+    assert ' & '.join(f'{value:,}' for value in row) in collection
+print('Verified main display order and numerical rows of all three main tables.')

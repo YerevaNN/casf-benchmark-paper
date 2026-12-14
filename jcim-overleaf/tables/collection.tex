@@ -1,0 +1,31 @@
+% Totals and keyed molecule counts from results-data/ensemble-comparisons/production.csv.
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\caption{Generation and structural validation for 1,763,929 ChEMBL34 molecules.}
+\label{tab:collection}
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Production output & Qwen & LoQI & Combined \\
+\midrule
+\rowcolor{tableShade}
+Attempts & 1,272,210,150 & 127,221,015 & 1,399,431,165 \\
+Saved geometries & 1,260,709,741 & 127,221,015 & 1,387,930,756 \\
+\rowcolor{tableShade}
+Passing geometries & 1,125,474,049 & 120,367,086 & 1,245,841,135 \\
+\midrule
+Molecules with a passing geometry & 1,738,251 & 1,725,616 & 1,740,174 \\
+\rowcolor{tableShade}
+Molecules with no passing geometry & 25,678 & 38,313 & 23,755 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+A passing geometry satisfies all 16 structural checks, which exclude energy.
+Combined geometry counts sum both sources. Each molecule counts once in
+the last two rows of the combined column, with a pass from either source
+sufficient for inclusion in the first group.
+\end{minipage}
+\end{table}

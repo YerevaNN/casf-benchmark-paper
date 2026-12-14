@@ -1,34 +1,26 @@
-% Figures transferred from the working Results; sources are in results-data/.
+% Artwork and measurements for the new figures are in results-data/ensemble-comparisons/.
 \newcommand{\diversityfigure}{%
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/figure-diversity-proximity.pdf}
-\caption{Geometric diversity and proximity to observed bound conformations. (A) PLINDER supplied ensembles: mean cluster count at 0.5 \AA{} versus MAT-R. (B,C) CASF core and PDBbind ref at the ChEMBL-count target: mean cluster count at 0.5 \AA{} versus Best RMSD. Each point represents one pipeline or, on core/ref, ChEMBL3D-PB. Lower matching distances indicate closer agreement with the references. Axes differ across datasets; dashed guides mark the stored ChEMBL3D-PB ensemble within each core/ref panel.}
+\includegraphics[width=\linewidth]{figures/breadth-recovery.pdf}
+\caption{Geometric breadth and recovery at a target of 1,000 candidates
+per ligand on PDBbind ref. (A) Mean number of clusters at 0.5~\AA{} among
+nonempty ensembles after PoseBusters filtering. (B) Percentage of all
+1,044 entries with a passing conformer within 0.75~\AA{} of the bound
+geometry. Both panels order generators by cluster count.}
 \label{fig:diversity-recovery}
 \end{figure}}
 
-\newcommand{\energyfigure}{%
+\newcommand{\samplingfigure}{%
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{figures/figure-energy-dispersion.pdf}
-\caption{Geometric diversity and energy dispersion on PLINDER (A,B), CASF core (C,D), and PDBbind ref (E,F). Left: mean cluster count at 0.5 \AA{}. Right: median within-ensemble population energy SD. PLINDER clusters use full supplied pools and energies use their PoseBusters-passing subsets; both bars use 21 molecules for FlowR and 22 for the other methods. Core and ref use retained ChEMBL-count ensembles. Panel B has a logarithmic axis; other axes are linear. Dashed lines separate ChEMBL3D-PB. Supporting Table~\ref{tab:energy-summary} gives energy summaries.}
-\label{fig:energy-dispersion}
-\end{figure}}
-
-\newcommand{\recoveryfigure}{%
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{figures/figure-3-sampling-budget.pdf}
-\caption{Recovery and diversity at two candidate targets on CASF core (A--B) and PDBbind ref (C--D). Open circles denote the ChEMBL-count target, filled circles the 1,000-candidate target, and hexagons ChEMBL3D-PB. (A, C) Recovery at 0.75 \AA{}. (B, D) Mean cluster count at 0.5 \AA{}. Rows follow Table~\ref{tab:recovery}. Lines join the two evaluated targets.}
-\label{fig:recovery}
-\end{figure}}
-
-\newcommand{\sizefigure}{%
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{figures/figure-4-size-flexibility.pdf}
-\caption{Recovery by molecular size and flexibility in CASF core (A--B) and PDBbind ref (C--D), at 0.75 \AA{}. Cells show recovery percentages rounded to whole numbers at the 1,000-candidate target; color uses unrounded percentages. Group sizes appear below the panels; dashes denote empty groups. Dashed horizontal lines separate ChEMBL3D-PB. Asterisks mark groups with fewer than five entries. Exact recovered and total counts are retained in the companion data.}
-\label{fig:size}
+\includegraphics[width=\linewidth]{figures/reference-budget.pdf}
+\caption{Expected recovery of bound conformations within 0.75~\AA{} on
+(A) PDBbind ref and (B) CASF core. Symbols mark 10, 100, and 1,000 candidates
+on logarithmic axes. Rejected candidates consume budget. The horizontal
+line gives recovery by the fixed ChEMBL3D-PB ensembles, whose sizes
+vary across ligands.}
+\label{fig:sampling-budget}
 \end{figure}}
 
 \newcommand{\conformerlandscapefigure}{%
@@ -54,3 +46,18 @@ validity gates consume budget and are not replaced. Coverage averages subsets wi
 a parent, parents within a molecule, and then molecules equally.}
 \label{fig:pharmacophore-mixture}
 \end{figure*}}
+
+\newcommand{\noveltyfigure}{%
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/flexibility-novelty.pdf}
+\caption{Geometric novelty and expected recovery for the 90:10 Qwen/LoQI
+mixture on PDBbind ref. (A) Fraction of ligands adding at most five new
+states in the next 100 attempts, shown for four exact strict rotatable-bond
+counts. Large circles mark the first tested budget at which the group
+reached 75\% (dashed line) and stayed at or above it. (B) Change in
+recovery at 0.75~\AA{} when allocating 496,230 attempts by flexibility
+instead of nearly evenly. Bars give paired 95\% bootstrap intervals.
+Group sizes from top to bottom are 343, 180, 148, and 373.}
+\label{fig:novelty}
+\end{figure}}
