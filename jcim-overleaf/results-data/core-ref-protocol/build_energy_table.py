@@ -22,7 +22,7 @@ def number(value, signed=False):
 lines = [r'''\begin{table}[p]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.12}
+\renewcommand{\arraystretch}{1.08}
 \caption{Energy summaries after common hydrogen preparation for PLINDER and the CASF core/ref ChEMBL-count ensembles. All energy values are in kcal/mol.}
 \label{tab:energy-summary}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}

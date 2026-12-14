@@ -1,0 +1,1058 @@
+{
+  "selection": "Original renderer: median maximum feature-pair distance among 4/4, 0.5 \u00c5 queries; ties ordered by query_id.",
+  "source_figure_sha256": "dfb61f99520d0c5aaa95130c7eb2bb7fa58507c1d62e856a6a63f4aaf7189439",
+  "examples": [
+    {
+      "family": "individual_ligand",
+      "query": {
+        "alignment_reference_id": "ref_d49016d2eeb9a0d4f1aa",
+        "bucket": "",
+        "ccd": "TCL",
+        "condition": "4/4",
+        "construction_count": 1,
+        "family": "individual_ligand",
+        "feature_count": 4,
+        "features": [
+          {
+            "atom_indices": [
+              11,
+              9,
+              8,
+              7,
+              6,
+              10
+            ],
+            "atom_types": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "environment_residues": "",
+            "feature_id": "ftr_6a031aeaf6210c34373e",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 6,
+            "type": 2,
+            "type_name": "AROMATIC",
+            "xyz": [
+              -16.13866666666667,
+              -0.8358333333333334,
+              -39.370000000000005
+            ]
+          },
+          {
+            "atom_indices": [
+              16
+            ],
+            "atom_types": [
+              8
+            ],
+            "environment_residues": "",
+            "feature_id": "ftr_97ec11974f64fae2b367",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 8,
+            "type": 6,
+            "type_name": "H_BOND_ACCEPTOR",
+            "xyz": [
+              -16.535,
+              -0.176,
+              -42.12
+            ]
+          },
+          {
+            "atom_indices": [
+              13
+            ],
+            "atom_types": [
+              17
+            ],
+            "environment_residues": "",
+            "feature_id": "ftr_eb05fb5c0341bb42fd3c",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 9,
+            "type": 7,
+            "type_name": "HALOGEN_BOND_DONOR",
+            "xyz": [
+              -19.537,
+              -0.106,
+              -46.3
+            ]
+          },
+          {
+            "atom_indices": [
+              15
+            ],
+            "atom_types": [
+              17
+            ],
+            "environment_residues": "",
+            "feature_id": "ftr_d542341b648371c41666",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 11,
+            "type": 7,
+            "type_name": "HALOGEN_BOND_DONOR",
+            "xyz": [
+              -18.437,
+              1.406,
+              -39.418
+            ]
+          }
+        ],
+        "fold_id": "",
+        "full_hypothesis": false,
+        "group_id": "",
+        "heldout_pdb_id": "",
+        "lineage": [
+          {
+            "condition": "4/4",
+            "subset_rank": 0
+          }
+        ],
+        "max_omitted_features": 0,
+        "minimum_support": 1,
+        "name": "Triclosan",
+        "parent_feature_count": 12,
+        "parent_id": "parent_c52452bc3d2952f5ba66",
+        "query_content_sha256": "5f95bc10b1f30f0d5891168b991983f065f3bc060fa15f11c2c37cff3ab8665e",
+        "query_id": "qry_5f95bc10b1f30f0d5891168b",
+        "radius_angstrom": 0.5,
+        "reference_id": "ref_d49016d2eeb9a0d4f1aa",
+        "required_count": 4,
+        "smiles_id": "a2f78b58ab2c0bd5",
+        "subset_rank": 0,
+        "support_rule": "single_pose",
+        "uniprot": "Q6GI75"
+      },
+      "heavy_atom_coordinates": [
+        [
+          -17.99,
+          -0.183,
+          -44.014
+        ],
+        [
+          -19.219,
+          -0.508,
+          -44.58
+        ],
+        [
+          -17.735,
+          -0.49,
+          -42.684
+        ],
+        [
+          -18.788,
+          -1.164,
+          -41.886
+        ],
+        [
+          -19.999,
+          -1.469,
+          -42.492
+        ],
+        [
+          -20.207,
+          -1.141,
+          -43.829
+        ],
+        [
+          -14.92,
+          -0.534,
+          -38.776
+        ],
+        [
+          -15.916,
+          0.438,
+          -38.797
+        ],
+        [
+          -17.143,
+          0.162,
+          -39.384
+        ],
+        [
+          -17.37,
+          -1.176,
+          -39.984
+        ],
+        [
+          -15.135,
+          -1.79,
+          -39.339
+        ],
+        [
+          -16.348,
+          -2.115,
+          -39.94
+        ],
+        [
+          -18.569,
+          -1.481,
+          -40.571
+        ],
+        [
+          -19.537,
+          -0.106,
+          -46.3
+        ],
+        [
+          -13.338,
+          -0.165,
+          -38.013
+        ],
+        [
+          -18.437,
+          1.406,
+          -39.418
+        ],
+        [
+          -16.535,
+          -0.176,
+          -42.12
+        ]
+      ],
+      "sources": {
+        "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/queries/a2f78b58ab2c0bd5.jsonl": "f7f23c543bf98bbacd95b1c46b35606fde7f89e00be114ba69ae013e4cede4bf",
+        "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/native_inputs/ref_d49016d2eeb9a0d4f1aa/ligand.sdf": "b39b3f458b13119bd93bd4f125fcab3074b5f73db58348a42497b33d190a677a"
+      }
+    },
+    {
+      "family": "individual_interaction",
+      "query": {
+        "alignment_reference_id": "ref_8683a575c56f5b34af61",
+        "bucket": "",
+        "ccd": "STI",
+        "condition": "4/4",
+        "construction_count": 1,
+        "family": "individual_interaction",
+        "feature_count": 4,
+        "features": [
+          {
+            "atom_indices": [
+              36
+            ],
+            "atom_types": [
+              6
+            ],
+            "environment_residues": "VAL_624_A",
+            "feature_id": "ftr_be59cfa24d3a96c25afe",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 2,
+            "type": 1,
+            "type_name": "HYDROPHOBIC",
+            "xyz": [
+              -22.539,
+              22.974,
+              35.152
+            ]
+          },
+          {
+            "atom_indices": [
+              18,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "atom_types": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "environment_residues": "LYS_655_A",
+            "feature_id": "ftr_4391e6743a92b5903078",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 3,
+            "type": 2,
+            "type_name": "AROMATIC",
+            "xyz": [
+              -19.697333333333333,
+              22.845166666666668,
+              35.805499999999995
+            ]
+          },
+          {
+            "atom_indices": [
+              4
+            ],
+            "atom_types": [
+              7
+            ],
+            "environment_residues": "MET_704_A",
+            "feature_id": "ftr_957a98c99f1b8b8de22c",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 8,
+            "type": 6,
+            "type_name": "H_BOND_ACCEPTOR",
+            "xyz": [
+              -23.516,
+              30.885,
+              34.834
+            ]
+          },
+          {
+            "atom_indices": [
+              11,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "atom_types": [
+              7,
+              6,
+              6,
+              6,
+              7,
+              6
+            ],
+            "environment_residues": "LEU_616_A, LEU_773_A, PHE_785_A, VAL_624_A",
+            "feature_id": "ftr_7407409607390b660c42",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 11,
+            "type": 1,
+            "type_name": "HYDROPHOBIC",
+            "xyz": [
+              -21.27868310039933,
+              26.788061859439303,
+              32.85460398407285
+            ]
+          }
+        ],
+        "fold_id": "",
+        "full_hypothesis": false,
+        "group_id": "",
+        "heldout_pdb_id": "",
+        "lineage": [
+          {
+            "condition": "4/4",
+            "subset_rank": 2
+          }
+        ],
+        "max_omitted_features": 0,
+        "minimum_support": 1,
+        "name": "Imatinib",
+        "parent_feature_count": 12,
+        "parent_id": "parent_ad222d70e76f1931ce4c",
+        "query_content_sha256": "0a785b9511fe21dfc7347a624c2be7e37e674af91b4b92167add270542505c68",
+        "query_id": "qry_0a785b9511fe21dfc7347a62",
+        "radius_angstrom": 0.5,
+        "reference_id": "ref_8683a575c56f5b34af61",
+        "required_count": 4,
+        "smiles_id": "b00b6dcc21c3bf4d",
+        "subset_rank": 2,
+        "support_rule": "single_pose",
+        "uniprot": "Q08345"
+      },
+      "heavy_atom_coordinates": [
+        [
+          -23.043,
+          31.455,
+          32.602
+        ],
+        [
+          -22.477,
+          30.187,
+          32.375
+        ],
+        [
+          -22.477,
+          29.262,
+          33.425
+        ],
+        [
+          -22.995,
+          29.676,
+          34.661
+        ],
+        [
+          -23.516,
+          30.885,
+          34.834
+        ],
+        [
+          -23.537,
+          31.777,
+          33.856
+        ],
+        [
+          -21.892,
+          27.976,
+          33.289
+        ],
+        [
+          -21.473,
+          27.394,
+          32.054
+        ],
+        [
+          -20.862,
+          26.134,
+          32.066
+        ],
+        [
+          -20.703,
+          25.455,
+          33.237
+        ],
+        [
+          -21.12,
+          26.047,
+          34.353
+        ],
+        [
+          -21.692,
+          27.242,
+          34.398
+        ],
+        [
+          -20.932,
+          25.382,
+          35.587
+        ],
+        [
+          -20.313,
+          24.088,
+          35.675
+        ],
+        [
+          -21.048,
+          22.893,
+          35.486
+        ],
+        [
+          -20.455,
+          21.661,
+          35.641
+        ],
+        [
+          -19.086,
+          21.606,
+          35.937
+        ],
+        [
+          -18.344,
+          22.784,
+          36.092
+        ],
+        [
+          -18.938,
+          24.039,
+          36.002
+        ],
+        [
+          -16.966,
+          22.637,
+          36.47
+        ],
+        [
+          -16.067,
+          23.728,
+          36.754
+        ],
+        [
+          -14.685,
+          23.305,
+          37.228
+        ],
+        [
+          -14.14,
+          22.043,
+          36.929
+        ],
+        [
+          -12.871,
+          21.7,
+          37.416
+        ],
+        [
+          -12.196,
+          22.633,
+          38.212
+        ],
+        [
+          -12.735,
+          23.859,
+          38.541
+        ],
+        [
+          -14.005,
+          24.222,
+          38.063
+        ],
+        [
+          -10.829,
+          22.263,
+          38.749
+        ],
+        [
+          -10.005,
+          21.638,
+          37.725
+        ],
+        [
+          -8.685,
+          21.117,
+          38.123
+        ],
+        [
+          -7.979,
+          20.343,
+          37.07
+        ],
+        [
+          -7.788,
+          21.127,
+          35.836
+        ],
+        [
+          -7.032,
+          20.425,
+          34.767
+        ],
+        [
+          -9.078,
+          21.722,
+          35.389
+        ],
+        [
+          -9.89,
+          22.452,
+          36.489
+        ],
+        [
+          -16.312,
+          24.901,
+          36.594
+        ],
+        [
+          -22.539,
+          22.974,
+          35.152
+        ]
+      ],
+      "sources": {
+        "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/queries/b00b6dcc21c3bf4d.jsonl": "e1f625187647d9a0bc63de494ff37aca6533d835e4f10620118a9563ee9e0739",
+        "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/native_inputs/ref_8683a575c56f5b34af61/ligand.sdf": "f3f1ecdbfa63f67296d2de1daffc5f322aec323e5655690bb609cc9225d5487a"
+      }
+    },
+    {
+      "family": "shared_ligand",
+      "query": {
+        "alignment_reference_id": "ref_8d5a00b1af656be01742",
+        "bucket": "P5",
+        "ccd": "FOM",
+        "condition": "4/4",
+        "construction_count": 2,
+        "family": "shared_ligand",
+        "feature_count": 4,
+        "features": [
+          {
+            "atom_indices": [
+              0
+            ],
+            "atom_types": [
+              8
+            ],
+            "construction_pose_count": 2,
+            "construction_support": 2,
+            "environment_residues": "",
+            "feature_id": "ftr_76fce6ad0ea9f2a36268",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 3,
+            "type": 6,
+            "type_name": "H_BOND_ACCEPTOR",
+            "xyz": [
+              12.31,
+              -2.155,
+              18.827
+            ]
+          },
+          {
+            "atom_indices": [
+              9
+            ],
+            "atom_types": [
+              8
+            ],
+            "construction_pose_count": 2,
+            "construction_support": 2,
+            "environment_residues": "",
+            "feature_id": "ftr_12ade97ff9fdfd4c7e70",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 4,
+            "type": 6,
+            "type_name": "H_BOND_ACCEPTOR",
+            "xyz": [
+              11.686,
+              -6.239,
+              22.962
+            ]
+          },
+          {
+            "atom_indices": [
+              3
+            ],
+            "atom_types": [
+              8
+            ],
+            "construction_pose_count": 2,
+            "construction_support": 2,
+            "environment_residues": "",
+            "feature_id": "ftr_c645165b84749355f8b8",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 6,
+            "type": 6,
+            "type_name": "H_BOND_ACCEPTOR",
+            "xyz": [
+              10.004,
+              -0.991,
+              19.173
+            ]
+          },
+          {
+            "atom_indices": [
+              8
+            ],
+            "atom_types": [
+              8
+            ],
+            "construction_pose_count": 2,
+            "construction_support": 2,
+            "environment_residues": "",
+            "feature_id": "ftr_9929ca959af528d406ee",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 7,
+            "type": 6,
+            "type_name": "H_BOND_ACCEPTOR",
+            "xyz": [
+              12.866,
+              -8.16,
+              21.729
+            ]
+          }
+        ],
+        "fold_id": "fold_fa3b3b959fdba036d527",
+        "full_hypothesis": false,
+        "group_id": "group_b545afde6db896b72733",
+        "heldout_pdb_id": "4zqg",
+        "lineage": [
+          {
+            "condition": "4/4",
+            "subset_rank": 2
+          }
+        ],
+        "max_omitted_features": 0,
+        "minimum_support": 2,
+        "name": "Fosmidomycin",
+        "parent_feature_count": 8,
+        "parent_id": "parent_694548ac5e99f269eeec",
+        "query_content_sha256": "957fd1c36289a70fb3620ce364c2799c84967193473312305b2b7c409ab29798",
+        "query_id": "qry_957fd1c36289a70fb3620ce3",
+        "radius_angstrom": 0.5,
+        "reference_id": "",
+        "required_count": 4,
+        "smiles_id": "6eeb3b1074fd05d1",
+        "subset_rank": 2,
+        "support_rule": "all",
+        "uniprot": "A0A076U3E6"
+      },
+      "heavy_atom_coordinates": [
+        [
+          12.31,
+          -2.155,
+          18.827
+        ],
+        [
+          11.073,
+          -2.825,
+          18.905
+        ],
+        [
+          9.974,
+          -2.211,
+          19.064
+        ],
+        [
+          10.004,
+          -0.991,
+          19.173
+        ],
+        [
+          11.053,
+          -4.273,
+          18.837
+        ],
+        [
+          11.337,
+          -4.671,
+          20.299
+        ],
+        [
+          11.611,
+          -6.164,
+          20.312
+        ],
+        [
+          12.502,
+          -6.576,
+          21.796
+        ],
+        [
+          12.866,
+          -8.16,
+          21.729
+        ],
+        [
+          11.686,
+          -6.239,
+          22.962
+        ],
+        [
+          13.771,
+          -5.635,
+          21.935
+        ]
+      ],
+      "sources": {
+        "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/queries/6eeb3b1074fd05d1.jsonl": "54c5f2151bf85502f619bac81660c220da3da0315a59b7fb32e8bd79f66a662b",
+        "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/native_inputs/ref_8d5a00b1af656be01742/ligand.sdf": "f1a0508c387f324a997fcc2550c986a3165077a46ed4eac0471221b2af413453"
+      }
+    },
+    {
+      "family": "shared_protein",
+      "query": {
+        "alignment_reference_id": "ref_a05a6e91af0fd46276b0",
+        "bucket": "P37",
+        "ccd": "STO",
+        "condition": "4/4",
+        "construction_count": 3,
+        "family": "shared_protein",
+        "feature_count": 4,
+        "features": [
+          {
+            "atom_indices": [
+              27,
+              26,
+              25,
+              24,
+              29,
+              28
+            ],
+            "atom_types": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "construction_pose_count": 3,
+            "construction_support": 3,
+            "environment_residues": "LEU_146_A, LEU_22_A",
+            "feature_id": "ftr_6492b34611de0a2ca760",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 3,
+            "type": 1,
+            "type_name": "HYDROPHOBIC",
+            "xyz": [
+              -17.42878580747535,
+              8.796384501199892,
+              3.5687684071230485
+            ]
+          },
+          {
+            "atom_indices": [
+              6
+            ],
+            "atom_types": [
+              6
+            ],
+            "construction_pose_count": 3,
+            "construction_support": 3,
+            "environment_residues": "VAL_30_A",
+            "feature_id": "ftr_efa3a5feb1d5d2ec6569",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 4,
+            "type": 1,
+            "type_name": "HYDROPHOBIC",
+            "xyz": [
+              -16.078,
+              12.999,
+              9.536
+            ]
+          },
+          {
+            "atom_indices": [
+              21
+            ],
+            "atom_types": [
+              7
+            ],
+            "construction_pose_count": 3,
+            "construction_support": 3,
+            "environment_residues": "GLU_94_A",
+            "feature_id": "ftr_e7a63e3e3c4dd317826c",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 5,
+            "type": 5,
+            "type_name": "H_BOND_DONOR",
+            "xyz": [
+              -11.343,
+              8.976,
+              3.882
+            ]
+          },
+          {
+            "atom_indices": [
+              23
+            ],
+            "atom_types": [
+              8
+            ],
+            "construction_pose_count": 3,
+            "construction_support": 3,
+            "environment_residues": "VAL_96_A",
+            "feature_id": "ftr_ff54e87a5f8f6eb99110",
+            "geometry": "SPHERE",
+            "orientation_cleared": true,
+            "source_feature_index": 6,
+            "type": 6,
+            "type_name": "H_BOND_ACCEPTOR",
+            "xyz": [
+              -13.123,
+              8.263,
+              2.548
+            ]
+          }
+        ],
+        "fold_id": "fold_c7c5c6d8549c518a1384",
+        "full_hypothesis": false,
+        "group_id": "group_d79a19ec654a0327636c",
+        "heldout_pdb_id": "5iso",
+        "lineage": [
+          {
+            "condition": "4/4",
+            "subset_rank": 0
+          }
+        ],
+        "max_omitted_features": 0,
+        "minimum_support": 3,
+        "name": "Staurosporine",
+        "parent_feature_count": 5,
+        "parent_id": "parent_b5b1a475d28981a95300",
+        "query_content_sha256": "b85805d137db58240c7ac9588b2d2d40c733cf7272d5ffb133474512d1c5efc5",
+        "query_id": "qry_b85805d137db58240c7ac958",
+        "radius_angstrom": 0.5,
+        "reference_id": "",
+        "required_count": 4,
+        "smiles_id": "d9f55bed119d855e",
+        "subset_rank": 0,
+        "support_rule": "all",
+        "uniprot": "P54646"
+      },
+      "heavy_atom_coordinates": [
+        [
+          -16.956,
+          11.939,
+          7.64
+        ],
+        [
+          -17.642,
+          10.874,
+          6.979
+        ],
+        [
+          -18.284,
+          9.92,
+          7.966
+        ],
+        [
+          -17.88,
+          10.273,
+          9.401
+        ],
+        [
+          -16.37,
+          10.483,
+          9.552
+        ],
+        [
+          -15.986,
+          11.733,
+          8.709
+        ],
+        [
+          -16.078,
+          12.999,
+          9.536
+        ],
+        [
+          -14.635,
+          11.532,
+          8.122
+        ],
+        [
+          -14.42,
+          10.836,
+          6.919
+        ],
+        [
+          -15.342,
+          10.279,
+          5.996
+        ],
+        [
+          -14.862,
+          9.598,
+          4.852
+        ],
+        [
+          -13.468,
+          9.487,
+          4.651
+        ],
+        [
+          -12.556,
+          9.994,
+          5.579
+        ],
+        [
+          -13.029,
+          10.697,
+          6.704
+        ],
+        [
+          -12.352,
+          11.345,
+          7.826
+        ],
+        [
+          -13.356,
+          11.821,
+          8.687
+        ],
+        [
+          -13.025,
+          12.504,
+          9.862
+        ],
+        [
+          -11.684,
+          12.692,
+          10.179
+        ],
+        [
+          -10.689,
+          12.228,
+          9.333
+        ],
+        [
+          -11.014,
+          11.521,
+          8.186
+        ],
+        [
+          -11.11,
+          9.725,
+          5.155
+        ],
+        [
+          -11.343,
+          8.976,
+          3.882
+        ],
+        [
+          -12.697,
+          8.834,
+          3.555
+        ],
+        [
+          -13.123,
+          8.263,
+          2.548
+        ],
+        [
+          -16.026,
+          9.144,
+          4.114
+        ],
+        [
+          -17.155,
+          9.568,
+          4.842
+        ],
+        [
+          -18.447,
+          9.276,
+          4.406
+        ],
+        [
+          -18.607,
+          8.568,
+          3.223
+        ],
+        [
+          -17.498,
+          8.16,
+          2.483
+        ],
+        [
+          -16.211,
+          8.425,
+          2.932
+        ],
+        [
+          -16.729,
+          10.258,
+          5.985
+        ],
+        [
+          -15.715,
+          9.276,
+          9.149
+        ],
+        [
+          -14.616,
+          8.856,
+          9.955
+        ],
+        [
+          -18.407,
+          9.291,
+          10.402
+        ],
+        [
+          -18.608,
+          9.871,
+          11.731
+        ]
+      ],
+      "sources": {
+        "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/queries/d9f55bed119d855e.jsonl": "7a20d1b3b1efe5fc796fca4d24b76aa1cc8f8d90cb7c223886fea0663542f2a0",
+        "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/native_inputs/ref_a05a6e91af0fd46276b0/ligand.sdf": "c974bc15e55a1d153ce9b83ddd9521bbd5c942928f7db73a425830dd174074eb"
+      }
+    }
+  ]
+}

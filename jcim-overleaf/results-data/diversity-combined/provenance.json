@@ -5,15 +5,15 @@
     "results-data/three-dataset-tables/table1.csv": "7edf79a626bf0c07b5e629439c1847d515a0a637c47ea8e59b2dcefdd939adea",
     "results-data/three-dataset-tables/table2.csv": "7dc6d10eb3801012c35b156719b9e626e4668a14011294c020a34d63329f97bd",
     "sampling-data/palette.json": "52f6eb61c157dda74efdd3466e35d9817d49cb86e359a3c0475b81fd0fdf6227",
-    "results-data/diversity-combined/render.py": "7c01695d1b341ad6bd1e991206ebfabd3b72a0cbbd423bc3aca63b10d91b26d1"
+    "results-data/diversity-combined/render.py": "3771142a70b82405ca5a9971e1b248373cafe98ee5f9a3530ad70f7831f53216"
   },
   "outputs": {
     "figures/figure-diversity-proximity.png": "31de96ab367119c767de594597f3ca0609d290eb8c84447a59affac0ef9003f7",
     "figures/figure-diversity-proximity.pdf": "ee7e5267a9d738c1cb3d8262081721022ec2356cb841134a688fb9203546b26e",
     "figures/figure-diversity-proximity.svg": "a10ae308145ac04f54096c04a3dd712c1ce325f5cc72a7c226ad4fdbe586b39a",
-    "figures/supporting/plinder-thresholds.png": "82cfe1b1a2d5d37a4024c5228a6db46b8cc0f79594965d7454d9fc222121e407",
-    "figures/supporting/plinder-thresholds.pdf": "5a6140c0ddf323bb705f95bd3868f21d034387e41ac2aeb38f8071d252bdef59",
-    "figures/supporting/plinder-thresholds.svg": "9f7b9b2eed7b42bcc8f554d96d87b3d1eba860d0eed6355a36e6ecfb68d6f49c"
+    "figures/supporting/plinder-thresholds.png": "83f7ade98796d322e2a3843e938b326ccb25b021127f72866f4d8209a0894bf0",
+    "figures/supporting/plinder-thresholds.pdf": "74ca2a012cf8139b44e62cfa8ee6cc48283804f8f306e1505acd410b7582a616",
+    "figures/supporting/plinder-thresholds.svg": "f0aea252d3a02b92f4d56ab826281e0e5205b9ab98c16e449a26ca3fdab2d2cf"
   },
   "description": "Main Figure 1 combines PLINDER diversity/MAT-R and CASF diversity/Best RMSD. Supporting Figure S8 shows PLINDER COV-R/P versus threshold. All values unchanged."
 }

@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import shutil
 from pathlib import Path
 
 import matplotlib
@@ -485,7 +484,7 @@ def render_main_figure(reference: pd.DataFrame, diversity: pd.DataFrame) -> list
 
 
 def render_supporting_coverage(reference: pd.DataFrame) -> list[Path]:
-    figure, axes = plt.subplots(2, 2, figsize=(10.2, 7.4), sharex=True, sharey=True)
+    figure, axes = plt.subplots(2, 2, figsize=(8.5, 5.6), sharex=True, sharey=True)
     for index, (axis, family) in enumerate(zip(axes.flat, FAMILIES)):
         qualifier = "ligand-only" if family in {"individual_ligand", "shared_ligand"} else "protein-informed"
         plot_coverage(
@@ -494,7 +493,7 @@ def render_supporting_coverage(reference: pd.DataFrame) -> list[Path]:
             family,
             ALL_RECIPES,
             show_intervals=False,
-            title=f"{chr(65 + index)}   {FAMILY_LABELS[family]} ({qualifier})",
+            title=f"{chr(65 + index)}   {FAMILY_LABELS[family]}",
         )
         if index % 2:
             axis.set_ylabel("")
@@ -519,8 +518,90 @@ def render_supporting_coverage(reference: pd.DataFrame) -> list[Path]:
         fontsize=7.8,
         bbox_to_anchor=(0.5, 1.01),
     )
-    figure.subplots_adjust(left=0.08, right=0.985, bottom=0.09, top=0.86, hspace=0.30, wspace=0.14)
+    figure.subplots_adjust(left=0.09, right=0.985, bottom=0.09, top=0.84, hspace=0.40, wspace=0.16)
     outputs = save_figure(figure, SUPPORTING / "cdpkit-all-family-coverage")
+    plt.close(figure)
+    return outputs
+
+
+def render_supporting_grid(coverage: pd.DataFrame) -> list[Path]:
+    """Redraw the archived 1,000-conformer grid without changing its values."""
+    selected = coverage[coverage.budget.eq(1000) & coverage.recipe.isin(["qwen", "loqi"])]
+    conditions = ["3/3", "4/4", "4/5", "5/5", "5/6", "6/6", "full"]
+    radii = [0.5, 0.75, 1.0]
+    families = ["individual_ligand", "individual_interaction", "shared_ligand", "shared_protein"]
+    figure, axes = plt.subplots(2, 4, figsize=(7.6, 4.8))
+    figure.subplots_adjust(left=.075, right=.90, top=.85, bottom=.10, wspace=.28, hspace=.61)
+    specs = [("coverage", "A   Query coverage", .96),
+             ("gated_match_fraction", "B   Valid matching conformers / cached conformers", .48)]
+    for row, (metric, title, title_y) in enumerate(specs):
+        paired = selected.pivot(index=["family", "condition", "radius_angstrom"],
+                                columns="recipe", values=metric)
+        differences = 100 * (paired.qwen - paired.loqi)
+        assert len(differences) == 84 and np.isfinite(differences).all()
+        limit = max(1., float(differences.abs().max()))
+        figure.text(.075, title_y, title, fontsize=8.5)
+        for col, family in enumerate(families):
+            axis = axes[row, col]
+            values = differences.loc[family].unstack("radius_angstrom").loc[conditions, radii]
+            image = axis.imshow(values, aspect="auto", cmap="RdBu", vmin=-limit, vmax=limit)
+            axis.set_xticks(range(3), ["0.5", "0.75", "1.0"], fontsize=7.2)
+            axis.set_yticks(range(7), conditions, fontsize=7.2)
+            axis.tick_params(length=0, pad=3)
+            axis.set_xlabel("Tolerance (Å)", fontsize=7.2, labelpad=2)
+            if col == 0:
+                axis.set_ylabel("Feature requirement", fontsize=7.2, labelpad=3)
+            if row == 0:
+                axis.set_title(FAMILY_LABELS[family].replace(" ", "\n", 1), fontsize=8, pad=6)
+            for y, x in np.ndindex(values.shape):
+                value = values.iloc[y, x]
+                axis.text(x, y, f"{value:+.1f}", ha="center", va="center", fontsize=7.2,
+                          color="white" if abs(value) > .55 * limit else "black")
+        position = axes[row, -1].get_position()
+        cax = figure.add_axes([.925, position.y0, .013, position.height])
+        colorbar = figure.colorbar(image, cax=cax)
+        colorbar.ax.tick_params(labelsize=7, length=2, pad=2)
+        colorbar.set_label("Qwen − LoQI (pp)", fontsize=7.2, labelpad=3)
+    outputs = save_figure(figure, SUPPORTING / "cdpkit-generator-separation-grid")
+    plt.close(figure)
+    return outputs
+
+
+def render_query_examples() -> list[Path]:
+    """Keep the original four examples and views, using a shared feature legend."""
+    from matplotlib.ticker import MaxNLocator
+
+    examples = json.loads((HERE / "query-example-geometries.json").read_text())["examples"]
+    figure = plt.figure(figsize=(8, 5.8))
+    figure.subplots_adjust(left=.01, right=.96, bottom=.12, top=.94, hspace=.35, wspace=.06)
+    palette = plt.get_cmap("tab10")
+    colors = {}
+    labels = {"AROMATIC": "Aromatic", "H_BOND_ACCEPTOR": "H-bond acceptor",
+              "HALOGEN_BOND_DONOR": "Halogen-bond donor", "HYDROPHOBIC": "Hydrophobic",
+              "H_BOND_DONOR": "H-bond donor"}
+    for i, example in enumerate(examples):
+        axis = figure.add_subplot(2, 2, i + 1, projection="3d")
+        heavy = np.asarray(example["heavy_atom_coordinates"])
+        axis.scatter(*heavy.T, c="0.75", s=12, alpha=.65)
+        for feature in example["query"]["features"]:
+            kind = feature["type_name"]
+            if kind not in colors:
+                colors[kind] = palette(len(colors) % 10)
+            axis.scatter(*feature["xyz"], color=colors[kind], s=45,
+                         edgecolor="black", linewidth=.4)
+        axis.set_title(f"{chr(65 + i)}   {FAMILY_LABELS[example['family']]}", fontsize=9, pad=2)
+        for coordinate in [axis.xaxis, axis.yaxis, axis.zaxis]:
+            coordinate.set_major_locator(MaxNLocator(3))
+            coordinate.set_tick_params(labelsize=8, pad=0)
+        axis.set_xlabel("x (Å)", fontsize=8, labelpad=1)
+        axis.set_ylabel("y (Å)", fontsize=8, labelpad=1)
+        axis.set_zlabel("z (Å)", fontsize=8, labelpad=1)
+    handles = [Line2D([], [], marker="o", ls="", color=color, label=labels[kind])
+               for kind, color in colors.items()]
+    handles.append(Line2D([], [], marker="o", ls="", color="0.75", label="Ligand heavy atom"))
+    figure.legend(handles=handles, loc="lower center", bbox_to_anchor=(.5, .01),
+                  ncol=3, fontsize=8, frameon=False, handletextpad=.4, columnspacing=1.5)
+    outputs = save_figure(figure, SUPPORTING / "cdpkit-query-family-examples")
     plt.close(figure)
     return outputs
 
@@ -559,13 +640,8 @@ def main() -> None:
     outputs = render_main_figure(reference, diversity)
     SUPPORTING.mkdir(parents=True, exist_ok=True)
     outputs.extend(render_supporting_coverage(reference))
-    for source_name, destination_name in [
-        ("query-family-examples.pdf", "cdpkit-query-family-examples.pdf"),
-        ("generator-separation-grid.pdf", "cdpkit-generator-separation-grid.pdf"),
-    ]:
-        destination = SUPPORTING / destination_name
-        shutil.copy2(HERE / source_name, destination)
-        outputs.append(destination)
+    outputs.extend(render_supporting_grid(coverage))
+    outputs.extend(render_query_examples())
 
     build_main_table(coverage, diversity)
     build_supporting_tables(coverage, paired_ligand, scope, diversity, validity)
@@ -583,7 +659,7 @@ def main() -> None:
         HERE / "diversity-summary.csv",
         HERE / "query-scope.csv",
         HERE / "validity-method-counts.csv",
-        HERE / "query-family-examples.pdf",
+        HERE / "query-example-geometries.json",
         HERE / "generator-separation-grid.pdf",
         Path(__file__),
     ]

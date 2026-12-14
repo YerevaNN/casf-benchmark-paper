@@ -6,14 +6,14 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 PAPER = Path(__file__).resolve().parent.parent
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'pdf.fonttype':42,'svg.fonttype':'none'})
-fig, ax = plt.subplots(figsize=(10,6.3))
-fig.subplots_adjust(left=.02,right=.98,top=.89,bottom=.08)
+fig, ax = plt.subplots(figsize=(9,4.0))
+fig.subplots_adjust(left=.02,right=.98,top=.98,bottom=.02)
 ax.set(xlim=(0,1),ylim=(0,1)); ax.axis('off')
 def box(x,y,w,h,title,body,color):
     ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.012,rounding_size=0.015',
         linewidth=1.2,edgecolor=color,facecolor='#F5F8FA'))
-    ax.text(x+w/2,y+h*.74,title,ha='center',va='center',fontsize=11,color=color)
-    ax.text(x+w/2,y+h*.35,body,ha='center',va='center',fontsize=9,color='#29323C',linespacing=1.4)
+    ax.text(x+w/2,y+h*.74,title,ha='center',va='center',fontsize=10,color=color)
+    ax.text(x+w/2,y+h*.35,body,ha='center',va='center',fontsize=8,color='#29323C',linespacing=1.4)
 def arrow(start,end):
     ax.annotate('',xy=end,xytext=start,arrowprops={'arrowstyle':'-|>','lw':1.2,'color':'#8B929A'})
 green,blue='#00866B','#0072B2'
@@ -27,7 +27,6 @@ box(.375,.15,.25,.27,'Core: 94 · Ref: 1,044','Stored ChEMBL3D ensembles\nprovid
 box(.73,.15,.25,.27,'Reference recovery','One bound geometry\nper CASF entry',blue)
 arrow((.28,.285),(.365,.285));arrow((.635,.285),(.72,.285))
 ax.text(.5,.06,'ChEMBL-count and 1,000-candidate targets · PoseBusters-filtered ensembles',ha='center',color='#626C78',fontsize=8.5)
-fig.suptitle('Experimental references for protein-independent ensembles',x=.04,ha='left',y=.98,fontsize=13,color='#29323C')
 for extension in ['pdf','png','svg']:
     fig.savefig(PAPER/'figures'/f'experimental-panels.{extension}',dpi=250)
 plt.close(fig)

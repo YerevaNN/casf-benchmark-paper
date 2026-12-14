@@ -132,14 +132,12 @@ def save(fig,name):
  svg=OUT/f'{name}.svg';svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
  plt.close(fig)
 save(fig,'figure-diversity-proximity')
-fig,axes=plt.subplots(1,2,figsize=(10,4.9))
-fig.subplots_adjust(left=.09,right=.975,top=.73,bottom=.30,wspace=.30)
-fig.suptitle('PLINDER: reference coverage and sample precision',x=.09,y=.975,ha='left',fontsize=12)
-fig.text(.09,.915,'22 molecules · 1,067 cleaned references · supplied ensembles',fontsize=9,color='#626C78')
+fig,axes=plt.subplots(1,2,figsize=(9,3.6))
+fig.subplots_adjust(left=.09,right=.975,top=.84,bottom=.32,wspace=.30)
 for ax in axes:
  ax.grid(color='#E7EBEE',lw=.6);ax.set_axisbelow(True);ax.tick_params(length=3,width=.6)
 for ax,col,title in zip(axes,['recall','precision'],
-                        ['A   Coverage of experimental conformations','B   Precision relative to observed conformations']):
+                        ['A   Reference coverage','B   Sample precision']):
     for method in curve_methods:
         name,color,marker=styles[methods[method]]
         d=curves.loc[curves.method.eq(method)]
@@ -157,10 +155,8 @@ for ax,col,title in zip(axes,['recall','precision'],
 axes[0].set_ylabel('Reference coverage, COV-R (%)')
 axes[1].set_ylabel('Sample precision, COV-P (%)')
 handles,labels=axes[0].get_legend_handles_labels()
-fig.legend(handles,labels,loc='lower center',bbox_to_anchor=(.53,.085),ncol=4,
+fig.legend(handles,labels,loc='lower center',bbox_to_anchor=(.53,.01),ncol=4,
            frameon=False,fontsize=8.5,columnspacing=2.3,handlelength=2.7)
-fig.text(.53,.028,'Dashed curves: RDKit raw.',
-         ha='center',fontsize=7.7,color='#626C78')
 save(fig,'supporting/plinder-thresholds')
 sources=[PL/'summary.csv',PL/'threshold-curves.csv',DATA/'table1.csv',DATA/'table2.csv',PAPER/'sampling-data/palette.json',Path(__file__)]
 outputs=[OUT/f'{name}.{ext}' for name in ['figure-diversity-proximity','supporting/plinder-thresholds'] for ext in ['png','pdf','svg']]

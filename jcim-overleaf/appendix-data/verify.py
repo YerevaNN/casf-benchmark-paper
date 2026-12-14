@@ -51,12 +51,12 @@ def expand(path):
         return expand(PAPER/(name if name.endswith('.tex') else name+'.tex'))
     return re.sub(r'\\input\{([^}]+)\}',include,text)
 si=expand(PAPER/'supporting-information.tex')
-expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','energy-summary','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-source-controls','saturation-coverage-sensitivity']
+expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','energy-summary','pharmacophore-mixture','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting']
 tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
-assert figures==['datasets','qwen-size-representation','qwen-molecule-effects','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','supporting-plinder-validity','plinder-molecule-tracking','plinder-thresholds','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation'],figures
+assert figures==['datasets','qwen-size-representation','qwen-molecule-effects','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','supporting-plinder-validity','plinder-molecule-tracking','plinder-thresholds','torsional-diversity-discussion','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation','generation-runtime'],figures
 assert 'figures/candidates/' not in si
 for forbidden in ['Mean median','tab:supporting-druglike','tab:size','tab:supporting-rmsd']:
     assert forbidden not in si
@@ -68,12 +68,12 @@ for label in ['tab:'+x for x in tables]+['fig:'+x for x in figures]:
     assert main.count(r'\label{'+label+'}')==1,label
 for source in [main,si]:
     for kind,number in re.findall(r'(?:Supporting )?(Table|Figure)s?\s*~?\s*S(\d+)',source):
-        maximum=14 if kind=='Table' else 12
+        maximum=len(tables) if kind=='Table' else len(figures)
         assert 1<=int(number)<=maximum,(kind,number)
     for name in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',source):
-        assert (PAPER/name).is_file(),name
+        assert (PAPER/name.replace(r'\manuscriptroot','').strip()).is_file(),name
 print('Verified current source/artwork hashes, 20 paired recovery comparisons, retained counts, 220 PLINDER and 88 v2 validity records.')
-print('Current SI: fourteen tables and twelve figures; no historical review gallery or removed tables included.')
+print('Current SI: seventeen tables and fourteen figures; no historical review gallery or removed tables included.')
 print('SI table order:',tables)
 print('SI figure order:',figures)
 

@@ -30,9 +30,9 @@ all_names = focus + sorted(set(df.name)-set(focus))
 other_colors = [c for c in qualitative.Dark24 if c not in focus_colors.values()]
 colors = {**focus_colors, **dict(zip(all_names[len(focus):], other_colors))}
 
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#8B929A','axes.labelcolor':'#29323C','text.color':'#29323C','xtick.color':'#535D68','ytick.color':'#535D68','axes.linewidth':.65,'pdf.fonttype':42,'ps.fonttype':42,'svg.fonttype':'none','savefig.facecolor':'white'})
-fig,axes=plt.subplots(2,1,figsize=(13.5,9.5),sharex=True)
-fig.subplots_adjust(left=.09,right=.84,top=.85,bottom=.18,hspace=.28)
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#8B929A','axes.labelcolor':'#29323C','text.color':'#29323C','xtick.color':'#535D68','ytick.color':'#535D68','axes.linewidth':.65,'pdf.fonttype':42,'ps.fonttype':42,'svg.fonttype':'none','savefig.facecolor':'white'})
+fig,axes=plt.subplots(2,1,figsize=(10,6.0),sharex=True)
+fig.subplots_adjust(left=.085,right=.85,top=.93,bottom=.14,hspace=.32)
 x=np.arange(len(methods))
 last=len(methods)-1
 for ax,metric,title,upper in zip(axes,wide,['A   Experimental → generated: MAT-R','B   Generated → experimental: MAT-P'],[2.55,3.85]):
@@ -55,17 +55,11 @@ for ax,metric,title,upper in zip(axes,wide,['A   Experimental → generated: MAT
         pos=max(val,spaced[-1][0]+upper*.065) if spaced else val
         spaced.append((pos,name,val))
     for pos,name,val in spaced:
-        ax.annotate(name,(last,val),xytext=(last+.28,pos),textcoords='data',ha='left',va='center',color=colors[name],fontsize=9,annotation_clip=False,arrowprops={'arrowstyle':'-','color':colors[name],'lw':.65})
+        ax.annotate(name,(last,val),xytext=(last+.28,pos),textcoords='data',ha='left',va='center',color=colors[name],fontsize=8,annotation_clip=False,arrowprops={'arrowstyle':'-','color':colors[name],'lw':.65})
     ax.set(xlim=(-.15,last+.15),ylim=(0,upper),ylabel='RMSD (Å; lower is better)')
-    ax.set_title(title,loc='left',fontsize=11,pad=10)
+    ax.set_title(title,loc='left',fontsize=10,pad=10)
     ax.grid(axis='y',color='#E7EBEE',lw=.6);ax.set_axisbelow(True)
 axes[1].set_xticks(x,list(methods.values()))
-fig.suptitle('Tracking individual molecules across conformer generators',x=.09,y=.975,ha='left',fontsize=14)
-fig.text(.09,.935,'PLINDER-22 · one connected line per molecule · the same molecule keeps its color in both panels',fontsize=10,color='#626C78')
-fig.text(.09,.90,'Two molecules are worst for at least one method (colored); the other 20 are grey.',fontsize=9,color='#626C78')
-fig.text(.09,.087,'Outlined markers identify each method’s largest distance; numbers give that molecule’s value in Å.',fontsize=9,color='#626C78')
-fig.text(.09,.052,'Full supplied ensembles; no common PoseBusters filter.',fontsize=8,color='#626C78')
-fig.text(.09,.022,'Methods are categorical, ordered by mean MAT-R. Connecting lines track identity, not a continuous trend.',fontsize=8,color='#626C78')
 for ext in ['png','pdf','svg']:fig.savefig(OUT/f'plinder22-molecule-tracking.{ext}',dpi=250)
 svg=OUT/'plinder22-molecule-tracking.svg'
 svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')

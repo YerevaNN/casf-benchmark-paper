@@ -6,19 +6,23 @@
     "results-data/cdpkit-pharmacophore-mixture/diversity-summary.csv": "416e2a161bb436b7f9f508f62bcb22f5c29d2e1ea615ec3fde638cc2a61a2817",
     "results-data/cdpkit-pharmacophore-mixture/query-scope.csv": "43e93227eb0a998a5c773b51d244a85476d7e3fcc2dd24a46655a1536620546f",
     "results-data/cdpkit-pharmacophore-mixture/validity-method-counts.csv": "b6e2bdef08936f975748a19dbfc8c550b7e1ebdfe126c3302d082ff1b2b37123",
-    "results-data/cdpkit-pharmacophore-mixture/query-family-examples.pdf": "dfb61f99520d0c5aaa95130c7eb2bb7fa58507c1d62e856a6a63f4aaf7189439",
+    "results-data/cdpkit-pharmacophore-mixture/query-example-geometries.json": "ad153059a5af6cafd3acc4ac4f314cca943cc72c6086222f0b268f87ac17c60c",
     "results-data/cdpkit-pharmacophore-mixture/generator-separation-grid.pdf": "45a107a758be5cdfabebee47b58d365d31c5faf5d21b47eb669715dfe05d2946",
-    "results-data/cdpkit-pharmacophore-mixture/render.py": "c33ce2586f3089d693d22202fa7a30235982e16605160fe4914a71b7b74098f5"
+    "results-data/cdpkit-pharmacophore-mixture/render.py": "60d4a298597f06e6d568d152a86439d3a3404ff6b532531806987307dbe64877"
   },
   "outputs": {
     "figures/figure-pharmacophore-mixture.png": "a27ab43bbd08c8c099b67fedd965b92ac64f24491cfeae6a39be91b62c352156",
     "figures/figure-pharmacophore-mixture.pdf": "a8abbe45798cd5d3ecc8df721e64a5261b6a7f6ff58c47b1a7f3092dbf7d7576",
     "figures/figure-pharmacophore-mixture.svg": "8a74b35ef79362dd4b27bfc5c7792ee70fe902febff5065ae6b2072a5033018e",
-    "figures/supporting/cdpkit-all-family-coverage.png": "b98e6704bf081edbf3a1d6f0b1a730bc22c93627ad3b8781b21a66739a04bd54",
-    "figures/supporting/cdpkit-all-family-coverage.pdf": "52d4a4debffe34e46b916b352fb326e49fac1d839afa58fa509b0b8692a739a9",
-    "figures/supporting/cdpkit-all-family-coverage.svg": "0bf36f58c5851b6e310d0c62be15e3b85a148d1820e25875490f053a7983452d",
-    "figures/supporting/cdpkit-query-family-examples.pdf": "dfb61f99520d0c5aaa95130c7eb2bb7fa58507c1d62e856a6a63f4aaf7189439",
-    "figures/supporting/cdpkit-generator-separation-grid.pdf": "45a107a758be5cdfabebee47b58d365d31c5faf5d21b47eb669715dfe05d2946",
+    "figures/supporting/cdpkit-all-family-coverage.png": "d3ac540ce494299286b3ecbd597b89d3fbf25289387780158999cfe03385c29e",
+    "figures/supporting/cdpkit-all-family-coverage.pdf": "f442164eae40c7c456fcc06cb02dff13f8038d67c049de481dc036583fe0b54a",
+    "figures/supporting/cdpkit-all-family-coverage.svg": "0775bddf63664acc5bb32c662148ba696412af18e134f0c4fc29e0c468cd76c3",
+    "figures/supporting/cdpkit-generator-separation-grid.png": "f46076300a7911b8c2aec33a10eff6cc06c8ce6a828cb6a2d1996456d981e682",
+    "figures/supporting/cdpkit-generator-separation-grid.pdf": "dc2f7a3d2a7e88122a35dcd7793a8fe7237c2d14d0f7056617362d092477cf83",
+    "figures/supporting/cdpkit-generator-separation-grid.svg": "c98e31c931cd50dc71a104b57dfff16f31c47b0cdeaf07e32a5488527f8bac02",
+    "figures/supporting/cdpkit-query-family-examples.png": "aba5bfd669436aec8266f85bcfad0bd0c0da0e9a43331acdaa0e32e3a9f6f0b4",
+    "figures/supporting/cdpkit-query-family-examples.pdf": "f0355457ec7ffe3d9d670d5dcd6761150731b46d05aa7aba9cea6811165c6655",
+    "figures/supporting/cdpkit-query-family-examples.svg": "a4720c96e6edf819f688c2ab25d32ec96d058e34954dc3ad9be6234c45bb6f6f",
     "tables/pharmacophore-mixture.tex": "8439c4e221444bf9e5b2c903f2952060d2d4be4a6e8eaa464e9d70e785800168",
     "tables/supporting-pharmacophore-mixture.tex": "5c87f38cc015882cce1837cdfa41e625b54a9283bdddf952ef32be391fb8d6ec"
   }

@@ -1,3 +1,16 @@
+## Supporting-figure layout
+
+All fourteen supporting figures have been reviewed in both the combined manuscript
+and standalone Supporting Information. Keep compact native figure dimensions,
+caption-only protocol notes, and readable panel labels. The two molecule-by-method
+heatmaps retain landscape pages; scatter maps retain equal coordinate scales.
+The pharmacophore separation grid is redrawn from `coverage-primary.csv` by the
+mixture renderer and shows the 1,000-conformer endpoint for both query coverage
+and valid matching conformers per cached conformer. Its original PDF remains an
+archived numerical reference. The 3D query examples retain their coordinate views.
+Avoid reintroducing forced page breaks between short supporting analyses.
+`appendix-data/verify.py` checks the current seventeen tables and fourteen figures.
+
 ## Main-figure layout
 
 The seven main figures use compact native canvas dimensions in their existing

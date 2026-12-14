@@ -91,9 +91,8 @@ for cohort, n in [('core',94),('ref',1044)]:
             composition.append(dict(cohort=cohort,size=str(heavy),rotors=str(rotor),count=int(counts.loc[rotor,heavy]),percent=100*counts.loc[rotor,heavy]/n))
 changes=pd.DataFrame(changes); changes.to_csv(HERE/'recovery-gains-losses.csv',index=False)
 composition=pd.DataFrame(composition);composition.to_csv(HERE/'cohort-composition.csv',index=False)
-fig,axes=plt.subplots(1,2,figsize=(10,5.6),sharey=True)
-fig.subplots_adjust(left=.20,right=.98,bottom=.17,top=.87,wspace=.26)
-fig.suptitle('Recovery gained and lost relative to ChEMBL3D',x=.20,ha='left',y=.98,fontsize=13)
+fig,axes=plt.subplots(1,2,figsize=(8,4.0),sharey=True)
+fig.subplots_adjust(left=.23,right=.98,bottom=.16,top=.91,wspace=.26)
 order=keys # shared established method order, Qwen last
 for ax,cohort,letter in zip(axes,['core','ref'],['A','B']):
     d=changes[changes.cohort==cohort].set_index('method').loc[order]
@@ -113,9 +112,8 @@ for ax,cohort,letter in zip(axes,['core','ref'],['A','B']):
 axes[0].set_yticks(range(len(order)),[styles[k][0] for k in order]);axes[0].invert_yaxis()
 save(fig,'recovery-gains-losses')
 
-fig,axes=plt.subplots(1,2,figsize=(8.8,4.3))
-fig.subplots_adjust(left=.14,right=.98,bottom=.32,top=.78,wspace=.55)
-fig.suptitle('Joint distribution of ligand size and flexibility',x=.14,ha='left',y=.98,fontsize=12)
+fig,axes=plt.subplots(1,2,figsize=(8,3.5))
+fig.subplots_adjust(left=.14,right=.98,bottom=.34,top=.89,wspace=.55)
 size_order=['<20','20-29','30-39','40+'];rot_order=['0-3','4-6','7-8','9+']
 for ax,cohort,letter in zip(axes,['core','ref'],['A','B']):
     d=composition[composition.cohort==cohort]
@@ -133,8 +131,7 @@ for ax,cohort,letter in zip(axes,['core','ref'],['A','B']):
     ax.set_xlabel('Heavy atoms');ax.set_ylabel('Rotatable bonds')
     ax.tick_params(length=0)
     for spine in ax.spines.values():spine.set_visible(False)
-cax=fig.add_axes([.31,.14,.40,.025]);fig.colorbar(im,cax=cax,orientation='horizontal',label='Ligands in panel (%)')
-fig.text(.14,.025,'Dashed orange outline: fewer than five ligands. Dashes: empty groups.',fontsize=8,color='#626C78')
+cax=fig.add_axes([.31,.11,.40,.025]);fig.colorbar(im,cax=cax,orientation='horizontal',label='Ligands in panel (%)')
 save(fig,'cohort-composition')
 
 # All ten Table 4 methods, including the new independent torsion pools.
@@ -158,7 +155,7 @@ def heatmap(ax,values,column_names,show_names=True):
     im=ax.imshow(values,cmap='Blues',norm=Normalize(0,100),aspect='auto')
     for y,x in np.ndindex(values.shape):
         value=values[y,x]
-        ax.text(x,y,f'{value:.0f}%',ha='center',va='center',fontsize=7.8,color='white' if value>=60 else INK)
+        ax.text(x,y,f'{value:.0f}%',ha='center',va='center',fontsize=7.2,color='white' if value>=60 else INK)
     ax.set_xticks(range(len(column_names)),column_names,rotation=55,ha='right',fontsize=8)
     ax.set_yticks(range(22),names.tolist() if show_names else [],fontsize=9)
     ax.tick_params(which='both',length=0)
@@ -168,10 +165,8 @@ def heatmap(ax,values,column_names,show_names=True):
     for spine in ax.spines.values():spine.set_visible(False)
     return im
 
-fig,axes=plt.subplots(1,2,figsize=(12.4,8.2))
-fig.subplots_adjust(left=.16,right=.985,bottom=.21,top=.88,wspace=.11)
-fig.suptitle('PLINDER: coverage and precision for each molecule',x=.16,ha='left',y=.98,fontsize=13)
-fig.text(.16,.945,'22 molecules · 1,067 references · RMSD ≤ 0.75 Å',color='#626C78',fontsize=10)
+fig,axes=plt.subplots(1,2,figsize=(11.5,7.0))
+fig.subplots_adjust(left=.16,right=.985,bottom=.20,top=.94,wspace=.11)
 for i,(ax,metric,title) in enumerate(zip(axes,['cov_r_0p75','cov_p_0p75'],['A   Reference coverage (COV-R)','B   Sample precision (COV-P)'])):
     values=pl.pivot(index='smiles',columns='label',values=metric).loc[names.index,methods].to_numpy()*100
     im=heatmap(ax,values,short_labels,i==0);ax.set_title(title,loc='left',pad=12)
@@ -191,10 +186,8 @@ for key in qorder:
     exp=qmeans[(qmeans.panel=='C')&(qmeans.representation==('FSQ' if key.startswith('fsq') else 'Binned'))&(qmeans['size']==(0.6 if key.endswith('06') else 1.7))].value.iloc[0]
     np.testing.assert_allclose(100*d.n_pb_pass.sum()/d.n_generated.sum(),exp,atol=1e-10)
 v2[['model','label','smiles','name','n_generated','n_pb_pass','pb_pass_rate']].to_csv(HERE/'qwen-validity-source.csv',index=False)
-fig,axes=plt.subplots(1,2,figsize=(12.4,8.2),gridspec_kw={'width_ratios':[10,4]})
-fig.subplots_adjust(left=.16,right=.985,bottom=.21,top=.88,wspace=.12)
-fig.suptitle('PLINDER: structural validity for each molecule',x=.16,ha='left',y=.98,fontsize=13)
-fig.text(.16,.945,'PoseBusters pass percentages · validity assessed separately from matching',color='#626C78',fontsize=10)
+fig,axes=plt.subplots(1,2,figsize=(11.5,7.0),gridspec_kw={'width_ratios':[10,4]})
+fig.subplots_adjust(left=.16,right=.985,bottom=.20,top=.94,wspace=.12)
 values=pl.pivot(index='smiles',columns='label',values='pb_pass_rate').loc[names.index,methods].to_numpy()*100
 im=heatmap(axes[0],values,short_labels);axes[0].set_title('A   Generators in Table 4',loc='left',pad=12)
 values=v2.pivot(index='smiles',columns=qkey,values='pb_pass_rate').loc[names.index,qorder].to_numpy()*100

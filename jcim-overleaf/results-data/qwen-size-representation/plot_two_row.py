@@ -32,22 +32,18 @@ assert all(np.isfinite(w.to_numpy()).all() for w in panels.values())
 blue, orange, gray = '#0072B2', '#CE6428', '#9CA5AE'
 ink, muted = '#29323C', '#626C78'
 plt.rcParams.update({
-    'font.family': 'DejaVu Sans', 'font.size': 10, 'text.color': ink,
+    'font.family': 'DejaVu Sans', 'font.size': 8.5, 'text.color': ink,
     'axes.labelcolor': ink, 'axes.edgecolor': '#89929D',
     'axes.spines.top': False, 'axes.spines.right': False,
     'axes.linewidth': .7, 'xtick.color': muted, 'ytick.color': muted,
     'pdf.fonttype': 42, 'svg.fonttype': 'none',
     'svg.hashsalt': 'qwen-representation-size-preview',
 })
-fig, axes = plt.subplots(2, 2, figsize=(12.4, 12.4))
-fig.subplots_adjust(left=.10, right=.97, top=.85, bottom=.14,
-                    hspace=.70, wspace=.34)
-fig.text(.055, .985, 'How representation and model size change conformer matching',
-         fontsize=18, va='top')
-fig.text(.055, .951, 'One point per molecule; positive values mean a lower matching distance.',
-         fontsize=11, color=muted, va='top')
-fig.text(.055, .907, 'Representation: binned → FSQ', fontsize=14, weight='medium')
-fig.text(.055, .467, 'Model size: 0.6B → 1.7B', fontsize=14, weight='medium')
+fig, axes = plt.subplots(2, 2, figsize=(10.5, 8.5))
+fig.subplots_adjust(left=.09, right=.97, top=.88, bottom=.13,
+                    hspace=.70, wspace=.58)
+fig.text(.055, .965, 'Representation: binned → FSQ', fontsize=12, weight='medium')
+fig.text(.055, .50, 'Model size: 0.6B → 1.7B', fontsize=12, weight='medium')
 
 statistics, points = [], []
 for col, (cohort, w) in enumerate(panels.items()):
@@ -77,20 +73,20 @@ for col, (cohort, w) in enumerate(panels.items()):
         ax.axhline(0, color='#89929D', linewidth=.9, linestyle=(0, (3, 3)))
         ax.set(xlim=limits, ylim=limits, xlabel=xlabel, ylabel=ylabel)
         ax.set_aspect('equal', adjustable='box')
-        ax.set_title(f'{"ABCD"[row * 2 + col]}   {title}', loc='left', fontsize=12, pad=13)
+        ax.set_title(f'{"ABCD"[row * 2 + col]}   {title}', loc='left', fontsize=10, pad=10)
         if not args.simplified:
             ax.text(.03 if cohort == 'plinder' else .97, .97,
                     f'{good_label}\n{both.sum()}/{len(w)} ({100 * both.mean():.1f}%)',
                     transform=ax.transAxes, ha='left' if cohort == 'plinder' else 'right',
                     va='top', color=blue, fontsize=10)
             ax.text(.03, .03, f'{bad_label}\n{neither.sum()}/{len(w)} ({100 * neither.mean():.1f}%)',
-                    transform=ax.transAxes, va='bottom', color=orange, fontsize=9)
+                    transform=ax.transAxes, va='bottom', color=orange, fontsize=8)
         ax.text(.5, -.25,
                 f'Improved: {xname} {100 * x.gt(0).mean():.1f}%  ·  {yname} {100 * y.gt(0).mean():.1f}%',
-                transform=ax.transAxes, ha='center', color=muted, fontsize=9)
+                transform=ax.transAxes, ha='center', color=muted, fontsize=8)
         if args.simplified and cohort == 'ref':
             # Place zooms outside the full panels so no outliers are obscured.
-            zoom = ax.inset_axes([1.16, .57, .42, .42])
+            zoom = ax.inset_axes([1.10, .57, .42, .42])
             zoom.set_axisbelow(True)
             zoom.grid(color='#E7EBEE', linewidth=.5)
             zoom.scatter(x, y, c=colors, s=9, alpha=.55, edgecolors='none', zorder=3)
@@ -129,13 +125,8 @@ for col, (cohort, w) in enumerate(panels.items()):
 handles = [Line2D([], [], marker='o', linestyle='', color=color, label=label)
            for color, label in [(blue, 'Improved in both comparisons'),
                                 (orange, 'Worsened in both'), (gray, 'Mixed or tied')]]
-fig.legend(handles=handles, loc='lower center', bbox_to_anchor=(.54, .038),
-           ncol=3, frameon=False, fontsize=9)
-fig.text(.055, .023, 'CASF: per-ligand minimum RMSD after PB filtering, 1,000-candidate target. '
-         'PLINDER: per-molecule MAT-R on full supplied pools.', fontsize=8, color=muted)
-fig.text(.055, .008, 'Axis ranges are identical between rows within each dataset. '
-         + ('Dotted boxes mark the CASF zooms; full panels retain all molecules.' if args.simplified
-            else 'All molecules retained; PoseBusters validity is not shown here.'), fontsize=8, color=muted)
+fig.legend(handles=handles, loc='lower center', bbox_to_anchor=(.54, .015),
+           ncol=3, frameon=False, fontsize=8)
 
 stem = HERE / ('07-representation-and-size-simplified' if args.simplified else '06-representation-and-size')
 for extension in ['png', 'pdf', 'svg']:
