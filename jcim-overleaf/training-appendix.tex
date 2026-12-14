@@ -1,6 +1,7 @@
-\subsection*{CoordToken and Qwen training}
+\subsection{CoordToken and Qwen training}
+\label{sec:qwen-training-details}
 
-\subsubsection*{Corpus splitting and exact deduplication}
+\subsubsection{Corpus splitting and exact deduplication}
 
 A common parser and RDKit 2025.09.6 validated molecular strings, finite coordinate triplets, and
 agreement between atom and coordinate counts. Molecular identity for split assignment
@@ -11,32 +12,24 @@ rather than treated as new molecules; nine records were excluded. Counts describ
 the prepared source collections used in this study.
 
 For sources with predefined splits, test identities took precedence over validation,
-and validation over training. Lower-priority rows matching protected identities were
-excluded. KIBA-3D, OMol25-small, PubChem3D, and ZINC were then assigned splits in that
-order, targeting 0.5\% of each input pool's rows for each of validation and test.
-Selection used whole InChIKey groups ranked deterministically with seed 42, so quotas
-could be exceeded. Assigned holdout identities were respected; remaining
-quotas were filled only with unassigned identities. Holdout candidates omitted because
-of a quota were not returned to training. For nablaDFT, validation targeted 0.5\% of its full collection, taking existing
-validation matches first and filling the remainder from identities absent from the
-other sources' retained training sets. Its predefined conformation test deliberately
-retained molecular overlap with training, while its structure and scaffold tests
-were protected by exact InChIKey matching. This is molecular separation, not scaffold
-separation. GEOM-Revisited was also protected and retained as a separate test file.
+and validation over training. Additional holdouts used whole InChIKey groups,
+with seed 42 and targets of 0.5\% of source records for validation and test.
+Protected identities were excluded from lower-priority splits. The predefined
+nablaDFT conformation test retained its intended molecular overlap with training;
+its structure and scaffold tests were protected by exact identity matching.
+These exclusions do not establish scaffold separation. Source-specific allocation
+rules and the separate GEOM-Revisited test accounting are archived in
+\path{method-data/training-audit/corpus-preparation-details.md}.
 
-After merging, exact equality meant identical coordinate-enriched strings, with no
-rounding, coordinate alignment, or comparison of record names. Hash candidates were
-confirmed by full-string comparison. Within each merged split, the first occurrence
-was retained and removed records were linked to it through a provenance mapping.
-This removed 1,734,217 training, 7,102 validation, and 7,557 test records, leaving
-189,792,028, 1,802,906, and 5,553,421, respectively. No identical
-strings occur within the merged files or across their splits. The separate
-GEOM-Revisited file contains 23,404 records, of which 2,037 also occur in GEOM test;
-this overlap is confined to test resources. Exact-string deduplication does not remove
-all geometrically equivalent conformers or near-duplicates. Corpus split audits and
-CASF/PLINDER exclusions address different forms of overlap.
+Exact duplicate removal compared complete coordinate-enriched strings without
+rounding or alignment, confirming hash candidates by full-string equality and
+retaining the first occurrence. It removed 1,734,217 training, 7,102 validation,
+and 7,557 test records, leaving 189,792,028, 1,802,906, and 5,553,421 records,
+respectively. No identical strings remain within or across the merged splits.
+This procedure does not remove all geometrically equivalent conformers or
+near-duplicates; benchmark-specific molecular exclusions are applied separately.
 
-\subsubsection*{Training collection and benchmark exclusions}
+\subsubsection{Training collection and benchmark exclusions}
 
 The source collection contains 189,792,028 training records. After benchmark
 exclusions, its largest components are PubChem3D (92,818,460 records), ZINC
@@ -76,8 +69,7 @@ These mutually exclusive stages sum to the core-related removal category.
 
 The overall removal fraction masks different effects on the source composition:
 25.99\% of Binding MOAD and 22.25\% of PLINDER records were excluded, compared with
-0.97\% of PubChem3D and 0.25\% of ZINC. Retained rows were shuffled with seed
-20261012 without changing their molecular strings or coordinates.
+0.97\% of PubChem3D and 0.25\% of ZINC.
 
 The tokenizer and FSQ training export use 187,398,101 records; the binned export
 contains 183,835,937 records. Table~\ref{tab:qwen-training} reports the exposure for
@@ -98,7 +90,7 @@ redistribution terms. Complete a residual-overlap report for the final core94,
 ref1044, and PLINDER22 identities against the training exports and tokenizer
 development data.]}
 
-\subsubsection*{Geometry representation and tokenizer training}
+\subsubsection{Geometry representation and tokenizer training}
 
 CoordToken\cite{geikyan2026coordtoken} encodes canonical isomeric SMILES together
 with centered heavy-atom coordinates. Coordinates follow the SMILES atom order;
@@ -125,7 +117,7 @@ FP32 coordinate and quantization operations. Training uses PyTorch
 2.6.0 with CUDA 12.4. Monitoring uses a fixed 4,952-record development cohort.
 Full checkpoint and data hashes are archived with the training records.
 
-\subsubsection*{Language-model training and generation}
+\subsubsection{Language-model training and generation}
 
 The four size/representation configurations initialize from Qwen3-0.6B-Base or Qwen3-1.7B-Base.\cite{yang2025qwen3}
 Molecular records pair a SMILES prompt with a coordinate-enriched SMILES sequence.
@@ -145,7 +137,13 @@ $8\times10^{-4}$, $\beta_1=0.9$, $\beta_2=0.95$, $\epsilon=10^{-8}$, and weight 
 over the last 6,606 updates for binned coordinates or 4,106 updates for FSQ.
 The data seed is 2025. Computation uses bfloat16 model operations and FP32
 master weights, optimizer states, and gradient reduction. All four evaluated
-checkpoints complete one epoch without subsequent task-specific fine-tuning.
+checkpoints complete one epoch without subsequent task-specific fine-tuning. The primary generator is the 1.7B FSQ checkpoint
+at step 41,054. Within each representation, the two sizes share an export and
+schedule; binned and FSQ checkpoints finish at steps 66,057 and 41,054,
+respectively. Between representations, record counts, token exposure, and
+computational cost differ (Table~\ref{tab:qwen-training}), so their comparison
+does not isolate encoding alone. All four use the benchmark-filtered collection
+and the same experimental evaluation references.
 
 \begin{table}[htbp]
 \centering
@@ -180,21 +178,8 @@ each run, including inherited top-$k$ and stopping settings, and confirm the
 1,000-token limit against the executed source revision. The saved metadata establish
 temperature, top-$p$, sample count, and seeds, but do not record every library default.
 Add external generators' executed settings and checkpoint
-hashes; adapter defaults in Table S5 are not a substitute for these records.]}
+hashes; adapter defaults in Table~\ref{tab:generators} are not a substitute for these records.]}
 
 \textbf{[TODO: confirm the final public bibliographic record for the supplied CoordToken
 manuscript and provide permanent links for the filtered tokenizer and four evaluated
 Qwen checkpoints.]}
-
-\subsubsection*{Evaluated checkpoints and comparison scope}
-
-The primary generator is the Qwen 1.7B FSQ checkpoint at step 41,054. The size and
-representation comparison uses the two binned checkpoints at step 66,057 and the two
-FSQ checkpoints at step 41,054. Within each representation, the two model sizes share
-the training export and one-epoch schedule. No subsequent task-specific fine-tuning
-is applied. Binned and FSQ exports differ in record count and tokens per record;
-training exposure and computational cost are not matched (Table~\ref{tab:qwen-training}).
-
-All four configurations use exports from the deduplicated, benchmark-filtered
-collection described above and are evaluated against the same PLINDER references. Table S5
-summarizes the external pretrained models and their reported training resources.

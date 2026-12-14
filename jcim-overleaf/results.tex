@@ -139,7 +139,7 @@ for LoQI and 49.92\% for Qwen, a difference of 14.60 percentage points
 Figure~\ref{fig:pharmacophore-mixture}A). Mixtures with a larger LoQI fraction
 also had higher coverage at this budget. At 1,000 conformers, Qwen reached
 92.70\% and LoQI reached 89.85\%, while the mixtures reached 93.40--93.70\%
-(Supporting Table~\ref{tab:pharmacophore-mixture}). Intervals for paired differences among
+(Supporting Table~\ref{tab:cdpkit-endpoint-coverage}). Intervals for paired differences among
 the three mixtures included zero. All three exceeded the stronger RDKit
 control, which reached 68.83\%; the difference for 50:50 was 24.87 points
 (95\% interval, 12.51--38.72 points).
@@ -162,7 +162,7 @@ Figure~\ref{fig:cdpkit-generator-separation}.
 
 Reference implementation costs were 7.34 B200 GPU-hours per million attempts
 for Qwen and an estimated 12.14 for LoQI. The corresponding optimized costs
-were 0.54 and 0.64 GPU-hours (Supporting Figure~\ref{fig:generation-runtime}).
+were 0.54 and 0.64 GPU-hours (Supporting Section~\ref{sec:production-details}).
 Optimization reduced both costs and narrowed their difference. Timing boundaries
 differ between implementations, and the LoQI reference value is extrapolated
 from 200,000 attempts.

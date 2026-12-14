@@ -1,6 +1,7 @@
-\section*{Evaluation procedures}
+\section{Evaluation procedures}
+\label{sec:si-evaluation}
 
-\subsection*{Classical generation and minimization}
+\subsection{Classical generation and minimization}
 
 RDKit ETKDGv3\cite{wang2020etkdg} generates conformers from the molecular graph using distance
 geometry and experimental torsional preferences, with stereochemistry enforced. We evaluate
@@ -42,7 +43,7 @@ retained without replacement sampling or an additional clash check. The CASF RDK
 raw and minimized pools are sampled separately. All four PLINDER classical pools are
 evaluated against the same cleaned references, with PoseBusters validity assessed separately.
 
-\subsection*{Candidate targets and retained pools}
+\subsection{Candidate targets and retained pools}
 
 For CASF core and ref, we use two sampling targets to reflect different aspects of dataset construction. At the
 ChEMBL-count target, each method is assigned the stored conformer count for the corresponding
@@ -67,7 +68,7 @@ conformers across all molecules. The pharmacophore analysis applies its own
 downstream validity gates, as specified in its subsection. These filtering
 conditions must be retained when interpreting or reproducing each comparison.
 
-\subsection*{Validity checks and aligned distances}
+\subsection{Validity checks and aligned distances}
 
 The configured PoseBusters assessment checks loading, sanitization, InChI conversion,
 connectivity, radicals, molecular formula, bond connectivity, tetrahedral chirality,
@@ -97,7 +98,7 @@ runtime overrides. Count index-mapping fallbacks and failed pairwise alignments,
 and report the symmetry-search limits and rotatable-bond descriptor option for
 those versions.]}
 
-\subsection*{Geometric diversity and reference matching}
+\subsection{Geometric diversity and reference matching}
 
 For each nonempty ensemble, greedy clustering processes conformers in saved order.
 The first conformer initializes the representative set. Each subsequent conformer
@@ -136,7 +137,7 @@ become zero-distance matches; their handling is described above and in the
 sampling-curve subsection. Experimental reference collections are incomplete, so
 an unmatched generated conformer is not automatically irrelevant to binding.
 
-\subsection*{Aggregation, missing outputs, and uncertainty}
+\subsection{Aggregation, missing outputs, and uncertainty}
 
 Unless explicitly stated otherwise, summaries weight molecules equally. CASF hit
 rates retain all 94 core or 1,044 ref entries in their denominators, including
@@ -147,9 +148,7 @@ compare cluster and energy summaries over the same measurable molecules for each
 method; undefined energy values are counted separately. Defined entry counts
 accompany the archived table data and retained-pool summaries.
 
-Means, paired changes, and rankings are calculated before rounding. Table
-highlighting identifies the best and second-best distinct values among generated
-methods, with ties sharing a rank; ChEMBL3D-PB remains an unranked baseline.
+Means and paired changes are calculated before rounding.
 Whole-molecule structural comparisons are descriptive and have no confidence
 intervals. Pharmacophore intervals instead resample molecules, preserving paired
 comparisons between recipes; the bootstrap procedure is specified below. Qwen
@@ -157,7 +156,7 @@ training runs were not replicated. Source manifests, per-molecule measurements,
 and input hashes accompany the figures and tables; unresolved execution records
 remain marked as TODOs in the relevant methods.
 
-\subsection*{Common-hydrogen energy calculation}
+\subsection{Common-hydrogen energy calculation}
 
 We evaluate the PoseBusters-passing PLINDER subsets and retained CASF core/ref
 ChEMBL-count ensembles with MMFF94s, using a common hydrogen preparation for every method.
@@ -187,7 +186,7 @@ Table~\ref{tab:energy-summary}; all finite values, including extreme values, rem
 Energy spread describes dispersion under this force field; it is neither a count of energy
 basins nor a binding free energy.
 
-\subsection*{Expected recovery across sampling budgets}
+\subsection{Expected recovery across sampling budgets}
 
 To examine how recovery changes with candidate budget, we evaluated each CASF panel at 63
 candidate budgets from 10 to 1,000 using the saved fixed-target pools.
@@ -225,7 +224,7 @@ least 10 conformers contains a finite match; no reference is excluded. Full-pool
 COV-R and MAT-R reproduce the reported molecule-level results. These are exact
 expectations within the saved pools, not repeated generation runs or extrapolations.
 
-\subsection*{PLINDER-22 pharmacophore allocation experiment}
+\subsection{PLINDER-22 pharmacophore allocation experiment}
 
 The allocation experiment uses existing caches of 1,000 conformers per
 PLINDER-22 identity for Qwen, LoQI, RDKit raw, and RDKit minimized; no conformers
@@ -315,11 +314,11 @@ This experiment measures coverage at fixed cached-conformer counts rather than
 generation-attempt counts or matched computational cost. Its analysis runtime is
 not generation time, and no coverage--runtime score is fitted. Separate reference
 and optimized generation timings provide operational evidence for production
-planning (Supporting Figure~\ref{fig:generation-runtime}); their workload and timing
+planning (Section~\ref{sec:production-details}); their workload and timing
 boundaries are documented under Dataset construction and runtime. Those timings
 do not establish a hardware-matched speed ranking for the evaluated caches.
 
-\subsection*{CASF analysis of marginal geometric novelty}
+\subsection{CASF analysis of marginal geometric novelty}
 
 The production-budget analysis reuses the 1,044 selected CASF ref ligands and the
 saved PoseBusters-passing pools for the primary Qwen 1.7B FSQ step-41,054 checkpoint
@@ -360,7 +359,7 @@ used for production accounting is then a computational cap rather than evidence 
 saturation. Workload reductions compare the resulting schedule with 1,000 attempted
 slots for every ref ligand and do not estimate hardware-matched generation time.
 
-\subsection*{Molecular size and flexibility}
+\subsection{Molecular size and flexibility}
 
 We stratify CASF core and ref using descriptors of the reference ligand identities.
 Heavy-atom groups are fewer than 20, 20--29, 30--39, and at least 40 atoms. Flexibility
@@ -372,22 +371,16 @@ independent cause of difficulty. Groups with fewer than five entries are marked;
 empty groups remain unreported. Supporting Figure~\ref{fig:supporting-composition} cross-tabulates the two
 descriptors using the same group boundaries and panel denominators.
 
-\subsection*{Molecule-level displays}
+\subsection{Molecule-level displays}
 
-The size and representation comparison uses only the four current Qwen
-configurations: 0.6B and 1.7B with binned coordinates or FSQ tokens. All use
-exports from the jointly filtered training collection and complete one epoch.
-Within each representation, the two sizes share the training export and schedule;
-between representations, record counts and token exposure differ. CASF ref uses
-PoseBusters-passing members of the 1,000-candidate pools, whereas PLINDER uses
-full supplied pools with validity assessed separately. These comparisons do not
-isolate encoding from training exposure or match training compute. Checkpoint
-identities and completed exposure are given in the training appendix and
-Table~\ref{tab:qwen-training}.
+The four Qwen configurations and their unequal training exposure are described in
+Section~\ref{sec:qwen-training-details}. Their CASF ref comparison uses
+PoseBusters-passing members of the 1,000-candidate pools; PLINDER uses full
+supplied pools with validity assessed separately.
 
 The trajectories in Supporting Figure~\ref{fig:plinder-molecule-tracking} identify the union of
 molecules with the largest MAT-R or MAT-P for any displayed method; the other
-molecules are grey. For Supporting Figure~\ref{fig:supporting-plinder-validity}, each molecule's contribution to the
+molecules are also retained. For Supporting Figure~\ref{fig:supporting-plinder-validity}, each molecule's contribution to the
 validity change is its change in pass percentage divided by the sum of these changes
 across molecules. This decomposes the net change in the unweighted mean pass rate,
 not the pooled rate in the main comparison. Negative contributions remain negative.
@@ -412,7 +405,7 @@ Energy-pool counts and calculation completeness are given in Supporting Table~\r
 complete the CASF classical run manifests, including executed retry limits and
 random seeds. These records must identify the evaluated runs.]}
 
-\subsection*{Conformational landscape visualization}
+\subsection{Conformational landscape visualization}
 
 For each molecule, the cleaned experimental references and generated conformers were
 placed in a shared pooled landmark-MDS frame. Up to 70 conformers per source were selected
@@ -442,8 +435,10 @@ the radius. Counts average 20 random orders, using NumPy's random generator with
 groupings are not assumed to be distinct biological states. No reference reweighting
 or new recovery calculation is used for the figure annotations.
 
-The interactive companion is available at
-\url{https://claude.ai/artifact/4FthdnfhnM8m4zRBRsmUkB?sk=6wjxMW6c2CiD3ISnKB-6JA}.
+The interactive companion is available at:
+\par\begingroup\footnotesize
+\url{https://claude.ai/artifact/4FthdnfhnM8m4zRBRsmUkB?sk=6wjxMW6c2CiD3ISnKB-6JA}.\par
+\endgroup
 The static figure's coordinates, source identities, metric annotations, and reproduction
 records are archived in the accompanying figure data.
 

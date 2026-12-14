@@ -1,4 +1,4 @@
-\subsection*{Dataset construction and runtime}
+\section{Dataset construction and runtime}
 \label{sec:production-details}
 
 \paragraph{Molecular index and output accounting.}
@@ -44,7 +44,7 @@ atoms including hydrogens. A separate strict-FP32 path covered the remaining
 records are archived with the production evidence.
 
 \paragraph{Timing scope.}
-All four timing points in Figure~\ref{fig:generation-runtime} used four B200 GPUs.
+All four timing runs used four B200 GPUs.
 We multiply each recorded duration in hours by four and normalize by the number
 of attempts in millions. Full-production GPU-hours instead sum the recorded
 allocation durations weighted by their allocated GPU counts.
@@ -61,12 +61,9 @@ Full production consumed 519.48 B200 GPU-hours for Qwen and 89.97 for LoQI.
 These totals include the recorded generation allocations, including Qwen recovery
 work, but exclude optimization, pilot qualification, and subsequent analysis.
 Qwen reached 16 concurrently allocated GPUs and LoQI four; production elapsed
-times therefore cannot be compared as equal-size GPU allocations. Saved outputs
-retain method, structure, attempt, seed, and coordinate identity. Qwen uses
-topology records with float32 coordinate arrays and Parquet metadata; LoQI uses
-topology metadata and compressed float32 coordinate arrays with per-attempt
-offsets. Their hydrogen conventions and atom order must be preserved when reading
-or combining records.
+times therefore cannot be compared as equal-size GPU allocations. Output identifiers, seeds, atom ordering, and hydrogen conventions accompany the
+saved geometries; storage details are archived in
+\path{results-data/generation-production/output-format-notes.md}.
 
 \paragraph{Numerical qualification and release scope.}
 The optimized implementations are not assumed to reproduce every reference
@@ -80,14 +77,3 @@ and equivalence to the benchmark caches therefore remain unestablished.
 \textbf{[TODO: resolve the large-molecule LoQI qualification, assess validity and
 diversity of the release population, and provide the complete public dataset,
 index, checksums, pinned implementation sources, and reader instructions.]}
-
-\begin{figure*}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{\manuscriptroot figures/figure-generation-runtime.pdf}
-\caption{Generation cost for the reference (A) and optimized (B) implementations.
-Bars show B200 GPU-hours per million generation attempts. The LoQI reference
-value is extrapolated from 200,000 attempts; the other values use million-attempt
-runs. All runs used four B200 GPUs. Panel scales differ. Timing boundaries and
-numerical qualification are described above.}
-\label{fig:generation-runtime}
-\end{figure*}

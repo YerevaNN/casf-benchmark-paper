@@ -1,37 +1,58 @@
 % Shared by the main review manuscript and standalone Supporting Information.
 \providecommand{\manuscriptroot}{}
-\section*{Evaluation panels}
-\input{\manuscriptroot dataset-figure}
-\clearpage
+\setcounter{section}{0}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thesection}{S\arabic{section}}
+\ifdefined\theHsection\renewcommand{\theHsection}{supporting.\arabic{section}}\fi
+
+\noindent\textbf{Contents}\par\smallskip
+\noindent\begin{tabular}{@{}llr@{}}
+Section & & Page \\
+\ref{sec:si-panels} & Evaluation panels & \pageref{sec:si-panels} \\
+\ref{sec:si-generators} & Conformer generators and training & \pageref{sec:si-generators} \\
+\ref{sec:si-evaluation} & Evaluation procedures & \pageref{sec:si-evaluation} \\
+\ref{sec:si-structural} & Supporting structural analyses & \pageref{sec:si-structural} \\
+\ref{sec:si-qwen} & Model size and coordinate representation & \pageref{sec:si-qwen} \\
+\ref{sec:si-pharmacophore} & Pharmacophore allocation & \pageref{sec:si-pharmacophore} \\
+\ref{sec:si-budgets} & Sampling budgets by ligand flexibility & \pageref{sec:si-budgets} \\
+\ref{sec:production-details} & Dataset construction and runtime & \pageref{sec:production-details} \\
+\end{tabular}
+
+\section{Evaluation panels}
+\label{sec:si-panels}
 \input{\manuscriptroot selection-appendix}
 \clearpage
 \input{\manuscriptroot plinder23-appendix}
 \clearpage
 
-\section*{Conformer generators and training}
+\section{Conformer generators and training}
+\label{sec:si-generators}
 \input{\manuscriptroot tables/generation-methods}
-\clearpage
 \input{\manuscriptroot training-appendix}
 \clearpage
 
 \input{\manuscriptroot evaluation-protocol-appendix}
 \clearpage
 
-\section*{Supporting analyses}
-\subsection*{Retained ensemble sizes}
+\section{Supporting structural analyses}
+\label{sec:si-structural}
+\subsection{Retained ensemble sizes}
 ChEMBL3D-PB denotes the stored comparison ensemble after PoseBusters filtering.
 \input{\manuscriptroot tables/supporting-ensemble-counts}
 \clearpage
-\subsection*{Energy comparison}
 \input{\manuscriptroot tables/energy-summary}
 \clearpage
-\subsection*{Effects of representation and model size}
-\input{\manuscriptroot qwen-comparison-appendix}
 \input{\manuscriptroot supporting-analyses}
-\clearpage
 \input{\manuscriptroot molecule-tracking-appendix}
 \input{\manuscriptroot plinder-thresholds-appendix}
 \input{\manuscriptroot torsional-diversity-appendix}
+\clearpage
+
+\section{Model size and coordinate representation}
+\label{sec:si-qwen}
+\input{\manuscriptroot qwen-comparison-appendix}
+\input{\manuscriptroot qwen-validity-appendix}
 \clearpage
 \input{\manuscriptroot cdpkit-pharmacophore-appendix}
 \clearpage

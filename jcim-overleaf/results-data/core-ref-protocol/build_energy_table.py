@@ -20,9 +20,10 @@ def number(value, signed=False):
 
 
 lines = [r'''\begin{table}[p]
+\subsection{Energy comparison}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.08}
+\renewcommand{\arraystretch}{1.0}
 \caption{Energy summaries after common hydrogen preparation for PLINDER and the CASF core/ref ChEMBL-count ensembles. All energy values are in kcal/mol.}
 \label{tab:energy-summary}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}

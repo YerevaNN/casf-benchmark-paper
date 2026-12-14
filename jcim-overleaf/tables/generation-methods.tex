@@ -1,7 +1,7 @@
 % Exact source: method-data/generation-methods.csv.
 \begingroup
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.18}
+\renewcommand{\arraystretch}{1.14}
 \footnotesize
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.125\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.195\linewidth}>{\raggedright\arraybackslash}p{0.215\linewidth}@{}}
 \caption{Evaluated generation pipelines and the stored comparison ensemble. Published method descriptions and inspected CASF adapters are distinguished in the notes.}\label{tab:generators}\\
@@ -39,7 +39,8 @@ isomeric SMILES, without experimental coordinates. Raw and minimized pools are s
 separately from that geometry, each with 1,000 retained conformers. The minimized pipeline
 applies clash checks before and after MMFF94s optimization and rejects stereochemical
 mismatches. In contrast, PLINDER RDKit minimization operates on the saved raw conformers
-in their original order. Both use up to 500 optimization iterations and permit outputs
-that reach the iteration limit. Classical-pool validity checks use atom ordering matched
-to the reference topology; PoseBusters is not applied as a coverage or clustering filter.
+in their original order. Both allow 500 optimization iterations and retain outputs
+that reach this limit. Validity checks use the reference atom order; coverage and
+clustering use the full supplied pools.
+\par
 \endgroup

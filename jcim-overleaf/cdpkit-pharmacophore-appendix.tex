@@ -1,4 +1,5 @@
-\subsection*{PLINDER-22 pharmacophore allocation study}
+\section{Pharmacophore allocation}
+\label{sec:si-pharmacophore}
 
 The primary allocation endpoint is the shared-ligand family at the six-of-six,
 0.5~\AA{} setting because it retains a feature core supported across multiple ligand
@@ -10,10 +11,12 @@ greedy and effective cluster counts supply global geometric-breadth measures alo
 task-specific coverage; no combined score or optimal ratio is fitted. The complete
 condition grid documents saturation and reversals outside the main display.
 
-Supporting Table~\ref{tab:pharmacophore-mixture} summarizes the primary comparison
-at budgets of 20 and 1,000 cached conformers.
+Table~\ref{tab:cdpkit-endpoint-coverage} gives the complete 1,000-conformer
+comparison. At 20 conformers, shared-ligand coverage was 49.92\% for Qwen and
+64.52\% for LoQI; the paired contrasts across budgets are reported in
+Table~\ref{tab:cdpkit-shared-contrasts} and the curves in
+Figure~\ref{fig:cdpkit-all-family-coverage}.
 
-\input{\manuscriptroot tables/pharmacophore-mixture}
 \input{\manuscriptroot tables/supporting-pharmacophore-mixture}
 
 \begin{figure}[!htbp]

@@ -1,6 +1,19 @@
+## Supporting Information organization
+
+The current SI has eight numbered sections, a concise contents list, sixteen tables,
+and twelve figures. Structural analyses precede the separate Qwen comparison;
+pharmacophore allocation, sampling budgets, and production each have their own section.
+Do not restore the dataset overview figure, redundant compact pharmacophore endpoint
+table, or runtime bar chart to the included manuscript. Their archived assets remain.
+The complete endpoint table and runtime procedures retain the underlying evidence.
+Source-specific corpus allocation and storage-format details are in companion Markdown
+files under `method-data/training-audit/` and `results-data/generation-production/`.
+Preserve all reproducibility TODOs and use label-based references. This organization
+supersedes older figure/table counts and placement instructions below.
+
 ## Supporting-figure layout
 
-All fourteen supporting figures have been reviewed in both the combined manuscript
+The supporting figures have been reviewed in both the combined manuscript
 and standalone Supporting Information. Keep compact native figure dimensions,
 caption-only protocol notes, and readable panel labels. The two molecule-by-method
 heatmaps retain landscape pages; scatter maps retain equal coordinate scales.
@@ -9,7 +22,7 @@ mixture renderer and shows the 1,000-conformer endpoint for both query coverage
 and valid matching conformers per cached conformer. Its original PDF remains an
 archived numerical reference. The 3D query examples retain their coordinate views.
 Avoid reintroducing forced page breaks between short supporting analyses.
-`appendix-data/verify.py` checks the current seventeen tables and fourteen figures.
+`appendix-data/verify.py` checks the current sixteen tables and twelve figures.
 
 ## Main-figure layout
 

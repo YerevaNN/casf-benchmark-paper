@@ -371,7 +371,7 @@ Query counts span all feature requirements and radii. The primary manuscript cel
 \label{tab:cdpkit-endpoint-coverage}
 \begin{tabular}{lrrrrrr}
 \toprule
-\textbf{Allocation} & \textbf{Ind. ligand} & \textbf{Shared ligand} & \textbf{Ind. interaction} & \textbf{Shared protein} & \textbf{Clusters} & \textbf{Eff. clusters} \\
+\textbf{Allocation} & \shortstack{\textbf{Ind.}\\\textbf{ligand}} & \shortstack{\textbf{Shared}\\\textbf{ligand}} & \shortstack{\textbf{Ind.}\\\textbf{interaction}} & \shortstack{\textbf{Shared}\\\textbf{protein}} & \textbf{Clusters} & \shortstack{\textbf{Eff.}\\\textbf{clusters}} \\
 \midrule
 """ + "\n".join(endpoint_rows) + r"""
 \bottomrule
