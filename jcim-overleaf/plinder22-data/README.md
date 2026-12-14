@@ -43,8 +43,8 @@ The cleaned panel excludes bortezomib and three wrong-stereo reference records
 (two chloramphenicol and one staurosporine). It contains 1,067 representatives
 across 22 molecules, 552 PDB entries, and 1,045 systems. Representatives were
 supplied after 0.05 Å deduplication and anchor-triplet alignment; duplicate-cluster
-sizes are not evaluation weights. Full upstream cleaning code/release lineage
-remains outstanding. `reference-source-notes.md` preserves the delivery audit.
+sizes are not evaluation weights. The [coordinate reconstruction](../method-data/selection-audit/plinder/README.md#plinder-22-coordinate-reconstruction)
+verifies all members and representatives against PLINDER 2024-06/v2. `reference-source-notes.md` preserves the delivery audit.
 
 See [finalized minimized-run provenance](minimized-runs/README.md) for the paired
 minimization protocol and corrected raw-baseline validity records.

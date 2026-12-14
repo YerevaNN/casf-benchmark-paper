@@ -1,5 +1,13 @@
 # Methods: evidence and author follow-up
 
+## Verified PLINDER-22 construction
+
+The [source index and verification script](method-data/selection-audit/plinder/README.md#plinder-22-coordinate-reconstruction)
+supersede the PLINDER extraction questions in the dated notes below. Replaying the
+3DMolGen loader reproduced the 2,450-pose intermediate. The independent check
+reproduced all 1,067 representatives, their source memberships and the three
+stereochemical exclusions from the PLINDER 2024-06/v2 ligand files.
+
 ## CASF marginal-geometric-novelty policy, 4 December 2026
 
 The analysis reuses saved PoseBusters-passing Qwen step-41054 and LoQI ref pools.

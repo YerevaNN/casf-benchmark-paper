@@ -1,55 +1,54 @@
 \subsection{Selection and composition of the PLINDER-22 panel}
 
-The evaluated panel derives from an exploratory, manually curated selection from PLINDER
-release \textbf{2024-06/v2}, rather than an official PLINDER split. Selection began with the
-release file \path{fingerprints/ligands_per_system.parquet}, grouped by its complete
-\texttt{inchikeys} value to retain stereoisomers as separate identities. For each identity,
-we counted distinct PDB identifiers, distinct system identifiers, and table rows as
-ligand instances. The starting collection contained \textbf{51,280 identities}; the physicochemical
-requirements in Table~S2 retained \textbf{25,392 (49.5\%)}.
+PLINDER-22 is a manually curated panel of ligands observed in multiple PDB
+entries. We selected the panel without using the official PLINDER splits.
+We grouped ligand instances in the PLINDER 2024-06/v2 file
+\path{fingerprints/ligands_per_system.parquet} by full InChIKey to distinguish
+stereoisomers. The physicochemical criteria in Table~\ref{tab:plinder23-screen}
+retained 25,392 of 51,280 identities (49.5\%).
 
 \input{tables/plinder23-screen}
 
-Surviving identities were ranked by descending number of distinct PDB entries, with system
-count as the secondary ordering. PDB count takes priority because one multimeric
-structure can contribute many systems. Manual review selected recognizable drugs and
-medicinal-chemistry-like protein ligands, excluding common crystallization additives,
-metabolites, cofactors, and other compounds outside the intended panel. These were
-judgment-based categories rather than executable exclusion rules. Of 23 shortlisted
-molecules, bortezomib was excluded because of covalent annotations, yielding the
-22-molecule evaluation panel.
+We ranked eligible ligands by the number of distinct PDB entries, breaking ties
+by the number of PLINDER systems. This ordering limits the influence of structures
+with many copies of the same ligand. We manually selected 23 drugs and other
+drug-like ligands, excluding common crystallization additives, metabolites, and
+cofactors. The archived shortlist defines this selection and includes all 23
+identities used for training exclusions.
 
-The panel is not a random sample or simply the most frequent PLINDER ligands. Exact
-reproduction uses the archived \texttt{druglike\_curated\_shortlist.tsv}, which records
-the shortlisted identities, SMILES, descriptors, and selection frequencies. The
-evaluated identities are listed in Table~\ref{tab:plinder23-molecules}. Training exclusions use all 23
-shortlisted identities, including bortezomib.
+Of 2,470 ligand instances on the shortlist, 2,455 could be matched to ligand SDF
+files in the PLINDER system archives. We used the coordinates as supplied, without
+reassigning alternate locations, protonation states, or tautomers. After removing
+hydrogens, we compared RDKit canonical SMILES without stereochemistry against
+the shortlist. Five records failed this check, leaving 2,450 structures.
+Excluding the 189 bortezomib structures because of covalent binding annotations
+left 2,261 structures for 22 ligands.
 
-Reference structures are deduplicated at 0.05~\AA{} symmetry-aware RMSD and aligned
-using a fixed anchor atom triplet per molecule. Coordinate-based stereochemical
-inspection excludes two inverted chloramphenicol records from PDB 2uxp and one
-staurosporine epimer from PDB 2oic. The panel contains \textbf{1,067 references},
-with \textbf{8--117 per molecule} and a median of \textbf{40}.
+To avoid counting nearly identical copies repeatedly, we retained one
+representative per group of structures for each ligand. Single-linkage clustering
+at a symmetry-corrected heavy-atom RMSD of $<0.05$~\AA{} reproduced all 1,070
+groups. In each group, the representative was the first instance in extraction
+order. Stereochemistry assigned from the coordinates disagreed
+with the shortlist for two chloramphenicol structures (PDB 2UXP) and one
+staurosporine structure (PDB 2OIC). Removing these three singletons left
+\textbf{1,067 reference conformations}. We aligned the retained structures
+for each ligand using a fixed triplet of anchor atoms.
 
 \clearpage
 \input{tables/plinder23-statistics}
 
-The retained references span \textbf{552 distinct PDB entries} and \textbf{1,045 PLINDER systems}.
-A system can contain multiple ligand instances, so its identifier is not a unique conformer
-key. Each record is identified by its CCD code and source conformer index. Duplicate-cluster
-membership accounts for 2,258 source records after stereochemical exclusions, but each
-retained representative receives equal weight within its molecule. Pleconaril illustrates the
-effect of deduplication: 716 source records reduce to eight representatives. Reference counts
-are not counts of distinct protein targets or biologically distinct conformational states.
+The retained references span 552 distinct PDB entries and 1,045 PLINDER systems
+(Tables~\ref{tab:plinder23-statistics} and~\ref{tab:plinder23-molecules}).
+A system can contain several ligand instances, and different systems can contain
+nearly identical conformations. For example, 716 pleconaril instances yielded
+eight representatives. Each representative receives equal weight within its
+ligand, irrespective of the number of copies it represents. The number of
+references per ligand ranges from 8 to 117, with a median of 40.
 
-The companion \texttt{plinder22-molecules.csv} records molecular identities, descriptors,
-selection frequencies, and evaluated reference counts. Tables~S3--S4 describe the
-evaluation panel.
-Source hashes and the per-record reference manifest are archived in \texttt{plinder22-data/}.
+The companion \texttt{plinder22-molecules.csv} lists the molecular identities,
+descriptors, and selection frequencies. The source file index and reference
+manifest link each representative to its PDB entry, PLINDER system, and group
+members.
 
 \clearpage
 \input{tables/plinder23-molecules}
-
-\textbf{[TODO: supply the upstream extraction and cleaning script, confirm the release of
-the evaluated coordinates, and document protonation, tautomer, and alternate-location
-handling and the precise 0.05~\AA{} clustering and representative-selection procedure.]}
