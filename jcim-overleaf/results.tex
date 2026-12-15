@@ -35,16 +35,19 @@ three panels.
 
 \diversityfigure
 
-Ensembles with similar cluster counts also differed in energy dispersion
-(Figure~\ref{fig:energy-dispersion}). On core, FlowR and raw torsion sampling
-averaged 54.1 and 54.2 clusters per ligand, respectively, yet their median
-within-ligand energy standard deviations were 11.6 and 40.5~kcal/mol.
-The difference was larger on PLINDER, where 99.8\% of raw torsion conformers
-passed the structural checks (Table~\ref{tab:plinder-ensembles}). Even among
-passing conformers, the median energy standard deviation was 3,350.5~kcal/mol
-for raw torsion sampling and 14.9~kcal/mol for FlowR. Qwen and Torsional
-Diffusion also showed extreme energy dispersion for some PLINDER ligands
-(Supporting Table~\ref{tab:energy-summary}).
+FlowR and raw torsion sampling produced the most clusters on PLINDER,
+yet their energy dispersion differed markedly (Figure~\ref{fig:energy-dispersion}).
+Although 99.8\% of raw torsion conformers passed the structural checks
+(Table~\ref{tab:plinder-ensembles}), the median within-ligand energy standard
+deviation among passing conformers was 3,350.5~kcal/mol for raw torsion
+sampling and 14.9~kcal/mol for FlowR. Qwen and Torsional Diffusion also
+showed extreme energy dispersion for some ligands.
+
+On both core and ref, FlowR and raw torsion sampling produced nearly
+identical mean cluster counts (Supporting Figure~\ref{fig:core-ref-energy}).
+On core, for example, they averaged 54.1 and 54.2 clusters per ligand,
+respectively, yet their median energy standard deviations were 11.6 and
+40.5~kcal/mol (Supporting Table~\ref{tab:energy-summary}).
 
 \energyfigure
 

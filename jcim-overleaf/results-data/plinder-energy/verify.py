@@ -1,4 +1,4 @@
-"""Check Figure 2 against archived molecule summaries and rendering inputs."""
+"""Check Figure 2 and the supporting core/ref distributions against archived measurements."""
 from pathlib import Path
 import hashlib
 import json
@@ -40,11 +40,31 @@ for cohort, data in [
     ('core', pd.read_csv(PAPER / 'energy-data/summary.csv')),
     ('ref', pd.read_csv(PAPER / 'results-data/core-ref-protocol/ref/summary.csv')),
 ]:
+    if cohort != 'plinder':
+        root = PAPER / ('energy-data' if cohort == 'core' else 'results-data/core-ref-protocol/ref')
+        entries = pd.read_csv(root / 'per_molecule.csv')
+        assert not entries.duplicated(['method', 'mol_id']).any()
+        assert entries.std_energy.isna().equals(entries.n_energy.eq(0))
+        assert set(entries.method) == set(data.method)
+        for row in data.itertuples():
+            group = entries.loc[entries.method.eq(row.method)]
+            assert len(group) == (94 if cohort == 'core' else 1044)
+            defined = group.loc[group.n_energy.gt(0)]
+            assert len(defined) == row.n_molecules == defined.clusters_0p5.count()
+            assert defined.n_energy.sum() == row.n_conformers
+            np.testing.assert_allclose(
+                [defined.std_energy.median(), defined.clusters_0p5.mean()],
+                [row.median_energy_std, row.mean_clusters_0p5], rtol=1e-12,
+            )
     for r in points[points.cohort.eq(cohort)].itertuples():
         original = data[data.label.eq(r.method)].iloc[0]
         np.testing.assert_allclose(r.value, original[r.metric], rtol=1e-12)
         assert r.n_molecules == original.n_molecules
 manifest = json.loads((HERE / 'rendered-files.json').read_text())
+assert set(manifest['outputs']) == {
+    f'figures/{name}.{ext}' for name in ['figure-energy-dispersion', 'supporting/core-ref-energy-dispersion']
+    for ext in ['pdf', 'png', 'svg']
+}
 for section in ['inputs', 'outputs']:
     for filename, digest in manifest[section].items():
         assert hashlib.sha256((PAPER / filename).read_bytes()).hexdigest() == digest, filename
@@ -53,4 +73,4 @@ assert hashlib.sha256((HERE / 'source-plinder-panel.py').read_bytes()).hexdigest
 assert audit['protocol']['coordinate_optimization'] is False
 for function in ['common_hydrogen_mmff_energy', 'energy_summary']:
     assert all(audit['function_comparisons'][function].values())
-print('Verified 220 molecule records, 192,356 energies, 64 plotted values and rendering hashes.')
+print('Verified PLINDER, CASF core and PDBbind ref records, 64 plotted summaries and both figures.')

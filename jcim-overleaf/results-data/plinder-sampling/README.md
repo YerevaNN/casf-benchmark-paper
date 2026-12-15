@@ -1,7 +1,7 @@
-# Figure 3 and Supporting Figure S1
+# Figure 3 and Supporting Figure S2
 
 Figure 3 shows PLINDER COV-R and recovery on CASF core and PDBbind ref
-at 0.75 Å. Figure S1 shows PLINDER MAT-R. The horizontal axes are logarithmic,
+at 0.75 Å. Figure S2 shows PLINDER MAT-R. The horizontal axes are logarithmic,
 with symbols at 10, 100 and 1,000. All four methods use the current paper identities, including
 Qwen 1.7B FSQ v2 CoordToken step41054. No geometries were generated or optimized.
 

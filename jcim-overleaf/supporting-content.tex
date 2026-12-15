@@ -42,6 +42,12 @@ ChEMBL3D-PB denotes the stored comparison ensemble after PoseBusters filtering.
 \input{\manuscriptroot tables/supporting-ensemble-counts}
 \clearpage
 \input{\manuscriptroot tables/energy-summary}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/supporting/core-ref-energy-dispersion.pdf}
+\caption{Geometric diversity and energy dispersion on (A) CASF core and (B) PDBbind ref. Both measures use PoseBusters-passing conformers at the ChEMBL count. Each dot shows the standard deviation of MMFF94s energies for one entry. Diamonds mark medians. The horizontal scales are linear from 0 to 1~kcal/mol and logarithmic above 1. Generators are ordered by mean cluster count in each panel, followed by the filtered stored ensemble. Table~\ref{tab:energy-summary} gives the number of entries per method.}
+\label{fig:core-ref-energy}
+\end{figure}
 \clearpage
 \subsection{Geometric diversity and reference matching}
 \input{\manuscriptroot tables/diversity}

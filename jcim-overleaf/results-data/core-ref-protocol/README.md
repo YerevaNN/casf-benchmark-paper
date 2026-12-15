@@ -3,7 +3,7 @@
 ## Current sampling display
 
 Figure 3 shows PLINDER COV-R, CASF core recovery and PDBbind ref recovery at
-0.75 Å. Figure S1 shows PLINDER MAT-R. Both use the
+0.75 Å. Figure S2 shows PLINDER MAT-R. Both use the
 [sampling renderer](../plinder-sampling/render.py).
 The entry-specific targets in Table 2 are separate from the fixed budgets in
 Figure 3. `chembl-candidate-counts.csv` archives all 94/1,044

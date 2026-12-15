@@ -11,7 +11,9 @@ diversity in the 600-structure production sample. See the
 
 Tables S9 and S10 give detailed diversity and recovery measurements.
 Table S12 reports both targets with Best RMSD and cluster counts.
-Figure S1 shows PLINDER matching distances across sampling budgets.
+[Figure 2 and Figure S1](results-data/plinder-energy/README.md) show energy
+dispersion by ligand on PLINDER and by entry on CASF core and PDBbind ref.
+Figure S2 shows PLINDER matching distances across sampling budgets.
 The 90:10 benchmark schedule appears in Table S17 and the executed 10:1
 production budgets in Table S20.
 The dated notes below describe earlier drafts and use their original numbering.

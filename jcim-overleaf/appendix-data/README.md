@@ -8,25 +8,27 @@ and dataset construction/runtime.
 
 ## Display inventory
 
-There are 16 supporting tables: selection counts; three PLINDER selection/statistics/
-identity tables; generators; Qwen training; retained ensemble sizes; energy;
-four pharmacophore tables (scope, complete endpoint, validity, paired contrasts);
-three sampling-budget tables (policy, source controls, sensitivity); and production.
+Tables S1–S8 cover selection, ligand identities, generators, Qwen training,
+retained ensemble sizes and energy. Tables S9–S12 give the structural comparisons.
+Tables S13–S16 report the pharmacophore analysis. Tables S17–S19 describe sampling
+budgets, and Tables S20–S22 cover production and validation.
 
 | Figure | Content |
 | --- | --- |
-| S1 | CASF recoveries gained and lost relative to ChEMBL3D-PB |
-| S2 | CASF joint size/flexibility composition |
-| S3 | PLINDER molecule-level coverage and precision |
-| S4 | PLINDER molecule-level MAT-R/P trajectories |
-| S5 | PLINDER matching-threshold sensitivity |
-| S6 | Acetazolamide torsional organization |
-| S7 | Aggregate Qwen size/representation comparison |
-| S8 | Molecule-level Qwen size/representation changes |
-| S9 | PLINDER validity by molecule and Qwen configuration |
-| S10 | Four pharmacophore query constructions |
-| S11 | All-family pharmacophore coverage curves |
-| S12 | Qwen–LoQI differences across the query-condition grid |
+| S1 | [CASF core and PDBbind ref cluster counts and energy dispersion](../results-data/plinder-energy/README.md) |
+| S2 | PLINDER matching distance across budgets |
+| S3 | Core/ref recoveries gained and lost relative to ChEMBL3D-PB |
+| S4 | Core/ref joint size and flexibility composition |
+| S5 | PLINDER molecule-level coverage and precision |
+| S6 | PLINDER molecule-level MAT-R/P trajectories |
+| S7 | PLINDER matching-threshold sensitivity |
+| S8 | Acetazolamide torsional organization |
+| S9 | Aggregate Qwen size/representation comparison |
+| S10 | Molecule-level Qwen size/representation changes |
+| S11 | PLINDER validity by molecule and Qwen configuration |
+| S12 | Four pharmacophore query constructions |
+| S13 | All-family pharmacophore coverage curves |
+| S14 | Qwen–LoQI differences across the query-condition grid |
 
 The dataset overview diagram, compact duplicate pharmacophore table, and runtime
 bar chart are excluded from both documents. Their assets remain archived. The complete
@@ -61,8 +63,8 @@ python appendix-data/verify.py
 ```
 
 This validates source/artwork hashes, retained counts, current PLINDER and Qwen
-identities, selection/training records, and the inclusion order of all 16 tables
-and 12 figures. `build.py` rebuilds the four figures sourced in this directory
+identities, selection/training records, and the inclusion order of all 22 tables
+and 14 figures. `build.py` rebuilds the four figures sourced in this directory
 (gain/loss, composition, coverage, and validity) and the retained-count table.
 Other figures retain their own archived renderers. `provenance.json` records the
 inputs and outputs belonging to this directory. No new conformer generation,

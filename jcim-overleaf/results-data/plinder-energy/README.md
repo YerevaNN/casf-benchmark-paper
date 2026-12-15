@@ -1,4 +1,4 @@
-# PLINDER energy addition to Figure 2
+# Energy dispersion in Figure 2 and Supporting Figure S1
 
 Saved per-molecule energy SDs are aggregated by their median across molecules.
 No energies, geometries, PoseBusters membership or clustering are recalculated.
@@ -25,9 +25,17 @@ python jcim-overleaf/results-data/plinder-energy/verify.py
 ```
 
 Only export requires access to the recorded evaluation checkouts. Rendering uses
-archived CSVs. Figure 2 plots mean cluster count against median energy SD
-for each method. The PLINDER energy axis is logarithmic because raw torsion
-spans a much wider range. CASF core and PDBbind ref share linear axes.
-Open symbols distinguish methods with nearly identical coordinates.
+archived CSVs. Figure 2 shows individual PLINDER energy SDs and their median
+alongside mean cluster counts at 0.5 Å. One minimized torsion value below
+0.001 kcal/mol is marked with a triangle on the logarithmic axis.
+
+Figure S1 uses the archived per-entry files for [CASF core](../../energy-data/per_molecule.csv)
+and [PDBbind ref](../core-ref-protocol/ref/per_molecule.csv). Both panels use
+the passing ensembles at each entry's ChEMBL count, including the stored
+baseline in a separate row. The shared scale is linear through 1 kcal/mol
+to include zeros and logarithmic above 1. Vertical offsets separate dots
+within rows. All three panels order generators by increasing mean cluster
+count on that panel's measurable entries.
+
 Protocol/source checks are in `protocol-audit.json`; rendering input/output hashes
 are in `rendered-files.json`. Source snapshots are evidence, not pipeline entry points.

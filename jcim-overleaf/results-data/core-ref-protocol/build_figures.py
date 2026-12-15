@@ -107,7 +107,7 @@ for fig in figures:
     'current_ref_source':'results-data/ref-panel/provenance.json',
     'release':'https://github.com/YerevaNN/casf-benchmark/releases/tag/dashboard-data-ref-protocol-v1',
     'source_hashes':{str(p.relative_to(PAPER)):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
-    'figure3':'Energy figure now main Figure 2: PLINDER plus unchanged core/ref; see results-data/plinder-energy/rendered-files.json.',
+    'figure3':'PLINDER in Figure 2 and core/ref in Figure S1. See results-data/plinder-energy/rendered-files.json.',
     'figure4':'All core/ref endpoints from current Table 3; same method order and scales.',
     'figure5':'PLINDER COV-R/MAT-R and CASF recovery; source and output hashes in results-data/plinder-sampling/rendered-files.json.',
     'mean_chembl_counts':chembl_counts.groupby('cohort').chembl_count.mean().to_dict(),
