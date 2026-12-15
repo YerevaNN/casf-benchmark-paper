@@ -1,5 +1,5 @@
 {
-  "scope": "Supporting Figures S3\u2013S5 and S9 and retained-count Table S7. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.",
+  "scope": "Supporting Figures S3\u2013S5 and S7 and retained-count Table S7. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.",
   "inputs": {
     "figure-data/candidates/core-entries.csv": "280b0314fcc4c4ef7e90782c57d0177f2f14cbc249b23766204a088b8a65266b",
     "results-data/ref-panel/per-entry.csv": "bda372d804a63378d48df5ca7c3d637b0173f520b45c3a54238dc54812e125b7",
@@ -22,9 +22,9 @@
     "figures/supporting/plinder-coverage-precision.pdf": "ef5d0326554434ac06e69c26e377ac26104d7708ceb7f881506606dcb9572a50",
     "figures/supporting/plinder-coverage-precision.png": "ea0192e21bec5f04b8d69e46bf4531a2c55c8d97befc543f4e85e1ad3298510b",
     "figures/supporting/plinder-coverage-precision.svg": "88f8dcdfd2576c0a794b76b9b0e5781879cb72910d09e80680e62b9ba0aaf856",
-    "figures/supporting/plinder-validity.pdf": "12870bdfb8f3953add9bf4a884a93a6e8a810416d853fff4e2c09afbdf7ba2c7",
-    "figures/supporting/plinder-validity.png": "5086fc7b607cadd2e6d9a44dc55db4d323111abf8ac6caf2f3894e8c41cb7213",
-    "figures/supporting/plinder-validity.svg": "80d850fa92af378474cc29632386e462db92b014f91655de5c73940b89184692",
+    "figures/supporting/plinder-validity.pdf": "5dff945579783bfd0e9ee945d61f367f0aae13b94366b9a1ffe74585bcc28144",
+    "figures/supporting/plinder-validity.png": "d40ea80f8fbcab2ce1c9142e0ea9cbefee6e1a8cbe4d4492d48399cadbe16770",
+    "figures/supporting/plinder-validity.svg": "8a3ccd6bed0a73dc397c04ac3267e983430b10a979f1e3c4f7a3949c67d46c54",
     "tables/supporting-ensemble-counts.tex": "72986e24be21f272981d55bda1b0c0e2b33b5daa5ebe5c88e4dcece6fb13c0b6",
     "appendix-data/recovery-gains-losses.csv": "e8d2c820c20236047569c4b8cb91d895143a4b5f9ba8903e621813712e401889",
     "appendix-data/cohort-composition.csv": "dc03dbadb2ad6a9345d88455a08adc208083756cc975206b441906874ea98e11",
@@ -36,6 +36,6 @@
     "Gained minus lost equals the net recovery difference",
     "Joint descriptor margins reproduce Figure 5",
     "All ten PLINDER generators match the archived coverage, precision and validity means",
-    "Four v2 pooled validity values reproduce Figure 7"
+    "Four v2 pooled validity values reproduce Figure S8C"
   ]
 }

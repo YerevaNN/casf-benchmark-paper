@@ -4,15 +4,16 @@
     "plinder_molecules": 22,
     "plinder_references": 1067
   },
-  "aggregate_points_checked": 24,
+  "aggregate_points_checked": 12,
   "approved_artwork_sha256_verified": true,
   "archived_source_sha256_verified": true,
-  "reproduction": "Source labels updated to PDBbind ref; figures rebuilt from unchanged archived values. No new scoring, filtering or alignment.",
+  "reproduction": "Combined figure. Pooled pass rates use summed counts. Each paired change uses the same ligand in both configurations. No new scoring, filtering or alignment.",
   "source_checks": [
     "citation keys",
     "reference labels",
     "balanced braces",
     "figure paths"
   ],
-  "manuscript_compiled": false
+  "manuscript_compiled": false,
+  "paired_plinder_points_checked": 44
 }

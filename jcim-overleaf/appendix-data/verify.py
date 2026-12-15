@@ -89,7 +89,7 @@ tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
-assert figures==['core-ref-energy','plinder-mat-r-budget','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-thresholds','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-all-family-coverage','cdpkit-generator-separation','production-cluster-retention'],figures
+assert figures==['core-ref-energy','plinder-mat-r-budget','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-thresholds','supporting-plinder-validity','qwen-size-representation','cdpkit-all-family-coverage','cdpkit-generator-separation','production-cluster-retention'],figures
 assert 'figures/candidates/' not in si
 for forbidden in ['Mean median','tab:supporting-druglike','tab:size','tab:supporting-rmsd','fig:datasets','fig:generation-runtime','tab:pharmacophore-mixture']:
     assert forbidden not in si
@@ -277,6 +277,28 @@ expected_runs = {
 }
 comparison = PAPER/'results-data/qwen-size-representation'
 scored = pd.read_csv(comparison/'plinder-per-molecule.csv')
+qwen_figure = json.loads((comparison/'provenance.json').read_text())
+for name, digest in qwen_figure['approved_artwork'].items():
+    assert hashlib.sha256((PAPER/name).read_bytes()).hexdigest() == digest, name
+for name, digest in qwen_figure['archive_sha256'].items():
+    assert hashlib.sha256((comparison/name).read_bytes()).hexdigest() == digest, name
+
+# S8D and E pair each PLINDER ligand with itself, using the full supplied pools.
+mat = scored.pivot(index='name', columns='model', values='mat_r')
+rates = scored.pivot(index='name', columns='model', values='pb_pass_rate') * 100
+assert mat.shape == rates.shape == (22, 4)
+assert np.isfinite(mat).all().all() and np.isfinite(rates).all().all()
+np.testing.assert_allclose(scored.pb_pass_rate, scored.n_pb_pass / scored.n_generated)
+gain = rates.fsq17 - rates.fsq06
+top = ['Chloramphenicol', 'Staurosporine']
+assert gain.nlargest(2).index.tolist() == top
+assert round(100 * gain.loc[top].sum() / gain.sum()) == 86
+assert (rates.loc[top, 'fsq06'] < 5).all() and (rates.loc[top, 'fsq17'] > 95).all()
+assert (mat.loc[top, 'fsq06'] < mat.loc[top, 'fsq17']).all()
+assert gain.Actinonin > 0 and mat.fsq06.Actinonin > mat.fsq17.Actinonin
+assert (mat.binned17 - mat.fsq17).idxmax() == 'Actinonin'
+assert round((mat.binned17 - mat.fsq17).max(), 2) == .60
+
 assert scored.groupby('model').label.unique().map(list).to_dict() == {k:[v] for k,v in expected_runs.items()}
 assert set(pd.read_csv(comparison/'casf-per-entry.csv').model) == set(expected_runs)
 for key, run in expected_runs.items():

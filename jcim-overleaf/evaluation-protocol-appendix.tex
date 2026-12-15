@@ -376,17 +376,17 @@ and LoQI within each ligand using unrounded coverage and precision at
 0.75~\AA{}. Panel B shows the two ligands with the largest absolute
 differences in reference coverage between the generators.
 
-For Supporting Figure~\ref{fig:supporting-plinder-validity}, each molecule's contribution to the
-validity change is its change in pass percentage divided by the sum of these changes
-across molecules. This decomposes the net change in the unweighted mean pass rate,
-not the pooled rate in the main comparison. Negative contributions remain negative.
-
-Supporting Figure~\ref{fig:qwen-molecule-effects} compares matching-distance changes for individual molecules.
-Representation differences subtract FSQ from binned distances at each model size;
-size differences subtract 1.7B from 0.6B distances within each representation.
-Positive values indicate closer matching after the change. The reported fraction
-of improved molecules counts strictly positive differences, with ties counted as
-no improvement. All molecules are included.
+Supporting Figure~\ref{fig:supporting-plinder-validity} reports the fraction
+of supplied conformers passing PoseBusters for each generator and ligand.
+For the Qwen comparisons (Supporting Figure~\ref{fig:qwen-size-representation}),
+we counted a ligand as improved only if its unrounded matching distance decreased.
+For each ligand in panels D and E, we subtracted the 1.7B FSQ MAT-R from
+the comparator MAT-R and the comparator pass rate from the 1.7B FSQ pass
+rate. The comparators were 1.7B binned (D) and 0.6B FSQ (E).
+To quantify the contribution of chloramphenicol and staurosporine to the
+mean change in panel E, we divided the sum of their pass rate changes by
+the sum across all 22 ligands, including decreases. This calculation weights ligands equally. Panel C pools conformers
+across ligands.
 
 The PLINDER threshold curves use the same nearest-distance records as the main
 recovery tables, evaluated from 0 to 1.5 \AA{} in increments of 0.005 \AA{}.

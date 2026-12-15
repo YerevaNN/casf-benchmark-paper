@@ -151,13 +151,14 @@ for method in methods:
 pl[['label','smiles','name','num_true_confs','n_generated','n_pb_pass','cov_r_0p75','cov_p_0p75']].to_csv(HERE/'plinder-by-molecule.csv',index=False)
 short_labels=['RDKit\nraw','RDKit\nminimized','Torsion\nraw','Torsion\nminimized','LoQI','Torsional\nDiffusion','MCF\ndrugs-L','NExT-Mol\nDMT-L','FlowR','Qwen 1.7B\nFSQ']
 
-def heatmap(ax,values,column_names,show_names=True):
+def heatmap(ax,values,column_names):
     im=ax.imshow(values,cmap='Blues',norm=Normalize(0,100),aspect='auto')
     for y,x in np.ndindex(values.shape):
         value=values[y,x]
-        ax.text(x,y,f'{value:.0f}%',ha='center',va='center',fontsize=7.2,color='white' if value>=60 else INK)
-    ax.set_xticks(range(len(column_names)),column_names,rotation=55,ha='right',fontsize=8)
-    ax.set_yticks(range(22),names.tolist() if show_names else [],fontsize=9)
+        ax.text(x,y,f'{value:.0f}%',ha='center',va='center',fontsize=8.5,color='white' if value>=60 else INK)
+    ax.set_xticks(range(len(column_names)),column_names,fontsize=8.3)
+    ax.xaxis.tick_top()
+    ax.set_yticks(range(22),names.tolist(),fontsize=9)
     ax.tick_params(which='both',length=0)
     ax.set_xticks(np.arange(-.5,len(column_names)),minor=True)
     ax.set_yticks(np.arange(-.5,22),minor=True)
@@ -226,7 +227,7 @@ def paired_coverage():
 
 paired_coverage()
 
-# Show all four v2 Qwen configurations on the same molecules.
+# Keep the four configurations as a source check for the separate Qwen comparison.
 v2=pd.read_csv(PAPER/'results-data/qwen-size-representation/plinder-per-molecule.csv')
 # Column names are verified against the archived four-configuration export.
 qorder=['binned06','binned17','fsq06','fsq17']
@@ -239,14 +240,14 @@ for key in qorder:
     exp=qmeans[(qmeans.panel=='C')&(qmeans.representation==('FSQ' if key.startswith('fsq') else 'Binned'))&(qmeans['size']==(0.6 if key.endswith('06') else 1.7))].value.iloc[0]
     np.testing.assert_allclose(100*d.n_pb_pass.sum()/d.n_generated.sum(),exp,atol=1e-10)
 v2[['model','label','smiles','name','n_generated','n_pb_pass','pb_pass_rate']].to_csv(HERE/'qwen-validity-source.csv',index=False)
-fig,axes=plt.subplots(1,2,figsize=(11.5,7.0),gridspec_kw={'width_ratios':[10,4]})
-fig.subplots_adjust(left=.16,right=.985,bottom=.20,top=.94,wspace=.12)
+
+# This heatmap uses the ten Table 1 generators, with one column for the primary Qwen.
+fig,ax=plt.subplots(figsize=(8.9,5.75))
+fig.subplots_adjust(left=.168,right=.993,bottom=.135,top=.925)
 values=pl.pivot(index='smiles',columns='label',values='pb_pass_rate').loc[names.index,methods].to_numpy()*100
-im=heatmap(axes[0],values,short_labels);axes[0].set_title('A   Ten PLINDER generators',loc='left',pad=12)
-values=v2.pivot(index='smiles',columns=qkey,values='pb_pass_rate').loc[names.index,qorder].to_numpy()*100
-heatmap(axes[1],values,['0.6B\nbinned','1.7B\nbinned','0.6B\nFSQ','1.7B\nFSQ'],False)
-axes[1].set_title('B   Four Qwen models',loc='left',pad=12)
-cax=fig.add_axes([.43,.045,.32,.015]);fig.colorbar(im,cax=cax,orientation='horizontal',label='PoseBusters pass (%)')
+im=heatmap(ax,values,short_labels)
+cax=fig.add_axes([.37,.081,.42,.018])
+fig.colorbar(im,cax=cax,orientation='horizontal',label='PoseBusters pass (%)')
 save(fig,'plinder-validity')
 
 # Retained ensemble sizes are supporting evidence not shown in the main budget table.
@@ -265,9 +266,9 @@ target=PAPER/'tables/supporting-ensemble-counts.tex';target.write_text('\n'.join
 for name in ['recovery-gains-losses.csv','cohort-composition.csv','plinder-by-molecule.csv','qwen-validity-source.csv']:
     outputs.append(HERE/name)
 (HERE/'provenance.json').write_text(json.dumps({
-    'scope':'Supporting Figures S3–S5 and S9 and retained-count Table S7. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
+    'scope':'Supporting Figures S3–S5 and S7 and retained-count Table S7. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
     'inputs':{name:hashlib.sha256((PAPER/name).read_bytes()).hexdigest() for name in SOURCES},
     'outputs':{str(path.relative_to(PAPER)):hashlib.sha256(path.read_bytes()).hexdigest() for path in outputs},
-    'checks':['All CASF hit means reproduce Table 3','Gained minus lost equals the net recovery difference','Joint descriptor margins reproduce Figure 5','All ten PLINDER generators match the archived coverage, precision and validity means','Four v2 pooled validity values reproduce Figure 7'],
+    'checks':['All CASF hit means reproduce Table 3','Gained minus lost equals the net recovery difference','Joint descriptor margins reproduce Figure 5','All ten PLINDER generators match the archived coverage, precision and validity means','Four v2 pooled validity values reproduce Figure S8C'],
 },indent=2)+'\n')
 print('Built four supporting figures and the retained-count table from current records.')

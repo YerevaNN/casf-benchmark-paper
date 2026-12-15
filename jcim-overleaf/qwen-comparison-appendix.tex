@@ -1,32 +1,28 @@
-The Qwen comparison examines how model size and coordinate representation relate to
-reference matching and structural validity. FSQ has lower mean matching distances than
-binned coordinates at both Qwen model
-sizes on PDBbind ref and PLINDER
-(Figure~\ref{fig:qwen-size-representation}). Increasing size from 0.6B to 1.7B produces
-smaller changes and does not consistently improve PLINDER MAT-R. On PDBbind ref,
-FSQ improves matching for approximately 66\% of ligands at each size, compared
-with 50--54\% when increasing size within a representation (Supporting Figure~\ref{fig:qwen-molecule-effects}).
-Actinonin contributes substantially to FSQ's mean matching advantage on PLINDER.
-Scaling has a clearer effect on validity: the pooled PLINDER PoseBusters pass rate
-rises from 82.7\% to 92.5\% for FSQ (Supporting Figure~\ref{fig:supporting-plinder-validity}). Training exports and token exposure differ
-between representations, so the matching advantage cannot be attributed to encoding alone.
+At both model sizes, FSQ gave lower mean matching distances than binned
+coordinates on PDBbind ref and PLINDER (Figure~\ref{fig:qwen-size-representation}A,B).
+On PDBbind ref, FSQ gave closer matches for approximately 66\% of ligands
+at each size. Increasing model size within a representation improved matching
+for 50--54\% of ligands. Differences in training exports and token exposure preclude
+attributing the FSQ advantage solely to encoding.
 
-The validity improvement from 0.6B to 1.7B FSQ is concentrated in particular molecules
-(Figure~\ref{fig:supporting-plinder-validity}B).
-Chloramphenicol and Staurosporine account for 86\% of the net increase in the mean
-per-molecule PoseBusters pass rate. This contribution is calculated from molecule-level
-percentage-point changes, rather than as a decomposition of the pooled pass rate.
+On PLINDER, the 1.7B FSQ model had a higher pooled PoseBusters pass rate
+than the 0.6B model (92.5\% vs 82.7\%) but a slightly higher mean MAT-R
+(0.396 vs 0.389~\AA{}). Chloramphenicol and staurosporine accounted for
+86\% of the net increase in the unweighted mean pass rate across ligands.
+For both, pass rates rose from below 5\% to above 95\%, yet MAT-R increased.
+For actinonin, the larger FSQ model improved both measures. Actinonin also
+showed the largest reduction in MAT-R between binned and FSQ models at
+1.7B (0.60~\AA{}, Figure~\ref{fig:qwen-size-representation}D,E).
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figures/figure-qwen-size-representation.pdf}
-\caption{Matching distance and validity for four Qwen configurations. The same results are arranged to compare model sizes within each representation (A--C) and representations within each size (D--F). Columns show mean Best RMSD on PDBbind ref, mean MAT-R on PLINDER, and the pooled PLINDER PoseBusters pass rate. Purple and blue identify binned coordinates and FSQ; open circles and filled diamonds identify 0.6B and 1.7B models. In D--F, solid and dashed lines connect the 0.6B and 1.7B results, respectively. Each column retains the same truncated vertical axis across rows.}
+\includegraphics[width=\linewidth]{figures/figure-qwen-size-representation.pdf}
+\caption{Reference matching and structural validity for four Qwen configurations.
+(A--C) Mean Best RMSD on PDBbind ref, mean MAT-R on PLINDER and the pooled
+PLINDER PoseBusters pass rate. (D,E) Each point represents one PLINDER ligand.
+Panel D compares FSQ with binned coordinates at 1.7B. Panel E compares
+1.7B with 0.6B for FSQ. Points to the right of zero indicate closer
+matching and points above zero indicate a higher pass rate in percentage
+points (pp).}
 \label{fig:qwen-size-representation}
-\end{figure}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figures/figure-qwen-molecule-effects.pdf}
-\caption{Molecule-level changes in matching distance on PDBbind ref (A, C) and PLINDER (B, D). Each point represents one ligand or molecule. In A--B, the coordinates are the reductions in distance from binned coordinates to FSQ at 0.6B and 1.7B. In C--D, they are the reductions from 0.6B to 1.7B with binned coordinates and FSQ. Positive values indicate closer matching. Blue denotes improvement in both comparisons, orange worsening in both, and grey mixed or tied outcomes. Percentages below each panel give the fraction improved along each axis. Core/ref sampling uses per-ligand minimum RMSD; PLINDER uses per-molecule MAT-R. Axis ranges are identical between rows within each dataset. Insets enlarge the dotted ref regions to $\pm0.10$ \AA{}; full panels retain all molecules. Actinonin is labeled in both PLINDER panels.}
-\label{fig:qwen-molecule-effects}
 \end{figure}
