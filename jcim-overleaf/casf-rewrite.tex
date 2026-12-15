@@ -1,0 +1,2756 @@
+% Temporary preview of codex/conformer-library-paper, commit 35387f1.
+% Upload this file and library-artwork.pdf together to the original project root.
+% Open this file to compile. No changes to the existing manuscript are required.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% This is a "template" model document for submission to the
+%% American Chemical Society (ACS).
+%%
+%% The guidance here contains information about how you may wish to
+%% modify it to match the requirements of various ACS journals. The
+%% ACS do *not* typeset accepted articles using LaTeX, so there is
+%% no specific class required.
+%%
+%% This template deliberately does *not* seek to reproduce
+%% the layout of the typeset journal: this is explicitly not
+%% required by the ACS for LaTeX submissions.
+%%
+%% Please report any issues with the template at
+%% https://github.com/josephwright/acs-template/issues
+%%
+%% Released under the Creative Commons 0 license
+%% https://creativecommons.org/public-domain/cc0/
+%% 
+%% Copyight (c) 2025 Joseph Wright
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[letterpaper]{article}
+
+% Reuse the bibliography already in the original Overleaf project.
+\IfFileExists{acs-template.bib}
+  {\newcommand{\manuscriptroot}{}}
+  {\newcommand{\manuscriptroot}{jcim-overleaf/}}
+\makeatletter
+\edef\input@path{{\manuscriptroot}}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Font setup - delete if you are using LuaLaTeX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[T1]{fontenc}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Adjust the margins and allow for line spacing
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{geometry}
+\geometry{margin = 1in}
+\usepackage{setspace}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Reference support
+%%
+%% The recommended method for producing the reference section is
+%% to use biblatex. If you wish to use a classical BibTeX
+%% approach, this is easiest to achieve using the achemso package.
+%% In that case, you should remove the biblatex lines.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% You can adjust the printing of DOI, article title, etc. using
+% package options, e.g. "doi = true"; see the biblatex manual for
+% details of adjusting the number of authors printed, e.g.
+% "maxnames = 15" to print no more than 15 authors.
+\usepackage[style = chem-acs]{biblatex}
+\edef\manuscriptbibliography{\manuscriptroot acs-template.bib}
+\expandafter\addbibresource\expandafter{\manuscriptbibliography}
+% If you are using classical BibTeX, remove the above lines and 
+% uncomment:
+%\usepackage{achemso}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Graphic inclusion and scheme and chart support
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\graphicspath{{./}}
+\usepackage{amsmath}
+\usepackage{float}
+% Compact figures can share pages with text without changing their aspect ratios.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.65}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\usepackage{longtable,booktabs,array}
+\usepackage[table]{xcolor}
+\definecolor{tableShade}{HTML}{F5F7F8}
+\definecolor{plinderTeal}{HTML}{00866B}
+\usepackage{arydshln}
+\newfloat{scheme}{htbp}{los}
+\floatname{scheme}{Scheme}
+\floatname{chart}{Chart}
+\newfloat{graph}{htbp}{loh}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Common support packages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{chemformula} % Formulas using \ch{}
+% or
+\usepackage[version = 4]{mhchem} % Formulas using \ce{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Many journals require that sections are unnumbered: this 
+%% is activated here
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setcounter{secnumdepth}{-1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Place any additional macros here.  Please use \newcommand* where
+%% possible, and avoid layout-changing macros (which are not used
+%% when typesetting).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setlength{\emergencystretch}{1.5em}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Author and title data:
+%% the authblk package is currently the simplest way to provide this
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{authblk}
+\author{[TODO: authors and affiliations]}
+\title{Designing a Geometrically Diverse Conformer Library Guided By Experimental Ligand Structures}
+\date{[TODO: corresponding author email]}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+A conformer library prepared before the protein targets are known must
+accommodate the different shapes a ligand can adopt upon binding. We
+examined whether sampling more distinct geometries improved coverage of
+these shapes. We compared ten generation procedures without protein input
+against 1,067 experimental conformations of 22 PLINDER ligands. Qwen
+produced nearly three times as many geometric clusters per ligand as
+LoQI, yet their mean coverage was 91.0\% and 91.8\%, respectively, at
+a heavy-atom root-mean-square deviation cutoff of 0.75~\AA{}. A larger
+fraction of LoQI conformers matched an experimental structure, and each
+generator recovered shapes the other missed. At 1,000 conformers per
+ligand, four Qwen/LoQI mixtures covered 93.1--93.7\%
+of shared pharmacophore queries from 19 ligands. We favored a larger Qwen
+share to retain greater geometric diversity. On 1,044 PDBbind entries,
+redistributing a fixed number of attempts toward flexible ligands improved
+their recovery at the expense of less flexible ligands, with little change
+in overall recovery at 0.75~\AA{}. We used flexibility-dependent quotas
+to generate 1.39 billion conformers for 1.76 million ChEMBL34
+structures without further minimization. Of these conformers, 1.25 billion
+passed structural checks, providing at least one passing geometry for
+98.65\% of structures.
+\end{abstract}
+
+% AUTHOR: supply keywords and an abbreviation list if required for submission.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Start the main part of the manuscript here.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% From introduction
+\section{Introduction}
+\label{sec:introduction}
+
+The same ligand can adopt different conformations when bound to different
+proteins, or even in different complexes with the same
+protein.\cite{friedrich2018diversity} When a conformer library is prepared
+in advance, the protein targets and the shapes they will favor may be
+unknown. A finite ensemble for each molecule must then serve many possible
+binding sites.
+
+The geometry that matters depends on the application. Molecular docking
+uses ligand conformations as starting points for predicting binding
+poses.\cite{mcnutt2023conformers} A shape search may require a close match
+to the entire ligand, whereas a pharmacophore search can tolerate changes
+elsewhere in the molecule if the required chemical features remain in place.
+Conformer libraries also provide training data for models that learn
+molecular geometry.\cite{axelrod2022geom}
+
+Large conformational datasets often emphasize low-energy structures.
+GEOM\cite{axelrod2022geom} collects conformers within an energy window, while
+ChEMBL3D\cite{nikitin2025loqi} contains hundreds of millions of optimized geometries.
+The energy of an isolated ligand, however, does not account for interactions with
+a protein. In a binding site, these interactions can favor a conformation that is
+less stable in isolation.\cite{mcnutt2023conformers}
+Restricting a library to the lowest-energy conformers may therefore leave out shapes
+that the molecule adopts when bound to a protein.
+
+G{\"u}nther et al.\cite{gunther2006representation} showed that a limited set of
+computed conformers could represent many of the shapes of drugs observed in
+multiple complexes. Retaining only the lowest-energy members could reduce that
+coverage. McNutt et al.\cite{mcnutt2023conformers} distinguished the effects of
+minimizing individual conformers and selecting conformers by energy. Minimization
+improved some generated geometries, whereas selecting the lowest-energy members
+of a larger ensemble generally did not improve recovery of bound conformations.
+They also found that better structural recovery did not consistently improve
+screening performance.
+
+At a fixed ensemble size, sampling more distinct geometries could increase
+the chance of capturing several bound shapes. The additional geometries
+could also be strained or lie far from any observed structure. We examined
+this relationship for ligands observed in multiple protein complexes by
+measuring both the fraction of experimental conformations recovered and
+the fraction of generated conformers close to an experimental structure.
+These quantities can differ sharply when a few generated conformers
+account for most of the matches.
+
+We used experimental structures to guide the design of a conformer library
+for ChEMBL34. Multiple observations of the same ligand in PLINDER allowed
+us to compare the bound shapes recovered by different generators and the
+chemical features shared across those shapes. Single experimental references
+from CASF and PDBbind allowed us to examine recovery across a broader range
+of molecules. On the larger PDBbind panel, we assessed the consequences
+of directing more generation attempts to flexible ligands. Finally, we
+measured structural validity across the resulting library and geometric
+diversity in a sample spanning six flexibility groups.
+
+
+% From methods
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Experimental references and generation procedures}
+
+We generated conformers from ligand identities without providing protein
+structures or experimental ligand coordinates. To measure coverage of multiple
+bound conformations, we selected 22 ligands from PLINDER (2024-06/v2).\cite{durairaj2024plinder}
+Checking identity and stereochemistry and removing near-duplicate geometries
+left 1,067 experimental references. We also evaluated one experimental
+conformation per entry on two panels matched to stored ChEMBL3D
+ensembles.\cite{nikitin2025loqi} Matching ligand identity and stereochemistry
+and applying eligibility criteria yielded 94 CASF-2016 core entries
+(core)\cite{su2019casf} and 1,044 entries from a fixed subset of the PDBbind
+v2020 refined set (ref).\cite{liu2017pdbbind,pdbbind2020release} Supporting
+Section~\ref{sec:si-panels} describes manual selection for PLINDER, matching
+for core and ref, and all exclusions from evaluation.
+
+We compared ten procedures (Table~\ref{tab:generators}). We evaluated RDKit
+ETKDGv3\cite{wang2020etkdg} and random torsion sampling both before and after
+adding MMFF94s minimization to the generation protocol.\cite{halgren1999mmff94s}
+On PLINDER we minimized the same raw RDKit conformers. The two torsion
+procedures used independent samples. The learned generators comprised
+Torsional Diffusion,\cite{jing2022torsional} MCF,\cite{wang2024mcf}
+NExT-Mol,\cite{liu2025nextmol} FlowR,\cite{cremer2025flowr}
+LoQI,\cite{nikitin2025loqi} and an autoregressive model trained from
+Qwen3-1.7B-Base.\cite{yang2025qwen3} We refer to the latter as Qwen. It
+generates discrete coordinate codes using CoordToken finite scalar quantization
+(FSQ)\cite{geikyan2026coordtoken} and was evaluated at step 41,054.
+Supporting Section~\ref{sec:si-qwen} compares two model sizes and two
+coordinate representations.
+
+\subsection{Exclusion of benchmark molecules from Qwen training}
+
+Before training the four Qwen models, we removed the CASF core and PLINDER
+ligands, their normalized molecular identity matches, and their analogues
+from the conformer training collection. We defined analogues by a Tanimoto
+similarity strictly greater than 0.4 using 2,048-bit Morgan fingerprints of
+radius 2 without chirality. For PDBbind ref we additionally removed normalized
+identity matches only. We applied these screens jointly, using the broader
+candidate lists available before final panel selection. The screens removed
+2,393,927 of 189,792,028 deduplicated conformer records. The remaining
+187,398,101 records formed the source collection for Qwen training and for
+the CoordToken checkpoint used here. Supporting Section~\ref{sec:qwen-training-details}
+defines identity matching and the scope of the analogue search. Training
+data and preprocessing differ across generators.
+
+\subsection{Geometric diversity and experimental agreement}
+
+We measured the root-mean-square deviation (RMSD) between heavy-atom coordinates
+after symmetry-aware alignment. We quantified geometric diversity by the number
+of clusters obtained in a greedy pass through each ensemble. A conformer joined
+the nearest existing representative if its RMSD was strictly below 0.5~\AA{}.
+Otherwise, it became a new representative. Representatives remained fixed.
+We also examined clustering at 1.0~\AA{} and the fraction of conformers in
+the largest cluster.
+
+For experimental matching we used an inclusive RMSD cutoff of 0.75~\AA{}
+and assessed sensitivity to a stricter cutoff of 0.5~\AA{}. On PLINDER,
+\emph{coverage} (COV-R) is the fraction of experimental conformations of a
+ligand with at least one generated match. \emph{Precision} (COV-P) is the
+fraction of generated conformers with at least one experimental match. The
+corresponding mean nearest-neighbor distances are MAT-R, from references to
+generated conformers, and MAT-P, in the reverse direction. We calculated each
+metric within a ligand and averaged across ligands with equal weight. For the
+overlap analysis we also counted individual experimental references matched
+by both generators, by just one, or by neither.
+
+For core and ref, \emph{recovery} is the percentage of panel entries with at
+least one passing conformer within the cutoff of the single reference.
+Empty or unmeasurable ensembles count as misses. Best RMSD is the mean
+of the minimum distances over entries with a finite measurement.
+
+\subsection{Candidate counts, validity, and energy dispersion}
+
+A candidate is a saved conformer after the generator's own processing. For
+each core or ref entry, we define the \emph{ChEMBL count} as the number of
+conformers stored in ChEMBL3D for the matched stereoisomer before validity
+filtering. At this target we sampled that many candidates without replacement
+from each generator, capped at the available pool size. A second comparison
+used up to 1,000 candidates per entry. At both targets we applied
+PoseBusters (PB)\cite{buttenschoen2024posebusters} and retained passing
+conformers without replacing rejections. ChEMBL3D-PB denotes the stored
+ensemble after the same checks. Its size remains fixed across comparisons.
+The ChEMBL count and the 1,000-candidate target both precede filtering and
+can yield different numbers of passing conformers across methods.
+
+PLINDER whole-ligand matching and clustering used the full supplied ensembles.
+We report PB pass rates separately, pooling conformers across ligands.
+The benchmark checks cover molecular identity, stereochemistry, intramolecular
+geometry, and a UFF energy ratio (Supporting Section~\ref{sec:si-evaluation}).
+
+We define \emph{energy dispersion} for a ligand and generator as the population
+standard deviation of the MMFF94s single-point energies of its PB-passing
+conformers, in kcal/mol. We rebuilt hydrogens consistently across generators
+and evaluated the saved heavy-atom geometries without optimizing any coordinates.
+We report the median of these standard deviations over ligands with finite
+measurements. This statistic describes within-ensemble variation. It is
+distinct from both the mean energy and the UFF ratio used for filtering.
+
+\subsection{Sampling budgets and allocation between generators}
+
+For a reference with $h$ matches among $N$ candidates, the probability of
+at least one match in a uniform draw of $k$ candidates without replacement is
+\[
+    1-\frac{\binom{N-h}{k}}{\binom{N}{k}}.
+\]
+We capped $k$ at $N$ and set the numerator to zero if $k>N-h$. We averaged
+the probabilities using the same weights as for full-ensemble coverage or
+recovery. For a mixture we multiplied the two probabilities of no match
+before taking the complement. All ratios give Qwen first and LoQI second.
+We explored whole-ligand coverage at 90:10, 75:25, 50:50, and 25:75.
+
+The primary endpoint for comparing mixtures was coverage of shared ligand
+pharmacophores. Each query specifies an arrangement of chemical features
+present in multiple experimental conformations. A match requires a single
+generated conformer to reproduce all six features within 0.5~\AA{} of their
+specified positions after rigid alignment. We evaluated 601 such queries
+from 19 PLINDER ligands against separate caches of 1,000 conformers per
+source and ligand. Candidates failing PB or identity checks consumed budget.
+We averaged coverage over query variants and their parent hypotheses
+within each ligand, then equally across ligands. We measured diversity
+across all 22 ligands using 20 random draws per allocation. Among mixtures
+with similar observed query coverage, we favored the one retaining more
+geometric clusters. Supporting Section~\ref{sec:si-pharmacophore} reports
+the additional query families and controls.
+
+For paired differences we resampled ligands or panel entries with replacement,
+keeping the measurements for all methods together. We report the 2.5th and
+97.5th percentiles of the mean paired differences from 20,000 resamples for
+structural comparisons and 5,000 for pharmacophore comparisons. These
+intervals describe variation across the observed ligands conditional on the
+saved pools. They exclude variation from retraining or regenerating ensembles.
+
+\subsection{Allocation across molecules and library construction}
+
+We derived the per-molecule sampling budgets from the 1,044 PDBbind ref
+entries, grouped by RDKit strict rotatable-bond count. For each group we
+sought the first tested budget at which at least 75\% of entries added at
+most five new geometric states in the next 100 attempts, with the criterion
+met at every larger tested budget. Here we used a coarser greedy clustering
+radius of 0.75~\AA{}. Rejected and unfilled attempts contributed no states.
+We capped the budget at 1,000 and compared the resulting schedule with
+uniform and nearly even allocations on the same panel. We calculated
+expected recovery from 1,000 slots per generator per ligand, counting
+missing or rejected outputs as misses (Supporting Section~\ref{sec:si-budgets}).
+
+We applied flexibility-dependent quotas to 1,763,929 structures from ChEMBL
+release 34.\cite{chembl34release} We preserved specified stereochemistry and
+selected one assignment deterministically where RDKit could resolve unspecified
+sites. Production used ten Qwen attempts per LoQI attempt. We saved the
+resulting geometries without further minimization or deduplication and left
+failed attempts unfilled. We evaluated every saved geometry using 16 checks
+of identity, stereochemistry, and geometry, excluding the benchmark energy-ratio
+test. We joined the results by structure identifier to count structures with
+at least one passing conformer.
+
+We sampled 100 structures from each of six flexibility groups, stratifying
+by heavy-atom count within groups. We clustered the combined saved ensembles
+at 0.5~\AA{} and measured the fraction of clusters with a passing member.
+We then reclustered the passing conformers to count distinct geometries and
+identify which generators contributed to each cluster. Supporting
+Section~\ref{sec:production-details} gives the executed quotas, implementation
+changes, validation protocol, sampling procedure, and runtime measurements.
+
+
+% From results
+\section{Results}
+\label{sec:results}
+
+\subsection{Geometric diversity and coverage of bound conformations}
+
+Across 22 PLINDER ligands, Qwen generated nearly three times as many
+geometric clusters per ligand as LoQI (324.1 versus 112.2 at 0.5~\AA{}).
+Despite this difference, both recovered about nine out of ten bound
+conformations per ligand. Their mean coverage at 0.75~\AA{} was 91.0\%
+and 91.8\%, respectively, the two highest values among the ten procedures
+(Table~\ref{tab:plinder-ensembles}). Precision differed more sharply.
+For LoQI, 60.5\% of generated conformers matched at least one experimental
+reference, compared with 44.8\% for Qwen.
+
+% From tables/table-1
+\begin{table*}[!htbp]
+\centering
+\caption{Geometric diversity, experimental agreement and quality across 22 PLINDER ligands.}
+\label{tab:plinder-ensembles}
+\par\smallskip
+\sffamily \small
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Full supplied ensembles}} & \multicolumn{1}{c}{\textbf{All}} & \multicolumn{1}{c}{\textbf{Passing}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-6}\cmidrule(lr){7-7}
+\shortstack{Generator} & \shortstack{Clusters\\0.5~\AA{}} & \shortstack{Coverage\\(\%)} & \shortstack{Precision\\(\%)} & \shortstack{MAT-R\\(\AA{})} & \shortstack{PB pass\\(\%)} & \shortstack{Energy SD\\(kcal/mol)} \\
+\midrule
+RDKit raw & 144.5 & 70.3 & 46.9 & 0.557 & 100.0 & 14.1 \\
+RDKit minimized & 102.2 & 84.0 & 56.5 & 0.509 & $>99.9$ & 4.4 \\
+Torsion raw & 359.0 & 66.3 & 37.7 & 0.654 & 99.8 & 3,350.5 \\
+Torsion minimized & 122.3 & 78.0 & 55.0 & 0.562 & $>99.9$ & 5.1 \\
+\midrule
+Torsional Diffusion & 289.3 & 80.2 & 44.4 & 0.439 & 83.5 & 71.1 \\
+MCF drugs-L & 189.1 & 85.0 & 40.6 & 0.463 & 65.4 & 7.4 \\
+NExT-Mol DMT-L & 193.7 & 84.7 & 38.3 & 0.447 & 63.9 & 7.1 \\
+FlowR & 423.8 & 85.4 & 38.2 & 0.466 & 82.2 & 14.9$^{*}$ \\
+\midrule
+\cellcolor[HTML]{E3F1FA}\textbf{Qwen 1.7B FSQ} & 324.1 & 91.0 & 44.8 & 0.396 & 92.5 & 60.0 \\
+\cellcolor[HTML]{FEEFE3}\textbf{LoQI} & 112.2 & 91.8 & 60.5 & 0.417 & 90.7 & 5.3 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+Coverage is the percentage of experimental conformations with a generated match. Precision is the percentage of generated conformers with an experimental match. Both use an aligned heavy-atom RMSD $\leq 0.75$~\AA{}. MAT-R averages the distance from each reference to its nearest generated conformer. These metrics and cluster counts weight ligands equally. The PoseBusters (PB) pass rate pools conformers. Energy SD is the median within-ligand standard deviation of MMFF94s energies among passing conformers. $^{*}$FlowR has energy measurements for 21 ligands.
+\end{minipage}
+\end{table*}
+
+
+The ensembles also differed in energy dispersion. Among PB-passing
+conformers, the median within-ligand energy standard deviation was
+60.0~kcal/mol for Qwen and 5.3~kcal/mol for LoQI. Raw torsion sampling
+gave the largest dispersion (3,350.5~kcal/mol) despite a 99.8\% PB pass
+rate. Passing the structural checks therefore allowed considerable variation
+in single-point energy (Table~\ref{tab:energy-summary}).
+
+Minimizing the same RDKit conformers reduced both the mean cluster count
+and the median energy dispersion. Its effect on coverage depended on the
+matching criterion. At 0.75~\AA{}, coverage rose from 70.3\% to 84.0\%.
+At 0.5~\AA{}, it fell from 54.3\% to 51.8\%
+(Table~\ref{tab:plinder-secondary}). A change that brought more references
+within the wider tolerance could still move some of the closest matches
+outside the narrower one.
+
+FlowR generated the most clusters on PLINDER, yet Qwen and LoQI both
+achieved a lower mean distance from each reference to its nearest generated
+conformer (Figure~\ref{fig:diversity-reference}A). On core and ref,
+generators with similar cluster counts also differed in how closely their
+conformers matched the experimental structures
+(Figure~\ref{fig:diversity-reference}B,C). At the ChEMBL count on ref, raw
+torsion sampling, FlowR, and Qwen each produced about 44 clusters per
+ligand. Their mean best RMSDs were 0.715, 0.655, and 0.551~\AA{},
+respectively.
+
+% From figures/figure-1
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[page=1,width=\linewidth]{library-artwork.pdf}
+\caption{\textbf{Geometric diversity and reference matching at a cluster radius of 0.5~\AA{}.} Each point represents a generator or the stored baseline. Lower distances indicate closer matches. (A) PLINDER uses the supplied ensembles and averages nearest distances over experimental references within each ligand. (B,C) CASF core and PDBbind ref use passing conformers at the ChEMBL count, the number of conformers stored for each stereoisomer before filtering. Dashed lines locate the filtered ChEMBL3D baseline. Means use measurable entries.}
+\label{fig:diversity-reference}
+\end{figure*}
+
+
+\subsection{Overlap between the conformations recovered by Qwen and LoQI}
+
+The similar mean coverage of Qwen and LoQI concealed large differences for
+individual ligands (Figure~\ref{fig:plinder-pairs}). LoQI exceeded Qwen in
+coverage by 0.83 percentage points on average, with a paired 95\% bootstrap
+interval from $-10.80$ to 12.75 points. The corresponding difference in
+precision was 15.67 points (7.25 to 24.15). The wide coverage interval
+reflects how strongly the comparison depends on which ligands are included.
+
+% From figures/figure-2
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[page=2,width=\linewidth]{library-artwork.pdf}
+\caption{\textbf{Coverage and precision by ligand.} (A,B) Each line pairs the generators at 0.75~\AA{}. Parentheses give reference counts. LoQI minus Qwen was 0.83 percentage points for coverage (paired 95\% bootstrap interval $-10.80$ to 12.75) and 15.67 for precision (7.25 to 24.15). (C) The overlap counts pool all references, so ligands with more references contribute more to this panel.}
+\label{fig:plinder-pairs}
+\end{figure*}
+
+
+Of the 1,067 experimental conformations, both generators recovered 917,
+Qwen alone recovered 64, LoQI alone recovered 54, and neither recovered 32.
+Imatinib accounted for 42 of the 64 references unique to Qwen. Qwen matched
+44 of its 50 references, including the two that LoQI recovered. For
+amprenavir, LoQI recovered 27 of 29 references and Qwen recovered none.
+These pooled counts give more weight to ligands with many references than
+the mean coverage in Table~\ref{tab:plinder-ensembles}.
+
+For amprenavir, only four of the 1,000 LoQI conformers lay within
+0.75~\AA{} of any reference. A single conformer could match several
+experimental structures, so these four accounted for all 27 recovered
+references. The high coverage of the complete ensemble thus depended on
+a few rarely sampled shapes.
+
+\subsection{Recovery at finite sampling budgets}
+
+Drawing 100 of the 1,000 LoQI conformers for amprenavir at random gave a
+65.6\% probability of missing all four matching conformers. Averaging the
+probability of a match separately for each of the 29 references gave an
+expected coverage of 19.7\%, down from 93.1\% for the complete ensemble.
+Even a subset containing a match need not cover all 27 recoverable
+references.
+
+Across PLINDER, a draw of ten conformers per ligand gave an expected
+coverage of 61.2\% for LoQI and 47.8\% for Qwen. The gap narrowed as
+the budget increased (Figure~\ref{fig:budget-curves}A,B). On ref the
+ordering reversed. LoQI led at ten candidates (60.9\% versus 56.5\%),
+whereas Qwen led at 1,000 (91.7\% versus 86.3\%). Qwen also had the
+highest recovery on core at the larger target (92.6\%,
+Figure~\ref{fig:budget-curves}C,D).
+
+% From figures/figure-3
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[page=3,width=\linewidth]{library-artwork.pdf}
+\caption{\textbf{Expected performance at common budgets.} Curves show exact expectations for uniform sampling without replacement at 63 budgets on a logarithmic axis. (A,B) PLINDER draws are capped at the available pool. Lower MAT-R indicates a closer match. (C,D) On the single-reference panels, rejected candidates consume budget. Dashed horizontal lines show recovery of the stored ChEMBL3D-PB ensembles at their original sizes. Coverage and recovery use 0.75~\AA{}.}
+\label{fig:budget-curves}
+\end{figure*}
+
+
+The stored ChEMBL3D ensembles provide a second comparison. At each ref
+ligand's own ChEMBL count, Qwen recovered 75.6\% of entries and ChEMBL3D-PB
+recovered 78.3\%. With up to 1,000 candidates, Qwen recovered 155 entries
+that ChEMBL3D-PB missed, while missing 15 entries that ChEMBL3D-PB recovered
+(Figure~\ref{fig:supporting-gains-losses}). The higher recovery thus came
+with a larger allowance and a change in which ligands were recovered
+(Tables~\ref{tab:single-reference-sensitivity}--\ref{tab:comparison-ref}).
+
+\subsection{Bound shapes and shared chemical features in mixed ensembles}
+
+Combining Qwen and LoQI could capture shapes unique to either generator,
+but at a fixed budget each additional sample from one source replaces a
+sample from the other. In the exploratory comparison of whole-ligand
+geometry on PLINDER, the 50:50 mixture had the highest expected coverage
+at 1,000 conformers (95.3\%), followed by 25:75 (95.1\%). The 90:10
+mixture reached 92.4\% (Figure~\ref{fig:source-ratios}A). The estimated
+advantage of 50:50 over 90:10 was 2.95 percentage points (paired 95\%
+interval $-0.77$ to 8.55). Omitting amprenavir reduced the difference
+to 0.55 points.
+
+% From figures/figure-4
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[page=4,width=\linewidth]{library-artwork.pdf}
+\caption{\textbf{Qwen/LoQI allocation at a target of 1,000 conformers.} Ratios list Qwen first. (A) Exploratory expected coverage of bound conformations using supplied pools, with aligned heavy-atom RMSD $\leq0.75$~\AA{}. $^{\dagger}$Pure Qwen uses all available conformers (958--1,000). (B) Expected coverage of 601 shared-ligand pharmacophore queries, with all six features matched within 0.5~\AA{}. (C) Mean greedy cluster count over 20 draws. Panels B and C use separate pharmacophore caches with validity checks. Panel B includes 19 ligands and panels A and C include all 22. Rejected conformers consume budget. Ligands receive equal weight within each panel.}
+\label{fig:source-ratios}
+\end{figure*}
+
+
+A conformer can reproduce the arrangement of features required by a
+pharmacophore query even when other parts of the ligand adopt different
+positions. For the 19 ligands with shared six-feature queries, LoQI
+covered 64.5\% of queries at 20 cached conformers per ligand and Qwen
+covered 49.9\%. At 1,000, Qwen reached 92.7\% and LoQI reached 89.8\%.
+The four mixtures covered 93.1--93.7\% of queries, compared with 68.8\%
+for minimized RDKit (Figure~\ref{fig:source-ratios}B and
+Table~\ref{tab:cdpkit-endpoint-coverage}).
+
+At this larger budget, the mixtures differed appreciably in the number
+of geometric clusters retained across all 22 ligands. The 90:10 mixture
+averaged 273.6 clusters, close to the 279.6 for Qwen alone and above
+the 220.5 for 50:50 (Figure~\ref{fig:source-ratios}C). We used the 90:10
+mixture in the flexibility analysis because it retained the most clusters
+among the four mixtures at similar observed pharmacophore coverage.
+
+\subsection{Recovery declines with molecular size and flexibility}
+
+The same allowance of 1,000 candidates yielded very different recovery
+rates across the 1,044 PDBbind ref entries
+(Figure~\ref{fig:ref-size-flexibility}). Qwen recovered 427 of 431
+entries with fewer than 20 heavy atoms but only 6 of 22 with 40 or more.
+Qwen, LoQI, and FlowR each recovered at least 97\% of the 523 entries
+with at most three rotatable bonds. Among the 46 entries with nine or
+more, the highest recovery was 34.8\% (16 entries, Qwen).
+
+% From figures/figure-5
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[page=5,width=\linewidth]{library-artwork.pdf}
+\caption{\textbf{PDBbind ref recovery by size and flexibility.} Cells show the percentage of entries recovered within 0.75~\AA{} by heavy-atom count (A) and strict rotatable-bond count (B). The final row uses stored ChEMBL3D ensembles at their original sizes. The remaining rows use a 1,000-candidate target. Counts below the columns give the number of entries in each group.}
+\label{fig:ref-size-flexibility}
+\end{figure*}
+
+
+Differences between generators were also larger in some flexible groups.
+Overall, LoQI and FlowR differed by 1.1 percentage points on ref. Among
+95 ligands with seven or eight rotatable bonds, LoQI recovered 60 and
+FlowR recovered 42. Size and flexibility covary, and the corresponding
+core groups contained few ligands (Figure~\ref{fig:core-groups}). We
+used rotatable-bond count as a practical way to group molecules and measured
+how many new geometries each group gained from additional sampling.
+
+\subsection{Redistributing attempts toward flexible ligands}
+
+On PDBbind ref, additional sampling of the 90:10 mixture yielded few
+new geometries for most ligands with at most two rotatable bonds. After
+ten attempts, at least 75\% of these ligands added at most five new states
+in the next 100 attempts, and this remained true at all larger tested
+budgets. Ligands with three and four rotatable bonds first met this
+criterion after 90 and 700 attempts, respectively. Groups with five or
+more bonds did not meet it consistently within the tested range, so we
+assigned them the cap of 1,000 attempts
+(Figure~\ref{fig:flexibility-budget}A).
+
+% From figures/figure-6
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[page=6,width=\linewidth]{library-artwork.pdf}
+\caption{\textbf{New geometric states and changes in recovery.} (A) For the 90:10 mixture, each point gives the fraction of ligands adding at most five new 0.75~\AA{} states in the next 100 attempts. Curves show exact bond counts from two to five. Large circles mark the first sustained crossing of the 75\% target. (B) Tiered minus nearly even recovery at 0.75~\AA{} for identical generator totals. Bars show paired 95\% bootstrap intervals over entries within each group.}
+\label{fig:flexibility-budget}
+\end{figure*}
+
+
+On ref, this schedule used 496,230 attempts, 52.47\% fewer than assigning
+1,000 to each entry. Expected recovery at 0.75~\AA{} decreased by
+2.55 percentage points, from 92.33\% to 89.78\%
+(Table~\ref{tab:sampling-schedules}). To separate the effect of redistributing
+attempts from the effect of using fewer of them, we compared the schedule
+with a nearly even allocation of the same Qwen and LoQI totals.
+
+% From tables/table-2
+\begin{table*}[!htbp]
+\centering
+\caption{Expected recovery under four sampling schedules on 1,044 PDBbind ref entries.}
+\label{tab:sampling-schedules}
+\par\smallskip
+\sffamily \small
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+
+\shortstack{Schedule} & \shortstack{Attempts\\per ligand} & \shortstack{Qwen/LoQI\\ratio} & \shortstack{Total\\attempts} & \shortstack{Hit at 0.5~\AA{}\\(\%)} & \shortstack{Hit at 0.75~\AA{}\\(\%)} \\
+\midrule
+Uniform & 1,000 & 90:10 & 1,044,000 & 79.79 & 92.33 \\
+\cellcolor[HTML]{E2F1EE}Nearly even & 470 or 480 & 90:10 & 496,230 & 75.60 & \textbf{89.86} \\
+\cellcolor[HTML]{E2F1EE}By flexibility & 10 to 1,000 & 90:10 & 496,230 & 72.73 & \textbf{89.78} \\
+Production quotas & 11 to 1,100 & 10:1 & 564,113 & 73.81 & 90.31 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+Shaded schedules use the same number of attempts from each generator. The nearly even schedule averages over random assignment of 480 attempts to 555 ligands and 470 to the rest. For 0--2, 3, 4 and $\geq$5 strict rotatable bonds, the respective quotas are 10, 90, 700 and 1,000 by flexibility, and 11, 110, 880 and 1,100 in production. Estimates use the benchmark pools throughout. Rejected or unfilled slots count as misses. The same panel informed the schedule and its evaluation.
+\end{minipage}
+\end{table*}
+
+
+At equal totals, assigning attempts by flexibility improved recovery by
+5.68 percentage points for ligands with at least five rotatable bonds and
+reduced it by 5.21 points for those with at most two
+(Figure~\ref{fig:flexibility-budget}B). These changes largely offset one
+another across the panel at 0.75~\AA{} (difference $-0.08$ points, paired
+95\% interval $-0.86$ to 0.68). At 0.5~\AA{}, the nearly even allocation
+led by 2.87 points.
+
+\subsection{Structural validity and geometric diversity in the ChEMBL34 library}
+
+For ChEMBL34, we retained the four flexibility groups and adjusted the
+quotas. Production used ten Qwen attempts per LoQI attempt, with
+11, 110, 880, and 1,100 total attempts per structure in order of increasing
+flexibility. Applying these production quotas to the PDBbind ref pools
+gave 90.31\% expected recovery at 0.75~\AA{}
+(Table~\ref{tab:sampling-schedules}).
+
+We saved 1.26 billion Qwen geometries and 127.2 million LoQI geometries
+for 1,763,929 ChEMBL34 structures. The combined library contained 1.39
+billion conformers, averaging 786.8 per structure. Of these, 1.25 billion
+passed all 16 structural checks
+(Table~\ref{tab:library-accounting}). Both generators supplied a passing
+geometry for 1,723,693 structures, Qwen alone for 14,558, and LoQI alone
+for 1,923. Together they supplied at least one passing geometry for 98.65\%
+of structures. Neither supplied one for 23,755 structures. Pass rates were
+particularly low for the 4,760 structures with at least 128 atoms including
+hydrogens. In that group, 18.12\% of saved Qwen conformers and 20.12\% of
+saved LoQI conformers passed.
+
+% From tables/table-3
+\begin{table*}[!htbp]
+\centering
+\caption{Generation and structural validation for 1,763,929 ChEMBL34 structures.}
+\label{tab:library-accounting}
+\par\smallskip
+\sffamily \small
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+
+\shortstack{Measure} & \shortstack{Qwen} & \shortstack{LoQI} & \shortstack{Combined} \\
+\midrule
+Generation attempts & 1,272,210,150 & 127,221,015 & 1,399,431,165 \\
+Saved geometries & 1,260,709,741 & 127,221,015 & 1,387,930,756 \\
+\cellcolor[HTML]{E2F1EE}Passing geometries & 1,125,474,049 & 120,367,086 & \textbf{1,245,841,135} \\
+Pass rate among saved (\%) & 89.27 & 94.61 & 89.76 \\
+\midrule
+\cellcolor[HTML]{E2F1EE}Structures with at least one pass & 1,738,251 & 1,725,616 & \textbf{1,740,174} \\
+Structures with no pass & 25,678 & 38,313 & 23,755 \\
+Structures with a pass (\%) & 98.54 & 97.83 & 98.65 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+Geometry counts include repeats. Passing geometries satisfy all 16 structural checks, which exclude the energy-ratio test. The last three rows use distinct structure identifiers after joining the generator records. A single passing conformer from either generator suffices for the combined count. Qwen received ten attempts per LoQI attempt.
+\end{minipage}
+\end{table*}
+
+
+The number of passing conformers can overstate the diversity of a library
+if many conformers represent nearly the same shape. In a stratified sample
+of 600 structures, 384,311 of 426,096 saved conformers passed validation.
+Across the six flexibility groups, the mean fraction of original clusters
+retaining a passing member ranged from 83.7\% to 92.0\%
+(Figure~\ref{fig:production-clusters}). Even at the same budget of 1,100
+attempts, more flexible structures retained more distinct geometries.
+After reclustering the passing conformers, median cluster counts were
+528 for five or six rotatable bonds, 856.5 for seven or eight, and 903 for
+nine or more.
+
+% From figures/figure-7
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[page=7,width=\linewidth]{library-artwork.pdf}
+\caption{\textbf{Geometric diversity in a stratified sample of 600 ChEMBL34 structures.} (A) Cluster counts after the 16 structural checks. Each dot is a structure. Red dots mark zero. Bars give medians and interquartile ranges on a log(count + 1) axis. (B) Mean fraction of saved clusters with a passing member, holding the original assignments fixed. (C) Source shares pooled over clusters formed after filtering, by bond group. Greedy clustering uses symmetry-aware heavy-atom RMSD at 0.5~\AA{}. Qwen received ten attempts per LoQI attempt.}
+\label{fig:production-clusters}
+\end{figure*}
+
+
+In the most flexible group, 9.7\% of all passing clusters contained only
+LoQI conformers. Because the production budgets favored Qwen tenfold, we
+also compared the two sources separately at 100 attempts each. For five or
+six rotatable bonds, Qwen and LoQI averaged 76.2 and 40.4 passing clusters,
+respectively. For nine or more, the corresponding means were 79.3 and 83.4
+(Table~\ref{tab:production-diversity-controls}). At equal budgets, Qwen
+yielded more passing clusters for moderately flexible structures, while LoQI
+yielded slightly more in the most flexible group.
+
+
+% From discussion
+\section{Discussion}
+\label{sec:discussion}
+
+Two generators can recover the same fraction of bound shapes at a large
+budget yet differ in how reliably a small sample captures those shapes. LoQI
+placed a larger fraction of its conformers near observed structures and
+achieved higher mean PLINDER coverage at small budgets. Qwen sampled more
+distinct geometries and gained more from increasing the budget on the
+single-reference panels. Individual ligands could depart sharply from the
+average. For amprenavir, every LoQI match depended on drawing at least one
+of four conformers.
+
+The distribution of variation within a molecule also matters. For example,
+NExT-Mol sampled a wide range of angles around one acetazolamide bond but
+rarely generated a combination of torsions observed in several experimental
+structures (Figure~\ref{fig:torsional-diversity-discussion}). Conversely,
+many experimental structures can occupy a small region of conformational
+space (Figure~\ref{fig:conformer-landscapes}). A generator can then cover
+many references with few geometries. Cluster counts depend on sample size,
+order, and radius, while precision depends on which complexes have been
+observed. An unmatched conformer could be relevant to a protein absent
+from the reference collection.
+
+\subsection{Energy and the choice of geometries to retain}
+
+LoQI, trained on low-energy geometries, had the highest mean PLINDER
+coverage and precision at 0.75~\AA{}. The optimized ChEMBL3D ensembles
+also recovered more ref entries than any generator at the ChEMBL count.
+These observations are compatible with earlier findings that retaining
+only the lowest-energy members of an ensemble can exclude some bound
+shapes.\cite{gunther2006representation} The wider energy dispersion of
+Qwen does not establish which conformers accounted for its recovery.
+A narrow energy distribution can occur at high energy, and a few extreme
+values can inflate the standard deviation.
+
+Refining individual geometries and selecting which members of an ensemble
+to retain are separate decisions.\cite{mcnutt2023conformers} Minimizing
+the same RDKit geometries had opposite effects on PLINDER coverage at
+the two cutoffs. The torsion comparison used independently drawn ensembles
+and cannot isolate the effect of minimization. We preserved the generated
+coordinates in the library so that users can apply refinement or energy
+selection suited to their application.
+
+\subsection{Complementarity and the limits of the PLINDER panel}
+
+Imatinib and amprenavir illustrate how the generators complement each
+other. Each source supplied matches that the other
+missed, sometimes for most of a ligand's observed conformations. At a
+fixed budget, however, the benefit of including a second source depends
+on how many of those matches remain when fewer conformers are drawn from
+each source.
+
+The 1,067 experimental conformations in our PLINDER panel provide detailed
+information about the shapes of 22 manually selected ligands. The small
+number of distinct molecules limits how far we can generalize across
+chemical structures. Only 19 contributed to the primary pharmacophore
+analysis. Omitting amprenavir substantially reduced the advantage of the
+50:50 mixture for whole-ligand coverage. The high shared-feature coverage
+of all four mixtures at the largest budget also left little room to
+distinguish them.
+
+The choice of a Qwen-rich mixture reflects our preference for geometric
+diversity at similar observed pharmacophore coverage. The data do not
+establish a uniquely optimal ratio.
+For a search requiring a close match over the entire ligand, the exploratory
+PLINDER comparison suggests a potential advantage for a larger LoQI share.
+
+\subsection{Allocating attempts across molecules}
+
+The PDBbind ref analysis addressed a different constraint. With a fixed
+total number of attempts, sampling a flexible molecule more extensively
+leaves fewer attempts for other molecules. At 0.75~\AA{}, the gain in
+recovery among flexible ligands was largely offset by losses among less
+flexible ligands. At 0.5~\AA{}, distributing attempts nearly evenly yielded
+higher overall recovery. The benefit of the flexibility schedule thus
+depends on which ligands are given priority and how closely a conformer
+must match its reference.
+
+The stopping rule measures how often a generator adds distinct geometries.
+A generator concentrated around a few shapes can meet the rule early.
+At 900 attempts, for example, the median ratio of LoQI to Qwen state
+counts on ref was only 41.3\% (Supporting Section~\ref{sec:si-budgets}).
+We chose the 75\% criterion as a practical threshold. Requiring a larger
+fraction of ligands to meet it increased the budgets particularly for
+three or four rotatable bonds (Table~\ref{tab:saturation-coverage-sensitivity}).
+We derived and evaluated the schedule on the same panel, and the budgets
+also depend on the clustering radius and the assigned order of rejected
+attempts. Runtime savings would depend on the cost of generating each
+conformer.
+
+\subsection{Training exclusions and scope of the benchmarks}
+
+We excluded CASF core and PLINDER molecules and their fingerprint neighbors
+from Qwen's conformer training data. For PDBbind ref, the additional screen
+removed identity matches only. Qwen recovered 92.6\% of core entries and
+91.7\% of ref entries at the 1,000-candidate target. Both results come
+from the same jointly filtered training population. Because the panels
+differ in composition and size, their recovery rates cannot isolate the
+effect of excluding analogues. Equivalent exclusions have not been
+established for the external generators.
+
+The comparisons include differences in training data and postprocessing.
+Among Qwen models, the advantage of FSQ was more consistent for matching,
+while the advantage of larger models was clearer for structural validity
+(Figure~\ref{fig:qwen-size-representation}). Training exposure differed
+between representations, and training runs were not replicated. The core
+and ref panels are restricted to the intersection with ChEMBL3D. Differences
+in filtering and candidate pools further limit comparisons of absolute
+values across the structural and pharmacophore experiments.
+
+\subsection{Structural validity and diversity of the library}
+
+The full-library validation established how many molecules had at least one
+passing geometry. Clustering the stratified sample showed that many distinct
+geometries survived the checks, particularly for flexible molecules. The
+sample supports comparisons within flexibility groups. An unweighted average
+across the sample would overrepresent some groups in the full collection.
+The low pass rates for large molecules also make the distinction between
+saved and passing conformers important when selecting structures for use.
+
+Generation consumed 519.48 B200 GPU-hours for Qwen and 89.97 for LoQI at
+their respective quotas. Production differed from the benchmark in numerical
+execution and batching (Supporting Section~\ref{sec:production-details}).
+The production checks omit the energy-ratio test, and we did not measure
+experimental recovery or energy across the full collection. Applications
+requiring low-strain starting structures may need additional filtering.
+The effects of the observed diversity on docking, screening enrichment,
+and models trained on the library remain to be established.
+
+
+% From conclusions
+\section{Conclusions}
+\label{sec:conclusions}
+
+Greater geometric diversity did not consistently correspond to better
+recovery of bound conformations. Qwen and LoQI achieved similar mean
+coverage but differed in which bound shapes they recovered and how often
+they sampled them. Among mixtures with similar coverage of shared
+pharmacophore features, we favored one that retained a broader range
+of geometries. At a fixed total budget, directing more attempts to
+flexible ligands improved their recovery at the expense of less flexible
+ligands.
+
+These observations guided the construction of a library of 1.39 billion
+conformers for 1.76 million ChEMBL34 structures. At least one conformer
+passed the structural checks for 98.65\% of structures. In the stratified
+sample, the median number of clusters after validation ranged from 528
+to 903 across the three most flexible groups at the same sampling budget.
+The library preserves the generated coordinates and their validation
+results so that users can select geometries for their intended application.
+
+
+\section*{Data and Software Availability}
+
+The manuscript repository contains panel identities, selection records, training
+configurations and exclusion counts, per-ligand measurements, and the data and
+code for the figures and tables. It also includes the available generator
+manifests, generation metadata, and an index of evaluation records. The
+ChEMBL34 library retains the saved coordinates. We report structural checks
+separately so that the size of the library and the size of the passing subset
+can be distinguished.
+
+\textbf{[TODO: deposit the ChEMBL34 library, versioned benchmark data, analysis code, environment files,
+and evaluated checkpoints in permanent public repositories and insert their URLs or
+DOIs and access conditions here.]}
+
+\section*{Acknowledgements}
+
+\textbf{[TODO: funding and acknowledgements.]}
+
+\section*{Supporting information}
+
+The Supporting Information describes panel selection, Qwen training and benchmark
+exclusions, generator settings, and evaluation procedures. It reports additional
+matching thresholds, energy measurements, molecule-level and torsional analyses,
+Qwen model comparisons, pharmacophore queries, sampling schedules, and the
+production validation, diversity controls, and runtime measurements. The file
+\texttt{plinder22-molecules.csv} lists the PLINDER ligand identities.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% If you are using classical BibTeX rather than biblatex,
+%% remove the \printbibliography and uncomment the \bibliograpy one
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\printbibliography
+%\bibliography{acs-template.bib}
+
+% Keep the curated appendix visible in the main review PDF.
+\clearpage
+\begingroup
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\ifdefined\theHtable\renewcommand{\theHtable}{supporting.\arabic{table}}\fi
+\ifdefined\theHfigure\renewcommand{\theHfigure}{supporting.\arabic{figure}}\fi
+\section*{Appendix: Supporting Information}
+% From supporting-content
+% Shared by the main review manuscript and standalone Supporting Information.
+\providecommand{\manuscriptroot}{}
+\setcounter{section}{0}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thesection}{S\arabic{section}}
+\ifdefined\theHsection\renewcommand{\theHsection}{supporting.\arabic{section}}\fi
+
+\noindent\textbf{Contents}\par\smallskip
+\noindent\begin{tabular}{@{}llr@{}}
+Section & & Page \\
+\ref{sec:si-panels} & Evaluation panels & \pageref{sec:si-panels} \\
+\ref{sec:si-generators} & Conformer generators and training & \pageref{sec:si-generators} \\
+\ref{sec:si-evaluation} & Evaluation procedures & \pageref{sec:si-evaluation} \\
+\ref{sec:si-structural} & Supporting structural analyses & \pageref{sec:si-structural} \\
+\ref{sec:si-qwen} & Model size and coordinate representation & \pageref{sec:si-qwen} \\
+\ref{sec:si-pharmacophore} & Pharmacophore allocation & \pageref{sec:si-pharmacophore} \\
+\ref{sec:si-budgets} & Sampling budgets by ligand flexibility & \pageref{sec:si-budgets} \\
+\ref{sec:production-details} & Dataset construction, validation, and runtime & \pageref{sec:production-details} \\
+\end{tabular}
+
+\section{Evaluation panels}
+\label{sec:si-panels}
+% From selection-appendix
+\subsection{Selection of the core and ref evaluation panels}
+
+The core panel derives from CASF-2016 and contains 94 ChEMBL parent compounds.
+The ref panel derives from a frozen 4,838-entry subset of the PDBbind v2020
+refined set\cite{liu2017pdbbind,pdbbind2020release} and contains 1,042 ChEMBL parent compounds.
+All 4,838 input MOL2 files are byte-identical to the corresponding official v2020
+ligand files, retaining their coordinates, atom ordering, hydrogens, and bond records.
+The official refined-set index contains 5,316 complexes. The frozen subset omits
+all 266 CASF-2016 core entries present in that index and 212 additional entries.
+Its complete membership and file hashes are provided in the companion selection
+records. The two evaluation panels share 17 ChEMBL parent compounds but no
+crystal-complex identifiers. All 285 core inputs parsed successfully. Selecting
+one crystal per canonical heavy-atom isomeric SMILES identity gives 1,044 ref complexes.
+
+Table~\ref{tab:selection-counts} summarizes selection of the evaluation structures.
+The first rows describe membership of the frozen ref subset; subsequent exclusions
+are sequential and mutually exclusive, so a structure rejected at an earlier stage
+is not counted again. These are panel-selection counts, before
+generation or PoseBusters filtering of conformer ensembles.
+
+\begin{table}[htbp]
+\centering
+\caption{Structure selection for the core and ref panels. Exclusion rows give the
+number removed at that step; retained rows give the number remaining.}
+\label{tab:selection-counts}
+\begin{tabular}{@{}p{0.70\linewidth}rr@{}}
+\toprule
+Selection step & Core & Ref \\
+\midrule
+PDBbind v2020 refined-set entries & --- & 5,316 \\
+Absent from input subset: CASF core entries & --- & 266 \\
+Other entries absent from input subset & --- & 212 \\
+\midrule
+Input ligand structures & 285 & 4,838 \\
+Excluded: parsing or preparation failure & 0 & 11 \\
+Excluded: no exact ChEMBL3D SMILES match & 189 & 3,566 \\
+Excluded: no usable matching topology & 1 & 12 \\
+Excluded: no eligible torsional starting topology & 1 & 13 \\
+\midrule
+Retained matched complexes & 94 & 1,236 \\
+Removed by selecting one crystal per ligand identity & 0 & 192 \\
+\midrule
+Final evaluation complexes & 94 & 1,044 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The matching procedure reads the supplied MOL2 structures with RDKit and generates
+canonical heavy-atom isomeric SMILES. ChEMBL3D index matches must also have a readable
+topology record with matching stereochemistry. Identity checks use canonical isomeric
+SMILES and the stereochemical layers of InChI, assigning stereochemistry from the
+topology coordinates. Other stereoisomers sharing a ChEMBL parent identifier are not
+included. Torsional eligibility is checked on the prepared matching topology. The
+stored conformer count is restricted to the selected stereoisomer.
+
+Within the 1,236 matched ref complexes, 114 ligand identities occur in more than one
+crystal and account for 306 entries. Selecting one crystal for each of these identities
+removes 192 entries. The frozen selection ranks candidates by the SHA-256 digest of a
+fixed seed, the canonical heavy-atom isomeric SMILES, and the crystal identifier, with
+the crystal identifier breaking ties. The seed is
+\texttt{casf-ref-dedup-v1-20261030}. No generated structures or matching scores enter
+this selection. The complete candidate list, selected crystal identifiers, and ranking
+metadata are retained in the selection manifest.
+
+\clearpage
+% From plinder23-appendix
+\subsection{Selection and composition of the PLINDER-22 panel}
+
+PLINDER-22 is a manually curated panel of ligands observed in multiple PDB
+entries. We selected the panel without using the official PLINDER splits.
+We grouped ligand instances in the PLINDER 2024-06/v2 file
+\path{fingerprints/ligands_per_system.parquet} by full InChIKey to distinguish
+stereoisomers. The physicochemical criteria in Table~\ref{tab:plinder23-screen}
+retained 25,392 of 51,280 identities (49.5\%).
+
+% From tables/plinder23-screen
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{longtable}{@{}p{0.32\linewidth}p{0.61\linewidth}@{}}
+\caption{Physicochemical screening criteria. All conditions must be satisfied; numerical intervals include their endpoints.}\label{tab:plinder23-screen}\\
+\toprule
+Property & Requirement\\
+\midrule
+\endfirsthead
+\toprule
+Property & Requirement\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+RDKit parsing & Valid molecular SMILES\\
+Carbon and elements & At least one C; only C, N, O, S, P, F, Cl, Br, I, B, Si, Se\\
+Molecular weight & 150--650 Da\\
+Crippen cLogP & $-$1 to 6\\
+Hydrogen-bond donors & $\leq$5\\
+Hydrogen-bond acceptors & $\leq$10\\
+Rotatable bonds & $\leq$12\\
+Topological polar surface area & $\leq$140 \AA{}\textsuperscript{2}\\
+Heavy atoms & $\geq$10\\
+Absolute formal charge & $\leq$2\\
+\end{longtable}
+\endgroup
+
+
+We ranked eligible ligands by the number of distinct PDB entries, breaking ties
+by the number of PLINDER systems. This ordering limits the influence of structures
+with many copies of the same ligand. We manually selected 23 drugs and other
+drug-like ligands, excluding common crystallization additives, metabolites, and
+cofactors. The archived shortlist defines this selection and includes all 23
+identities used for training exclusions.
+
+Of 2,470 ligand instances on the shortlist, 2,455 could be matched to ligand SDF
+files in the PLINDER system archives. We used the coordinates as supplied, without
+reassigning alternate locations, protonation states, or tautomers. After removing
+hydrogens, we compared RDKit canonical SMILES without stereochemistry against
+the shortlist. Five records failed this check, leaving 2,450 structures.
+Excluding the 189 bortezomib structures because of covalent binding annotations
+left 2,261 structures for 22 ligands.
+
+To avoid counting nearly identical copies repeatedly, we retained one
+representative per group of structures for each ligand. Single-linkage clustering
+at a symmetry-corrected heavy-atom RMSD of $<0.05$~\AA{} reproduced all 1,070
+groups. In each group, the representative was the first instance in extraction
+order. Stereochemistry assigned from the coordinates disagreed
+with the shortlist for two chloramphenicol structures (PDB 2UXP) and one
+staurosporine structure (PDB 2OIC). Removing these three singletons left
+\textbf{1,067 reference conformations}. We aligned the retained structures
+for each ligand using a fixed triplet of anchor atoms.
+
+\clearpage
+% From tables/plinder23-statistics
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{longtable}{@{}p{0.50\linewidth}rrr@{}}
+\caption{Cleaned PLINDER-22 panel characteristics. Each identity receives equal weight in the median.}\label{tab:plinder23-statistics}\\
+\toprule
+Characteristic & Minimum & Median & Maximum\\
+\midrule
+\endfirsthead
+\toprule
+Characteristic & Minimum & Median & Maximum\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Distinct PDB entries per identity & 8 & 21.5 & 82\\
+PLINDER systems per identity & 8 & 39.5 & 116\\
+Evaluated reference conformers per identity & 8 & 40 & 117\\
+Molecular weight (Da) & 162.2 & 340.5 & 505.6\\
+Heavy atoms & 11 & 23 & 37\\
+Rotatable bonds & 1 & 5 & 11\\
+Crippen cLogP & -0.86 & 2.12 & 5.70\\
+TPSA (\AA{}\textsuperscript{2}) & 16.1 & 83.3 & 131.2\\
+\end{longtable}
+\endgroup
+
+
+The retained references span 552 distinct PDB entries and 1,045 PLINDER systems
+(Tables~\ref{tab:plinder23-statistics} and~\ref{tab:plinder23-molecules}).
+A system can contain several ligand instances, and different systems can contain
+nearly identical conformations. For example, 716 pleconaril instances yielded
+eight representatives. Each representative receives equal weight within its
+ligand, irrespective of the number of copies it represents. The number of
+references per ligand ranges from 8 to 117, with a median of 40.
+
+The companion \texttt{plinder22-molecules.csv} lists the molecular identities,
+descriptors, and selection frequencies. The source file index and reference
+manifest link each representative to its PDB entry, PLINDER system, and group
+members.
+
+\clearpage
+% From tables/plinder23-molecules
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{longtable}{@{}rlcrrrrrr@{}}
+\caption{The 22 evaluated molecules in selection order. CCD denotes the Chemical Component Dictionary code. Counts describe the PDB entries, PLINDER systems, and reference conformations represented in the evaluation panel.}\label{tab:plinder23-molecules}\\
+\toprule
+Rank & Molecule & CCD & \shortstack{Distinct\\PDBs} & \shortstack{PLINDER\\systems} & \shortstack{Evaluated\\references} & \shortstack{MW\\(Da)} & \shortstack{Heavy\\atoms} & \shortstack{Rotatable\\bonds}\\
+\midrule
+\endfirsthead
+\toprule
+Rank & Molecule & CCD & \shortstack{Distinct\\PDBs} & \shortstack{PLINDER\\systems} & \shortstack{Evaluated\\references} & \shortstack{MW\\(Da)} & \shortstack{Heavy\\atoms} & \shortstack{Rotatable\\bonds}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & Staurosporine & STO & 82 & 116 & 117 & 466.5 & 35 & 2\\
+2 & Actinonin & BB2 & 38 & 79 & 82 & 385.5 & 27 & 11\\
+3 & Acetazolamide & AZM & 37 & 81 & 81 & 222.3 & 13 & 2\\
+4 & Cyclothiazide & CYZ & 28 & 63 & 63 & 389.9 & 24 & 2\\
+5 & Triclosan & TCL & 32 & 79 & 81 & 289.5 & 17 & 2\\
+6 & Trimethoprim & TOP & 29 & 56 & 58 & 290.3 & 21 & 5\\
+7 & Chloramphenicol & CLM & 25 & 66 & 67 & 323.1 & 20 & 6\\
+8 & Imatinib & STI & 28 & 50 & 50 & 493.6 & 37 & 7\\
+9 & Amprenavir & 478 & 25 & 29 & 29 & 505.6 & 35 & 11\\
+10 & S-thalidomide & EF2 & 23 & 40 & 40 & 258.2 & 19 & 1\\
+11 & Indomethacin & IMN & 23 & 31 & 33 & 357.8 & 25 & 4\\
+12 & Nicotine & NCT & 20 & 62 & 62 & 162.2 & 12 & 1\\
+13 & IBMX & IBM & 20 & 38 & 38 & 222.2 & 16 & 2\\
+14 & Diclofenac & DIF & 20 & 45 & 50 & 296.2 & 19 & 4\\
+15 & Colchicine & LOC & 19 & 29 & 29 & 399.4 & 29 & 5\\
+16 & Dexamethasone & DEX & 19 & 31 & 31 & 392.5 & 28 & 2\\
+17 & Fluconazole & TPF & 17 & 27 & 27 & 306.3 & 22 & 5\\
+18 & Fosmidomycin & FOM & 15 & 26 & 26 & 183.1 & 11 & 5\\
+19 & Bromosporine & BMF & 15 & 21 & 22 & 404.5 & 28 & 5\\
+20 & 4-Hydroxytamoxifen & OHT & 14 & 39 & 40 & 387.5 & 29 & 8\\
+21 & Trichostatin A & TSN & 15 & 29 & 33 & 302.4 & 22 & 6\\
+22 & Pleconaril & W11 & 8 & 8 & 8 & 381.4 & 27 & 6\\
+\end{longtable}
+\endgroup
+
+\clearpage
+
+\section{Conformer generators and training}
+\label{sec:si-generators}
+% From tables/generation-methods
+% Exact source: method-data/generation-methods.csv.
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.14}
+\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.125\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.195\linewidth}>{\raggedright\arraybackslash}p{0.215\linewidth}@{}}
+\caption{Evaluated generation pipelines and the stored comparison ensemble. Published method descriptions and inspected core/ref adapters are distinguished in the notes.}\label{tab:generators}\\
+\toprule
+Method & Representation / sampling & Training data and model & Input / initialization & Processing before common core/ref filtering \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+Method & Representation / sampling & Training data and model & Input / initialization & Processing before common core/ref filtering \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{Continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+ChEMBL3D-PB\cite{nikitin2025loqi} & Stored optimized conformers & ChEMBL3D reference resource & Matched stereoisomer and its stored coordinates & PoseBusters filtering; no new generation \\[3pt]
+RDKit raw\cite{wang2020etkdg} & ETKDGv3 distance geometry with experimental torsion preferences & No learned model & Molecular graph; random-coordinate embedding & Chirality enforcement and finite-coordinate check; no added minimization \\[3pt]
+RDKit minimized\cite{wang2020etkdg} & ETKDGv3 distance geometry with experimental torsion preferences & No learned model & Same embedding procedure; separately sampled pool & MMFF94s minimization, up to 500 iterations \\[3pt]
+Torsion raw & Uniform perturbation of eligible torsions & No learned model & Stored matched geometry; displacements within $\pm$120$^\circ$ & Steric clash filtering \\[3pt]
+Torsion minimized & Uniform perturbation of eligible torsions & No learned model & Same seed procedure; separately sampled pool & Clash filtering, MMFF94s minimization, repeat clash check \\[3pt]
+LoQI\cite{nikitin2025loqi} & Stereochemistry-aware equivariant coordinate diffusion & Low-energy ChEMBL3D structures; released diffusion model & Stereochemical molecular graph; Gaussian coordinate prior & Direct coordinate output; no added minimization in the inspected core/ref adapter \\[3pt]
+Torsional Diffusion\cite{jing2022torsional} & Diffusion over rotatable-bond torsion angles & GEOM-DRUGS; drugs\_default model & RDKit seed conformers with randomized torsions & Preserves seed local geometry; optional MMFF relaxation is disabled by default in the adapter \\[3pt]
+MCF drugs-L\cite{wang2024mcf} & Diffusion of coordinate fields over graph Laplacian features & GEOM-DRUGS; large MCF model & Graph spectral features and Gaussian coordinate noise; RDKit graph preparation & Coordinate rescaling; no added minimization in the inspected core/ref adapter \\[3pt]
+NExT-Mol DMT-L\cite{liu2025nextmol} & Coordinate diffusion transformer with atom and pair representations & GEOM-DRUGS; DMT-L, without MoLlama conditioning & Molecular graph; Gaussian coordinate noise & Direct coordinate output; no added minimization in the inspected core/ref adapter \\[3pt]
+FlowR\cite{cremer2025flowr} & Equivariant flow matching with the molecular graph held fixed & Published ligand pretraining: ZINC3D, PubChem3D, Enamine REAL, OMol25; local v2.2\_mol model & Ligand-only generation; harmonic graph-based coordinate prior & Force-field cleanup (MMFF, UFF fallback) and stereochemistry checks \\[3pt]
+Qwen 1.7B FSQ\cite{geikyan2026coordtoken} & Autoregressive generation of discrete coordinate tokens & Filtered conformer corpus; Qwen3-1.7B-Base, one epoch, step 41,054 & Molecular SMILES; sequential coordinate-token sampling & FSQ coordinate decoding before common validity filtering \\[3pt]
+\end{longtable}
+\noindent Descriptions combine the original method papers and repositories with the inspected core/ref adapters. FlowR training resources describe the published ligand-pretraining recipe; the exact training lineage of the local v2.2\_mol checkpoint still requires confirmation. NExT-Mol DMT-L is evaluated without MoLlama conditioning. Optional upstream processing is not assumed to have been enabled. All core/ref ensembles subsequently undergo the specified PoseBusters filtering. Available run manifests and configuration records are indexed in the companion repository. Qwen training and benchmark exclusions are described in the training appendix and Table~\ref{tab:qwen-training}.
+% AUTHOR: verify exact run metadata; do not substitute current upstream defaults for historical settings.
+\par\smallskip
+\noindent For PLINDER, torsion sampling starts from one ETKDGv3 conformer built from
+isomeric SMILES, without experimental coordinates. Raw and minimized pools are sampled
+separately from that geometry, each with 1,000 retained conformers. The minimized pipeline
+applies clash checks before and after MMFF94s optimization and rejects stereochemical
+mismatches. In contrast, PLINDER RDKit minimization operates on the saved raw conformers
+in their original order. Both allow 500 optimization iterations and retain outputs
+that reach this limit. Validity checks use the reference atom order; coverage and
+clustering use the full supplied pools.
+\par
+\endgroup
+
+% From training-appendix
+\subsection{CoordToken and Qwen training}
+\label{sec:qwen-training-details}
+
+\subsubsection{Representation and training collection}
+
+We use the CoordToken finite scalar quantization representation described by
+Geikyan et al.\cite{geikyan2026coordtoken} to encode centered heavy-atom coordinates
+in SMILES atom order. It transmits one discrete code per atom and one molecular
+code. The fixed decoder reconstructs Cartesian coordinates. The tokenizer used
+here was trained for two epochs on the benchmark-filtered collection of
+187,398,101 conformer records. Architecture and tokenizer training methodology
+are described in the CoordToken paper. The analysis code includes checkpoint
+and corpus records.
+
+The collection combines public molecular-geometry resources, primarily PubChem3D,
+ZINC, nablaDFT, GEOM, and ChEMBL3D. Corpus splits use molecular identity, with
+exact duplicate records removed before benchmark exclusions. Source counts,
+splitting rules, and export details are supplied in the companion repository.
+
+\subsubsection{Benchmark exclusions}
+
+We defined the exclusion sets before restricting the benchmarks to their final
+evaluation panels. For matching only, we uncharged molecular copies and
+converted them to canonical tautomers. We treated two structures as identity
+matches if they shared either the connectivity block of the normalized InChIKey
+or the stereochemistry-independent \texttt{HetAtomProtomer} hash. The retained
+records preserve the original structures and coordinates.
+
+For the 285 CASF core ligands and 23 shortlisted PLINDER ligands, we searched
+for analogues of both the benchmark molecules and their identity matches in the
+source collection. We excluded molecules with Morgan fingerprint Tanimoto
+similarity strictly greater than 0.4 to any query, together with their normalized
+identity matches. Fingerprints used radius 2, 2,048 bits, and no chirality.
+We performed one round of similarity expansion and applied additional
+plain-identity and canonical-tautomer screens. The 1,236 PDBbind ref candidates
+contributed only normalized identity matches. An analogue of a ref molecule
+could still be removed if it met a core or PLINDER exclusion criterion.
+
+Of 189,792,028 deduplicated training conformer records, the core screen removed
+2,201,663, the PLINDER screen removed a further 163,118, and the ref screen
+removed another 29,146. These incremental counts assign each record to its first
+applicable exclusion. The remaining 187,398,101 conformer records supplied
+the common source for all four Qwen configurations before representation-specific
+export. The counts refer to conformers, so a single molecule can contribute
+many records. The audit covers the study's conformer training corpus, including
+the training of the CoordToken checkpoint used here. It does not establish the
+contents of the original language-model pretraining data, other tokenizer
+development data, or external generators' training sets.
+
+\subsubsection{Language-model training and generation}
+
+The four configurations initialize from Qwen3-0.6B-Base or
+Qwen3-1.7B-Base.\cite{yang2025qwen3} Binned coordinates use 256 interior bins over
+$-12$ to $12$~\AA{} and two overflow symbols. FSQ sequences use the fixed CoordToken
+encoder and decoder. Both representations pair a SMILES prompt with a
+coordinate-enriched SMILES sequence.
+
+Training minimizes next-token cross-entropy in packed contexts of 4,096 tokens,
+masking padding and predictions across record boundaries. AdamW uses a peak
+learning rate of $8\times10^{-4}$ and an effective batch of 144 packed sequences.
+The rate warms up for 500 updates and decays linearly over the final 10\% of
+training. All four checkpoints complete one epoch without task-specific
+fine-tuning. The primary model is the 1.7B FSQ checkpoint at step 41,054.
+Within each representation, the two sizes share an export and schedule.
+Training exposure differs between representations (Table~\ref{tab:qwen-training}),
+so the comparison does not isolate encoding alone. Full training configurations
+are supplied with the code.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{Qwen training exposure for the size and representation comparison. Input tokens exclude padding and include record separators;
+supervised targets exclude masked positions. Counts describe records and tokens,
+not distinct molecules.}
+\label{tab:qwen-training}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Records & Updates & Input tokens & Supervised targets \\
+\midrule
+0.6B binned & 183,835,937 & 66,057 & 38,617,041,975 & 38,433,206,038 \\
+1.7B binned & 183,835,937 & 66,057 & 38,617,041,975 & 38,433,206,038 \\
+0.6B FSQ & 187,398,101 & 41,054 & 24,094,469,044 & 23,907,070,943 \\
+1.7B FSQ & 187,398,101 & 41,054 & 24,094,469,044 & 23,907,070,943 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Generation requests 1,000 samples per molecule at temperature 1.0 and top-$p$ 1.0.
+Core and PLINDER use seed 42; ref uses four shards with seeds 42--45.
+Incomplete conformer blocks, molecular-graph mismatches, and decoding failures
+are rejected before subsequent PoseBusters assessment. The FSQ decoder is the
+same checkpoint used for the training export. Available run metadata and the
+remaining gaps in execution records are documented in the companion repository.
+
+\clearpage
+
+% From evaluation-protocol-appendix
+\section{Evaluation procedures}
+\label{sec:si-evaluation}
+
+\subsection{Classical generation and minimization}
+
+RDKit ETKDGv3\cite{wang2020etkdg} generates conformers from the molecular graph using distance
+geometry and experimental torsional preferences, with stereochemistry enforced. We evaluate
+both the embedded coordinates and a pipeline that adds MMFF94s\cite{halgren1999mmff94s}
+minimization. The random torsion baseline samples displacements uniformly within
+$\pm120^\circ$ around eligible torsions and rejects severe steric clashes.
+
+Torsion candidates are sampled from one starting geometry per molecule. Core/ref sampling uses the
+matched ChEMBL3D topology coordinates, whereas PLINDER embeds the molecular graph
+from isomeric SMILES with ETKDGv3. Neither uses experimental reference coordinates.
+Every candidate begins from the same seed geometry, with all eligible torsions
+perturbed independently. Eligible bonds are non-ring single bonds whose endpoints
+are not terminal atoms or involved in triple bonds; flanking heavy atoms are preferred
+when defining the dihedral. A clash is a heavy-atom distance below 0.7 times the RDKit
+distance-geometry lower bound, excluding bonded pairs and pairs separated by two bonds.
+
+Raw and minimized torsion ensembles use separate random samples from that starting
+geometry. The minimized pipeline first collects 1,500 candidates passing the clash
+check, minimizes them with MMFF94s for up to 500 iterations, and repeats the clash check.
+Converged outputs and outputs reaching the iteration limit are eligible for retention;
+other minimization failures are rejected. Sampling continues in tranches of 500 candidates
+as needed to fill a pool of 1,000 survivors. These are separate pipeline comparisons,
+not paired transformations of the same raw conformers.
+
+For PLINDER, the global seed is 42, with reproducible molecule-specific seeds for
+embedding and separate raw and minimized sampling streams. The single ETKDGv3 start
+allows up to eight embedding attempts and must have finite coordinates and the requested
+stereochemistry. Raw sampling continues until 1,000 clash-passing conformers are obtained.
+Minimized candidates must also retain the requested stereochemistry after optimization;
+mismatches are rejected and replaced through further sampling. Torsion sampling is capped
+at 1,000 batches per pool. Hydrogens are present during generation and minimization and
+removed from the saved conformers. Each of the 22 molecules has 1,000 outputs in each pool.
+
+The PLINDER RDKit comparison instead minimizes the 1,000 saved raw conformers per molecule
+in their original order. Reference coordinates are removed before embedding from the molecular
+graph. Hydrogens are rebuilt before MMFF94s optimization, with a 500-iteration limit,
+and removed afterward. All outputs, including those reaching the iteration limit, are
+retained without replacement sampling or an additional clash check. The core/ref RDKit
+raw and minimized pools are sampled separately. All four PLINDER classical pools are
+evaluated against the same cleaned references, with PoseBusters validity assessed separately.
+
+\subsection{Candidate targets and retained pools}
+
+For core and ref, we use two sampling targets to reflect different aspects of dataset construction. At the
+ChEMBL-count target, each method is assigned the number of conformers stored
+for the corresponding ChEMBL3D stereoisomer before PoseBusters filtering. The subset is drawn without replacement from the available candidate pool and
+capped at the pool size. The second target uses a pool of up to 1,000 candidates per molecule. These
+are two targets applied to existing pools, rather than independent generation runs at each target.
+
+A candidate is a conformer in the saved pool after the generator's own preparation,
+including any method-specific minimization or clash rejection. The target therefore counts
+available candidates, not all attempted embeddings, decoded sequences, or optimization attempts.
+Both targets are defined before PoseBusters filtering. Rejected conformers are not replaced, so
+retained ensemble sizes differ between methods. ChEMBL3D-PB remains the same finite stored
+ensemble when generators receive the larger allowance. Candidate selection is reproducible using
+fixed seeds; the comparisons do not match retained ensemble sizes or computational cost.
+PLINDER uses the supplied generated ensembles and is not included in this two-target comparison.
+
+Core/ref structural metrics use only conformers passing the molecular identity,
+stereochemistry, and intramolecular geometry checks below. PLINDER whole-molecule
+coverage and clustering instead use the full supplied pools, with PoseBusters
+validity reported separately. The PLINDER pass rate pools passing and supplied
+conformers across all molecules. The pharmacophore analysis applies its own
+downstream validity gates, as specified in its subsection. These filtering
+conditions must be retained when interpreting or reproducing each comparison.
+
+\subsection{Validity checks and aligned distances}
+
+The configured PoseBusters assessment checks loading, sanitization, InChI conversion,
+connectivity, radicals, molecular formula, bond connectivity, tetrahedral chirality,
+and double-bond stereochemistry. Distance-geometry checks ignore hydrogens and use
+configured tolerances of 0.25 for bond lengths and angles and 0.3 for internal clashes.
+The bounds matrix enables 1--5 bounds, van der Waals scaling, and triangle smoothing,
+and disables the macrocycle 1--4 option. Aromatic five- and six-membered rings and
+trigonal carbon--carbon double bonds have a maximum deviation from planarity of
+0.25 \AA{}. The energy-ratio check compares the candidate's UFF energy
+with the mean energy of 50 UFF-minimized ETKDGv3 conformers of the same
+molecule. PoseBusters 0.6.5 uses random starting coordinates and seed 42 for
+this ensemble. The ratio must be at most 100. This check is separate from the
+MMFF94s single-point analysis. No receptor-contact tests are included.
+
+We calculated heavy-atom RMSDs with RDKit's \texttt{GetBestRMS}, using up to
+1,000,000 atom mappings and treating conjugated terminal groups as symmetric.
+For core and ref, an alignment exception triggers a second attempt using
+corresponding atom indices. When we repeated reference matching with RDKit
+2025.09.6 on the retained core and ref pools, all 11,514,749 comparisons in
+the main analysis succeeded without this fallback. Both hit rates and all
+per-entry minima agreed with the reported results to numerical precision.
+
+For PLINDER, we excluded undefined distances when selecting the nearest
+match. Across the ten methods in the main comparison, 54 of 10,641,172
+pairwise distances were undefined. Every experimental and generated conformer
+had a finite nearest match. For the classical PLINDER baselines, atoms were
+reordered to match the reference topology before validity checking.
+
+\subsection{Geometric diversity and reference matching}
+
+For each nonempty ensemble, greedy clustering processes conformers in saved order.
+The first conformer initializes the representative set. Each subsequent conformer
+is assigned to its nearest representative if the aligned heavy-atom RMSD is
+strictly below the clustering radius; otherwise it starts a new cluster.
+Representatives are not updated. If no finite comparison to an existing
+representative is available, the implementation starts a new cluster. We report cluster counts at 0.5 and 1.0~\AA{} and the largest-cluster
+fraction at 1.0~\AA{}, defined as that cluster's membership divided by the ensemble
+size. Counts and fractions are averaged across molecules with defined measurements.
+Empty ensembles have undefined cluster summaries. These counts depend on pool size
+and order; they do not identify occupied energy basins. The randomized orderings
+used for reference landscapes and allocation-level diversity are specified in
+their respective subsections.
+
+For core and ref, each retained conformer is aligned to the entry's experimental ligand.
+The minimum finite RMSD defines that entry's best match. Hit@0.5 and Hit@0.75
+are the fractions of all entries with a match at or below the corresponding
+cutoff. Empty, missing, or wholly unmeasurable outputs count as misses. Best RMSD
+is the arithmetic mean of the per-entry minima with defined measurements, not
+the mean over every generated conformer. ChEMBL3D-PB is evaluated against the
+same experimental reference using its retained stored ensemble.
+
+For PLINDER, the reference-by-generated RMSD matrix supplies a nearest-generated
+distance for each experimental reference and a nearest-reference distance for
+each generated conformer. COV-R is the fraction of references with a generated
+match at or below the cutoff; COV-P is the fraction of generated conformers with
+a reference match at or below it. MAT-R and MAT-P are the means of these nearest
+distances in the reference and generated directions, respectively. Metrics are
+calculated within each molecule and then averaged equally across the 22 molecules.
+Reference representatives receive equal weight within a molecule, regardless of
+how many source records they represent. The primary cutoff is 0.75~\AA{}, with
+0.5~\AA{} and threshold curves reported additionally.
+Experimental reference collections are incomplete, so
+an unmatched generated conformer is not automatically irrelevant to binding.
+
+\subsection{Aggregation, missing outputs, and uncertainty}
+
+Unless explicitly stated otherwise, summaries weight molecules equally. Core/ref hit
+rates retain all 94 core or 1,044 ref entries in their denominators, including
+missing and empty outputs. Continuous summaries use finite measurements, and
+retained-conformer means include zeros. The principal PLINDER PoseBusters rate
+is pooled across conformers rather than averaged across molecules. PLINDER cluster counts use the supplied ensembles, whereas energy summaries
+use only passing conformers with defined energies. Defined entry counts
+accompany the archived table data and retained-pool summaries.
+
+We computed means and paired changes before rounding. For paired
+structural comparisons we resampled ligands or entries with replacement
+20,000 times (NumPy default generator, seed 20261214). Each draw retained
+the values for all methods for the same ligands. We took the 2.5th and
+97.5th percentiles of the resulting mean differences. The pharmacophore
+comparisons used the original 5,000 paired resamples described below.
+These intervals quantify sensitivity to the ligand sample, conditional on
+the observed conformer pools. They exclude between-run variation in training
+and generation. We trained each Qwen configuration once. The companion
+repository provides the recorded software versions, evaluation settings,
+and alignment checks. Some package versions and runtime overrides were
+unrecorded.
+
+\subsection{Common-hydrogen energy calculation}
+
+We evaluate the PoseBusters-passing PLINDER subsets and retained core/ref
+ChEMBL-count ensembles with MMFF94s, using a common hydrogen preparation for every method.
+The core/ref calculation uses RDKit 2025.09.6; PLINDER uses the saved common-hydrogen
+energy summaries from its evaluation pipeline. Existing hydrogens are removed and rebuilt with assigned coordinates, and a single-point
+energy is calculated without optimizing either hydrogen or heavy-atom positions. This preserves the conformations used for
+clustering and recovery and avoids differences arising from whether a generator supplied
+hydrogen coordinates. Saved PoseBusters membership is preserved in all panels.
+Energies are reported in kcal mol$^{-1}$, with the nonbonded threshold set to 100
+and interfragment interactions ignored. Calculation settings,
+coordinate-preservation checks, and source records are archived with the energy results.
+
+For each molecule and method, we calculate the population standard deviation of energy
+across conformers. We summarize dispersion by the median of these standard deviations across ligands. All 22 ligands contribute to each full-pool cluster count. FlowR has no passing conformers for 4-hydroxytamoxifen, so its energy summary uses 21 ligands. All 192,356 passing PLINDER conformers have finite energy evaluations.
+This summary limits the influence of molecules with exceptionally large energy spreads.
+Supporting Table~\ref{tab:energy-summary} also gives the mean of the standard deviations.
+For core and ref, it additionally reports the median of per-molecule mean energies and the
+median paired difference in mean energy relative to the ChEMBL3D ensemble of the same molecule. Undefined energies are omitted from the energy moments and counted separately in Supporting
+Table~\ref{tab:energy-summary}; all finite values, including extreme values, remain in the summaries.
+Energy spread describes dispersion under this force field; it is neither a count of energy
+basins nor a binding free energy.
+
+\subsection{Expected recovery across sampling budgets}
+
+To examine how recovery changes with candidate budget, we evaluated each core/ref panel at 63
+candidate budgets from 10 to 1,000 using the saved fixed-target pools.
+We compared Qwen, LoQI, FlowR, and NExT-Mol. For each entry and budget,
+we calculated the exact probability that a uniformly selected subset without replacement would
+contain at least one retained conformer within the RMSD cutoff. We used the candidate count and the
+number of qualifying conformers to calculate this probability directly, rather than repeatedly
+drawing random subsets. Rejected candidates consume budget but cannot produce a hit. Budgets are
+capped at the available candidate count. Expected recovery averages these probabilities across
+all 94 core or 1,044 ref entries, with empty retained pools contributing zero.
+
+We report expected recovery at an RMSD cutoff of 0.75 \AA{}. The stored
+ChEMBL3D-PB ensemble supplies a fixed recovery reference. The mean matched counts before filtering were 81.2 for core and 68.9 for ref. The matched experiment uses each entry's own count. These calculations describe sampling within
+the available pools; they do not extrapolate beyond them.
+
+For PLINDER, we use the same 63 budgets and the saved reference-by-generated RMSD
+matrices for the same four methods. Sampling uses the supplied
+ensembles without a common PoseBusters filter. Pool sizes range from 958 to 1,000
+for Qwen and from 121 to 1,000 for FlowR; LoQI and NExT-Mol supply 1,000 per molecule.
+A budget exceeding a molecule's pool size uses its entire pool. For each reference,
+expected coverage is the exact probability of selecting at least one conformer
+within 0.75 \AA{}, calculated from its number of qualifying conformers and the pool
+size. To calculate expected MAT-R, we sort each reference's distances to the generated
+conformers and weight each distance by the probability that its rank is the smallest
+selected rank. Both expectations are averaged first across references within each
+molecule, then equally across the 22 molecules.
+
+For these four methods, we treated the five undefined distances (four for LoQI
+and one for NExT-Mol) as infinite. Each affected reference has only one such
+pair, so every subset of at
+least 10 conformers contains a finite match; no reference is excluded. Full-pool
+COV-R and MAT-R reproduce the reported molecule-level results. These are exact
+expectations within the saved pools, not repeated generation runs or extrapolations.
+
+\subsection{Reference overlap and exploratory mixture coverage}
+We tabulated whether a reference had a match within 0.75~\AA{} from each of the two complete supplied ensembles. These counts pool references. All percentages in the primary comparison average over ligands.
+
+For each reference and source $s$, $N_s$ denotes the supplied ensemble size, $h_s$ the number of matching conformers and $k_s$ the draw size. Under independent uniform draws without replacement within each source, the probability of any match is
+\[
+1-\prod_s \frac{\binom{N_s-h_s}{k_s}}{\binom{N_s}{k_s}}.
+\]
+A numerator with fewer available conformers than requested is zero. We averaged over references within each ligand and then over the 22 ligands. Each mixture uses 1,000 total draws and the pure Qwen row uses the available pool for each ligand. This whole-ligand analysis uses unfiltered supplied pools. The subsequent pharmacophore experiment uses separately cached and screened conformers.
+
+For the exploratory contrast between the 50:50 and 90:10 mixtures,
+we calculated the mean paired difference over the 22 ligands and repeated
+the calculation after omitting each ligand in turn. For amprenavir, the
+number of distinct LoQI conformers that matched any reference was
+$1{,}000 \times 0.004 = 4$ from the unrounded precision. The probability
+of drawing none of these in a sample of 100 was
+$\binom{996}{100}/\binom{1000}{100}$. For expected coverage we used each
+reference's own match count in the equation above, including zeros for
+the two unmatched references.
+
+\subsection{PLINDER-22 pharmacophore allocation experiment}
+
+The allocation experiment uses existing caches of 1,000 conformers per
+PLINDER-22 identity for Qwen, LoQI, RDKit raw, and RDKit minimized; no conformers
+were generated for this analysis. Cache acceptance precedes the stricter coverage
+validity gates. The original Qwen cache contained 21,947 accepted conformers; its
+completion pass made 59 additional decoding attempts, retained 53 additions, and
+rejected six identity mismatches, yielding 1,000 accepted cached conformers for each
+of 22 molecules. This upstream generation effort is reported separately from the
+allocation budget and does not provide a common timing comparison with LoQI. CDPKit
+1.3.0 supplies feature perception, ligand
+pharmacophore alignment, database construction, and native Boolean matching.
+Queries contain positional centers only: feature directions and exclusion volumes
+are disabled, candidates may contain additional features, and screening does not
+alter candidate internal coordinates.
+
+The four families vary the structural information used to construct a query.
+Individual ligand queries use features perceived from one experimental ligand pose.
+Individual interaction queries retain the ligand features selected in one native
+ligand--protein complex. Up to six poses per molecule were selected
+deterministically across PDB entries and native conformational clusters. Shared
+ligand queries align multiple poses by their ligand features and retain their
+supported feature core. Shared protein queries first align sequence-resolved pocket
+C$\alpha$ atoms and transform the interaction features into that protein-site frame;
+no subsequent feature realignment is applied. The primary shared arm uses two
+construction PDB entries with support in both and excludes all records from a held-out
+PDB entry. Three-construction-entry all-support and two-of-three-support arms are
+retained as sensitivities.
+
+For each parent hypothesis, queries require three of three, four of four, five of
+five, six of six, four of five, or five of six features, together with the full
+available hypothesis. At most five deterministic, non-collinear subsets are retained
+for each requirement using seed 20261118. The same query is reused at 0.5, 0.75,
+and 1.0~\AA{} positional tolerances, so changing the radius does not rebuild the
+hypothesis. The realized grid contains 57,459 unique query contents from 809 parent
+hypotheses (Supporting Table~\ref{tab:cdpkit-query-scope}), evaluated in 2,688 primary
+combinations of query family, feature requirement, tolerance, source allocation,
+and budget. References, folds,
+query rules, seeds, validity rules, and source hashes were frozen before full
+candidate screening. Exact-match, rigid-motion, missing-feature, omitted-feature,
+radius-boundary, mirror-identity, duplicate-record, record-axis, and source-coordinate
+controls were checked before the complete screen.
+
+The main stringent cell requires six of six features within 0.5~\AA{}. The
+individual-ligand arm contains 612 subset queries from 126 parents and 21 molecules;
+the shared-ligand arm contains 601 queries from 124 parents and 19 molecules.
+The corresponding interaction arms contain 271 queries from 72 parents and 18
+molecules and 186 queries from 48 parents and 11 molecules, respectively. Queries
+derived from the same molecule are correlated; the molecule, rather than the query,
+is therefore the resampling unit.
+
+The allocation grid contains pure Qwen and LoQI, Qwen/LoQI ratios of 90:10, 75:25,
+50:50, and 25:75, and the two RDKit controls. Cached-conformer budgets of 20, 100, 500,
+and 1,000 give exact integer source quotas; at budget 1,000, 50:50 means 500 accepted
+cached Qwen conformers plus 500 accepted cached LoQI conformers. If a source cache
+has 1,000 entries and $h$ valid matches for a query, its no-hit probability for $n$
+uniformly sampled entries without replacement is
+$\binom{1000-h}{n}/\binom{1000}{n}$. A mixed allocation multiplies the source-specific
+no-hit probabilities. A valid match must pass the native CDPKit query, PoseBusters,
+stored-graph identity, and coordinate-derived identity checks. Entries rejected at
+these downstream gates consume the requested cached-conformer budget and are not replenished.
+Supporting Table~\ref{tab:cdpkit-validity} reports the pooled gate counts.
+
+Coverage is averaged first across subset variants within a parent, then across
+parents or folds within a molecule, and finally equally across molecules. The
+primary analysis uses one pose for each individual query, two construction
+poses with all-pose support for each shared query, the six-of-six requirement,
+and a 0.5~\AA{} tolerance. Shared-ligand queries provide the primary allocation
+endpoint because their feature core is supported across multiple ligand poses without
+using protein information. Individual-ligand queries provide ligand-only corroboration;
+interaction queries are reported as secondary validation of binding-site relevance.
+Confidence intervals and paired differences use 5,000 molecule-level bootstrap
+resamples and are exploratory without adjustment for the full grid. The main allocation comparison includes all four mixtures, the two
+single sources, and minimized RDKit. Table~\ref{tab:cdpkit-endpoint-coverage}
+also reports raw RDKit and the additional query families. Coverage is the primary
+task-specific criterion, while diversity is used as a global allocation-level measure
+of retained geometric breadth. Diversity uses 20 reproducible
+without-replacement draws per allocation and budget. PoseBusters- and identity-passing
+members are greedily clustered by symmetry-aware heavy-atom RMSD at 0.5 and
+1.0~\AA{}. The main display reports the number of greedy clusters averaged first
+across draws and then across molecules;
+the Supporting Information additionally reports the effective cluster count, defined
+as the exponential of Shannon entropy over cluster occupancies. No combined
+coverage--diversity score is constructed.
+
+This experiment measures coverage at fixed cached-conformer counts rather than
+generation-attempt counts or matched computational cost. Its analysis runtime is
+not generation time, and no coverage--runtime score is fitted. Separate reference
+and optimized generation timings provide operational evidence for production
+planning (Section~\ref{sec:production-details}); their workload and timing
+boundaries are documented under Dataset construction and runtime. Those timings
+do not establish a hardware-matched speed ranking for the evaluated caches.
+
+\subsection{Ref analysis of marginal geometric novelty}
+
+The flexibility analysis reuses the 1,044 selected PDBbind ref ligands and the
+saved PoseBusters-passing pools for the primary Qwen 1.7B FSQ step-41,054 checkpoint
+and LoQI. No conformers were generated for this analysis. The source archives do not
+retain rejected structures in their original positions. For each ligand and source,
+the passing conformers were therefore assigned reproducibly among 1,000 attempted
+slots, with the remaining slots treated as rejected outputs. This preserves useful
+geometric yield per attempted slot but imputes the order of failures. The seed was
+20261125.
+
+We evaluated Qwen alone, LoQI alone, and a 90:10 mixture. The mixed stream was built
+in blocks containing nine Qwen and one LoQI slot, with source order shuffled within
+each block. A prefix not divisible by ten can consequently differ from an exact 90:10
+integer split. The tested budgets were 10--100 in increments of 10, followed by 125,
+150, 175, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800, 900, and 1,000 attempted
+slots. Every budget requires a subsequent 100-slot look-ahead. Pure-source policies
+can therefore be evaluated through 900 using their 1,000 source slots, whereas the
+mixed policy can be evaluated through 1,000 using 990 Qwen and 110 LoQI look-ahead
+slots across the two source pools.
+
+Within each stream, the first passing conformer initializes a greedy geometric state
+set. A later conformer becomes a state representative only when its symmetry-aware
+heavy-atom RMSD is at least 0.75~\AA{} from every earlier representative. Marginal
+novelty at budget $K$ is the number of new representatives added in slots $K+1$
+through $K+100$. This state count is order-dependent and does not identify an energy
+basin. It estimates diminishing novelty within the geometries accessible to the
+evaluated generators, not saturation of all physically or thermodynamically accessible
+conformations.
+
+Strict rotatable-bond counts were calculated from the selected reference identities.
+The central stopping rule requires at least 75\% of ligands with an exact bond count
+to add no more than five states in the look-ahead block, with the criterion remaining
+satisfied at every larger tested budget. Exact counts were evaluated before adjacent
+counts with the same operational outcome were merged. Sensitivity analyses use direct
+population targets of 50\%, 80\%, 90\%, and 95\%. A missing stopping value means that
+the criterion was not demonstrated within the available range; the 1,000-slot value
+used for the benchmark schedule is then a computational cap. Workload reductions compare the resulting schedule with 1,000 attempted
+slots for every ref ligand and do not estimate hardware-matched generation time.
+
+\subsection{Expected recovery at fixed attempted budgets}
+We evaluated each schedule on the same 1,044 entries used to derive the tiers. For both generators, each entry contributes 1,000 slots, with failed or missing slots counting as misses. The preceding no-match product applies to recovery of the single reference at each cutoff. The nearly even comparison averages over assigning 480 attempts to 555 entries and 470 to 489 entries uniformly at random. This matches the totals for each generator under the tiered allocation. The fourth schedule applies production quotas to these benchmark pools. We resampled paired entries as above within each reported comparison, resampling within each flexibility group for the group-specific intervals. The intervals condition on the chosen policy.
+
+\subsection{Molecular size and flexibility}
+
+We stratify core and ref using descriptors of the reference ligand identities.
+Heavy-atom groups are fewer than 20, 20--29, 30--39, and at least 40 atoms. Flexibility
+uses RDKit's strict rotatable-bond count after hydrogen removal,
+grouped as 0--3, 4--6, 7--8, and at least 9. The same
+reference-derived group assignment is used for every generator. Plots show group recovery at the 1,000-candidate target and the number of
+entries in each group. The archived source tables include the hit counts. Size and flexibility
+are analyzed separately; neither analysis adjusts for the other descriptor or establishes an
+independent cause of difficulty. Groups with fewer than five entries are marked;
+empty groups remain unreported. Supporting Figure~\ref{fig:supporting-composition} cross-tabulates the two
+descriptors using the same group boundaries and panel denominators.
+
+\subsection{Molecule-level displays}
+
+The four Qwen configurations and their unequal training exposure are described in
+Section~\ref{sec:qwen-training-details}. Their PDBbind ref comparison uses
+PoseBusters-passing members of the 1,000-candidate pools; PLINDER uses full
+supplied pools with validity assessed separately.
+
+The trajectories in Supporting Figure~\ref{fig:plinder-molecule-tracking} identify the union of
+molecules with the largest MAT-R or MAT-P for any displayed method; the other
+molecules are also retained. For Supporting Figure~\ref{fig:supporting-plinder-validity}, each molecule's contribution to the
+validity change is its change in pass percentage divided by the sum of these changes
+across molecules. This decomposes the net change in the unweighted mean pass rate,
+not the pooled rate in the main comparison. Negative contributions remain negative.
+
+Supporting Figure~\ref{fig:qwen-molecule-effects} compares matching-distance changes for individual molecules.
+Representation differences subtract FSQ from binned distances at each model size;
+size differences subtract 1.7B from 0.6B distances within each representation.
+Positive values indicate closer matching after the change. The reported fraction
+of improved molecules counts strictly positive differences, with ties counted as
+no improvement. All molecules are included.
+
+The PLINDER threshold curves use the same nearest-distance records as the main
+PLINDER comparison, evaluated from 0 to 1.5 \AA{} in increments of 0.005 \AA{}.
+Supporting Figure~\ref{fig:supporting-gains-losses} compares each fixed-target core/ref ensemble with ChEMBL3D-PB on
+the same ligands, counting entries recovered only by the generator and those recovered
+only by the stored ensemble. At the ChEMBL-count target, 92--94 core and
+1,032--1,044 ref ensembles have defined measurements, depending on the method.
+Mean retained counts include zero-sized ensembles (Supporting Table~\ref{tab:supporting-ensemble-counts}).
+Energy-pool counts and calculation completeness are given in Supporting Table~\ref{tab:energy-summary}.
+
+Available generation manifests, sampling settings, and per-molecule evaluation
+records accompany the analysis code. Their scope and any unrecorded execution
+settings are listed in the companion release notes.
+
+\subsection{Conformational landscape visualization}
+
+For each molecule, the cleaned experimental references and generated conformers were
+placed in a shared pooled landmark-MDS frame. Up to 70 conformers per source were selected
+using a fixed seed of 42. The landmark pool included experimental references and all eleven
+generated sources in the interactive companion: LoQI, FlowR, NExT-Mol DMT-L, Torsional
+Diffusion, MCF drugs-L, the Qwen 1.7B FSQ and 0.6B binned sources, and the four Qwen
+size/representation configurations. The primary Qwen model in the manuscript corresponds
+to the 1.7B FSQ source in that four-configuration set; model identities for the displayed
+panels and the complete pooled-source definitions accompany the archived figure data.
+Classical MDS was applied to the pairwise symmetry-aware, aligned heavy-atom RMSD matrix
+of the landmarks. Remaining conformers were projected using their distances to the
+landmarks. The pooled frame was fitted using the cleaned references. Displaying only
+three methods did not refit it.
+
+The two-dimensional axes have no independent chemical or energetic interpretation.
+The fraction of the positive MDS eigenvalue sum retained by the displayed axes is reported
+in the caption; it is not a guarantee of pairwise-distance accuracy. Reference-distance
+shading and COV-R/P annotations use the original RMSD measurements, so apparent overlap
+in the projection is not a recovery criterion. Each molecule has identical axis limits
+across methods, but different molecules are fitted and scaled separately.
+
+Staurosporine and actinonin were selected as illustrative examples of concentrated and
+broader experimental reference collections. Reference cluster counts shown in the figure
+use fixed-representative greedy clustering at 0.5 \AA{}, with assignment strictly below
+the radius. Counts average 20 random orders, using NumPy's random generator with seed
+42 plus the molecule's alphabetical index in the full 22-molecule panel. These geometric
+groupings are not assumed to be distinct biological states. No reference reweighting
+or new recovery calculation is used for the figure annotations.
+
+An interactive visualization accompanies the static panels.
+\par\begingroup\footnotesize
+\url{https://claude.ai/artifact/4FthdnfhnM8m4zRBRsmUkB?sk=6wjxMW6c2CiD3ISnKB-6JA}.\par
+\endgroup
+The static figure's coordinates, source identities, metric annotations, and reproduction
+records are archived in the accompanying figure data.
+
+\paragraph{Torsional organization of acetazolamide.}
+We examined the supplied NExT-Mol DMT-L, Torsional Diffusion, and primary Qwen
+1.7B FSQ pools, with 1,000 conformers per method, against the 81 cleaned
+acetazolamide references. The Qwen pool is the v2 step-41,054 checkpoint.
+Dihedrals were calculated from original coordinates after removing explicit
+hydrogens and mapping each molecular graph to the template
+\texttt{CC(=O)Nc1nnc(S(N)(=O)=O)s1}. All three ordered atom quartets were
+required to identify the same physical atoms under every enumerated graph
+isomorphism. Using zero-based template indices, bond 1 is the heteroaryl--sulfonyl
+C--S bond (quartet 6--7--8--9), bond 2 is the ring-adjacent N--C bond
+(1--3--4--5), and bond 3 is the amide C--N bond (0--1--3--4).
+No internal coordinates were optimized or scanned. We retained the existing
+pooled MDS frame without refitting to the displayed methods.
+
+Within the most populated NExT-Mol combination of the two C--N orientations,
+we selected conformers within circular $\pm5^\circ$ windows of $180^\circ$
+for bond 2 and $0^\circ$ for bond 3. These conditions select approximately
+constant angles, rather than holding them fixed by intervention; other internal
+coordinates can vary. Circular coverage of the bond 1 angle was checked using
+the largest gap among sorted wrapped angles, avoiding an artificial range
+across the $-180^\circ/180^\circ$ boundary. For full-pool comparisons, each bond 2
+and bond 3 angle was assigned to the $0^\circ$ side ($|\theta|<90^\circ$) or the
+$180^\circ$ side ($|\theta|\geq90^\circ$), giving four geometric categories.
+We applied the same rule to references and joined their original identities
+to the canonical nearest-generated distances. Recovery within each category
+uses the inclusive 0.75~\AA{} cutoff. Varying the category boundary to
+$75^\circ$ or $105^\circ$ leaves all four NExT-Mol misses in the sparsely
+sampled category, although category populations can change. The molecule,
+angles, and display choices are exploratory; categories are not interpreted
+as biological states or energy basins, and sample frequencies are not
+thermodynamic populations.
+
+\paragraph{Sensitivity to the rotatable-bond definition.}
+For the 22 canonical druglike SMILES, we compared RDKit Strict, Default,
+and NonStrict counts with an explicitly enumerated broader rule: non-ring
+single bonds whose endpoints each have another heavy-atom neighbor.
+Explicit hydrogens were removed before counting. The broader rule retains
+amide, ester, and other bonds excluded by the strict rule; it agrees with
+RDKit NonStrict on this panel. Strict bond assignments were identified using
+the RDKit 2026.03.6 pattern and checked against the Strict descriptor.
+All standard counts reproduce the archived manuscript and landscape values.
+This topology audit does not establish sampled angular variability, free
+rotation, or energetic accessibility for the full panel. Ring torsions and
+rotations of terminal heavy-atom groups are outside the broader counting rule.
+The compact figure archive retains source identities, atom definitions,
+exact angles and sample indices, canonical minima, per-bond assignments,
+boundary checks, input hashes, and reproduction code.
+
+\clearpage
+
+\section{Supporting structural analyses}
+\label{sec:si-structural}
+\subsection{Retained ensemble sizes}
+ChEMBL3D-PB denotes the stored comparison ensemble after PoseBusters filtering.
+% From tables/supporting-ensemble-counts
+% Rebuild with appendix-data/build.py.
+\begin{table}[htbp]
+\centering\small
+\caption{Mean retained ensemble sizes at the two candidate targets.}
+\label{tab:supporting-ensemble-counts}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{CASF core (94)} & \multicolumn{2}{c}{PDBbind ref (1,044)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Method & ChEMBL count & 1,000 & ChEMBL count & 1,000 \\
+\midrule
+RDKit raw & 81.2 & 999.9 & 68.9 & 999.8 \\
+RDKit minimized & 81.2 & 1000.0 & 68.8 & 998.7 \\
+Torsion raw & 71.1 & 896.5 & 59.1 & 894.1 \\
+Torsion minimized & 81.2 & 1000.0 & 68.8 & 999.0 \\
+LoQI & 81.2 & 999.3 & 68.6 & 995.9 \\
+Torsional Diffusion & 69.3 & 881.4 & 56.9 & 871.6 \\
+MCF drugs-L & 66.1 & 866.8 & 58.2 & 883.3 \\
+NExT-Mol DMT-L & 66.4 & 871.9 & 59.1 & 889.8 \\
+FlowR & 72.7 & 920.0 & 60.4 & 900.9 \\
+Qwen 1.7B FSQ & 79.0 & 974.7 & 66.4 & 970.3 \\
+\hdashline
+ChEMBL3D-PB & 81.2 & --- & 68.7 & --- \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize Counts are measured after PoseBusters filtering and averaged over all entries, including empty outputs. ChEMBL3D-PB is the same stored ensemble at both targets and is shown once. Rejected conformers are not replaced.
+\end{minipage}
+\end{table}
+
+\clearpage
+% From tables/energy-summary
+\begin{table}[p]
+\subsection{Energy comparison}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\caption{Energy summaries after common hydrogen preparation for PLINDER and the core/ref ChEMBL-count ensembles. All energy values are in kcal/mol.}
+\label{tab:energy-summary}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Method & $n$ & \shortstack{Median\\energy SD} & \shortstack{Mean\\energy SD} & \shortstack{Median\\mean energy} & \shortstack{Median paired\\energy difference} \\
+\midrule
+\multicolumn{6}{l}{\textbf{PLINDER}} \\
+\midrule
+RDKit minimized & 22 & 4.4 & 6.1 & --- & --- \\
+Torsion minimized & 22 & 5.1 & 6.6 & --- & --- \\
+LoQI & 22 & 5.3 & 6.2 & --- & --- \\
+MCF drugs-L & 22 & 7.4 & 7.9 & --- & --- \\
+NExT-Mol DMT-L & 22 & 7.1 & 7.5 & --- & --- \\
+RDKit raw & 22 & 14.1 & 58.2 & --- & --- \\
+Torsional Diffusion & 22 & 71.1 & 3108.5 & --- & --- \\
+FlowR & 21 & 14.9 & 25.2 & --- & --- \\
+Torsion raw & 22 & 3350.5 & 14648.7 & --- & --- \\
+Qwen 1.7B FSQ & 22 & 60.0 & 1355.2 & --- & --- \\
+\midrule
+\multicolumn{6}{l}{\textbf{CASF core}} \\
+\midrule
+RDKit minimized & 94 & 2.7 & 63.4 & 35.1 & -5.8 \\
+Torsion minimized & 94 & 2.8 & 4.5 & 35.0 & -5.8 \\
+LoQI & 94 & 3.7 & 4.5 & 44.8 & +1.1 \\
+MCF drugs-L & 93 & 5.0 & 11.6 & 51.6 & +6.4 \\
+NExT-Mol DMT-L & 92 & 4.8 & 6.0 & 49.1 & +4.1 \\
+RDKit raw & 94 & 9.1 & 367.5 & 77.7 & +33.4 \\
+Torsional Diffusion & 94 & 26.5 & 1628.4 & 96.9 & +47.2 \\
+FlowR & 94 & 11.6 & 15.3 & 43.7 & +0.8 \\
+Torsion raw & 94 & 40.5 & 1089.6 & 89.2 & +41.0 \\
+Qwen 1.7B FSQ & 94 & 15.7 & 41.9 & 57.2 & +18.0 \\
+\hdashline
+ChEMBL3D-PB & 94 & 2.7 & 3.5 & 42.5 & +0.0 \\
+\midrule
+\multicolumn{6}{l}{\textbf{PDBbind ref}} \\
+\midrule
+RDKit minimized & 1043 & 3.1 & 106.8 & 38.5 & -6.5 \\
+Torsion minimized & 1043 & 3.2 & 4.3 & 37.7 & -7.0 \\
+LoQI & 1044 & 3.3 & 4.0 & 42.3 & +0.5 \\
+MCF drugs-L & 1032 & 4.9 & 385.5 & 48.0 & +6.1 \\
+NExT-Mol DMT-L & 1032 & 4.8 & 6.8 & 45.3 & +3.9 \\
+RDKit raw & 1044 & 9.2 & 665.7 & 69.5 & +32.3 \\
+Torsional Diffusion & 1037 & 20.9 & 4567.2 & 84.6 & +42.4 \\
+FlowR & 1040 & 9.0 & 18.5 & 43.5 & +0.1 \\
+Torsion raw & 1039 & 31.1 & 2064.2 & 79.5 & +35.2 \\
+Qwen 1.7B FSQ & 1043 & 13.9 & 334.0 & 55.1 & +14.4 \\
+\hdashline
+ChEMBL3D-PB & 1044 & 2.8 & 3.4 & 41.3 & +0.0 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+$n$: ensembles with defined energy SD. PLINDER energies use the PoseBusters-passing subsets; one FlowR molecule has an empty subset. Energy SD: within-ensemble population standard deviation. Mean-energy and paired-difference columns apply to core and ref only. Paired energy differences are relative to ChEMBL3D-PB for the same molecule; positive values indicate higher mean energy.
+
+Finite energies were obtained for 192,356 of 192,356 PoseBusters-passing PLINDER conformers, and for 78,058 of 78,058 retained core conformers and 734,951 of 734,952 retained ref conformers. The undefined energy belongs to FlowR. Finite extreme values are retained in the energy summaries.
+\end{minipage}
+\end{table}
+
+\clearpage
+\subsection{Additional benchmark endpoints}
+% From tables/support-plinder
+\begin{table*}[!htbp]
+\centering
+\caption{Additional PLINDER thresholds, pool sizes and matching distances.}
+\label{tab:plinder-secondary}
+\par\smallskip
+\sffamily \footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+
+\shortstack{Generator} & \shortstack{Supplied} & \shortstack{PB\\passing} & \shortstack{Clusters\\1.0~\AA{}} & \shortstack{Largest\\(\%)} & \shortstack{Coverage\\(\%)} & \shortstack{Precision\\(\%)} & \shortstack{MAT-P\\(\AA{})} \\
+\midrule
+RDKit raw & 22,000 & 22,000 & 44.9 & 29.5 & 54.3 & 29.3 & 0.978 \\
+RDKit minimized & 22,000 & 21,999 & 41.1 & 35.6 & 51.8 & 41.4 & 0.868 \\
+Torsion raw & 22,000 & 21,957 & 133.0 & 27.9 & 44.0 & 21.7 & 1.020 \\
+Torsion minimized & 22,000 & 21,999 & 62.1 & 43.6 & 43.8 & 36.7 & 0.847 \\
+Torsional Diffusion & 22,000 & 18,365 & 115.0 & 26.4 & 69.9 & 28.9 & 1.159 \\
+MCF drugs-L & 22,000 & 14,381 & 56.8 & 25.8 & 72.7 & 21.8 & 1.195 \\
+NExT-Mol DMT-L & 22,000 & 14,055 & 59.4 & 21.6 & 71.6 & 21.2 & 1.149 \\
+FlowR & 21,120 & 17,356 & 227.2 & 18.7 & 67.7 & 24.2 & 1.222 \\
+\cellcolor[HTML]{E3F1FA}\textbf{Qwen 1.7B FSQ} & 21,947 & 20,296 & 90.7 & 24.0 & 70.8 & 25.6 & 0.965 \\
+\cellcolor[HTML]{FEEFE3}\textbf{LoQI} & 22,000 & 19,948 & 32.3 & 46.5 & 76.2 & 46.5 & 0.796 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+The two count columns pool all conformers. Other columns average the full supplied ensembles with equal weight per ligand. Largest gives the fraction in the largest 1.0~\AA{} cluster. Coverage and precision here use the stricter 0.5~\AA{} cutoff. MAT-P averages the distance from each generated conformer to the nearest experimental reference.
+\end{minipage}
+\end{table*}
+
+% From tables/support-thresholds
+\begin{table*}[!htbp]
+\centering
+\caption{Alternative radii at matched ChEMBL3D counts.}
+\label{tab:single-reference-sensitivity}
+\par\smallskip
+\sffamily \footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{CASF core}} & \multicolumn{3}{c}{\textbf{PDBbind ref}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\shortstack{Generator} & \shortstack{Clusters} & \shortstack{Largest (\%)} & \shortstack{Hit (\%)} & \shortstack{Clusters} & \shortstack{Largest (\%)} & \shortstack{Hit (\%)} \\
+\midrule
+RDKit raw & 14.7 & 46.1 & 43.6 & 14.8 & 46.2 & 42.6 \\
+RDKit minimized & 11.0 & 49.8 & 45.7 & 11.1 & 50.7 & 47.2 \\
+Torsion raw & 21.8 & 44.4 & 35.1 & 19.4 & 43.1 & 34.9 \\
+Torsion minimized & 11.7 & 56.4 & 46.8 & 11.0 & 56.9 & 44.9 \\
+Torsional Diffusion & 17.5 & 44.7 & 56.4 & 15.5 & 44.4 & 49.8 \\
+MCF drugs-L & 14.2 & 47.3 & 54.3 & 12.4 & 46.5 & 48.1 \\
+NExT-Mol DMT-L & 14.2 & 46.4 & 53.2 & 12.5 & 46.8 & 50.0 \\
+FlowR & 29.1 & 42.4 & 47.9 & 25.7 & 41.0 & 42.3 \\
+\cellcolor[HTML]{E3F1FA}\textbf{Qwen 1.7B FSQ} & 20.4 & 46.6 & 56.4 & 18.4 & 45.5 & 52.5 \\
+\cellcolor[HTML]{FEEFE3}\textbf{LoQI} & 9.2 & 53.7 & 67.0 & 9.5 & 55.2 & 56.1 \\
+\midrule
+ChEMBL3D-PB & 7.7 & 47.2 & 63.8 & 7.6 & 48.4 & 58.9 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+Cluster counts and the fraction of conformers in the largest cluster use a 1.0~\AA{} radius. Hit uses a 0.5~\AA{} recovery cutoff. The baseline uses the stored ensembles after PoseBusters filtering.
+\end{minipage}
+\end{table*}
+
+\clearpage
+% From tables/support-core
+\begin{table*}[!htbp]
+\centering
+\caption{Recovery and diversity at two candidate targets on CASF core (94 entries).}
+\label{tab:comparison-core}
+\par\smallskip
+\sffamily \footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Matched ChEMBL3D count}} & \multicolumn{4}{c}{\textbf{1,000 candidates}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\shortstack{Generator} & \shortstack{$n$} & \shortstack{Clusters} & \shortstack{RMSD} & \shortstack{Hit (\%)} & \shortstack{$n$} & \shortstack{Clusters} & \shortstack{RMSD} & \shortstack{Hit (\%)} \\
+\midrule
+RDKit raw & 94 & 34.3 & 0.601 & 66.0 & 94 & 114.6 & 0.437 & 80.9 \\
+RDKit minimized & 94 & 21.7 & 0.618 & 70.2 & 94 & 52.1 & 0.512 & 78.7 \\
+Torsion raw & 94 & 54.2 & 0.679 & 66.0 & 94 & 296.8 & 0.477 & 78.7 \\
+Torsion minimized & 94 & 21.9 & 0.644 & 68.1 & 94 & 60.0 & 0.535 & 79.8 \\
+Torsional Diffusion & 94 & 40.9 & 0.582 & 73.4 & 94 & 187.7 & 0.371 & 89.4 \\
+MCF drugs-L & 93 & 31.2 & 0.559 & 71.3 & 93 & 110.3 & 0.366 & 86.2 \\
+NExT-Mol DMT-L & 92 & 31.6 & 0.543 & 76.6 & 93 & 106.5 & 0.386 & 86.2 \\
+FlowR & 94 & 54.1 & 0.637 & 70.2 & 94 & 298.1 & 0.414 & 86.2 \\
+\cellcolor[HTML]{E3F1FA}\textbf{Qwen 1.7B FSQ} & 94 & 50.0 & 0.535 & 79.8 & 94 & 250.3 & 0.333 & 92.6 \\
+\cellcolor[HTML]{FEEFE3}\textbf{LoQI} & 94 & 25.0 & 0.536 & 74.5 & 94 & 84.5 & 0.339 & 86.2 \\
+\midrule
+ChEMBL3D-PB & 94 & 21.7 & 0.525 & 78.7 & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+The matched target uses each entry's stored ChEMBL3D count before filtering. The fixed target uses up to 1,000 candidates. Clusters and best RMSD (\AA{}) average over the $n$ measurable entries following PoseBusters filtering. Clusters use 0.5~\AA{}. Hit gives the percentage of all entries recovered within 0.75~\AA{}, including empty ensembles as misses. The stored baseline has no fixed-target row.
+\end{minipage}
+\end{table*}
+
+% From tables/support-ref
+\begin{table*}[!htbp]
+\centering
+\caption{Recovery and diversity at two candidate targets on PDBbind ref (1,044 entries).}
+\label{tab:comparison-ref}
+\par\smallskip
+\sffamily \footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Matched ChEMBL3D count}} & \multicolumn{4}{c}{\textbf{1,000 candidates}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\shortstack{Generator} & \shortstack{$n$} & \shortstack{Clusters} & \shortstack{RMSD} & \shortstack{Hit (\%)} & \shortstack{$n$} & \shortstack{Clusters} & \shortstack{RMSD} & \shortstack{Hit (\%)} \\
+\midrule
+RDKit raw & 1044 & 32.9 & 0.631 & 67.5 & 1044 & 127.6 & 0.479 & 81.0 \\
+RDKit minimized & 1043 & 23.0 & 0.623 & 67.5 & 1043 & 65.0 & 0.529 & 76.2 \\
+Torsion raw & 1039 & 43.9 & 0.715 & 58.7 & 1044 & 272.5 & 0.495 & 76.5 \\
+Torsion minimized & 1043 & 22.1 & 0.647 & 65.1 & 1043 & 65.2 & 0.540 & 76.4 \\
+Torsional Diffusion & 1037 & 35.3 & 0.636 & 68.7 & 1044 & 186.7 & 0.401 & 85.8 \\
+MCF drugs-L & 1032 & 29.0 & 0.662 & 69.8 & 1044 & 105.7 & 0.455 & 83.8 \\
+NExT-Mol DMT-L & 1032 & 28.7 & 0.644 & 70.1 & 1041 & 103.4 & 0.454 & 84.2 \\
+FlowR & 1040 & 44.0 & 0.655 & 64.8 & 1044 & 292.3 & 0.425 & 85.2 \\
+\cellcolor[HTML]{E3F1FA}\textbf{Qwen 1.7B FSQ} & 1043 & 44.5 & 0.551 & 75.6 & 1044 & 250.3 & 0.328 & 91.7 \\
+\cellcolor[HTML]{FEEFE3}\textbf{LoQI} & 1044 & 23.1 & 0.596 & 73.1 & 1044 & 87.9 & 0.394 & 86.3 \\
+\midrule
+ChEMBL3D-PB & 1044 & 22.9 & 0.562 & 78.3 & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+The matched target uses each entry's stored ChEMBL3D count before filtering. The fixed target uses up to 1,000 candidates. Clusters and best RMSD (\AA{}) average over the $n$ measurable entries following PoseBusters filtering. Clusters use 0.5~\AA{}. Hit gives the percentage of all entries recovered within 0.75~\AA{}, including empty ensembles as misses. The stored baseline has no fixed-target row.
+\end{minipage}
+\end{table*}
+
+\clearpage
+% From supporting-analyses
+% Selected supporting analyses; artwork and source checks: appendix-data/build.py.
+\begin{figure}[!htbp]
+\subsection{Core/ref recovery relative to ChEMBL3D}
+\centering
+\includegraphics[page=8,width=\linewidth]{library-artwork.pdf}
+\caption{Recovery gained and lost relative to ChEMBL3D-PB on CASF core (A) and PDBbind ref (B). Solid bars count ligands recovered only by the generated ensemble; hatched bars count ligands recovered only by the stored ensemble. Recovery requires a PoseBusters-passing conformer within 0.75~\AA{}. Generated ensembles use the 1,000-candidate target; the stored ensemble is unchanged. Shared hits and shared misses are omitted. Panel axes have different ranges.}
+\label{fig:supporting-gains-losses}
+\end{figure}
+
+\begin{figure}[!htbp]
+\subsection{Core/ref size and flexibility composition}
+\centering
+\includegraphics[page=9,width=\linewidth]{library-artwork.pdf}
+\caption{Joint distribution of heavy-atom and rotatable-bond counts on CASF core (A) and PDBbind ref (B). Cells give percentages of the corresponding panel; row and column labels give marginal group sizes. Both panels use the same color scale. Orange dashed outlines mark nonempty cells with fewer than five ligands; dashes denote empty groups. These are the reference-derived groups used in the main size and flexibility analysis. Exact cell counts are retained in the companion data. Empty and sparse combinations show the limits of evaluating size and flexibility independently.}
+\label{fig:supporting-composition}
+\end{figure}
+
+\clearpage
+\begin{landscape}
+\begin{figure}[!htbp]
+\subsection{PLINDER coverage and precision by molecule}
+\centering
+\includegraphics[page=10,width=0.98\linewidth,height=0.80\textwidth,keepaspectratio]{library-artwork.pdf}
+\caption{Per-molecule PLINDER reference coverage (A) and sample precision (B) for the ten PLINDER procedures. Both panels use RMSD $\leq0.75$~\AA{} and the full supplied conformer pools. Molecules have the same alphabetical ordering, and both panels share a 0--100\% scale. Values are rounded to whole percentages; displayed zeros and hundreds can include values just above zero or below 100. The torsion procedures use independent samples from the same ETKDG starting geometry.}
+\label{fig:supporting-plinder-coverage}
+\end{figure}
+\end{landscape}
+
+% From molecule-tracking-appendix
+\begin{figure}[!htbp]
+\subsection{Molecule-level matching across generators}
+\centering
+\includegraphics[page=11,width=\linewidth,height=0.74\textheight,keepaspectratio]{library-artwork.pdf}
+\caption{Molecule-level matching distances on PLINDER-22. Each line follows one molecule across methods: (A) MAT-R and (B) MAT-P; lower is better. Colored lines identify the two molecules with the largest distance for at least one displayed method in either panel; grey lines show the other 20. Outlined markers identify each method's largest value. Methods are ordered by mean MAT-R. The comparison includes Qwen 1.7B FSQ, the five external learned generators, and the two raw classical baselines.}
+\label{fig:plinder-molecule-tracking}
+\end{figure}
+
+% From plinder-thresholds-appendix
+\begin{figure}[!htbp]
+\subsection{Sensitivity to the matching threshold}
+\centering
+\includegraphics[page=12,width=\linewidth]{library-artwork.pdf}
+\caption{PLINDER reference coverage (A) and sample precision (B) across RMSD thresholds for RDKit raw and the six learned methods. Curves average over the 22 molecules using the full supplied ensembles without a common PoseBusters filter. Vertical guides and points mark 0.75 \AA{}; the dashed colored curves denote RDKit raw.}
+\label{fig:plinder-thresholds}
+\end{figure}
+
+% From torsional-diversity-appendix
+\subsection{Torsional organization of acetazolamide}
+
+The acetazolamide analysis illustrates the structural limitations of aggregate
+diversity measures (Supporting Figure~\ref{fig:torsional-diversity-discussion}). A broad
+range of one dihedral occurred among samples with two other dihedrals confined
+to narrow windows. An amide orientation excluded by the strict rotatable-bond
+definition also distinguished generated families. Moreover, all four references
+missed by NExT-Mol belonged to a category containing only two of its generated
+samples, whereas Qwen and Torsional Diffusion recovered all eight references in
+that category. These observations associate incomplete recovery with sparse
+sampling of a particular observed family, despite broader geometric variation
+elsewhere. They do not establish a general architectural mechanism or assign
+equilibrium populations to the geometric categories.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[page=13,width=\linewidth,height=0.66\textheight,keepaspectratio]{library-artwork.pdf}
+\small
+\caption{Torsional organization beyond a strict rotatable-bond count.
+(A) Counted acetazolamide bonds 1 and 2, and excluded amide bond 3.
+(B) Original NExT-Mol samples within circular $\pm5^\circ$ windows of
+$180^\circ$ and $0^\circ$ for bonds 2 and 3 ($n=430$), colored by the bond 1
+dihedral. Light grey denotes remaining samples; the color scale is cyclic.
+(C--E) Supplied pools of 1,000 conformers per method, colored by the two-angle
+categories in the legend (0$^\circ$-side: $|\theta|<90^\circ$;
+180$^\circ$-side: $|\theta|\geq90^\circ$). Open circles mark 81 cleaned references.
+Panels B--E retain the pooled MDS frame; projected overlap does not establish
+a match. COV-R/P use original distances at the inclusive 0.75~\AA{} cutoff.
+The displayed axes retain 38.2\% of the positive MDS eigenvalue sum.
+(F) Strict and broader (NonStrict) count distributions for 22 molecules,
+using the separate grey legend. The broader count increases for 10 of 22 molecules;
+the median remains five.
+(G) Within-collection category proportions, using the colors in C--E.
+The grey category contains eight references, including all four missed by NExT-Mol.
+Geometric categories and collection frequencies do not establish thermodynamic
+states or populations.}
+\label{fig:torsional-diversity-discussion}
+\end{figure}
+
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[page=14,width=\linewidth]{library-artwork.pdf}
+\caption{CASF core recovery within 0.75~\AA{} by size (A) and flexibility (B). The target was 1,000 candidates per entry except for the stored ChEMBL3D-PB ensembles. Asterisks indicate groups of fewer than five entries. The color scale matches the PDBbind ref heatmaps.}
+\label{fig:core-groups}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[page=15,width=\linewidth]{library-artwork.pdf}
+\caption{Generated ensembles and references for staurosporine (A--C) and actinonin (D--F). Diamonds denote experimental references. Darker colors indicate greater distance from the nearest reference. Reference cluster counts average 20 greedy orders at 0.5~\AA{}. The projection retains 38.9\% and 38.8\% of the positive eigenvalue sum, respectively. The axes are shared within each ligand. Coverage and precision use aligned heavy-atom RMSD at 0.75~\AA{} in the original coordinates.}
+\label{fig:conformer-landscapes}
+\end{figure}
+\clearpage
+
+\section{Model size and coordinate representation}
+\label{sec:si-qwen}
+% From qwen-comparison-appendix
+The Qwen comparison examines how model size and coordinate representation relate to
+reference matching and structural validity. FSQ has lower mean matching distances than
+binned coordinates at both Qwen model
+sizes on PDBbind ref and PLINDER
+(Figure~\ref{fig:qwen-size-representation}). Increasing size from 0.6B to 1.7B produces
+smaller changes and does not consistently improve PLINDER MAT-R. On PDBbind ref,
+FSQ improves matching for approximately 66\% of ligands at each size, compared
+with 50--54\% when increasing size within a representation (Supporting Figure~\ref{fig:qwen-molecule-effects}).
+Actinonin contributes substantially to FSQ's mean matching advantage on PLINDER.
+Scaling has a clearer effect on validity: the pooled PLINDER PoseBusters pass rate
+rises from 82.7\% to 92.5\% for FSQ (Supporting Figure~\ref{fig:supporting-plinder-validity}). Training exports and token exposure differ
+between representations, so the matching advantage cannot be attributed to encoding alone.
+
+The validity improvement from 0.6B to 1.7B FSQ is concentrated in particular molecules
+(Figure~\ref{fig:supporting-plinder-validity}B).
+Chloramphenicol and Staurosporine account for 86\% of the net increase in the mean
+per-molecule PoseBusters pass rate. This contribution is calculated from molecule-level
+percentage-point changes, rather than as a decomposition of the pooled pass rate.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[page=16,width=\linewidth,height=0.72\textheight,keepaspectratio]{library-artwork.pdf}
+\caption{Matching distance and validity for four Qwen configurations. The same results are arranged to compare model sizes within each representation (A--C) and representations within each size (D--F). Columns show mean Best RMSD on PDBbind ref, mean MAT-R on PLINDER, and the pooled PLINDER PoseBusters pass rate. Purple and blue identify binned coordinates and FSQ; open circles and filled diamonds identify 0.6B and 1.7B models. In D--F, solid and dashed lines connect the 0.6B and 1.7B results, respectively. Each column retains the same truncated vertical axis across rows.}
+\label{fig:qwen-size-representation}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[page=17,width=\linewidth,height=0.72\textheight,keepaspectratio]{library-artwork.pdf}
+\caption{Molecule-level changes in matching distance on PDBbind ref (A, C) and PLINDER (B, D). Each point represents one ligand or molecule. In A--B, the coordinates are the reductions in distance from binned coordinates to FSQ at 0.6B and 1.7B. In C--D, they are the reductions from 0.6B to 1.7B with binned coordinates and FSQ. Positive values indicate closer matching. Blue denotes improvement in both comparisons, orange worsening in both, and grey mixed or tied outcomes. Percentages below each panel give the fraction improved along each axis. Core/ref sampling uses per-ligand minimum RMSD; PLINDER uses per-molecule MAT-R. Axis ranges are identical between rows within each dataset. Insets enlarge the dotted ref regions to $\pm0.10$ \AA{}; full panels retain all molecules. Actinonin is labeled in both PLINDER panels.}
+\label{fig:qwen-molecule-effects}
+\end{figure}
+
+% From qwen-validity-appendix
+\clearpage
+\begin{landscape}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[page=18,width=0.98\linewidth,height=0.86\textwidth,keepaspectratio]{library-artwork.pdf}
+\caption{Per-molecule PoseBusters pass percentages for the ten PLINDER procedures (A) and the four Qwen size/representation configurations in Figure~\ref{fig:qwen-size-representation} (B). Validity is assessed separately from coverage and matching. Values are rounded to whole percentages on a common scale. The primary 1.7B FSQ model appears in both panels. The same 22 molecular identities are used throughout.}
+\label{fig:supporting-plinder-validity}
+\end{figure}
+\end{landscape}
+
+\clearpage
+% From cdpkit-pharmacophore-appendix
+\section{Pharmacophore allocation}
+\label{sec:si-pharmacophore}
+
+The primary allocation endpoint is the shared-ligand family at the six-of-six,
+0.5~\AA{} setting because it retains a feature core supported across multiple ligand
+poses without using protein information. Individual-ligand queries provide ligand-only
+corroboration. Individual-interaction and shared-protein queries test binding-site
+relevance after generation. The tables below retain all four families, eight recipes,
+candidate validity counts, and the principal paired shared-ligand contrasts. Mean
+greedy and effective cluster counts supply global geometric-breadth measures alongside
+task-specific coverage; no combined score or optimal ratio is fitted. The complete
+condition grid documents saturation and reversals outside the main display.
+
+Table~\ref{tab:cdpkit-endpoint-coverage} gives the complete 1,000-conformer
+comparison. At 20 conformers, shared-ligand coverage was 49.92\% for Qwen and
+64.52\% for LoQI; the paired contrasts across budgets are reported in
+Table~\ref{tab:cdpkit-shared-contrasts} and the curves in
+Figure~\ref{fig:cdpkit-all-family-coverage}.
+
+% From tables/supporting-pharmacophore-mixture
+% Rebuild with results-data/cdpkit-pharmacophore-mixture/render.py.
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Scope of the four CDPKit pharmacophore-query families.}
+\label{tab:cdpkit-query-scope}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Family} & \textbf{Queries} & \textbf{Parents} & \textbf{Any-query molecules} & \textbf{Reference-cell molecules} \\
+\midrule
+Individual ligand & 11,430 & 132 & 22 & 21 \\
+Shared ligand & 26,388 & 318 & 20 & 19 \\
+Individual interaction & 7,191 & 132 & 22 & 18 \\
+Shared protein & 12,450 & 227 & 18 & 11 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize
+Query counts span all feature requirements and radii. The primary manuscript cell uses the main construction rule, six of six features, and a 0.5~\AA{} tolerance. Shared-family eligibility is lower because a supported shared hypothesis and held-out comparison could not be constructed for every molecule.
+\end{minipage}
+\end{table}
+
+\begin{table*}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Expected stringent pharmacophore-query coverage and geometric breadth at budget 1,000.}
+\label{tab:cdpkit-endpoint-coverage}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Allocation} & \shortstack{\textbf{Ind.}\\\textbf{ligand}} & \shortstack{\textbf{Shared}\\\textbf{ligand}} & \shortstack{\textbf{Ind.}\\\textbf{interaction}} & \shortstack{\textbf{Shared}\\\textbf{protein}} & \textbf{Clusters} & \shortstack{\textbf{Eff.}\\\textbf{clusters}} \\
+\midrule
+\rowcolor{tableShade}
+Qwen & 84.92 & 92.70 & 85.76 & 88.03 & 279.63 & 233.19 \\
+Qwen/LoQI 90:10 & 86.24 & 93.40 & 86.84 & 88.61 & 273.60 & 220.03 \\
+\rowcolor{tableShade}
+Qwen/LoQI 75:25 & 86.57 & 93.69 & 87.37 & 88.60 & 256.74 & 185.09 \\
+Qwen/LoQI 50:50 & 86.31 & 93.70 & 87.24 & 87.08 & 220.46 & 131.76 \\
+\rowcolor{tableShade}
+Qwen/LoQI 25:75 & 85.09 & 93.08 & 86.02 & 84.15 & 172.75 & 92.97 \\
+LoQI & 79.37 & 89.85 & 79.72 & 75.82 & 100.68 & 66.72 \\
+\rowcolor{tableShade}
+RDKit raw & 61.27 & 66.71 & 46.07 & 53.64 & 144.61 & 120.13 \\
+RDKit minimized & 60.63 & 68.83 & 60.91 & 55.36 & 102.42 & 89.27 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize
+Coverage values are percentages for the six-of-six, 0.5~\AA{} condition. Mean greedy and exponential-Shannon effective cluster counts use a 0.5~\AA{} RMSD threshold and average 20 reproducible draws across 22 molecules. Qwen is listed first in mixed allocations. Coverage averages subsets within a parent, parents within a molecule, and then molecules equally.
+\end{minipage}
+\end{table*}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Candidate validity accounting for the pharmacophore allocation experiment.}
+\label{tab:cdpkit-validity}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Source} & \textbf{Cached} & \textbf{PB pass} & \textbf{Coordinate identity pass} & \textbf{Final valid} & \textbf{Valid (\%)} \\
+\midrule
+\rowcolor{tableShade}
+Qwen & 22,000 & 20,347 & 21,275 & 20,063 & 91.20 \\
+LoQI & 22,000 & 19,948 & 21,479 & 19,772 & 89.87 \\
+\rowcolor{tableShade}
+RDKit raw & 22,000 & 22,000 & 22,000 & 22,000 & 100.00 \\
+RDKit minimized & 22,000 & 21,999 & 22,000 & 21,999 & 100.00 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize
+Counts pool 1,000 cached conformers for each of 22 molecules. A final valid conformer passes PoseBusters, stored-graph identity, and coordinate-derived identity checks. Rejected entries consume cached-conformer budget and are not replaced.
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Paired shared-ligand coverage contrasts under the stringent query condition.}
+\label{tab:cdpkit-shared-contrasts}
+\begin{tabular}{rll}
+\toprule
+\textbf{Budget} & \textbf{Contrast} & \textbf{Difference (pp [95\% interval])} \\
+\midrule
+20 & LoQI minus Qwen & \textbf{+14.60 [2.44, 27.65]} \\
+1,000 & Qwen minus LoQI & +2.85 [-5.06, 13.54] \\
+1,000 & 90:10 minus Qwen & +0.71 [-0.38, 2.19] \\
+1,000 & 75:25 minus Qwen & +0.99 [-0.91, 3.69] \\
+1,000 & 50:50 minus Qwen & +1.00 [-1.89, 4.94] \\
+1,000 & 50:50 minus 75:25 & +0.01 [-1.13, 1.28] \\
+1,000 & 90:10 minus 75:25 & -0.29 [-1.59, 0.59] \\
+1,000 & 50:50 minus RDKit minimized & \textbf{+24.87 [12.51, 38.72]} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize
+Differences use six-of-six queries at 0.5~\AA{} and resample the 19 eligible molecules. Bold intervals exclude zero. Intervals are exploratory and are not adjusted for the full query grid.
+\end{minipage}
+\end{table}
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[page=19,width=\linewidth]{library-artwork.pdf}
+\caption{Representative geometry-selected four-of-four queries at 0.5~\AA{}
+from the four CDPKit families. Colored points identify pharmacophore features;
+grey points show ligand heavy atoms.
+Individual ligand queries use one ligand pose; individual interaction queries use
+ligand features selected by one complex. Shared ligand queries retain a feature core
+after ligand-feature alignment across poses. Shared protein queries retain interaction
+features after pocket C$\alpha$ alignment, without subsequent feature realignment.
+Examples illustrate the construction rules and were selected from reference geometry,
+not generator performance.}
+\label{fig:cdpkit-query-families}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[page=20,width=\linewidth,height=0.82\textheight,keepaspectratio]{library-artwork.pdf}
+\caption{Expected stringent pharmacophore-query coverage across all four families,
+eight allocation recipes, and four cached-conformer budgets. Individual ligand (A)
+and shared ligand (B) are ligand-only evaluations; individual interaction (C) and
+shared protein (D) use protein information during query construction. Every query
+requires six of six features within 0.5~\AA{}. Curves show molecule-weighted means;
+paired molecule-bootstrap intervals for the primary shared-ligand contrasts are
+reported in Supporting Table~\ref{tab:cdpkit-shared-contrasts}.}
+\label{fig:cdpkit-all-family-coverage}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[page=21,width=\linewidth,height=0.82\textheight,keepaspectratio]{library-artwork.pdf}
+\caption{Qwen-minus-LoQI differences at 1,000 cached conformers across
+four query families, seven feature requirements, and three positional tolerances.
+The upper row shows expected at-least-one-hit query coverage; the lower row shows
+the fraction of cached conformers that pass the validity gate and match a query. Values are percentage-point
+differences; positive values favor Qwen and negative values favor LoQI. Each row
+has its own color scale. Cells are not independent because the same molecules,
+parents, and source pools contribute to multiple settings. The archived primary
+grid also includes three smaller budgets, giving 336 conditions in total.
+Exploratory bootstrap intervals are not adjusted for the grid search.}
+\label{fig:cdpkit-generator-separation}
+\end{figure}
+
+\clearpage
+% From saturation-policy-appendix
+\section{Sampling budgets by ligand flexibility}
+\label{sec:si-budgets}
+
+The stopping rule was evaluated for every exact strict rotatable-bond count before
+forming the budget ranges summarized in Supporting Table~\ref{tab:saturation-policy}. Supporting
+Table~\ref{tab:saturation-source-controls} reports Qwen, LoQI, and the 90:10 mixture
+separately. LoQI reaches smaller stopping budgets but also produces fewer states.
+At the common budget of 900 attempted slots, the median LoQI-to-Qwen state-count ratio
+is 41.26\%, whereas the median 90:10-to-Qwen ratio is 100.00\% (interquartile range,
+95.39--100.00\%). The mixture produces more states than Qwen for 228 ligands, the same
+number for 304, and fewer for 512. The stopping budget is therefore interpreted together
+with the total state yield rather than as a source-efficiency ranking.
+
+The 75\% population target is an operating choice rather than an estimated physical
+constant. Supporting Table~\ref{tab:saturation-coverage-sensitivity} shows the resulting
+budgets when the target is varied from 50\% to 95\%. The rigid groups are stable across
+these choices, whereas the three- and four-bond recommendations increase substantially
+under stricter population requirements.
+
+% From tables/saturation-policy
+\begin{table*}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Benchmark attempts on PDBbind ref by ligand flexibility for the 90:10 Qwen/LoQI mixture.}
+\label{tab:saturation-policy}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrll@{}}
+\toprule
+\shortstack{\textbf{Strict rotatable}\\\textbf{bonds}} & \textbf{Ligands} & \textbf{Total slots} & \textbf{Qwen/LoQI slots} & \textbf{Interpretation} \\
+\midrule
+\rowcolor{tableShade}
+0--2 & 343 & 10 & 9/1 & Criterion met \\
+3 & 180 & 90 & 81/9 & Criterion met \\
+\rowcolor{tableShade}
+4 & 148 & 700 & 630/70 & Criterion met \\
+$\geq 5$ & 373 & 1,000 & 900/100 & \shortstack[l]{Benchmark cap\\criterion unmet} \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+For each exact rotatable-bond count represented in a row, the criterion is the smallest
+tested budget for which at least 75\% of ligands add no more than five geometric
+states in the next 100 attempted slots and continue to satisfy that condition at
+all larger tested budgets. Exact bond counts were evaluated before adjacent counts
+with the same operational outcome were merged. The 1,000-slot value is a cap, not
+evidence that ligands with at least five rotatable bonds reached saturation.
+\end{minipage}
+\end{table*}
+
+% From tables/supporting-saturation-policy
+\begin{table*}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Stopping budgets by source at the central marginal geometric novelty criterion.}
+\label{tab:saturation-source-controls}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\textbf{Strict rotatable bonds} & \textbf{Ligands} & \textbf{Qwen} & \textbf{LoQI} & \textbf{Qwen/LoQI 90:10} \\
+\midrule
+\rowcolor{tableShade} 0  & 55  & 10 & 10 & 10 \\
+1  & 111 & 10 & 10 & 10 \\
+\rowcolor{tableShade} 2  & 177 & 20 & 10 & 10 \\
+3  & 180 & 90 & 10 & 90 \\
+\rowcolor{tableShade} 4  & 148 & 700 & 50 & 700 \\
+5  & 131 & $>900$ & 150 & $>1{,}000$ \\
+\rowcolor{tableShade} 6  & 101 & $>900$ & 450 & $>1{,}000$ \\
+7  & 54  & $>900$ & 800 & $>1{,}000$ \\
+\rowcolor{tableShade} 8  & 41  & $>900$ & $>900$ & $>1{,}000$ \\
+9  & 16  & $>900$ & $>900$ & $>1{,}000$ \\
+\rowcolor{tableShade} 10 & 11  & $>900$ & $>900$ & $>1{,}000$ \\
+11 & 8   & $>900$ & $>900$ & $>1{,}000$ \\
+\rowcolor{tableShade} 12 & 5   & $>900$ & $>900$ & $>1{,}000$ \\
+13 & 4   & $>900$ & $>900$ & $>1{,}000$ \\
+\rowcolor{tableShade} 14 & 1   & $>900$ & $>900$ & $>1{,}000$ \\
+17 & 1   & $>900$ & $>900$ & $>1{,}000$ \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+Values are the smallest tested attempted-slot budgets satisfying the sustained
+75\% population rule at 0.75~\AA{}. Pure-source policies can be tested only through
+900 because their 1,000 slots must also supply the next-100 look-ahead. An inequality
+means that the criterion was not demonstrated by the stated maximum, not that it
+would be met at the next integer budget.
+\end{minipage}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Sensitivity of the 90:10 stopping budget to the required fraction of ligands.}
+\label{tab:saturation-coverage-sensitivity}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\textbf{Strict rotatable bonds} & \textbf{Ligands} & \textbf{50\%} & \textbf{75\%} & \textbf{80\%} & \textbf{90\%} & \textbf{95\%} \\
+\midrule
+\rowcolor{tableShade} 0 & 55 & 10 & 10 & 10 & 10 & 10 \\
+1 & 111 & 10 & 10 & 10 & 10 & 10 \\
+\rowcolor{tableShade} 2 & 177 & 10 & 10 & 20 & 50 & 175 \\
+3 & 180 & 20 & 90 & 125 & 350 & 600 \\
+\rowcolor{tableShade} 4 & 148 & 250 & 700 & 900 & $>1{,}000$ & $>1{,}000$ \\
+5 & 131 & 600 & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ \\
+\rowcolor{tableShade} $\geq 6$ & 242 & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+Columns vary the fraction of ligands required to add no more than five states in
+the next 100 attempted slots, with the condition sustained at every larger tested
+budget. Exact counts of at least six are combined because none satisfies any displayed
+population target within 1,000 slots.
+\end{minipage}
+\end{table*}
+
+\clearpage
+% From production-appendix
+\section{Dataset construction, validation, and runtime}
+\label{sec:production-details}
+
+\paragraph{Selection of ChEMBL structures.}
+Of 1,921,044 small-molecule records in ChEMBL release 34,\cite{chembl34release}
+1,814,406 were parent records with structure type \texttt{MOL} or \texttt{BOTH}
+and a canonical SMILES string. We required a single connected structure
+without radicals, 5--70 heavy atoms, at most 20 rotatable bonds (RDKit strict
+definition), and a molecular weight of at most 1,000~Da. We also checked
+element and atomic charge support, the LoQI limit of 255 atoms including
+hydrogens, and the Qwen vocabulary and 218-token limit. These checks excluded
+33,703 records. Merging 115 duplicates by canonical isomeric SMILES left
+1,780,588 distinct structures.
+
+\paragraph{Stereochemical assignment.}
+We preserved specified stereochemistry and used RDKit 2026.09.2 to enumerate
+up to 64 alternatives per pass at unassigned sites. We selected the candidate
+with the fewest unresolved sites after rereading its SMILES, breaking ties
+using a hash of the source identifier and candidate SMILES.
+We retained explicit hydrogens where needed to specify stereochemistry.
+The new assignments define generator inputs and do not establish which
+stereoisomer was assayed.
+
+This procedure changed 461,246 SMILES strings. Merging 11,343 resulting duplicates
+left 1,769,245 structures. The Qwen vocabulary check excluded 5,314 structures with
+unsupported stereochemical tokens and two with unsupported ring-closure notation.
+Both generators used the same canonical isomeric SMILES and identifiers for
+the remaining 1,763,929 structures. For 466 of these,
+RDKit flagged potential stereochemical sites for which it could not retain a
+distinct assignment in SMILES. We recorded these sites as unresolved.
+
+\paragraph{Output accounting.}
+Table~\ref{tab:production-accounting} reports the executed attempts and saved
+geometries. Production used a 10:1 ratio of Qwen to LoQI attempts,
+equivalent to 90.91\% and 9.09\% of attempts. The 90:10 benchmark schedule
+used 10, 90, 700, and 1,000 attempts per ligand. The 52.47\% reduction
+relative to uniform sampling applies only to that schedule on PDBbind ref.
+Budgets count
+attempts, not accepted or unique conformers. Qwen recorded 11,500,409 output
+failures without replacement, and 645 structures had no accepted Qwen geometry.
+LoQI recorded a finite output for every scheduled attempt, so the combined
+collection covers all 1,763,929 indexed structures. Qwen output failures account
+for 0.904\% of its attempts. Qwen's saved-output
+checks require a parsed, decoded geometry with the requested molecular graph and
+finite coordinates; integrity checks also verify atom counts and coordinate offsets.
+LoQI success records describe coordinate output for its prepared molecular graph.
+These acceptance definitions do not establish molecular stereochemical correctness or PoseBusters
+validity. Neither source was energy-minimized, energy-selected, or deduplicated
+by conformer geometry during production.
+
+% From tables/production-accounting
+\begin{table*}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Executed dataset-generation budgets and saved outputs by strict rotatable-bond count.}
+\label{tab:production-accounting}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Attempts per structure} & \multicolumn{2}{c}{Saved geometries} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Strict rotatable bonds & Structures & Qwen & LoQI & Qwen & LoQI \\
+\midrule
+\rowcolor{tableShade}
+0--2 & 243,885 & 10 & 1 & 2,416,491 & 243,885 \\
+3 & 218,893 & 100 & 10 & 21,739,326 & 2,188,930 \\
+\rowcolor{tableShade}
+4 & 266,345 & 800 & 80 & 211,554,269 & 21,307,600 \\
+$\geq 5$ & 1,034,806 & 1,000 & 100 & 1,024,999,655 & 103,480,600 \\
+\midrule
+Total & 1,763,929 & --- & --- & 1,260,709,741 & 127,221,015 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+Total attempted generations were 1,272,210,150 for Qwen and 127,221,015 for LoQI.
+Combined saved outputs total 1,387,930,756, averaging 786.8 geometries per structure.
+Saved counts reflect each generator's output-acceptance procedure, not a common
+physical-validity filter. These executed budgets are distinct from the
+ref schedule evaluated in the main text.
+\end{minipage}
+\end{table*}
+
+
+\paragraph{Generation implementations.}
+Qwen used the primary 1.7B FSQ checkpoint at step 41,054 with vLLM 0.34.0,
+BF16 model execution, temperature 1, top-$p$ 1, top-$k$ 50, and at most 1,000 new
+tokens. Independent GPU replicas used per-attempt deterministic seeds, up to
+2,048 active sequences, 4,096 batched tokens, and FP32 FSQ decoding in batches of
+256, overlapped with generation. The reference implementation used Hugging Face
+generation and scalar decoding. LoQI retained its checkpoint and 25 diffusion
+steps, adding hydrogens during graph preparation and sampling isolated ligands
+without postprocessing. Its optimized path used custom Triton kernels and CUDA
+Graph replay with mixed precision for 1,759,169 structures with fewer than 128
+atoms including hydrogens. A separate strict-FP32 path covered the remaining
+4,760 structures. Exact checkpoint, source, seed, batching, and environment
+records are archived with the production evidence.
+
+\paragraph{Timing scope.}
+All four timing runs used four B200 GPUs.
+We multiply each recorded duration in hours by four and normalize by the number
+of attempts in millions. Full-production GPU-hours instead sum the recorded
+allocation durations weighted by their allocated GPU counts.
+Qwen's reference run took 6,607.736~s for one million attempts; its optimized run
+took 471.814~s plus 14.577~s of metadata preparation. The LoQI reference allocation
+took 2,186~s for 200,000 attempts, giving 12.14 GPU-hours per million under linear
+extrapolation. It used eager FP32 execution with graph-preparation reuse and
+batch tuning. The optimized LoQI million-attempt allocation took 572~s. Timing
+boundaries, request composition, hydrogen handling, and output acceptance differ
+between methods, so these measurements describe implementation costs rather than
+a controlled cross-model speed comparison.
+
+Full production consumed 519.48 B200 GPU-hours for Qwen and 89.97 for LoQI.
+These totals include the recorded generation allocations, including Qwen recovery
+work, but exclude optimization, pilot qualification, and subsequent analysis.
+Qwen reached 16 concurrently allocated GPUs and LoQI four; production elapsed
+times therefore cannot be compared as equal-size GPU allocations. Output identifiers, seeds, atom ordering, and hydrogen conventions accompany the
+saved geometries; storage details are archived in
+\path{results-data/generation-production/output-format-notes.md}.
+
+\paragraph{Structural validation of the production collection.}
+All saved geometries from Qwen and both LoQI components were evaluated with the
+same 16-check profile using PoseBusters 0.6.5 and RDKit 2026.3.5. The identity
+reference was the input molecular graph without coordinates; stereochemistry
+was inferred from the generated geometry. The composite required finite coordinates;
+successful loading of generated and reference molecules; sanitization; InChI
+conversion; connected atoms; absence of radicals; matching molecular formula,
+bonds, tetrahedral chirality, and double-bond stereochemistry; acceptable bond
+lengths and angles; absence of internal clashes; and planar aromatic rings and
+double bonds. Geometry checks ignored hydrogens. The profile used InChI option
+\texttt{w}, relative bond-length and bond-angle tolerance 0.25, van der Waals
+clash threshold 0.30, and planarity tolerance 0.25~\AA{}. The energy-ratio test
+was excluded. The frozen configuration and software records accompany the code.
+
+A conformer passed only if every primary check passed. Missing checks and
+validator exceptions counted as failures of the composite; the 58 Qwen
+validator-error records were retained in the denominator. Conditional validity
+uses saved geometries as its denominator, whereas end-to-end valid yield uses
+all generation attempts. Molecule coverage is the fraction of indexed molecules
+with at least one passing conformer. LoQI totals sum its disjoint components,
+which together cover the same molecular population as Qwen; their budgets differ
+by design. For combined coverage we joined the records by unique input structure identifier. All 1,763,929 identifiers matched, with consistent strict rotatable-bond counts, atom counts and validation profiles. Both sources supplied a passing conformer for 1,723,693 structures, Qwen alone for 14,558 and LoQI alone for 1,923. Neither source supplied a passing conformer for the remaining 23,755. On the matched subset of 4,760 structures with at least 128 total atoms, 18.12\% of Qwen and 20.12\% of LoQI saved conformers passed.
+
+% From tables/production-validity
+% Generated by results-data/production-validation/build.py.
+\begin{table*}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Structural validation of the complete production collection.}
+\label{tab:production-validity}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & Qwen & LoQI, all & LoQI, $<128$ & LoQI, $\geq128$ \\
+\midrule
+\rowcolor{tableShade}
+Molecules & 1,763,929 & 1,763,929 & 1,759,169 & 4,760 \\
+Saved geometries & 1,260,709,741 & 127,221,015 & 126,760,209 & 460,806 \\
+\rowcolor{tableShade}
+Structurally valid & 1,125,474,049 & 120,367,086 & 120,274,386 & 92,700 \\
+Validity among saved (\%) & 89.27 & 94.61 & 94.88 & 20.12 \\
+\rowcolor{tableShade}
+Valid yield per attempt (\%) & 88.47 & 94.61 & 94.88 & 20.12 \\
+Molecules with valid output & 1,738,251 & 1,725,616 & 1,721,360 & 4,256 \\
+\rowcolor{tableShade}
+Molecule coverage (\%) & 98.54 & 97.83 & 97.85 & 89.41 \\
+Molecules without valid output & 25,678 & 38,313 & 37,809 & 504 \\
+\rowcolor{tableShade}
+Validator-error records & 58 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+Validity requires all 16 structural checks; energy is excluded. Missing checks
+and validator errors do not pass. Molecule coverage requires at least one valid
+conformer. Size groups use total atoms including hydrogens. LoQI columns describe
+disjoint size components and their sum; Qwen and LoQI use the same molecular
+population but different budgets. Rates are pooled, not molecule-averaged.
+\end{minipage}
+\end{table*}
+
+
+For LoQI molecules with at least 128 total atoms, only 107,057 of 460,806
+conformers passed tetrahedral-chirality agreement (23.23\%), compared with
+92,700 passing the complete composite (20.12\%). All scheduled conformers in this group were produced. Individual
+check failures overlap and are not additive. Per-check outcomes and molecular
+strata are supplied with the analysis records.
+
+\subsection{Geometric diversity of the production sample}
+\label{sec:production-sample}
+We grouped structures by strict rotatable-bond count (0--2, 3, 4, 5--6, 7--8 and $\geq$9). Within each group, we ranked structures by heavy-atom count, breaking ties by identifier. We split this ordering into five blocks of nearly equal size and drew 20 structures without replacement from each block (NumPy default generator, seed 20261215). Each group therefore includes 100 structures. We retained all sampled structures, including those with no passing conformer. The balanced sample describes groups separately and does not estimate an unweighted library-wide average.
+
+We read the saved coordinates and validation results, checked attempt identifiers against the molecular summaries, removed hydrogens, verified identical isomeric graphs and aligned atom order by a chirality-aware graph match. We calculated symmetry-aware, aligned heavy-atom RMSDs with RDKit 2026.03.5, allowing up to one million atom maps with conjugated terminal-group symmetrization. Each molecule had a reproducible random ordering of the combined saved geometries using its identifier and seed 20261215. Greedy clustering assigned each geometry to the nearest existing representative below 0.5~\AA{} or started a new cluster. Representatives remained fixed.
+
+We used two calculations. To assess retention, we held saved-ensemble assignments fixed and asked whether each cluster contained a passing member. To count passing clusters and describe generator membership, we discarded failing geometries and reclustered the remainder in the same relative order. With no passing conformers, the passing cluster count is zero. Qwen received ten times as many attempts as LoQI. Membership counts describe this particular collection. They do not establish the causal benefit of a generator at equal cost.
+
+To check order dependence, we repeated the clustering with each source
+first while preserving the order within sources. For an equal-attempt
+comparison we clustered all passing LoQI conformers and separately averaged
+the cluster counts from 20 equally sized random subsets of Qwen attempts.
+Failed attempts consumed budget. Structures with no passing conformers
+contributed zero passing clusters.
+
+% From tables/support-sample
+\begin{table*}[!htbp]
+\centering
+\caption{Order sensitivity and equal-attempt comparisons in the production sample.}
+\label{tab:production-diversity-controls}
+\par\smallskip
+\sffamily \footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{Joint, executed budgets}} & \multicolumn{3}{c}{\textbf{Equal attempts per source}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\shortstack{Bonds} & \shortstack{No pass} & \shortstack{Mixed} & \shortstack{Qwen first} & \shortstack{LoQI first} & \shortstack{Attempts} & \shortstack{Qwen} & \shortstack{LoQI} \\
+\midrule
+0--2 & 2 & 5.8 & 5.9 & 5.8 & 1 & 0.9 & 1.0 \\
+3 & 5 & 46.7 & 46.8 & 46.7 & 10 & 7.3 & 5.0 \\
+4 & 0 & 237.1 & 237.8 & 237.0 & 80 & 46.0 & 19.2 \\
+5--6 & 0 & 531.9 & 533.2 & 532.0 & 100 & 76.2 & 40.4 \\
+7--8 & 1 & 768.8 & 769.7 & 768.4 & 100 & 83.4 & 62.6 \\
+$\geq$9 & 1 & 842.4 & 842.5 & 842.4 & 100 & 79.3 & 83.4 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+Each group contains 100 structures. No pass counts structures with zero passing conformers. Joint columns report mean passing clusters per structure in a single reproducible shuffled order and with each generator first, preserving within-source order. For the separate-source comparison, we used all LoQI attempts and averaged 20 random Qwen subsets of equal attempt count per structure. Rejected or missing attempts yield no conformer. Empty passing ensembles contribute zero clusters.
+\end{minipage}
+\end{table*}
+
+\clearpage
+\subsection{Numerical qualification and release scope}
+Structural validation does not establish equivalence between optimized production
+and benchmark sampling. Qwen's decoder comparison found a maximum coordinate
+component difference of 0.01395~\AA{} and no robust chiral flips relative to
+scalar decoding. LoQI's implementation comparison passed a valid-only diversity
+assessment but not its unfiltered diversity criterion; the large-molecule path
+had a diversity ratio of 0.9276 against a 0.95 requirement. These implementation
+comparisons are separate from the completed production validity assessment.
+Dataset-wide energy, ensemble diversity, and experimental-reference recovery
+were not measured by that assessment. Validation outcomes are stored separately
+from the unchanged raw geometries.
+\textbf{[TODO: provide permanent public dataset and index links, checksums,
+pinned implementation sources, and reader instructions.]}
+
+\clearpage
+
+\clearpage
+\endgroup
+\end{document}
