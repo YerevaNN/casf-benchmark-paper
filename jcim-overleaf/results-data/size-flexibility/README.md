@@ -1,10 +1,11 @@
-# Current Figure 5 display
+# Current Figure 4 display
 
-Cells display whole recovery percentages; colors retain the unrounded values.
-Group denominators appear once beneath each column. Panels A--D share a 0--100%
-scale, asterisks mark groups with fewer than five ligands, and a horizontal
-dashed line separates ChEMBL3D-PB. Exact recovered/total counts remain in
-`figure5-strata.csv` (stable data filename). Only presentation has changed.
+Panels A–B show PDBbind ref and C–D show CASF core. Rows follow Table 2,
+with Qwen and LoQI highlighted and a dashed line above stored ChEMBL3D-PB.
+Group sizes appear above each column. Blue cells display whole percentages
+on a shared 0–100% scale colored by unrounded recovery. Grey cells give
+recovered/total counts for groups with fewer than five ligands. All counts
+remain in `figure5-strata.csv` in their original order.
 
 The dated source notes below retain their original numbering.
 
