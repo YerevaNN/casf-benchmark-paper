@@ -1,0 +1,33 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Geometric diversity, experimental agreement and quality across 22 PLINDER ligands.}
+\label{tab:plinder-ensembles}
+\par\smallskip
+\sffamily \small
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Full supplied ensembles}} & \multicolumn{1}{c}{\textbf{All}} & \multicolumn{1}{c}{\textbf{Passing}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-6}\cmidrule(lr){7-7}
+\shortstack{Generator} & \shortstack{Clusters\\0.5~\AA{}} & \shortstack{Coverage\\(\%)} & \shortstack{Precision\\(\%)} & \shortstack{MAT-R\\(\AA{})} & \shortstack{PB pass\\(\%)} & \shortstack{Energy SD\\(kcal/mol)} \\
+\midrule
+RDKit raw & 144.5 & 70.3 & 46.9 & 0.557 & 100.0 & 14.1 \\
+RDKit minimized & 102.2 & 84.0 & 56.5 & 0.509 & $>99.9$ & 4.4 \\
+Torsion raw & 359.0 & 66.3 & 37.7 & 0.654 & 99.8 & 3,350.5 \\
+Torsion minimized & 122.3 & 78.0 & 55.0 & 0.562 & $>99.9$ & 5.1 \\
+\midrule
+Torsional Diffusion & 289.3 & 80.2 & 44.4 & 0.439 & 83.5 & 71.1 \\
+MCF drugs-L & 189.1 & 85.0 & 40.6 & 0.463 & 65.4 & 7.4 \\
+NExT-Mol DMT-L & 193.7 & 84.7 & 38.3 & 0.447 & 63.9 & 7.1 \\
+FlowR & 423.8 & 85.4 & 38.2 & 0.466 & 82.2 & 14.9$^{*}$ \\
+\midrule
+\cellcolor[HTML]{E3F1FA}\textbf{Qwen 1.7B FSQ} & 324.1 & 91.0 & 44.8 & 0.396 & 92.5 & 60.0 \\
+\cellcolor[HTML]{FEEFE3}\textbf{LoQI} & 112.2 & 91.8 & 60.5 & 0.417 & 90.7 & 5.3 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+Coverage is the percentage of experimental conformations with a generated match. Precision is the percentage of generated conformers with an experimental match. Both use an aligned heavy-atom RMSD $\leq 0.75$~\AA{}. MAT-R averages the distance from each reference to its nearest generated conformer. These metrics and cluster counts weight ligands equally. The PoseBusters (PB) pass rate pools conformers. Energy SD is the median within-ligand standard deviation of MMFF94s energies among passing conformers. $^{*}$FlowR has energy measurements for 21 ligands.
+\end{minipage}
+\end{table*}

@@ -1,0 +1,30 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Additional PLINDER thresholds, pool sizes and matching distances.}
+\label{tab:plinder-secondary}
+\par\smallskip
+\sffamily \footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+
+\shortstack{Generator} & \shortstack{Supplied} & \shortstack{PB\\passing} & \shortstack{Clusters\\1.0~\AA{}} & \shortstack{Largest\\(\%)} & \shortstack{Coverage\\(\%)} & \shortstack{Precision\\(\%)} & \shortstack{MAT-P\\(\AA{})} \\
+\midrule
+RDKit raw & 22,000 & 22,000 & 44.9 & 29.5 & 54.3 & 29.3 & 0.978 \\
+RDKit minimized & 22,000 & 21,999 & 41.1 & 35.6 & 51.8 & 41.4 & 0.868 \\
+Torsion raw & 22,000 & 21,957 & 133.0 & 27.9 & 44.0 & 21.7 & 1.020 \\
+Torsion minimized & 22,000 & 21,999 & 62.1 & 43.6 & 43.8 & 36.7 & 0.847 \\
+Torsional Diffusion & 22,000 & 18,365 & 115.0 & 26.4 & 69.9 & 28.9 & 1.159 \\
+MCF drugs-L & 22,000 & 14,381 & 56.8 & 25.8 & 72.7 & 21.8 & 1.195 \\
+NExT-Mol DMT-L & 22,000 & 14,055 & 59.4 & 21.6 & 71.6 & 21.2 & 1.149 \\
+FlowR & 21,120 & 17,356 & 227.2 & 18.7 & 67.7 & 24.2 & 1.222 \\
+\cellcolor[HTML]{E3F1FA}\textbf{Qwen 1.7B FSQ} & 21,947 & 20,296 & 90.7 & 24.0 & 70.8 & 25.6 & 0.965 \\
+\cellcolor[HTML]{FEEFE3}\textbf{LoQI} & 22,000 & 19,948 & 32.3 & 46.5 & 76.2 & 46.5 & 0.796 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+The two count columns pool all conformers. Other columns average the full supplied ensembles with equal weight per ligand. Largest gives the fraction in the largest 1.0~\AA{} cluster. Coverage and precision here use the stricter 0.5~\AA{} cutoff. MAT-P averages the distance from each generated conformer to the nearest experimental reference.
+\end{minipage}
+\end{table*}

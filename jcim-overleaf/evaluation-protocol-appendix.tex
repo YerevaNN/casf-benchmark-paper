@@ -167,7 +167,7 @@ and interfragment interactions ignored. Calculation settings,
 coordinate-preservation checks, and source records are archived with the energy results.
 
 For each molecule and method, we calculate the population standard deviation of energy
-across conformers. Main Figure 2 reports the median of these standard
+across conformers. The energy dispersion figure reports the median of these standard
 deviations across molecules, alongside mean cluster counts for the same molecules
 with defined energy SD. PLINDER cluster counts use the full supplied pools, whereas
 energies use the PoseBusters-passing subsets. FlowR has no passing conformers for
@@ -187,7 +187,7 @@ basins nor a binding free energy.
 
 To examine how recovery changes with candidate budget, we evaluated each core/ref panel at 63
 candidate budgets from 10 to 1,000 using the saved fixed-target pools.
-Main Figure 4 shows Qwen, LoQI, FlowR, and NExT-Mol. For each entry and budget,
+The sampling curves show Qwen, LoQI, FlowR, and NExT-Mol. For each entry and budget,
 we calculated the exact probability that a uniformly selected subset without replacement would
 contain at least one retained conformer within the RMSD cutoff. We used the candidate count and the
 number of qualifying conformers to calculate this probability directly, rather than repeatedly
@@ -204,7 +204,7 @@ used in the ChEMBL-count experiment. These calculations describe sampling within
 the available pools; they do not extrapolate beyond them.
 
 For PLINDER, we use the same 63 budgets and the saved reference-by-generated RMSD
-matrices for the four methods in Main Figure 4. Sampling uses the supplied
+matrices for the same four methods. Sampling uses the supplied
 ensembles without a common PoseBusters filter. Pool sizes range from 958 to 1,000
 for Qwen and from 121 to 1,000 for FlowR; LoQI and NExT-Mol supply 1,000 per molecule.
 A budget exceeding a molecule's pool size uses its entire pool. For each reference,
@@ -351,11 +351,10 @@ The central stopping rule requires at least 75\% of ligands with an exact bond c
 to add no more than five states in the look-ahead block, with the criterion remaining
 satisfied at every larger tested budget. Exact counts were evaluated before adjacent
 counts with the same operational outcome were merged. Sensitivity analyses use direct
-population targets of 50\%, 80\%, 90\%, and 95\%. A missing stopping value means that
-the criterion was not demonstrated within the available range; the 1,000-slot value
-used for production accounting is then a computational cap rather than evidence of
-saturation. Workload reductions compare the resulting schedule with 1,000 attempted
-slots for every ref ligand and do not estimate hardware-matched generation time.
+population targets of 50\%, 80\%, 90\%, and 95\%. If the criterion remains unmet, we
+use the benchmark cap of 1,000 slots. Workload reductions compare the resulting
+schedule with 1,000 attempted slots for every ref ligand and do not estimate
+hardware-matched generation time.
 
 \subsection{Molecular size and flexibility}
 

@@ -105,8 +105,13 @@ not guarantee a valid geometry. The low validity
 in LoQI's large-molecule subset supports retaining validation flags and
 size-dependent quality summaries with the resource. These checks establish
 identity and local geometric consistency, but do not establish low energy,
-conformational diversity, or biological relevance. No downstream model was
-trained in this study. As McNutt et
+conformational diversity, or biological relevance. In the stratified production
+sample, most geometric clusters retained a passing member in every flexibility
+group. At the same budget of 1,100 attempts, more flexible structures retained
+more distinct geometries after filtering. These comparisons describe the sampled
+groups and do not estimate diversity across the full library.
+
+No downstream model was trained in this study. As McNutt et
 al.\cite{mcnutt2023conformers} demonstrated, improved structural recovery need
 not improve screening performance. The structural and pharmacophore results
 support the selection of the generation policy, while the collection's value

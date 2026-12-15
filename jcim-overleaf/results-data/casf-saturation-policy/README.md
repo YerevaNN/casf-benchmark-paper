@@ -1,8 +1,8 @@
-# CASF marginal-geometric-novelty policy archive
+# Sampling budgets on PDBbind ref
 
 This directory contains the compact evidence for the flexibility-adaptive
-production budgets reported after the PLINDER-22 allocation experiment. The
-calculation uses the 1,044 selected CASF ref ligands, the paper's primary Qwen
+benchmark budgets reported after the PLINDER-22 allocation experiment. The
+calculation uses the 1,044 selected PDBbind ref ligands, the paper's primary Qwen
 1.7B FSQ step-41,054 pools, and the existing LoQI pools.
 
 The analysis was run from `YerevaNN/casf-benchmark` revision
@@ -27,10 +27,11 @@ derive them.
 The central rule defines a new state at 0.75 Å and selects the smallest tested budget
 for which at least 75% of ligands add no more than five states in the next 100 attempted
 slots, with that condition sustained at all larger tested budgets. For the 90:10 mixture,
-the resulting production tiers are 10 slots for zero to two strict rotatable bonds,
+the resulting benchmark tiers are 10 slots for zero to two strict rotatable bonds,
 90 for three, 700 for four, and a 1,000-slot cap for five or more. Across the ref
 composition this is 496,230 slots, 52.46839080459771% fewer than assigning 1,000 to
-every ligand.
+every ligand. The [production schedule](../../tables/production-accounting.tex)
+used 11, 110, 880 and 1,100 attempts for the corresponding groups.
 
 At 900 attempted slots, the median 90:10-to-Qwen state-count ratio is 1.0, with an
 interquartile range of 0.9538870703764321 to 1.0. The median LoQI-to-Qwen ratio is
@@ -40,5 +41,5 @@ and total geometric-state yield.
 The heuristic measures saturation of the evaluated generator-accessible geometry, not
 all physical conformational space. Rejected-output positions are imputed reproducibly,
 and the state count depends on one declared stream order. The 1,000-slot value for the
-most flexible group is a production cap, not a demonstrated stopping point. Generation
+most flexible group caps the benchmark budget. Generation
 time is not inferred from attempted-slot counts.

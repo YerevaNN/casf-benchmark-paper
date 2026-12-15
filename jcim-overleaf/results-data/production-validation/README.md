@@ -23,9 +23,10 @@ python jcim-overleaf/results-data/production-validation/build.py
 The LoQI union sums counts over its disjoint molecular populations; pooled rates
 are recomputed from those counts. It has no inferred joint bootstrap interval.
 Qwen and LoQI cover the same input population, but budgets differ by design.
-Their valid-conformer counts can be added; the number of distinct molecules with
-at least one valid conformer across either source requires a separate keyed join
-and is not reported. Passing counts do not imply geometrically unique conformers.
+Table 3 adds the passing geometry counts and uses a separate
+[join by structure identifier](../library-design/README.md) to count structures
+with at least one passing conformer from either source. Passing conformers can
+represent the same geometry.
 
 The common profile tests identity, stereochemistry, and local geometry. Energy,
 ensemble diversity, and experimental-conformation recovery are outside its scope.

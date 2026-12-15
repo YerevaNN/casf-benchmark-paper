@@ -26,21 +26,25 @@ MCF,\cite{wang2024mcf} NExT-Mol,\cite{liu2025nextmol} and
 FlowR;\cite{cremer2025flowr} and autoregressive Qwen. The primary Qwen model uses
 Qwen3-1.7B-Base\cite{yang2025qwen3} with CoordToken\cite{geikyan2026coordtoken}
 finite scalar quantization (FSQ). A supporting comparison evaluates 0.6B and
-1.7B models with FSQ or binned coordinates. Their training excludes molecular
-matches and specified similarity neighborhoods around core and PLINDER ligands;
-ref adds identity exclusions only. Equivalent exclusions are not assumed for
-external models. The comparison concerns complete generation pipelines, including
+1.7B models with FSQ or binned coordinates. For all four Qwen models, we excluded
+CASF core and PLINDER ligands, their identity matches, and structurally
+similar molecules from training. For PDBbind ref, we excluded identity
+matches only. We do not assume equivalent exclusions for external models.
+The comparison concerns complete generation pipelines, including
 their preparation and postprocessing. Supporting Table~\ref{tab:generators} and
 the training and evaluation appendices give initialization, minimization,
 checkpoint, training, and exclusion procedures.
 
 \subsection{Structural comparison and validity}
 
-Core/ref candidates are sampled from saved pools up to either the matching ChEMBL3D
-conformer count or a target of 1,000, before PoseBusters\cite{buttenschoen2024posebusters}
-filtering. Rejected candidates are not replaced. Core/ref recovery uses passing
-conformers; PLINDER whole-molecule coverage and clustering use the supplied pools,
-with validity reported separately. These analyses therefore have different
+For each core/ref entry, the \emph{ChEMBL count} is the number of conformers
+stored for the matching ChEMBL3D stereoisomer before
+PoseBusters\cite{buttenschoen2024posebusters} filtering. We sample each
+generator's saved pool without replacement up to this count or a separate
+target of 1,000 candidates, capped at the available pool size. We apply
+PoseBusters after sampling and do not replace rejected candidates.
+Core/ref recovery uses passing conformers. PLINDER reference coverage and
+clustering use the supplied pools, with validity reported separately. These analyses therefore have different
 filtering conditions. Supporting Methods under Candidate targets and retained
 pools and Validity checks and aligned distances specify the checks and failure
 handling.
@@ -61,18 +65,21 @@ for pooled PLINDER validity and explicitly stated alternatives.
 
 \subsection{Energy, sampling, and molecular variation}
 
-Energy dispersion is the median across molecules of their within-ensemble
-MMFF94s energy standard deviations. Energies use PoseBusters-passing conformers
-with hydrogens rebuilt consistently and no coordinate optimization. Sampling
-curves calculate exact expected recovery within uniformly selected subsets of
+For each ligand and generator, we measure energy dispersion as the population
+standard deviation of MMFF94s single-point energies across PoseBusters-passing
+conformers. We rebuild hydrogens consistently and do not optimize the
+coordinates. We report the median of these standard deviations across
+ligands with defined values.
+
+Sampling curves give exact expected recovery within uniformly selected subsets of
 the saved pools, without extrapolating beyond them. Core/ref recovery is also
 stratified by molecular size and flexibility. Shared landmark-MDS maps and a
 supporting acetazolamide torsional analysis illustrate geometric variation relative
 to experimental references; projections do not determine recovery. Supporting
 Methods under Common-hydrogen energy calculation, Expected recovery across
 sampling budgets, Molecular size and flexibility, and Conformational landscape
-visualization give the procedures and display settings. Molecule-level displays
-also describes the four-model Qwen comparison.
+visualization give the procedures and display settings. The subsection on
+molecule-level displays also describes the four-model Qwen comparison.
 
 \subsection{Pharmacophore matching and source allocation}
 
@@ -100,7 +107,7 @@ geometric variation rather than saturation of all accessible conformations.
 \subsection{Dataset construction and generation cost}
 
 Qwen and LoQI generate conformers for the same 1,763,929 structures from
-ChEMBL release 34\cite{chembl34release} with a nominal 90:10 allocation.
+ChEMBL release 34\cite{chembl34release} with ten Qwen attempts per LoQI attempt.
 We preserve the stereochemistry specified in ChEMBL and use a deterministic
 procedure to select one assignment where RDKit can resolve unspecified sites.
 Production budgets count attempts, without minimization,
@@ -109,7 +116,11 @@ acceptance differs from benchmark validity. All saved production geometries are
 assessed with a common 16-check profile for molecular identity, stereochemistry,
 and local geometry. This production profile excludes the energy-ratio test;
 validity is reported among saved geometries and as valid yield per attempted
-generation. Runtime is reported in B200 GPU-hours
+generation. We count each structure once if either generator provides a
+passing conformer. In a stratified sample of 600 structures, we assess how
+many 0.5~\AA{} clusters retain at least one passing member and separately
+recluster the passing conformers (Supporting Section~\ref{sec:production-sample}).
+Runtime is reported in B200 GPU-hours
 per million attempts, separately from production resource totals. Supporting
 Section~\ref{sec:production-details} and Table~\ref{tab:production-accounting} give the executed budgets, index provenance,
 implementation settings, timing boundaries, and production validation

@@ -1,0 +1,43 @@
+# PLINDER and production displays
+
+From the jcim-overleaf directory, run the following commands to reproduce
+the tables and Figure 7 from the archived measurements. The display scripts
+were checked with NumPy 2.2.6, pandas 2.3.3 and Matplotlib 3.10.9.
+
+    python results-data/library-design/archive_inputs.py
+    python results-data/library-design/tables.py
+    python results-data/library-design/figure7.py
+    python appendix-data/verify.py
+
+- **Table 1 and Table S11** use the 22 PLINDER ligands. The script checks
+  druglike_selected.csv and druglike_means.csv against plinder-energy and
+  three-dataset-tables. The Qwen model is 1.7B FSQ at step 41,054. FlowR has
+  22 ligands for geometric measures and 21 with defined energy dispersion.
+- **Table 2 and Tables S9 and S10** use the original
+  [three-dataset tables](../three-dataset-tables/README.md). The source files
+  table1.csv, table2.csv and table3.csv there correspond to Tables S9, S10 and 2.
+- **Table 3** uses the [production validation summaries](../production-validation/README.md)
+  and data/production-overlap.csv. The eight rows partition the shared structure
+  identifiers by atom count and whether each source supplied any passing geometry.
+  A structure with passing outputs from both sources contributes once to the union.
+- **Figure 7 and Table S21** use the saved per-structure counts in data/figure-7.csv.
+  There are 100 structures in each flexibility group, including structures with no
+  passing output. Retention uses the original cluster assignments. Counts and
+  generator membership use new clusters formed after filtering. The caption is
+  in [figure-7.tex](../../figures/figure-7.tex).
+
+## Optional checks against the original production releases
+
+The releases listed in ../production-validation/sources.json are needed only for
+the extraction steps. Their structure summary hashes are in
+data/production-sources.json. The original extraction used PyArrow and RDKit
+2026.03.5. Use an empty directory for the temporary coordinate cache.
+
+    export AUDIT_CACHE="$(mktemp -d)"
+    python results-data/library-design/production_sample.py
+    python results-data/library-design/production_clusters.py
+    python results-data/library-design/check_production.py
+
+The first script matches the structures, records the overlap and selects the
+sample using seed 20261215. The second computes cluster counts from the saved
+coordinates. The last checks one structure per group by direct pairwise alignment.

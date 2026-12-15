@@ -51,16 +51,41 @@ def expand(path):
         return expand(PAPER/(name if name.endswith('.tex') else name+'.tex'))
     return re.sub(r'\\input\{([^}]+)\}',include,text)
 si=expand(PAPER/'supporting-information.tex')
-expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','energy-summary','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting','production-validity']
+expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','energy-summary','diversity','count-recovery','plinder-secondary','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting','production-validity','production-diversity-controls']
 tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
-assert figures==['supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-molecule-tracking','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation'],figures
+assert figures==['recovery','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-molecule-tracking','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation'],figures
 assert 'figures/candidates/' not in si
 for forbidden in ['Mean median','tab:supporting-druglike','tab:size','tab:supporting-rmsd','fig:datasets','fig:generation-runtime','tab:pharmacophore-mixture']:
     assert forbidden not in si
 main=expand(PAPER/'acs-template.tex')
+# Figure definitions precede Results. Count figures where the commands are used.
+body = main.split(r'\section*{Appendix', 1)[0]
+definition = re.compile(r'\\newcommand\{(\\\w+)\}\{\s*(\\begin\{figure\*?\}.*?\\end\{figure\*?\})\}', re.S)
+macros = definition.findall(body)
+body = definition.sub('', body)
+for command, figure in macros:
+    assert body.count(command) == 1, command
+    body = body.replace(command, figure)
+assert re.findall(r'\\label\{fig:([^}]+)\}', body) == [
+    'diversity-recovery', 'energy-dispersion', 'sampling-budget', 'size',
+    'conformer-landscapes', 'pharmacophore-mixture', 'production-clusters',
+]
+assert re.findall(r'\\label\{tab:([^}]+)\}', body) == [
+    'plinder-ensembles', 'recovery', 'library-accounting',
+]
+bib = (PAPER/'acs-template.bib').read_text()
+keys = set(re.findall(r'@\w+\{\s*([^,\s]+),', bib))
+for source in (main, si):
+    labels = re.findall(r'\\label\{([^}]+)\}', source)
+    refs = set(re.findall(r'\\(?:ref|pageref|eqref)\{([^}]+)\}', source))
+    citations = {key.strip() for group in re.findall(r'\\cite\{([^}]+)\}', source)
+                 for key in group.split(',')}
+    assert len(labels) == len(set(labels))
+    assert refs <= set(labels), refs - set(labels)
+    assert citations <= keys, citations - keys
 assert 'figures/candidates/' not in main and 'Additional figure candidates for review' not in main
 assert expand(PAPER/'supporting-content.tex') in main
 assert expand(PAPER/'supporting-content.tex') in si
@@ -73,7 +98,8 @@ for source in [main,si]:
     for name in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',source):
         assert (PAPER/name.replace(r'\manuscriptroot','').strip()).is_file(),name
 print('Verified current source/artwork hashes, 20 paired recovery comparisons, retained counts, 220 PLINDER and 88 v2 validity records.')
-print('Current SI: seventeen tables and twelve figures; no historical review gallery or removed tables included.')
+print('Verified seven main figures, three main tables, citations and cross-references.')
+print(f'Current SI uses {len(tables)} tables and {len(figures)} figures.')
 print('SI table order:',tables)
 print('SI figure order:',figures)
 
@@ -195,7 +221,7 @@ for prefix in ['binned','fsq']:
 assert 'dedup_casf285_plinder23_20261007/protomer/' in json.loads((audit/'binned-dataset.json').read_text())['converter']['source']
 assert 'merged_deduplicated_20261006' in filtered['input']
 
-# Figure 7 uses the same eight retained source rows, without changing their scores.
+# The supporting molecule-tracking figure uses the same eight methods and scores.
 tracking = PAPER/'plinder22-data/molecule-tracking'
 plot = pd.read_csv(tracking/'molecule_matching_values.csv')
 methods = json.loads((tracking/'methods.json').read_text())
