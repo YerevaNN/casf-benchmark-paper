@@ -119,22 +119,23 @@
 \maketitle
 
 \begin{abstract}
-A conformer library prepared before its protein targets are known must represent
-several possible bound shapes of the same molecule. We asked whether generators
-that sample more distinct geometries also recover more experimentally observed
-conformations. We compared ten generation procedures without protein input
-against 1,067 bound conformations of 22 PLINDER ligands. Qwen produced nearly
-three times as many geometric clusters per ligand as LoQI, yet both recovered a similar fraction of experimental
-conformations per ligand (91.0\% and 91.8\% at a heavy-atom root-mean-square
-deviation of 0.75~\AA{}). The two generators missed different conformations.
-At 1,000 conformers per ligand, four Qwen/LoQI mixtures covered 93.1--93.7\%
-of queries for chemical features shared across bound conformations of 19
-ligands. The 90:10 mixture retained the most clusters
-among the mixtures. On 1,044 PDBbind ligands, allocating more attempts to
-flexible molecules improved their recovery at the expense of less flexible
-molecules, with little change in overall recovery at 0.75~\AA{} for a fixed
-total budget. We used flexibility-dependent quotas and ten Qwen attempts per
-LoQI attempt to generate 1.39 billion conformers for 1.76 million ChEMBL34
+A conformer library prepared before the protein targets are known must
+accommodate the different shapes a ligand can adopt upon binding. We
+examined whether sampling more distinct geometries improved coverage of
+these shapes. We compared ten generation procedures without protein input
+against 1,067 experimental conformations of 22 PLINDER ligands. Qwen
+produced nearly three times as many geometric clusters per ligand as
+LoQI, yet their mean coverage was 91.0\% and 91.8\%, respectively, at
+a heavy-atom root-mean-square deviation cutoff of 0.75~\AA{}. A larger
+fraction of LoQI conformers matched an experimental structure, and each
+generator recovered shapes the other missed. At 1,000 conformers per
+ligand, four Qwen/LoQI mixtures covered 93.1--93.7\%
+of shared pharmacophore queries from 19 ligands. We favored a larger Qwen
+share to retain greater geometric diversity. On 1,044 PDBbind entries,
+redistributing a fixed number of attempts toward flexible ligands improved
+their recovery at the expense of less flexible ligands, with little change
+in overall recovery at 0.75~\AA{}. We used flexibility-dependent quotas
+to generate 1.39 billion conformers for 1.76 million ChEMBL34
 structures without further minimization. Of these conformers, 1.25 billion
 passed structural checks, providing at least one passing geometry for
 98.65\% of structures.

@@ -1,18 +1,20 @@
 \section{Introduction}
 \label{sec:introduction}
 
-Small molecules do not have a single biologically relevant three-dimensional shape. The same
-molecule can adopt different conformations when bound to different proteins, or even in different
-complexes with the same protein.\cite{friedrich2018diversity} For applications involving protein binding, a practical goal of
-conformer generation is therefore to produce a finite set of structures that captures these
-different bound shapes.
+The same ligand can adopt different conformations when bound to different
+proteins, or even in different complexes with the same
+protein.\cite{friedrich2018diversity} When a conformer library is prepared
+in advance, the protein targets and the shapes they will favor may be
+unknown. A finite ensemble for each molecule must then serve many possible
+binding sites.
 
-Molecular docking uses ligand conformations as starting points for predicting binding
-poses.\cite{mcnutt2023conformers} Shape searches and pharmacophore screens rely on a library
-containing a conformer with the appropriate shape or arrangement of chemical features.
-Generating conformers without specifying a protein allows the same library to be used
-across targets. Such libraries also provide training data for models that learn molecular
-geometry.\cite{axelrod2022geom}
+The geometry that matters depends on the application. Molecular docking
+uses ligand conformations as starting points for predicting binding
+poses.\cite{mcnutt2023conformers} A shape search may require a close match
+to the entire ligand, whereas a pharmacophore search can tolerate changes
+elsewhere in the molecule if the required chemical features remain in place.
+Conformer libraries also provide training data for models that learn
+molecular geometry.\cite{axelrod2022geom}
 
 Large conformational datasets often emphasize low-energy structures.
 GEOM\cite{axelrod2022geom} collects conformers within an energy window, while
@@ -33,21 +35,21 @@ of a larger ensemble generally did not improve recovery of bound conformations.
 They also found that better structural recovery did not consistently improve
 screening performance.
 
-A generator can spend much of a finite budget sampling small variations around
-a few shapes. Sampling more distinct geometries could improve the chances of
-covering several bound conformations, but those additional geometries could
-also be strained or far from any observed structure. We therefore tested
-whether greater geometric diversity within an ensemble was associated with
-closer matches to experimental ligand structures. For ligands observed in
-multiple complexes, we measured both the fraction of bound shapes recovered
-and the fraction of the generated ensemble close to any of those shapes.
-These measurements can differ sharply when only a few generated conformers
-account for most of the experimental matches.
+At a fixed ensemble size, sampling more distinct geometries could increase
+the chance of capturing several bound shapes. The additional geometries
+could also be strained or lie far from any observed structure. We examined
+this relationship for ligands observed in multiple protein complexes by
+measuring both the fraction of experimental conformations recovered and
+the fraction of generated conformers close to an experimental structure.
+These quantities can differ sharply when a few generated conformers
+account for most of the matches.
 
-We used these comparisons to make two decisions for a library of ChEMBL34
-structures. First, we asked how to divide a finite number of conformers between
-generators that recover different bound shapes. We examined both the complete
-ligand geometry and arrangements of chemical features shared across complexes.
-Second, we asked how to divide a fixed total number of generation attempts
-among molecules of different flexibility. We then measured how much geometric
-diversity remained after structural validation of the resulting library.
+We used experimental structures to guide the design of a conformer library
+for ChEMBL34. Multiple observations of the same ligand in PLINDER allowed
+us to compare the bound shapes recovered by different generators and the
+chemical features shared across those shapes. Single experimental references
+from CASF and PDBbind allowed us to examine recovery across a broader range
+of molecules. On the larger PDBbind panel, we assessed the consequences
+of directing more generation attempts to flexible ligands. Finally, we
+measured structural validity across the resulting library and geometric
+diversity in a sample spanning six flexibility groups.

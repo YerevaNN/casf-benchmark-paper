@@ -111,20 +111,19 @@ recovery. For a mixture we multiplied the two probabilities of no match
 before taking the complement. All ratios give Qwen first and LoQI second.
 We explored whole-ligand coverage at 90:10, 75:25, 50:50, and 25:75.
 
-Our primary criterion for allocating conformers between generators was
-coverage of shared ligand pharmacophores. A query specifies an arrangement
-of chemical features present in multiple experimental conformations. A
-single generated conformer must reproduce all six features within 0.5~\AA{}
-of their specified positions after rigid alignment. We evaluated 601 such
-queries from 19 PLINDER ligands against separate caches of 1,000 conformers
-per source and ligand. Candidates failing PB or identity checks consumed
-budget. We averaged coverage over query variants and their parent hypotheses
-within each ligand, then equally across ligands. We measured diversity across
-all 22 ligands using 20 random draws per allocation. For the library, we
-favored greater diversity among mixtures with similar observed coverage
-of shared features. Supporting
-Section~\ref{sec:si-pharmacophore} reports the additional query families
-and controls.
+The primary endpoint for comparing mixtures was coverage of shared ligand
+pharmacophores. Each query specifies an arrangement of chemical features
+present in multiple experimental conformations. A match requires a single
+generated conformer to reproduce all six features within 0.5~\AA{} of their
+specified positions after rigid alignment. We evaluated 601 such queries
+from 19 PLINDER ligands against separate caches of 1,000 conformers per
+source and ligand. Candidates failing PB or identity checks consumed budget.
+We averaged coverage over query variants and their parent hypotheses
+within each ligand, then equally across ligands. We measured diversity
+across all 22 ligands using 20 random draws per allocation. Among mixtures
+with similar observed query coverage, we favored the one retaining more
+geometric clusters. Supporting Section~\ref{sec:si-pharmacophore} reports
+the additional query families and controls.
 
 For paired differences we resampled ligands or panel entries with replacement,
 keeping the measurements for all methods together. We report the 2.5th and
@@ -135,15 +134,16 @@ saved pools. They exclude variation from retraining or regenerating ensembles.
 
 \subsection{Allocation across molecules and library construction}
 
-We grouped ref entries by RDKit strict rotatable-bond count. For each group
-we sought the first tested budget at which at least 75\% of entries added
-at most five new geometric states in the next 100 attempts, with this
-criterion met at every larger tested budget. Here we used a coarser greedy
-clustering radius of 0.75~\AA{}. Rejected and unfilled attempts contributed
-no states. We capped the budget at 1,000. We estimated recovery by sampling from 1,000 slots per generator per
-ligand, counting missing or rejected outputs as misses. We evaluated this
-schedule and uniform or nearly even allocations on the same ref panel
-(Supporting Section~\ref{sec:si-budgets}).
+We derived the per-molecule sampling budgets from the 1,044 PDBbind ref
+entries, grouped by RDKit strict rotatable-bond count. For each group we
+sought the first tested budget at which at least 75\% of entries added at
+most five new geometric states in the next 100 attempts, with the criterion
+met at every larger tested budget. Here we used a coarser greedy clustering
+radius of 0.75~\AA{}. Rejected and unfilled attempts contributed no states.
+We capped the budget at 1,000 and compared the resulting schedule with
+uniform and nearly even allocations on the same panel. We calculated
+expected recovery from 1,000 slots per generator per ligand, counting
+missing or rejected outputs as misses (Supporting Section~\ref{sec:si-budgets}).
 
 We applied flexibility-dependent quotas to 1,763,929 structures from ChEMBL
 release 34.\cite{chembl34release} We preserved specified stereochemistry and
