@@ -11,7 +11,8 @@ and dataset construction/runtime.
 Tables S1–S8 cover selection, ligand identities, generators, Qwen training,
 retained ensemble sizes and energy. Tables S9–S12 give the structural comparisons.
 Tables S13–S16 report the pharmacophore analysis. Tables S17–S19 describe sampling
-budgets, and Tables S20–S22 cover production and validation.
+budgets, and Tables S20–S22 cover production and validation. Table S23 summarizes
+the [10% ChEMBL34 release](../results-data/production-validation/README.md#release-sample).
 
 | Figure | Content |
 | --- | --- |
@@ -63,7 +64,7 @@ python appendix-data/verify.py
 ```
 
 This validates source/artwork hashes, retained counts, current PLINDER and Qwen
-identities, selection/training records, and the inclusion order of all 22 tables
+identities, selection/training records, and the inclusion order of all 23 tables
 and 12 figures. `build.py` rebuilds the four figures sourced in this directory
 (gain/loss, composition, coverage, and validity) and the retained-count table.
 Other figures retain their own archived renderers. `provenance.json` records the

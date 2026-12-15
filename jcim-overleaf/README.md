@@ -19,6 +19,7 @@ dispersion by ligand on PLINDER and by entry on CASF core and PDBbind ref.
 Figure S2 shows PLINDER matching distances across sampling budgets.
 Table S17 gives the selected 9:1 benchmark schedule. Table S20 gives the
 executed production budgets by generator.
+Table S23 summarizes the [10% ChEMBL34 release](results-data/production-validation/README.md#release-sample).
 The dated notes below describe earlier drafts and use their original numbering.
 
 ## CASF production budgets by ligand flexibility, 4 December 2026
@@ -215,7 +216,7 @@ the SI now contains Tables S1–S7 and Figures S1–S6.
 - `discussion.tex`: the working Discussion transferred from the Markdown draft.
 - `tables/generation-methods.tex`: generator descriptions (Supporting Table S5).
 - `tables/diversity.tex`, `tables/count-recovery.tex`, `tables/recovery.tex`,
-  `tables/druglike.tex`: Tables 1–4. The unused `tables/release-status.tex` is historical.
+  `tables/druglike.tex`: Tables 1–4.
 - `supporting-information.tex`: current separate SI document with eight tables and ten figures; see `appendix-data/README.md` for the content map.
 - `figures.tex`: figure definitions, captions, and references; artwork is in `figures/`.
 - `dataset-figure.tex`: Supporting Figure S1, the experimental-panel diagram, with PDF, SVG, and PNG assets.

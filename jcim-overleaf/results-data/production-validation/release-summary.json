@@ -1,0 +1,100 @@
+{
+  "release": "chembl34-qwen-loqi-valid-10pct-plus-v3",
+  "manifest_sha256": "2e6d2c64f6e9e7a0dbc12fc67a049b2b4a02c6638ba9a0bd320cfbc35f7a7f34",
+  "supplement": 85311,
+  "nonempty_scaffolds": 495421,
+  "templates_repaired": 927,
+  "reviewed": 5247,
+  "xyz_differences": 85,
+  "xyz_difference_structures": 20,
+  "paired": {
+    "both_sources": 1426155,
+    "both_scored": 1422528,
+    "loqi_lower": 1398099,
+    "median_qwen_minus_loqi": 20.00066
+  },
+  "structure_quartiles": {
+    "conformers": [
+      14.0,
+      89.0,
+      104.0
+    ],
+    "molecular_weight": [
+      323.353,
+      388.419,
+      462.962
+    ],
+    "logp": [
+      2.4054,
+      3.4866,
+      4.60402
+    ],
+    "tpsa_A2": [
+      55.4,
+      75.71,
+      99.6
+    ],
+    "hbd": [
+      1.0,
+      1.0,
+      2.0
+    ],
+    "hba": [
+      3.0,
+      5.0,
+      6.0
+    ],
+    "strict_rotatable_bonds": [
+      3.0,
+      5.0,
+      7.0
+    ],
+    "ring_count": [
+      3.0,
+      3.0,
+      4.0
+    ],
+    "fraction_csp3": [
+      0.17647,
+      0.30769,
+      0.44444
+    ],
+    "heavy_atom_count": [
+      23.0,
+      27.0,
+      33.0
+    ],
+    "total_atom_count": [
+      40.0,
+      49.0,
+      59.0
+    ]
+  },
+  "qwen": {
+    "structures": 1720081,
+    "conformers": 112623375,
+    "radius_gyration_A": 4.467,
+    "npr1": 0.25902,
+    "npr2": 0.87347,
+    "scored": 112370917,
+    "mmff94s_kcal_mol": 99.10314
+  },
+  "loqi": {
+    "structures": 1446248,
+    "conformers": 12046050,
+    "radius_gyration_A": 4.23729,
+    "npr1": 0.31192,
+    "npr2": 0.84779,
+    "scored": 12014917,
+    "mmff94s_kcal_mol": 73.22246
+  },
+  "combined": {
+    "structures": 1740174,
+    "conformers": 124669425,
+    "radius_gyration_A": 4.44414,
+    "npr1": 0.26404,
+    "npr2": 0.87093,
+    "scored": 124385834,
+    "mmff94s_kcal_mol": 96.36093
+  }
+}

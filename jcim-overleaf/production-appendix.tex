@@ -175,17 +175,38 @@ symmetry-aware heavy-atom RMSD threshold.}
 \end{figure}
 
 \input{\manuscriptroot tables/support-sample}
-\clearpage
-\subsection{Numerical qualification and release scope}
+
+\subsection{Numerical qualification}
 Structural validation does not establish equivalence between optimized production
 and benchmark sampling. Qwen's decoder comparison found a maximum coordinate
 component difference of 0.01395~\AA{} and no robust chiral flips relative to
 scalar decoding. LoQI's implementation comparison passed a valid-only diversity
 assessment but not its unfiltered diversity criterion; the large-molecule path
 had a diversity ratio of 0.9276 against a 0.95 requirement. These implementation
-comparisons are separate from the completed production validity assessment.
-Dataset-wide energy, ensemble diversity, and experimental-reference recovery
-were not measured by that assessment. Validation outcomes are stored separately
-from the unchanged raw geometries.
+comparisons are separate from the structural validation of the production collection.
+
+\clearpage
+\subsection{ChEMBL34 release information}
+We drew a uniform 10\% sample without replacement from each generator's
+conformers that passed all 16 checks. For each of the 85,311 eligible
+structures absent from the draw, we added one conformer chosen at random
+from its pooled passing conformers. The release spans 495,421 distinct
+nonempty Murcko scaffolds (Table~\ref{tab:release-summary}).
+
+The 46.15~GB archive (v3) includes isomeric SMILES, molecular descriptors,
+unminimized coordinates, generator and attempt identifiers, and validation
+results. We attempted MMFF94s single-point energy calculations for all
+1,245,841,135 passing conformers, rebuilding hydrogens on copies with fixed
+heavy atoms. Scores were available for 99.77\% of the release. Energy did
+not affect selection.
+
+\input{\manuscriptroot tables/release-status}
+
+We corrected 927 molecular templates without changing the generated coordinates.
+For the 5,247 conformers whose original template and input SMILES differed,
+we compared the stereochemistry inferred by RDKit from the coordinates with
+the input assignments. The archive flags 85 discrepancies across 20 structures.
+This targeted review does not estimate the discrepancy rate across the release.
+
 \textbf{[TODO: provide permanent public dataset and index links, checksums,
 pinned implementation sources, and reader instructions.]}

@@ -84,7 +84,7 @@ def expand(path):
         return expand(PAPER/(name if name.endswith('.tex') else name+'.tex'))
     return re.sub(r'\\input\{([^}]+)\}',include,text)
 si=expand(PAPER/'supporting-information.tex')
-expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','energy-summary','diversity','count-recovery','plinder-secondary','two-targets','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting','production-validity','production-diversity-controls']
+expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','energy-summary','diversity','count-recovery','plinder-secondary','two-targets','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting','production-validity','production-diversity-controls','release-summary']
 tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
@@ -331,3 +331,26 @@ for name in ['qwen', 'loqi', 'loqi-lt128', 'loqi-ge128']:
     assert f"{100*row['conditional_structural_validity']:.2f}" in production_table
 assert 'assess validity and' not in (PAPER/'production-appendix.tex').read_text()
 print('Verified full production validity counts, pooled rates and supporting table.')
+
+# Compare the last supporting table with the archived release aggregates.
+release = json.loads((validation_dir/'release-summary.json').read_text())
+table = (PAPER/'tables/release-status.tex').read_text()
+assert tables[-1] == 'release-summary'
+columns = [release[k] for k in ['qwen', 'loqi', 'combined']]
+paired = release['paired']
+assert sum(x['structures'] for x in columns[:2]) - paired['both_sources'] == release['combined']['structures']
+for key in ['conformers', 'scored']:
+    assert sum(x[key] for x in columns[:2]) == release['combined'][key]
+for key, fmt in [
+    ('structures', ',d'), ('conformers', ',d'), ('scored', ',d'),
+    ('mmff94s_kcal_mol', '.2f'), ('radius_gyration_A', '.2f'), ('npr1', '.3f'), ('npr2', '.3f')
+]:
+    assert ' & '.join(format(x[key], fmt) for x in columns) in table, key
+for key, quartiles in release['structure_quartiles'].items():
+    decimals = {'molecular_weight':1, 'logp':2, 'tpsa_A2':1, 'fraction_csp3':2}.get(key, 0)
+    assert ' & '.join(f'{x:.{decimals}f}' for x in quartiles) in table, key
+for value in [paired['both_scored'], paired['both_sources']]:
+    assert f'{value:,}' in table
+assert f"{100 * paired['loqi_lower'] / paired['both_scored']:.2f}" in table
+assert f"{paired['median_qwen_minus_loqi']:.1f}~kcal" in table
+print('Verified the ChEMBL34 release table against the v3 summary.')

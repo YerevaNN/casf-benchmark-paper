@@ -40,3 +40,28 @@ and `docs/generated_dataset_validation_protocol_v1.md`. The release locations in
 `sources.json` contain the complete validation sidecars and molecular strata;
 permanent public download links remain a publication task. Raw production output
 counts and timing evidence remain in `../generation-production/`.
+
+## Release sample
+
+[Table S23](../../tables/release-status.tex) describes the v3 Parquet archive
+`chembl34-qwen-loqi-valid-10pct-plus-v3.zip` (46,147,617,067 bytes).
+Its SHA-256 digest is
+`6675c3d0222e69b322d39e166b58e7bc19749aa3d9f98e6b3068133f15274b1b`.
+The summary includes the 85,311 additional structures in the coverage supplement.
+The 600-structure diversity experiment in Table S22 uses a separate sample.
+
+From this directory, reproduce the archived numbers with NumPy, pandas and
+PyArrow using the extracted release directory as the argument.
+
+```bash
+python summarize_release.py /path/to/chembl34-qwen-loqi-valid-10pct-plus-v3 > reproduced.json
+diff -u release-summary.json reproduced.json
+```
+
+Structure quartiles count each ligand ID once. The conformer medians pool
+individual observations, excluding null energies only for energy summaries.
+For the paired difference, take the median of the available energies for
+each structure and generator, then compute Qwen minus LoQI for structures
+with both medians. Each paired structure contributes once. Sampling counts
+differ between sources. The targeted stereo review covers only the original
+template discrepancies. The deposited summary contains aggregate values only.

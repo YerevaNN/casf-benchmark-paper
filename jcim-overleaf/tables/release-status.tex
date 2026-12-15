@@ -1,28 +1,57 @@
-% Values transferred without recalculation from results-data/results-working.md.
-\begin{table}[htbp]
+% Statistics from results-data/production-validation/release-summary.json.
+\begin{table*}[!htbp]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.15}
-\caption{Dataset-release reporting status (author working table).}
-\label{tab:release-status}
+\caption{ChEMBL34 conformer release (10\% sample with full coverage of eligible structures).}
+\label{tab:release-summary}
 \par\smallskip
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.63\linewidth}@{}}
+\sffamily\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-Release item & Current status \\
+\textbf{Release contents} & \textbf{Qwen} & \textbf{LoQI} & \textbf{Combined} \\
 \midrule
-Molecular source & ChEMBL3D molecules are planned; final selection pending \\
-Generator & Qwen is the planned candidate, subject to the evaluation after benchmark exclusion \\
-Molecule and conformer counts & Pending generation and characterization \\
-Conformers per molecule and validity yield & Pending; benchmark counts above are not release counts \\
-Molecular size and flexibility distributions & Pending final molecular selection \\
-Geometric diversity and energy distributions & Pending analysis of the released pools \\
-Generation settings and checkpoint & Final configuration pending \\
-Public access and version identifier & Pending release \\
+Distinct structures & 1,720,081 & 1,446,248 & 1,740,174 \\
+\rowcolor{tableShade}
+Unminimized conformers & 112,623,375 & 12,046,050 & 124,669,425 \\
+Conformers with MMFF94s energies & 112,370,917 & 12,014,917 & 124,385,834 \\
+\midrule
+\textbf{Medians across conformers} & & & \\
+Single-point energy (kcal mol$^{-1}$) & 99.10 & 73.22 & 96.36 \\
+\rowcolor{tableShade}
+Radius of gyration (\AA) & 4.47 & 4.24 & 4.44 \\
+Normalized inertia ratio $I_1/I_3$ & 0.259 & 0.312 & 0.264 \\
+\rowcolor{tableShade}
+Normalized inertia ratio $I_2/I_3$ & 0.873 & 0.848 & 0.871 \\
+\midrule
+\textbf{Distribution across structures} & \textbf{25th percentile} & \textbf{Median} & \textbf{75th percentile} \\
+\midrule
+Conformers per structure & 14 & 89 & 104 \\
+\rowcolor{tableShade}
+Molecular weight (Da) & 323.4 & 388.4 & 463.0 \\
+Calculated $\log P$ & 2.41 & 3.49 & 4.60 \\
+\rowcolor{tableShade}
+Topological polar surface area (\AA$^2$) & 55.4 & 75.7 & 99.6 \\
+Hydrogen bond donors & 1 & 1 & 2 \\
+\rowcolor{tableShade}
+Hydrogen bond acceptors & 3 & 5 & 6 \\
+Rotatable bonds & 3 & 5 & 7 \\
+\rowcolor{tableShade}
+Rings & 3 & 3 & 4 \\
+Fraction of sp$^3$ carbons & 0.18 & 0.31 & 0.44 \\
+\rowcolor{tableShade}
+Heavy atoms & 23 & 27 & 33 \\
+Total atoms including hydrogens & 40 & 49 & 59 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \par\smallskip
-\begin{minipage}{\linewidth}
-This table records unfinished release items; it is not a measured dataset result and should be replaced after generation and characterization.
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+Both generators contributed conformers for 1,426,155 structures, counted once
+in the combined total. Shape descriptors use heavy atoms, with principal
+moments of inertia ordered $I_1 \leq I_2 \leq I_3$. Energy medians include
+only scored conformers. Among the 1,422,528 structures with scores from both
+generators, LoQI had the lower median energy for 98.28\%. The median
+within-structure difference (Qwen minus LoQI) was 20.0~kcal mol$^{-1}$
+at the sampled, unequal conformer counts.
 \end{minipage}
-\end{table}
+\end{table*}
