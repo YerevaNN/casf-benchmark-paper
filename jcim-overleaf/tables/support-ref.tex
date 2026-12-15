@@ -1,0 +1,33 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Recovery and diversity at two candidate targets on PDBbind ref (1,044 entries).}
+\label{tab:comparison-ref}
+\par\smallskip
+\sffamily \footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Matched ChEMBL3D count}} & \multicolumn{4}{c}{\textbf{1,000 candidates}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\shortstack{Generator} & \shortstack{$n$} & \shortstack{Clusters} & \shortstack{RMSD} & \shortstack{Hit (\%)} & \shortstack{$n$} & \shortstack{Clusters} & \shortstack{RMSD} & \shortstack{Hit (\%)} \\
+\midrule
+RDKit raw & 1044 & 32.9 & 0.631 & 67.5 & 1044 & 127.6 & 0.479 & 81.0 \\
+RDKit minimized & 1043 & 23.0 & 0.623 & 67.5 & 1043 & 65.0 & 0.529 & 76.2 \\
+Torsion raw & 1039 & 43.9 & 0.715 & 58.7 & 1044 & 272.5 & 0.495 & 76.5 \\
+Torsion minimized & 1043 & 22.1 & 0.647 & 65.1 & 1043 & 65.2 & 0.540 & 76.4 \\
+Torsional Diffusion & 1037 & 35.3 & 0.636 & 68.7 & 1044 & 186.7 & 0.401 & 85.8 \\
+MCF drugs-L & 1032 & 29.0 & 0.662 & 69.8 & 1044 & 105.7 & 0.455 & 83.8 \\
+NExT-Mol DMT-L & 1032 & 28.7 & 0.644 & 70.1 & 1041 & 103.4 & 0.454 & 84.2 \\
+FlowR & 1040 & 44.0 & 0.655 & 64.8 & 1044 & 292.3 & 0.425 & 85.2 \\
+\cellcolor[HTML]{E3F1FA}\textbf{Qwen 1.7B FSQ} & 1043 & 44.5 & 0.551 & 75.6 & 1044 & 250.3 & 0.328 & 91.7 \\
+\cellcolor[HTML]{FEEFE3}\textbf{LoQI} & 1044 & 23.1 & 0.596 & 73.1 & 1044 & 87.9 & 0.394 & 86.3 \\
+\midrule
+ChEMBL3D-PB & 1044 & 22.9 & 0.562 & 78.3 & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+The matched target uses each entry's stored ChEMBL3D count before filtering. The fixed target uses up to 1,000 candidates. Clusters and best RMSD (\AA{}) average over the $n$ measurable entries following PoseBusters filtering. Clusters use 0.5~\AA{}. Hit gives the percentage of all entries recovered within 0.75~\AA{}, including empty ensembles as misses. The stored baseline has no fixed-target row.
+\end{minipage}
+\end{table*}

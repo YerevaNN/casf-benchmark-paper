@@ -1,113 +1,120 @@
-% Interpretation of the current core94, ref1044, and PLINDER22 results.
 \section{Discussion}
 \label{sec:discussion}
 
-Selecting only the lowest-energy conformers can limit coverage of the different
-shapes a ligand adopts across protein complexes.\cite{gunther2006representation}
-Even so, methods that favor low-energy structures performed well in our
-comparisons. LoQI, trained on low-energy conformations, achieved the
-highest PLINDER coverage and precision at 0.75~\AA{}. On PDBbind ref, the
-optimized ChEMBL3D ensembles recovered more bound structures than any generator
-at the corresponding ChEMBL counts. For library construction, the advantage of
-broader sampling lies in the additional geometric diversity that can be retained
-at comparable coverage.
+On PLINDER, Qwen and LoQI covered similar
+fractions of the observed conformations with very different ensembles.
+LoQI concentrated more samples near known bound shapes and recovered more
+of them at small budgets. Qwen sampled more distinct geometries and gained
+more from increasing the budget on the single-reference panels. The
+imatinib and amprenavir results illustrate why one average score cannot
+determine how to allocate a finite library. For an individual ligand,
+changing the source or reducing its share of the budget could remove nearly
+all matches.
 
-On PLINDER, Qwen covered nearly as many observed conformations as LoQI at
-0.75~\AA{} while sampling a wider range of geometries. Its energies also varied
-more widely, with extreme variation for some ligands. Raw torsion sampling
-produced even more clusters at 0.5~\AA{} and much greater energy dispersion,
-yet recovered fewer bound conformations. A high cluster count can therefore
-reflect variation that contributes little to recovery. For example, NExT-Mol
-sampled a broad range of angles for one acetazolamide dihedral but rarely
-sampled one of the experimentally observed conformational families (Supporting Figure~\ref{fig:torsional-diversity-discussion}).
-Energy dispersion helps characterize the sampled geometries, although a narrow
-distribution alone cannot establish low strain. Single-point force-field
-energies do not measure binding free energies or identify occupied conformational
-basins.
+The distribution of variation within a molecule also matters. For example,
+NExT-Mol sampled a wide range of angles around one acetazolamide bond but
+rarely generated a combination of torsions observed in several experimental
+structures (Figure~\ref{fig:torsional-diversity-discussion}). Conversely,
+many experimental structures can occupy a small region of conformational
+space (Figure~\ref{fig:conformer-landscapes}). A generator can then cover
+many references with few geometries. Cluster counts depend on sample size,
+order, and radius, while precision depends on which complexes have been
+observed. An unmatched conformer could be relevant to a protein absent
+from the reference collection.
 
-The effect of energy minimization also depended on the geometric tolerance
-used to define recovery. On PLINDER, minimizing the same RDKit conformers
-improved coverage at 0.75~\AA{} but reduced it at 0.5~\AA{}. The torsion
-comparison used separately sampled ensembles and cannot isolate the effect of
-minimization. As McNutt et al.\cite{mcnutt2023conformers} emphasized, refining
-individual geometries and deciding which conformers to retain are separate
-decisions. Our comparisons do not establish that higher-energy conformers
-account for the observed recovery. Preserving the generated coordinates allows
-users to apply minimization or energy filters suited to their application.
+\subsection{Energy and the choice of geometries to retain}
 
-The relative performance of Qwen and LoQI in pharmacophore matching depended
-on ensemble size. LoQI was more effective at small budgets, whereas larger
-Qwen ensembles covered more queries. Selection based on a single sampling
-budget would therefore provide an incomplete assessment of their suitability
-for library construction.
+The possibility that energy selection excludes some bound
+shapes\cite{gunther2006representation} is compatible with the strong
+performance of generators trained on low-energy conformations. LoQI had
+the highest mean PLINDER coverage and precision at 0.75~\AA{}, and the
+optimized ChEMBL3D ensembles recovered more ref entries than any generator
+at the ChEMBL count. Qwen's wider energy dispersion shows that it sampled
+geometries with more varied force-field energies. A narrow distribution
+can also occur at high energy, and extreme values can inflate a standard
+deviation. Neither the location of the low-energy conformers nor the
+contribution of high-energy conformers to recovery follows from this
+statistic alone.
 
-At the larger budget, the mixed ensembles combined similar pharmacophore
-coverage with different geometric diversity. The greater cluster count retained
-by 90:10 supports this allocation when broad sampling is an objective, while
-the paired coverage comparisons provide no evidence for a uniquely optimal
-ratio. Shared-ligand queries are relevant to this selection because they describe
-feature arrangements recurring across observed poses without specifying a
-protein during generation. Their coverage does not, however, establish screening
-enrichment against inactive compounds or improved docking. Runtime provided
-additional operational support for a Qwen-heavy allocation, but optimization
-substantially reduced the difference between implementations; diversity at
-comparable observed query coverage remains the stronger justification.
+As McNutt et al.\cite{mcnutt2023conformers} emphasized, refining individual
+geometries and selecting which members of an ensemble to retain are separate
+decisions. Minimizing the same RDKit geometries had opposite effects on
+coverage at the two cutoffs. The torsion comparison used independently drawn
+ensembles and cannot isolate the effect of minimization. A direct test of
+energy selection would compare energy-ranked and randomly chosen subsets
+of the same pool at equal counts. We preserved the generated coordinates
+so that users can apply the refinement or selection appropriate to their
+application.
 
-The flexibility-dependent schedule offers a way to reduce generation for
-ligands that contribute few additional geometric states. Earlier stopping is
-not sufficient evidence of efficient conformational coverage: LoQI reached the
-criterion with fewer accumulated states than Qwen or the mixture. The schedule
-therefore characterizes diminishing novelty within the sampled distributions,
-not exhaustion of accessible conformational space. Its workload reduction on
-PDBbind ref does not establish preservation of experimental recovery under adaptive
-sampling, and the 1,000-slot cap for flexible ligands does not demonstrate
-saturation.
+\subsection{Choosing an allocation for a general-purpose library}
 
-The Qwen comparisons distinguish reference matching from structural
-validity (Supporting Figure~\ref{fig:qwen-size-representation}). FSQ showed a
-more consistent matching advantage, whereas increased model size had a clearer
-validity benefit. Differences in training exports and token exposure prevent
-attributing the former solely to coordinate representation, and the absence of
-replicated training limits conclusions about stability. Although the four
-configurations share a benchmark-exclusion policy, core and PLINDER exclusions
-include similarity neighborhoods while ref adds identity exclusions only.
-Comparable recovery across the core/ref panels cannot isolate the effect of those
-policies because the evaluation molecules differ. Equivalent exclusions have
-not been established for external generators, and residual overlap with training
-or tokenizer development data remains to be verified.
+The strongest case for mixing sources comes from the references recovered
+by only one of them. Those counts describe the union of two complete pools.
+A fixed-size mixture must give up samples from one source to include the
+other. In our exploratory analysis the 50:50 mixture gave the highest
+whole-ligand coverage, but much of its advantage over 90:10 came from
+amprenavir. For applications requiring a shared arrangement of chemical
+features, the four mixtures produced similar coverage at a budget of 1,000.
+We favored retaining more geometric diversity under that criterion. The
+small difference between 90:10 and Qwen alone also leaves open how much
+adding LoQI improves performance for a new ligand set.
 
-Method rankings reflect the complete generation and processing procedures,
-including differences in training data and postprocessing. The reference panels
-also limit the scope of the comparisons. The core and ref panels are
-restricted to the ChEMBL3D intersection, and PLINDER comprises a small, manually
-selected panel. Only 19 molecules contribute to the primary pharmacophore
-condition, whose high coverage at the largest budget limits resolution of small
-allocation differences. Experimental structures incompletely sample accessible
-conformations, so low precision relative to these references does not establish
-that unmatched samples are irrelevant to binding. The different filtering
-conditions used for core/ref, PLINDER, and pharmacophore matching also preclude
-direct comparison of their absolute performance levels.
+Our flexibility rule used diminishing gains in distinct geometries to
+decide when to stop sampling. A generator concentrated around a few shapes
+can meet such a rule early. At 900 attempts, for example, the median ratio
+of LoQI to Qwen state counts on ref was only 41.3\%
+(Supporting Section~\ref{sec:si-budgets}). We therefore checked the
+effect of reallocating attempts against experimental structures. At a fixed
+total number of attempts, the main benefit was better recovery for
+flexible ligands at 0.75~\AA{}. Nearly even allocation was preferable for
+overall recovery at 0.5~\AA{}. These comparisons use the same panel that
+informed the schedule. The rule also depends on the assigned order of
+rejected attempts, the definition of a new state, and the fraction of
+ligands required to meet the criterion. The reduction in attempts does
+not translate directly into a measured reduction in runtime.
 
-The stopping analysis depends on a deterministic ordering with imputed positions
-for rejected outputs and on specified geometric and population thresholds.
-Sensitivity to stricter population requirements was greatest for moderately
-flexible ligands. Attempted-slot savings should not be interpreted as equivalent
-runtime savings; the timing measurements differ in workload, timing boundaries,
-and output acceptance. Benchmark performance on the evaluated caches does not
-establish the same conformational coverage in the production collection,
-particularly after changes in numerical execution (Supporting Information).
+\subsection{Training exclusions and scope of the benchmarks}
 
-The ChEMBL34 collection provides generated geometries for studying molecular
-structure and developing models for structure-based drug design, including
-pharmacophore-conditioned generation. Full-population validation identifies
-structurally valid subsets and molecules for which successful generation does
-not guarantee a valid geometry. The low validity
-in LoQI's large-molecule subset supports retaining validation flags and
-size-dependent quality summaries with the resource. These checks establish
-identity and local geometric consistency, but do not establish low energy,
-conformational diversity, or biological relevance. No downstream model was
-trained in this study. As McNutt et
-al.\cite{mcnutt2023conformers} demonstrated, improved structural recovery need
-not improve screening performance. The structural and pharmacophore results
-support the selection of the generation policy, while the collection's value
-for docking, screening, and model training requires direct evaluation.
+Qwen recovered 92.6\% of core entries at the 1,000-candidate target with
+both core molecules and their fingerprint neighbors excluded from the
+conformer training data. The corresponding recovery on ref was
+91.7\%, with only an identity screen added for ref. These results come
+from a single jointly filtered training population. The two panels differ
+in composition and size, and we did not train matched models with and
+without the analogue exclusions. The similar recovery rates therefore
+cannot quantify the effect of removing analogues. The same limitation
+applies to PLINDER, where we also excluded analogues. Equivalent training
+exclusions have not been established for external generators.
+
+Our comparisons cover complete generation procedures, including their
+training data and postprocessing. Among Qwen models, FSQ showed a more
+consistent advantage for matching and increased model size a clearer
+advantage for validity (Figure~\ref{fig:qwen-size-representation}).
+Training exposure differed between representations, and training runs were
+not replicated. The core and ref panels are restricted to the intersection
+with ChEMBL3D. PLINDER contains 22 manually selected ligands, only 19 of
+which supplied the primary shared-feature queries. High coverage at the
+largest budget further limits resolution of differences between mixtures.
+Differences in filtering and candidate pools also limit comparisons of
+absolute values across these experiments.
+
+\subsection{What the production measurements establish}
+
+The full-library checks identify structures with at least one geometry
+consistent with the molecular graph, stereochemistry, and local geometry
+criteria. Their low pass rates for large molecules make the distinction
+between saved and passing conformers especially important. The stratified
+analysis adds evidence that many distinct shapes survive those checks,
+including for highly flexible structures. The balanced sample supports
+comparisons within flexibility groups. Its unweighted average would
+overrepresent some groups in the library.
+
+Production generation consumed 519.48 B200 GPU-hours for Qwen and 89.97
+for LoQI at their respective quotas. The production implementations differed
+from the benchmark implementations in numerical execution and batching (Supporting Section~\ref{sec:production-details}).
+We did not measure experimental recovery or energy across the full collection.
+The production checks also omit the energy-ratio test, so users who require
+low-strain starting structures may need additional filtering. Direct
+evaluation is needed to determine whether the observed diversity and
+feature coverage improve docking, enrichment against inactive compounds,
+or the performance of models trained on the library.

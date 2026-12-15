@@ -43,10 +43,30 @@ ChEMBL3D-PB denotes the stored comparison ensemble after PoseBusters filtering.
 \clearpage
 \input{\manuscriptroot tables/energy-summary}
 \clearpage
+\subsection{Additional benchmark endpoints}
+\input{\manuscriptroot tables/support-plinder}
+\input{\manuscriptroot tables/support-thresholds}
+\clearpage
+\input{\manuscriptroot tables/support-core}
+\input{\manuscriptroot tables/support-ref}
+\clearpage
 \input{\manuscriptroot supporting-analyses}
 \input{\manuscriptroot molecule-tracking-appendix}
 \input{\manuscriptroot plinder-thresholds-appendix}
 \input{\manuscriptroot torsional-diversity-appendix}
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/core.pdf}
+\caption{CASF core recovery within 0.75~\AA{} by size (A) and flexibility (B). The target was 1,000 candidates per entry except for the stored ChEMBL3D-PB ensembles. Asterisks indicate groups of fewer than five entries. The color scale matches the PDBbind ref heatmaps.}
+\label{fig:core-groups}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/figure-conformer-landscapes.pdf}
+\caption{Generated ensembles and references for staurosporine (A--C) and actinonin (D--F). Diamonds denote experimental references. Darker colors indicate greater distance from the nearest reference. Reference cluster counts average 20 greedy orders at 0.5~\AA{}. The projection retains 38.9\% and 38.8\% of the positive eigenvalue sum, respectively. The axes are shared within each ligand. Coverage and precision use aligned heavy-atom RMSD at 0.75~\AA{} in the original coordinates.}
+\label{fig:conformer-landscapes}
+\end{figure}
 \clearpage
 
 \section{Model size and coordinate representation}

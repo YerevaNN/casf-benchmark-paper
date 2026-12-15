@@ -46,8 +46,8 @@ evaluated against the same cleaned references, with PoseBusters validity assesse
 \subsection{Candidate targets and retained pools}
 
 For core and ref, we use two sampling targets to reflect different aspects of dataset construction. At the
-ChEMBL-count target, each method is assigned the stored conformer count for the corresponding
-ChEMBL3D stereoisomer. The subset is drawn without replacement from the available candidate pool and
+ChEMBL-count target, each method is assigned the number of conformers stored
+for the corresponding ChEMBL3D stereoisomer before PoseBusters filtering. The subset is drawn without replacement from the available candidate pool and
 capped at the pool size. The second target uses a pool of up to 1,000 candidates per molecule. These
 are two targets applied to existing pools, rather than independent generation runs at each target.
 
@@ -104,8 +104,7 @@ The first conformer initializes the representative set. Each subsequent conforme
 is assigned to its nearest representative if the aligned heavy-atom RMSD is
 strictly below the clustering radius; otherwise it starts a new cluster.
 Representatives are not updated. If no finite comparison to an existing
-representative is available, the implementation starts a new cluster. The main
-comparison reports cluster counts at 0.5 and 1.0~\AA{} and the largest-cluster
+representative is available, the implementation starts a new cluster. We report cluster counts at 0.5 and 1.0~\AA{} and the largest-cluster
 fraction at 1.0~\AA{}, defined as that cluster's membership divided by the ensemble
 size. Counts and fractions are averaged across molecules with defined measurements.
 Empty ensembles have undefined cluster summaries. These counts depend on pool size
@@ -140,18 +139,22 @@ Unless explicitly stated otherwise, summaries weight molecules equally. Core/ref
 rates retain all 94 core or 1,044 ref entries in their denominators, including
 missing and empty outputs. Continuous summaries use finite measurements, and
 retained-conformer means include zeros. The principal PLINDER PoseBusters rate
-is pooled across conformers rather than averaged across molecules. Energy plots
-compare cluster and energy summaries over the same measurable molecules for each
-method; undefined energy values are counted separately. Defined entry counts
+is pooled across conformers rather than averaged across molecules. PLINDER cluster counts use the supplied ensembles, whereas energy summaries
+use only passing conformers with defined energies. Defined entry counts
 accompany the archived table data and retained-pool summaries.
 
-Means and paired changes are calculated before rounding.
-Whole-molecule structural comparisons are descriptive and have no confidence
-intervals. Pharmacophore intervals instead resample molecules, preserving paired
-comparisons between recipes; the bootstrap procedure is specified below. Qwen
-training runs were not replicated. The companion repository provides the evaluation
-configuration, available software versions, and alignment checks. The original
-runs did not record every package version or runtime override.
+We computed means and paired changes before rounding. For paired
+structural comparisons we resampled ligands or entries with replacement
+20,000 times (NumPy default generator, seed 20261214). Each draw retained
+the values for all methods for the same ligands. We took the 2.5th and
+97.5th percentiles of the resulting mean differences. The pharmacophore
+comparisons used the original 5,000 paired resamples described below.
+These intervals quantify sensitivity to the ligand sample, conditional on
+the observed conformer pools. They exclude between-run variation in training
+and generation. We trained each Qwen configuration once. The companion
+repository provides the recorded software versions, evaluation settings,
+and alignment checks. Some package versions and runtime overrides were
+unrecorded.
 
 \subsection{Common-hydrogen energy calculation}
 
@@ -167,14 +170,7 @@ and interfragment interactions ignored. Calculation settings,
 coordinate-preservation checks, and source records are archived with the energy results.
 
 For each molecule and method, we calculate the population standard deviation of energy
-across conformers. Main Figure 2 reports the median of these standard
-deviations across molecules, alongside mean cluster counts for the same molecules
-with defined energy SD. PLINDER cluster counts use the full supplied pools, whereas
-energies use the PoseBusters-passing subsets. FlowR has no passing conformers for
-4-hydroxytamoxifen, so its two summaries use 21 molecules; other PLINDER methods use
-all 22. All 192,356 passing PLINDER conformers have finite energy evaluations.
-Panel B uses a logarithmic energy axis to display the large spread across methods;
-the core/ref axes remain linear.
+across conformers. We summarize dispersion by the median of these standard deviations across ligands. All 22 ligands contribute to each full-pool cluster count. FlowR has no passing conformers for 4-hydroxytamoxifen, so its energy summary uses 21 ligands. All 192,356 passing PLINDER conformers have finite energy evaluations.
 This summary limits the influence of molecules with exceptionally large energy spreads.
 Supporting Table~\ref{tab:energy-summary} also gives the mean of the standard deviations.
 For core and ref, it additionally reports the median of per-molecule mean energies and the
@@ -187,7 +183,7 @@ basins nor a binding free energy.
 
 To examine how recovery changes with candidate budget, we evaluated each core/ref panel at 63
 candidate budgets from 10 to 1,000 using the saved fixed-target pools.
-Main Figure 4 shows Qwen, LoQI, FlowR, and NExT-Mol. For each entry and budget,
+We compared Qwen, LoQI, FlowR, and NExT-Mol. For each entry and budget,
 we calculated the exact probability that a uniformly selected subset without replacement would
 contain at least one retained conformer within the RMSD cutoff. We used the candidate count and the
 number of qualifying conformers to calculate this probability directly, rather than repeatedly
@@ -196,15 +192,11 @@ capped at the available candidate count. Expected recovery averages these probab
 all 94 core or 1,044 ref entries, with empty retained pools contributing zero.
 
 We report expected recovery at an RMSD cutoff of 0.75 \AA{}. The stored
-ChEMBL3D-PB ensemble supplies a fixed recovery reference. The vertical budget marker
-is the arithmetic mean of the matched ChEMBL conformer counts before PoseBusters
-filtering across all entries in each panel (81.2 for core and 68.9 for ref).
-It is a descriptive reference, not a replacement for the entry-specific targets
-used in the ChEMBL-count experiment. These calculations describe sampling within
+ChEMBL3D-PB ensemble supplies a fixed recovery reference. The mean matched counts before filtering were 81.2 for core and 68.9 for ref. The matched experiment uses each entry's own count. These calculations describe sampling within
 the available pools; they do not extrapolate beyond them.
 
 For PLINDER, we use the same 63 budgets and the saved reference-by-generated RMSD
-matrices for the four methods in Main Figure 4. Sampling uses the supplied
+matrices for the same four methods. Sampling uses the supplied
 ensembles without a common PoseBusters filter. Pool sizes range from 958 to 1,000
 for Qwen and from 121 to 1,000 for FlowR; LoQI and NExT-Mol supply 1,000 per molecule.
 A budget exceeding a molecule's pool size uses its entire pool. For each reference,
@@ -221,6 +213,25 @@ pair, so every subset of at
 least 10 conformers contains a finite match; no reference is excluded. Full-pool
 COV-R and MAT-R reproduce the reported molecule-level results. These are exact
 expectations within the saved pools, not repeated generation runs or extrapolations.
+
+\subsection{Reference overlap and exploratory mixture coverage}
+We tabulated whether a reference had a match within 0.75~\AA{} from each of the two complete supplied ensembles. These counts pool references. All percentages in the primary comparison average over ligands.
+
+For each reference and source $s$, $N_s$ denotes the supplied ensemble size, $h_s$ the number of matching conformers and $k_s$ the draw size. Under independent uniform draws without replacement within each source, the probability of any match is
+\[
+1-\prod_s \frac{\binom{N_s-h_s}{k_s}}{\binom{N_s}{k_s}}.
+\]
+A numerator with fewer available conformers than requested is zero. We averaged over references within each ligand and then over the 22 ligands. Each mixture uses 1,000 total draws and the pure Qwen row uses the available pool for each ligand. This whole-ligand analysis uses unfiltered supplied pools. The subsequent pharmacophore experiment uses separately cached and screened conformers.
+
+For the exploratory contrast between the 50:50 and 90:10 mixtures,
+we calculated the mean paired difference over the 22 ligands and repeated
+the calculation after omitting each ligand in turn. For amprenavir, the
+number of distinct LoQI conformers that matched any reference was
+$1{,}000 \times 0.004 = 4$ from the unrounded precision. The probability
+of drawing none of these in a sample of 100 was
+$\binom{996}{100}/\binom{1000}{100}$. For expected coverage we used each
+reference's own match count in the equation above, including zeros for
+the two unmatched references.
 
 \subsection{PLINDER-22 pharmacophore allocation experiment}
 
@@ -287,17 +298,16 @@ Supporting Table~\ref{tab:cdpkit-validity} reports the pooled gate counts.
 
 Coverage is averaged first across subset variants within a parent, then across
 parents or folds within a molecule, and finally equally across molecules. The
-main manuscript display uses one pose for each individual query, two construction
+primary analysis uses one pose for each individual query, two construction
 poses with all-pose support for each shared query, the six-of-six requirement,
 and a 0.5~\AA{} tolerance. Shared-ligand queries provide the primary allocation
 endpoint because their feature core is supported across multiple ligand poses without
 using protein information. Individual-ligand queries provide ligand-only corroboration;
 interaction queries are reported as secondary validation of binding-site relevance.
 Confidence intervals and paired differences use 5,000 molecule-level bootstrap
-resamples and are exploratory without adjustment for the full grid. The 90:10,
-75:25, and 50:50 allocations are included in the main display; 25:75, RDKit raw,
-all four query families, and the complete condition grid remain in the Supporting
-Information. No allocation is used to fit an optimal production ratio. Coverage is the primary
+resamples and are exploratory without adjustment for the full grid. The main allocation comparison includes all four mixtures, the two
+single sources, and minimized RDKit. Table~\ref{tab:cdpkit-endpoint-coverage}
+also reports raw RDKit and the additional query families. Coverage is the primary
 task-specific criterion, while diversity is used as a global allocation-level measure
 of retained geometric breadth. Diversity uses 20 reproducible
 without-replacement draws per allocation and budget. PoseBusters- and identity-passing
@@ -318,7 +328,7 @@ do not establish a hardware-matched speed ranking for the evaluated caches.
 
 \subsection{Ref analysis of marginal geometric novelty}
 
-The production-budget analysis reuses the 1,044 selected PDBbind ref ligands and the
+The flexibility analysis reuses the 1,044 selected PDBbind ref ligands and the
 saved PoseBusters-passing pools for the primary Qwen 1.7B FSQ step-41,054 checkpoint
 and LoQI. No conformers were generated for this analysis. The source archives do not
 retain rejected structures in their original positions. For each ligand and source,
@@ -353,9 +363,11 @@ satisfied at every larger tested budget. Exact counts were evaluated before adja
 counts with the same operational outcome were merged. Sensitivity analyses use direct
 population targets of 50\%, 80\%, 90\%, and 95\%. A missing stopping value means that
 the criterion was not demonstrated within the available range; the 1,000-slot value
-used for production accounting is then a computational cap rather than evidence of
-saturation. Workload reductions compare the resulting schedule with 1,000 attempted
+used for the benchmark schedule is then a computational cap. Workload reductions compare the resulting schedule with 1,000 attempted
 slots for every ref ligand and do not estimate hardware-matched generation time.
+
+\subsection{Expected recovery at fixed attempted budgets}
+We evaluated each schedule on the same 1,044 entries used to derive the tiers. For both generators, each entry contributes 1,000 slots, with failed or missing slots counting as misses. The preceding no-match product applies to recovery of the single reference at each cutoff. The nearly even comparison averages over assigning 480 attempts to 555 entries and 470 to 489 entries uniformly at random. This matches the totals for each generator under the tiered allocation. The fourth schedule applies production quotas to these benchmark pools. We resampled paired entries as above within each reported comparison, resampling within each flexibility group for the group-specific intervals. The intervals condition on the chosen policy.
 
 \subsection{Molecular size and flexibility}
 
@@ -363,8 +375,8 @@ We stratify core and ref using descriptors of the reference ligand identities.
 Heavy-atom groups are fewer than 20, 20--29, 30--39, and at least 40 atoms. Flexibility
 uses RDKit's strict rotatable-bond count after hydrogen removal,
 grouped as 0--3, 4--6, 7--8, and at least 9. The same
-reference-derived group assignment is used for every generator. Core/ref group recovery at the
-1,000-candidate target is accompanied by recovered and total counts. Size and flexibility
+reference-derived group assignment is used for every generator. Plots show group recovery at the 1,000-candidate target and the number of
+entries in each group. The archived source tables include the hit counts. Size and flexibility
 are analyzed separately; neither analysis adjusts for the other descriptor or establishes an
 independent cause of difficulty. Groups with fewer than five entries are marked;
 empty groups remain unreported. Supporting Figure~\ref{fig:supporting-composition} cross-tabulates the two
@@ -392,7 +404,7 @@ of improved molecules counts strictly positive differences, with ties counted as
 no improvement. All molecules are included.
 
 The PLINDER threshold curves use the same nearest-distance records as the main
-recovery tables, evaluated from 0 to 1.5 \AA{} in increments of 0.005 \AA{}.
+PLINDER comparison, evaluated from 0 to 1.5 \AA{} in increments of 0.005 \AA{}.
 Supporting Figure~\ref{fig:supporting-gains-losses} compares each fixed-target core/ref ensemble with ChEMBL3D-PB on
 the same ligands, counting entries recovered only by the generator and those recovered
 only by the stored ensemble. At the ChEMBL-count target, 92--94 core and
@@ -434,7 +446,7 @@ the radius. Counts average 20 random orders, using NumPy's random generator with
 groupings are not assumed to be distinct biological states. No reference reweighting
 or new recovery calculation is used for the figure annotations.
 
-The interactive companion is available at:
+An interactive visualization accompanies the static panels.
 \par\begingroup\footnotesize
 \url{https://claude.ai/artifact/4FthdnfhnM8m4zRBRsmUkB?sk=6wjxMW6c2CiD3ISnKB-6JA}.\par
 \endgroup

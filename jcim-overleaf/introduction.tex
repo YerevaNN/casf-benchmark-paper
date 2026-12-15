@@ -1,5 +1,3 @@
-% Approved editable Introduction, 12 October 2026.
-% Source: https://chatgpt.com/space/page_a7fa154281ac819194a011e8ee9f2885
 \section{Introduction}
 \label{sec:introduction}
 
@@ -25,57 +23,31 @@ less stable in isolation.\cite{mcnutt2023conformers}
 Restricting a library to the lowest-energy conformers may therefore leave out shapes
 that the molecule adopts when bound to a protein.
 
-Sampling a wider range of geometries can also introduce highly strained structures.
-Given a finite number of conformers per molecule, the challenge is to represent
-different bound shapes while limiting the inclusion of implausible geometries.
-Experimental structures provide a direct way to assess which bound shapes an
-ensemble captures. For molecules observed in several complexes, we can also ask
-how many of these conformations a single ensemble covers.
+G{\"u}nther et al.\cite{gunther2006representation} showed that a limited set of
+computed conformers could represent many of the shapes of drugs observed in
+multiple complexes. Retaining only the lowest-energy members could reduce that
+coverage. McNutt et al.\cite{mcnutt2023conformers} distinguished the effects of
+minimizing individual conformers and selecting conformers by energy. Minimization
+improved some generated geometries, whereas selecting the lowest-energy members
+of a larger ensemble generally did not improve recovery of bound conformations.
+They also found that better structural recovery did not consistently improve
+screening performance.
 
-G{\"u}nther et al.\cite{gunther2006representation} addressed this question for drugs
-observed in multiple protein complexes. They showed that a limited set of computed
-conformers could represent many of the observed shapes and that retaining only the
-lowest-energy members could reduce coverage. The ability to represent several bound
-conformations of the same molecule is particularly relevant when a library is prepared
-before its eventual targets are known.
+A generator can spend much of a finite budget sampling small variations around
+a few shapes. Sampling more distinct geometries could improve the chances of
+covering several bound conformations, but those additional geometries could
+also be strained or far from any observed structure. We therefore tested
+whether greater geometric diversity within an ensemble was associated with
+closer matches to experimental ligand structures. For ligands observed in
+multiple complexes, we measured both the fraction of bound shapes recovered
+and the fraction of the generated ensemble close to any of those shapes.
+These measurements can differ sharply when only a few generated conformers
+account for most of the experimental matches.
 
-McNutt et al.\cite{mcnutt2023conformers} distinguished the effects of minimizing
-individual conformers and selecting conformers by energy. Minimization improved
-some generated geometries, but selecting the lowest-energy members of a larger
-ensemble generally did not improve recovery of bound conformations. They also
-found that better structural recovery did not consistently improve screening
-performance.
-
-Here we use recovery of experimentally observed conformations to select generators
-for a dataset that can be used across protein targets. We examine how widely each
-generator samples, how energies vary within each ensemble, and how often generated
-conformers lie close to observed structures.
-
-The generators differ in how they explore conformational space. RDKit\cite{wang2020etkdg} uses distance
-geometry and experimental torsional preferences, while random torsion sampling provides a baseline
-for broad geometric exploration. Torsional Diffusion\cite{jing2022torsional} learns to generate conformers by changing
-torsion angles. LoQI\cite{nikitin2025loqi} is trained on low-energy conformations, and Qwen generates a molecular
-coordinate representation autoregressively using CoordToken.\cite{geikyan2026coordtoken} MCF,\cite{wang2024mcf} NExT-Mol,\cite{liu2025nextmol} and FlowR\cite{cremer2025flowr} broaden the panel of learned
-methods. We evaluate each generation procedure with its associated training data
-and processing steps.
-
-We evaluate coverage of multiple bound conformations using 22 molecules selected from
-PLINDER,\cite{durairaj2024plinder} an annotated collection of protein--ligand complexes from
-the Protein Data Bank. Complementary single-reference evaluations use CASF,\cite{su2019casf}
-a curated dataset of protein--ligand crystal structures. Matching CASF core ligands to
-ChEMBL3D and applying eligibility filters yields 94 entries for comparison with existing
-conformer ensembles. A second panel drawn from the PDBbind v2020 refined
-set\cite{liu2017pdbbind,pdbbind2020release} contains 1,044 entries (the ref panel). Together, these panels
-measure recovery of observed bound geometries across different molecules and multiple
-complexes of the same molecule, and relate recovery to ensemble diversity and validity
-under finite sampling budgets.
-
-To select generators for the dataset, we also test whether their ensembles reproduce
-pharmacophore features conserved across observed ligand poses. We compare individual
-generators and mixtures at matched sampling budgets. Where query coverage is similar,
-we favor the mixture that retains greater geometric diversity. To decide how many
-conformers to generate per molecule, we examine how the gain in geometric diversity
-with additional sampling depends on molecular flexibility. We apply this strategy to
-1.76 million ChEMBL34 structures and retain the generated coordinates without further
-energy minimization. The resulting dataset is intended for public release and use in
-structure-based drug design and molecular modeling.
+We used these comparisons to make two decisions for a library of ChEMBL34
+structures. First, we asked how to divide a finite number of conformers between
+generators that recover different bound shapes. We examined both the complete
+ligand geometry and arrangements of chemical features shared across complexes.
+Second, we asked how to divide a fixed total number of generation attempts
+among molecules of different flexibility. We then measured how much geometric
+diversity remained after structural validation of the resulting library.

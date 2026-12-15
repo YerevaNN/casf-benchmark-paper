@@ -1,0 +1,27 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Order sensitivity and equal-attempt comparisons in the production sample.}
+\label{tab:production-diversity-controls}
+\par\smallskip
+\sffamily \footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{Joint, executed budgets}} & \multicolumn{3}{c}{\textbf{Equal attempts per source}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\shortstack{Bonds} & \shortstack{No pass} & \shortstack{Mixed} & \shortstack{Qwen first} & \shortstack{LoQI first} & \shortstack{Attempts} & \shortstack{Qwen} & \shortstack{LoQI} \\
+\midrule
+0--2 & 2 & 5.8 & 5.9 & 5.8 & 1 & 0.9 & 1.0 \\
+3 & 5 & 46.7 & 46.8 & 46.7 & 10 & 7.3 & 5.0 \\
+4 & 0 & 237.1 & 237.8 & 237.0 & 80 & 46.0 & 19.2 \\
+5--6 & 0 & 531.9 & 533.2 & 532.0 & 100 & 76.2 & 40.4 \\
+7--8 & 1 & 768.8 & 769.7 & 768.4 & 100 & 83.4 & 62.6 \\
+$\geq$9 & 1 & 842.4 & 842.5 & 842.4 & 100 & 79.3 & 83.4 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+Each group contains 100 structures. No pass counts structures with zero passing conformers. Joint columns report mean passing clusters per structure in a single reproducible shuffled order and with each generator first, preserving within-source order. For the separate-source comparison, we used all LoQI attempts and averaged 20 random Qwen subsets of equal attempt count per structure. Rejected or missing attempts yield no conformer. Empty passing ensembles contribute zero clusters.
+\end{minipage}
+\end{table*}

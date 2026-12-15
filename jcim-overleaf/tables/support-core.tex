@@ -1,0 +1,33 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Recovery and diversity at two candidate targets on CASF core (94 entries).}
+\label{tab:comparison-core}
+\par\smallskip
+\sffamily \footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Matched ChEMBL3D count}} & \multicolumn{4}{c}{\textbf{1,000 candidates}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\shortstack{Generator} & \shortstack{$n$} & \shortstack{Clusters} & \shortstack{RMSD} & \shortstack{Hit (\%)} & \shortstack{$n$} & \shortstack{Clusters} & \shortstack{RMSD} & \shortstack{Hit (\%)} \\
+\midrule
+RDKit raw & 94 & 34.3 & 0.601 & 66.0 & 94 & 114.6 & 0.437 & 80.9 \\
+RDKit minimized & 94 & 21.7 & 0.618 & 70.2 & 94 & 52.1 & 0.512 & 78.7 \\
+Torsion raw & 94 & 54.2 & 0.679 & 66.0 & 94 & 296.8 & 0.477 & 78.7 \\
+Torsion minimized & 94 & 21.9 & 0.644 & 68.1 & 94 & 60.0 & 0.535 & 79.8 \\
+Torsional Diffusion & 94 & 40.9 & 0.582 & 73.4 & 94 & 187.7 & 0.371 & 89.4 \\
+MCF drugs-L & 93 & 31.2 & 0.559 & 71.3 & 93 & 110.3 & 0.366 & 86.2 \\
+NExT-Mol DMT-L & 92 & 31.6 & 0.543 & 76.6 & 93 & 106.5 & 0.386 & 86.2 \\
+FlowR & 94 & 54.1 & 0.637 & 70.2 & 94 & 298.1 & 0.414 & 86.2 \\
+\cellcolor[HTML]{E3F1FA}\textbf{Qwen 1.7B FSQ} & 94 & 50.0 & 0.535 & 79.8 & 94 & 250.3 & 0.333 & 92.6 \\
+\cellcolor[HTML]{FEEFE3}\textbf{LoQI} & 94 & 25.0 & 0.536 & 74.5 & 94 & 84.5 & 0.339 & 86.2 \\
+\midrule
+ChEMBL3D-PB & 94 & 21.7 & 0.525 & 78.7 & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+The matched target uses each entry's stored ChEMBL3D count before filtering. The fixed target uses up to 1,000 candidates. Clusters and best RMSD (\AA{}) average over the $n$ measurable entries following PoseBusters filtering. Clusters use 0.5~\AA{}. Hit gives the percentage of all entries recovered within 0.75~\AA{}, including empty ensembles as misses. The stored baseline has no fixed-target row.
+\end{minipage}
+\end{table*}

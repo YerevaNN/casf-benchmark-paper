@@ -6,11 +6,11 @@
 We use the CoordToken finite scalar quantization representation described by
 Geikyan et al.\cite{geikyan2026coordtoken} to encode centered heavy-atom coordinates
 in SMILES atom order. It transmits one discrete code per atom and one molecular
-code; the fixed decoder reconstructs Cartesian coordinates. The tokenizer used
+code. The fixed decoder reconstructs Cartesian coordinates. The tokenizer used
 here was trained for two epochs on the benchmark-filtered collection of
 187,398,101 conformer records. Architecture and tokenizer training methodology
-are described in the CoordToken paper; checkpoint and corpus records accompany
-the analysis code.
+are described in the CoordToken paper. The analysis code includes checkpoint
+and corpus records.
 
 The collection combines public molecular-geometry resources, primarily PubChem3D,
 ZINC, nablaDFT, GEOM, and ChEMBL3D. Corpus splits use molecular identity, with
@@ -19,21 +19,33 @@ splitting rules, and export details are supplied in the companion repository.
 
 \subsubsection{Benchmark exclusions}
 
-Exclusion matching uses temporary molecular copies that are uncharged and
-converted to canonical tautomers. A match in either the connectivity block of
-the normalized InChIKey or the stereochemistry-independent \texttt{HetAtomProtomer}
-hash is sufficient; retained molecular records and coordinates are unchanged.
-For the 285 CASF core and 23 shortlisted PLINDER ligands, the benchmark molecules
-and their identity matches in the source collection form an expanded query set.
-Molecules with Morgan-fingerprint Tanimoto similarity strictly greater than 0.4
-are excluded, together with their normalized identity matches. Fingerprints use
-radius 2, 2,048 bits, and no chirality; similarity expansion is not recursive.
-Plain-identity and canonical-tautomer screens supply additional exclusions.
-For the 1,236 ref candidates, only normalized identity exclusions are added,
-without a separate similarity-neighborhood screen. All four Qwen configurations
-use this jointly filtered population. These are training exclusions; they do
-not establish equivalent separation for external models or tokenizer development
-data.
+We defined the exclusion sets before restricting the benchmarks to their final
+evaluation panels. For matching only, we uncharged molecular copies and
+converted them to canonical tautomers. We treated two structures as identity
+matches if they shared either the connectivity block of the normalized InChIKey
+or the stereochemistry-independent \texttt{HetAtomProtomer} hash. The retained
+records preserve the original structures and coordinates.
+
+For the 285 CASF core ligands and 23 shortlisted PLINDER ligands, we searched
+for analogues of both the benchmark molecules and their identity matches in the
+source collection. We excluded molecules with Morgan fingerprint Tanimoto
+similarity strictly greater than 0.4 to any query, together with their normalized
+identity matches. Fingerprints used radius 2, 2,048 bits, and no chirality.
+We performed one round of similarity expansion and applied additional
+plain-identity and canonical-tautomer screens. The 1,236 PDBbind ref candidates
+contributed only normalized identity matches. An analogue of a ref molecule
+could still be removed if it met a core or PLINDER exclusion criterion.
+
+Of 189,792,028 deduplicated training conformer records, the core screen removed
+2,201,663, the PLINDER screen removed a further 163,118, and the ref screen
+removed another 29,146. These incremental counts assign each record to its first
+applicable exclusion. The remaining 187,398,101 conformer records supplied
+the common source for all four Qwen configurations before representation-specific
+export. The counts refer to conformers, so a single molecule can contribute
+many records. The audit covers the study's conformer training corpus, including
+the training of the CoordToken checkpoint used here. It does not establish the
+contents of the original language-model pretraining data, other tokenizer
+development data, or external generators' training sets.
 
 \subsubsection{Language-model training and generation}
 

@@ -1,17 +1,20 @@
 \section{Conclusions}
 \label{sec:conclusions}
 
-The energy of an isolated ligand cannot by itself determine which conformations
-to retain for structure-based drug design. We used experimental structures to
-assess how well each ensemble represented the shapes observed upon binding.
-Ensembles with similar coverage differed substantially in geometric diversity
-and energy dispersion. We selected a 90:10 mixture of Qwen
-and LoQI because it retained the greatest geometric diversity among the three
-mixtures at similar pharmacophore coverage. Sampling budgets varied with
-molecular flexibility.
+The number of distinct geometries in an ensemble was insufficient to
+predict its coverage of experimentally observed bound conformations.
+Qwen and LoQI recovered similar fractions of the PLINDER references but
+differed in which conformations they recovered and how frequently they
+sampled them. Among four mixtures with similar shared-feature coverage,
+90:10 retained the most geometric clusters. Directing more attempts to
+flexible ligands improved their recovery at the expense of less flexible
+ligands. The preferred allocation consequently depends on the required
+geometric tolerance and which molecules the library must serve.
 
-We retained approximately 1.39 billion conformers for 1.76 million ChEMBL34
-structures without further energy minimization. Of these, 1.25 billion passed
-structural validity checks. Coverage of bound conformations across the full
-dataset and its value for docking, screening, and model training remain to be
-evaluated.
+Using ten Qwen attempts per LoQI attempt and flexibility-dependent quotas,
+we generated 1.39 billion conformers for 1.76 million ChEMBL34 structures.
+At least one conformer passed the structural checks for 98.65\% of
+structures. The stratified sample showed that hundreds of distinct shapes
+per flexible molecule can remain after validation. Whether those additional
+shapes improve a particular screening or modeling task remains an
+experimental question.

@@ -103,7 +103,7 @@
 %% possible, and avoid layout-changing macros (which are not used
 %% when typesetting).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newcommand*\mycommand[1]{\texttt{\emph{#1}}}
+\setlength{\emergencystretch}{1.5em}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Author and title data:
@@ -119,26 +119,25 @@
 \maketitle
 
 \begin{abstract}
-Small molecules can adopt different conformations when bound to different
-proteins. However, many existing conformational datasets focus on low-energy
-structures of molecules in isolation. Interactions with a protein can stabilize
-conformations that are less favorable for the isolated molecule, raising the
-question of how well these datasets represent the shapes observed upon binding.
-
-We investigate how to construct a conformer library that combines broad geometric
-diversity with coverage of experimentally observed bound conformations. We
-evaluated classical and learned generators on PLINDER, CASF, and PDBbind ligands
-without using protein structures during generation. Greater geometric diversity
-did not consistently correspond to better recovery. Across 22 PLINDER ligands,
-mean coverage at 0.75~\AA{} was 91.0\% for Qwen and 91.8\% for LoQI. Qwen
-ensembles showed greater geometric diversity and energy dispersion. At 1,000
-conformers per molecule, three Qwen/LoQI mixtures covered similar fractions of
-pharmacophore queries derived from experimental ligand structures. We selected
-the 90:10 mixture for its greater geometric diversity and varied sampling budgets
-with molecular flexibility. The resulting library contains approximately
-1.39 billion conformers for 1.76 million ChEMBL34 structures, retained without
-further energy minimization. Of these, 1.25 billion passed structural validity
-checks.
+A conformer library prepared before its protein targets are known must represent
+several possible bound shapes of the same molecule. We asked whether generators
+that sample more distinct geometries also recover more experimentally observed
+conformations. We compared ten generation procedures without protein input
+against 1,067 bound conformations of 22 PLINDER ligands. Qwen produced nearly
+three times as many geometric clusters per ligand as LoQI, yet both recovered a similar fraction of experimental
+conformations per ligand (91.0\% and 91.8\% at a heavy-atom root-mean-square
+deviation of 0.75~\AA{}). The two generators missed different conformations.
+At 1,000 conformers per ligand, four Qwen/LoQI mixtures covered 93.1--93.7\%
+of queries for chemical features shared across bound conformations of 19
+ligands. The 90:10 mixture retained the most clusters
+among the mixtures. On 1,044 PDBbind ligands, allocating more attempts to
+flexible molecules improved their recovery at the expense of less flexible
+molecules, with little change in overall recovery at 0.75~\AA{} for a fixed
+total budget. We used flexibility-dependent quotas and ten Qwen attempts per
+LoQI attempt to generate 1.39 billion conformers for 1.76 million ChEMBL34
+structures without further minimization. Of these conformers, 1.25 billion
+passed structural checks, providing at least one passing geometry for
+98.65\% of structures.
 \end{abstract}
 
 % AUTHOR: supply keywords and an abbreviation list if required for submission.
@@ -148,10 +147,8 @@ checks.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \input{\manuscriptroot introduction}
 
-% Benchmark Methods and Results; front and end matter retain template examples.
 \input{\manuscriptroot methods}
 
-% Results draft; see RESULTS_NOTES.md for evidence and unfinished analyses.
 \input{\manuscriptroot results}
 
 \input{\manuscriptroot discussion}
@@ -160,13 +157,15 @@ checks.
 
 \section*{Data and Software Availability}
 
-Panel identities, selection records, per-molecule measurements, and scripts used to
-produce the reported tables and figures are archived with the manuscript. Training
-configurations, exclusion summaries, and generation metadata identify the
-evaluated Qwen runs. Available external-generator manifests and the index of
-evaluation records are supplied in the companion repository.
+The manuscript repository contains panel identities, selection records, training
+configurations and exclusion counts, per-ligand measurements, and the data and
+code for the figures and tables. It also includes the available generator
+manifests, generation metadata, and an index of evaluation records. The
+ChEMBL34 library retains the saved coordinates. We report structural checks
+separately so that the size of the library and the size of the passing subset
+can be distinguished.
 
-\textbf{[TODO: deposit the versioned benchmark data, analysis code, environment files,
+\textbf{[TODO: deposit the ChEMBL34 library, versioned benchmark data, analysis code, environment files,
 and evaluated checkpoints in permanent public repositories and insert their URLs or
 DOIs and access conditions here.]}
 
@@ -176,15 +175,12 @@ DOIs and access conditions here.]}
 
 \section*{Supporting information}
 
-Supporting Information provides panel selection and molecular identities; generator
-and training settings; detailed evaluation procedures; supporting structural,
-energy, and pharmacophore analyses; allocation and flexibility-dependent budget tables;
-and production counts, structural validation, timings, and implementation qualifications. Additional figures
-cover model size and coordinate representation, molecule-level performance,
-acetazolamide torsional organization, and sensitivity to sampling and matching criteria.
-The companion identity data are provided in \texttt{plinder22-molecules.csv}.
-% AUTHOR: compile supporting-information.tex as the separate SI document and
-% complete its manuscript title and author information before submission.
+The Supporting Information describes panel selection, Qwen training and benchmark
+exclusions, generator settings, and evaluation procedures. It reports additional
+matching thresholds, energy measurements, molecule-level and torsional analyses,
+Qwen model comparisons, pharmacophore queries, sampling schedules, and the
+production validation, diversity controls, and runtime measurements. The file
+\texttt{plinder22-molecules.csv} lists the PLINDER ligand identities.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% If you are using classical BibTeX rather than biblatex,

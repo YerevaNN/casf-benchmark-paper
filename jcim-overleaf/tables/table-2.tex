@@ -1,0 +1,24 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Expected recovery under four sampling schedules on 1,044 PDBbind ref entries.}
+\label{tab:sampling-schedules}
+\par\smallskip
+\sffamily \small
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+
+\shortstack{Schedule} & \shortstack{Attempts\\per ligand} & \shortstack{Qwen/LoQI\\ratio} & \shortstack{Total\\attempts} & \shortstack{Hit at 0.5~\AA{}\\(\%)} & \shortstack{Hit at 0.75~\AA{}\\(\%)} \\
+\midrule
+Uniform & 1,000 & 90:10 & 1,044,000 & 79.79 & 92.33 \\
+\cellcolor[HTML]{E2F1EE}Nearly even & 470 or 480 & 90:10 & 496,230 & 75.60 & \textbf{89.86} \\
+\cellcolor[HTML]{E2F1EE}By flexibility & 10 to 1,000 & 90:10 & 496,230 & 72.73 & \textbf{89.78} \\
+Production quotas & 11 to 1,100 & 10:1 & 564,113 & 73.81 & 90.31 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+Shaded schedules use the same number of attempts from each generator. The nearly even schedule averages over random assignment of 480 attempts to 555 ligands and 470 to the rest. For 0--2, 3, 4 and $\geq$5 strict rotatable bonds, the respective quotas are 10, 90, 700 and 1,000 by flexibility, and 11, 110, 880 and 1,100 in production. Estimates use the benchmark pools throughout. Rejected or unfilled slots count as misses. The same panel informed the schedule and its evaluation.
+\end{minipage}
+\end{table*}

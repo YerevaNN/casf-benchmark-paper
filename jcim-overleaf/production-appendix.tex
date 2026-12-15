@@ -31,10 +31,11 @@ distinct assignment in SMILES. We recorded these sites as unresolved.
 
 \paragraph{Output accounting.}
 Table~\ref{tab:production-accounting} reports the executed attempts and saved
-geometries. The nominal 90:10 allocation was implemented by assigning one LoQI
-attempt for every ten Qwen attempts. The ref schedule evaluated in the main
-text remains a separate result: its 52.47\% workload
-reduction does not describe the executed production schedule. Budgets count
+geometries. Production used a 10:1 ratio of Qwen to LoQI attempts,
+equivalent to 90.91\% and 9.09\% of attempts. The 90:10 benchmark schedule
+used 10, 90, 700, and 1,000 attempts per ligand. The 52.47\% reduction
+relative to uniform sampling applies only to that schedule on PDBbind ref.
+Budgets count
 attempts, not accepted or unique conformers. Qwen recorded 11,500,409 output
 failures without replacement, and 645 structures had no accepted Qwen geometry.
 LoQI recorded a finite output for every scheduled attempt, so the combined
@@ -106,18 +107,34 @@ uses saved geometries as its denominator, whereas end-to-end valid yield uses
 all generation attempts. Molecule coverage is the fraction of indexed molecules
 with at least one passing conformer. LoQI totals sum its disjoint components,
 which together cover the same molecular population as Qwen; their budgets differ
-by design. Combined molecule coverage across generators was not calculated.
+by design. For combined coverage we joined the records by unique input structure identifier. All 1,763,929 identifiers matched, with consistent strict rotatable-bond counts, atom counts and validation profiles. Both sources supplied a passing conformer for 1,723,693 structures, Qwen alone for 14,558 and LoQI alone for 1,923. Neither source supplied a passing conformer for the remaining 23,755. On the matched subset of 4,760 structures with at least 128 total atoms, 18.12\% of Qwen and 20.12\% of LoQI saved conformers passed.
 
 \input{\manuscriptroot tables/production-validity}
 
 For LoQI molecules with at least 128 total atoms, only 107,057 of 460,806
 conformers passed tetrahedral-chirality agreement (23.23\%), compared with
-92,700 passing the complete composite (20.12\%). This is a structural failure,
-not a generation failure: all scheduled conformers were produced. Individual
+92,700 passing the complete composite (20.12\%). All scheduled conformers in this group were produced. Individual
 check failures overlap and are not additive. Per-check outcomes and molecular
 strata are supplied with the analysis records.
 
-\paragraph{Numerical qualification and release scope.}
+\subsection{Geometric diversity of the production sample}
+\label{sec:production-sample}
+We grouped structures by strict rotatable-bond count (0--2, 3, 4, 5--6, 7--8 and $\geq$9). Within each group, we ranked structures by heavy-atom count, breaking ties by identifier. We split this ordering into five blocks of nearly equal size and drew 20 structures without replacement from each block (NumPy default generator, seed 20261215). Each group therefore includes 100 structures. We retained all sampled structures, including those with no passing conformer. The balanced sample describes groups separately and does not estimate an unweighted library-wide average.
+
+We read the saved coordinates and validation results, checked attempt identifiers against the molecular summaries, removed hydrogens, verified identical isomeric graphs and aligned atom order by a chirality-aware graph match. We calculated symmetry-aware, aligned heavy-atom RMSDs with RDKit 2026.03.5, allowing up to one million atom maps with conjugated terminal-group symmetrization. Each molecule had a reproducible random ordering of the combined saved geometries using its identifier and seed 20261215. Greedy clustering assigned each geometry to the nearest existing representative below 0.5~\AA{} or started a new cluster. Representatives remained fixed.
+
+We used two calculations. To assess retention, we held saved-ensemble assignments fixed and asked whether each cluster contained a passing member. To count passing clusters and describe generator membership, we discarded failing geometries and reclustered the remainder in the same relative order. With no passing conformers, the passing cluster count is zero. Qwen received ten times as many attempts as LoQI. Membership counts describe this particular collection. They do not establish the causal benefit of a generator at equal cost.
+
+To check order dependence, we repeated the clustering with each source
+first while preserving the order within sources. For an equal-attempt
+comparison we clustered all passing LoQI conformers and separately averaged
+the cluster counts from 20 equally sized random subsets of Qwen attempts.
+Failed attempts consumed budget. Structures with no passing conformers
+contributed zero passing clusters.
+
+\input{\manuscriptroot tables/support-sample}
+\clearpage
+\subsection{Numerical qualification and release scope}
 Structural validation does not establish equivalence between optimized production
 and benchmark sampling. Qwen's decoder comparison found a maximum coordinate
 component difference of 0.01395~\AA{} and no robust chiral flips relative to

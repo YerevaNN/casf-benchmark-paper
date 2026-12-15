@@ -1,5 +1,19 @@
 # JCIM manuscript
 
+## Conformer library manuscript, 15 December 2026
+
+Use the repository's root `main.tex` in Overleaf. A project containing only
+`jcim-overleaf/` has its own `main.tex` and the same combined paper and
+Supporting Information. Select `supporting-information.tex` in that directory
+to read the supplement separately. Both entry points use Biber.
+
+The seven main figures and three main tables follow the PLINDER comparisons,
+generator allocation, flexibility analysis and ChEMBL34 production measurements.
+The 22 supplementary tables and 14 supplementary figures include the full core
+and ref comparisons, model controls, and production sample checks.
+[Data sources and reproduction](results-data/library-design/README.md) identify
+the active displays. Earlier notes below refer to previous display numbers.
+
 ## CASF production budgets by ligand flexibility, 4 December 2026
 
 The final Results now follow the PLINDER source-allocation experiment with a CASF ref
