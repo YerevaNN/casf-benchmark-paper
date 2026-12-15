@@ -34,15 +34,16 @@
 \newcommand{\mixturepolicyfigure}{%
 \begin{figure*}[!htbp]
 \centering
-\includegraphics[width=0.94\linewidth]{figures/figure-pharmacophore-mixture.pdf}
-\caption{Primary pharmacophore coverage and geometric breadth across cached-conformer
-budgets. (A) Expected coverage of 601 shared-ligand queries from 19 molecules under
-the six-of-six, 0.5~\AA{} condition; shaded regions are 95\% molecule-bootstrap
-intervals. (B) Mean greedy cluster counts at a 0.5~\AA{} symmetry-aware heavy-atom
-RMSD threshold, averaged across 20 reproducible draws and 22 molecules. The curves
-compare pure Qwen and LoQI, the 90:10, 75:25, and 50:50 Qwen/LoQI mixtures,
-and minimized RDKit. Cached entries that fail downstream
-validity gates consume budget and are not replaced. Coverage averages subsets within
-a parent, parents within a molecule, and then molecules equally.}
+\includegraphics[width=\linewidth]{figures/figure-pharmacophore-mixture.pdf}
+\caption{Pharmacophore coverage and geometric diversity on PLINDER.
+(A) Expected coverage of 601 shared-ligand queries across 19 equally weighted
+ligands. A single valid conformer must match all six features within
+0.5~\AA{}. Cached conformers that fail validity checks still count toward
+the budget. (B) Coverage and mean cluster count at 1,000 cached conformers
+per ligand. Bars show greedy cluster counts at a symmetry-aware heavy-atom
+RMSD threshold of 0.5~\AA{}, averaged over 20 draws and all 22 ligands.
+Ratios give the proportions of Qwen and LoQI conformers, respectively.
+The highlighted row marks the selected mixture. Supporting
+Table~\ref{tab:cdpkit-shared-contrasts} reports paired 95\% bootstrap intervals.}
 \label{fig:pharmacophore-mixture}
 \end{figure*}}

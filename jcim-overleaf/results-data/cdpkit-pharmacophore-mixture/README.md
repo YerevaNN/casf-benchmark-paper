@@ -29,8 +29,11 @@ python jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/archive.py
 python jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/render.py
 ```
 
-The rendering step creates the main allocation figure and table, the complete
-supporting tables, and supporting figures for all four families. `provenance.json` records source hashes and
+Figure 6 shows expected shared-ligand coverage across budgets and compares
+coverage with mean cluster counts at 1,000 cached conformers. The renderer
+also creates the supporting tables and figures for all four families.
+The compact endpoint table is archived separately from the manuscript.
+`provenance.json` records source hashes and
 `rendered-files.json` records the compact inputs and rendered outputs.
 
 ## Interpretation boundary
@@ -41,8 +44,11 @@ and 50:50 mixtures span only 93.40--93.70% coverage, and their paired intervals 
 not distinguish them. The result is therefore an allocation plateau, not a uniquely
 established optimum. Diversity is a secondary selection axis: at budget 1,000,
 Qwen, 90:10, 75:25, 50:50, and LoQI have 279.6, 273.6, 256.7, 220.5, and 100.7
-mean clusters, respectively. Equal allocation remains a simple balanced policy;
-Qwen-heavy allocations retain more breadth. The main display shows the three mixtures,
+mean clusters, respectively. Ligand-specific differences in PLINDER reference
+recovery motivated retaining both sources. The 90:10 mixture retained 53.1
+more clusters per ligand than 50:50, with a paired coverage difference of
+−0.30 percentage points (95% bootstrap interval −2.91 to +1.68).
+The main display shows the three mixtures,
 the pure sources, and the stronger shared-ligand RDKit control. The 25:75 allocation,
 RDKit raw, all four query families, and the complete grid remain in the Supporting Information. No combined
 coverage--diversity or coverage--runtime score is constructed, and

@@ -109,42 +109,53 @@ projection.
 
 \conformerlandscapefigure
 
-The largest molecule-level matching errors also differed between generators
-(Supporting Figure~\ref{fig:plinder-molecule-tracking}). Imatinib had the largest
-MAT-R for LoQI, whereas Amprenavir had the largest for Qwen. Qwen's lowest
-panel-wide mean MAT-R therefore did not imply the closest matching for every
-molecule.
+Qwen had the lowest mean MAT-R on PLINDER, but its performance varied
+across ligands. At 0.75~\AA{}, LoQI recovered 27 of 29 amprenavir references
+and Qwen recovered none. For imatinib, Qwen recovered 44 of 50 references
+and LoQI recovered two (Supporting Figure~\ref{fig:supporting-plinder-coverage}A).
+Amprenavir and imatinib also had the largest MAT-R values for Qwen and LoQI,
+respectively (Supporting Figure~\ref{fig:plinder-molecule-tracking}A).
+These differences motivated us to retain both generators for library
+construction.
 
-These differences between ligands led us to ask whether combining Qwen and
-LoQI could preserve geometric diversity while covering pharmacophore features
-shared across experimental poses. We compared pure Qwen and LoQI ensembles
-with fixed mixtures using shared-ligand pharmacophore queries.
-At 1,000 cached conformers, coverage approached saturation for Qwen, LoQI,
+A conformer can reproduce the spatial arrangement of chemical features
+shared across bound poses even when its whole-ligand RMSD exceeds the
+recovery threshold. We therefore asked how the allocation of a fixed
+conformer budget between Qwen and LoQI affected coverage of these
+arrangements. We constructed shared-ligand pharmacophore queries by aligning
+two experimental poses of the same ligand and retaining features common to
+both. A query was covered if at least one valid conformer of that ligand
+matched all required features simultaneously.
+
+At 1,000 cached conformers, coverage approached saturation for both generators
 and their mixtures when queries required four of four features within
-0.5~\AA{}. We therefore focused on the more stringent six-of-six requirement
-at the same tolerance. This comparison included 601 queries from 19 molecules.
+0.5~\AA{}. The more stringent six-of-six comparison at the same tolerance
+included 601 queries from 19 ligands.
 The query families and full evaluation scope are documented in Supporting
 Figure~\ref{fig:cdpkit-query-families} and Table~\ref{tab:cdpkit-query-scope}.
 
-At a budget of 20 cached conformers, shared-ligand query coverage was 64.52\%
-for LoQI and 49.92\% for Qwen, a difference of 14.60 percentage points
-(95\% molecule-bootstrap interval, 2.44--27.65 points;
-Figure~\ref{fig:pharmacophore-mixture}A). Mixtures with a larger LoQI fraction
-also had higher coverage at this budget. At 1,000 conformers, Qwen reached
-92.70\% and LoQI reached 89.85\%. The three mixtures shown in
-Figure~\ref{fig:pharmacophore-mixture} (90:10, 75:25, and 50:50) reached
-93.40--93.70\%. Intervals for paired differences among these three mixtures
-included zero. All three exceeded the stronger RDKit
-control, which reached 68.83\%; the difference for 50:50 was 24.87 points
+At a budget of 20 cached conformers, expected shared-ligand query coverage
+was 64.52\% for LoQI and 49.92\% for Qwen
+(Figure~\ref{fig:pharmacophore-mixture}A), a difference of 14.60 percentage
+points (95\% molecule-bootstrap interval, 2.44--27.65 points).
+Mixtures with a larger LoQI fraction also had higher coverage at this budget.
+At 1,000 conformers, Qwen reached 92.70\% and LoQI reached 89.85\%.
+The 90:10, 75:25, and 50:50 Qwen/LoQI mixtures reached 93.40--93.70\%
+(Figure~\ref{fig:pharmacophore-mixture}B). Intervals for paired differences
+among these three mixtures included zero. All three exceeded the stronger
+RDKit control, which reached 68.83\%. The difference for 50:50 was 24.87 points
 (95\% interval, 12.51--38.72 points). Supporting
 Table~\ref{tab:cdpkit-endpoint-coverage} also reports the 25:75 mixture.
 
-The mixtures differed more in geometric diversity than in query coverage
-(Figure~\ref{fig:pharmacophore-mixture}B). At 1,000 conformers, 90:10 produced
-a mean of 273.6 clusters, compared with 279.6 for Qwen and 220.5 for 50:50;
-75:25 was intermediate. We selected 90:10 as the target allocation for library
-construction because it retained the most clusters among the mixtures at an
-observed coverage only 0.30 percentage points below that of 50:50.
+At the same budget, the 90:10 mixture retained a mean of 273.6 clusters
+per ligand, close to the 279.6 obtained with Qwen alone. Compared with
+50:50, the 90:10 mixture retained 53.1 more clusters per ligand on average,
+with an estimated
+coverage difference of $-0.30$ percentage points (95\% paired bootstrap
+interval, $-2.91$ to $+1.68$ points, Supporting
+Table~\ref{tab:cdpkit-shared-contrasts}). We selected 90:10 as the target
+allocation because it preserved the greatest geometric diversity among the
+mixtures at similar observed query coverage.
 
 Individual-ligand and protein-informed queries similarly separated the learned
 sources from RDKit at 1,000 conformers, although rankings among the learned

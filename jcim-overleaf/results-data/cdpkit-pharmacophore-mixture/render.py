@@ -12,6 +12,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
+from matplotlib.ticker import NullLocator
 import numpy as np
 import pandas as pd
 
@@ -133,7 +135,6 @@ def plot_coverage(
     family: str,
     recipes: list[str],
     *,
-    show_intervals: bool,
     title: str,
 ) -> None:
     subset = frame[frame["family"] == family]
@@ -151,57 +152,10 @@ def plot_coverage(
             linewidth=1.8,
             alpha=0.96,
         )
-        if show_intervals:
-            axis.fill_between(
-                curve["budget"],
-                100 * curve["ci_low"],
-                100 * curve["ci_high"],
-                color=COLORS[recipe],
-                alpha=0.055,
-                linewidth=0,
-            )
     axis.set_ylim(18, 101)
     axis.set_yticks([20, 40, 60, 80, 100])
     axis.set_ylabel("Expected query coverage (%)")
     axis.set_title(title, loc="left", pad=8, fontweight="bold")
-    style_axis(axis)
-
-
-def plot_diversity(
-    axis: plt.Axes,
-    frame: pd.DataFrame,
-    recipes: list[str],
-    *,
-    title: str,
-) -> None:
-    subset = frame[np.isclose(frame["cluster_radius"], REFERENCE_RADIUS)]
-    for recipe in recipes:
-        curve = subset[subset["recipe"] == recipe].sort_values("budget")
-        if len(curve) != 4:
-            raise ValueError(f"Expected four diversity budgets for {recipe}")
-        axis.plot(
-            curve["budget"],
-            curve["clusters"],
-            color=COLORS[recipe],
-            marker=MARKERS[recipe],
-            linestyle=LINESTYLES[recipe],
-            markersize=4.3,
-            linewidth=1.8,
-            alpha=0.96,
-        )
-    axis.set_ylim(0, 305)
-    axis.set_ylabel("Mean clusters per molecule")
-    axis.set_title(title, loc="left", pad=8, fontweight="bold")
-    axis.text(
-        0.97,
-        0.96,
-        "0.5 Å RMSD clusters",
-        transform=axis.transAxes,
-        ha="right",
-        va="top",
-        fontsize=7.1,
-        color="#66717A",
-    )
     style_axis(axis)
 
 
@@ -338,6 +292,7 @@ def build_supporting_tables(
         (1000, "50:50 minus Qwen", "qwen50_loqi50", "qwen"),
         (1000, "50:50 minus 75:25", "qwen50_loqi50", "qwen75_loqi25"),
         (1000, "90:10 minus 75:25", "qwen90_loqi10", "qwen75_loqi25"),
+        (1000, "90:10 minus 50:50", "qwen90_loqi10", "qwen50_loqi50"),
         (1000, "50:50 minus RDKit minimized", "qwen50_loqi50", "rdkit_minimized"),
     ]
     contrast_rows = [
@@ -441,43 +396,75 @@ def save_figure(figure: plt.Figure, basename: Path) -> list[Path]:
 
 
 def render_main_figure(reference: pd.DataFrame, diversity: pd.DataFrame) -> list[Path]:
-    figure, axes = plt.subplots(1, 2, figsize=(7.2, 3.2))
-    plot_coverage(
-        axes[0],
-        reference,
-        "shared_ligand",
-        MAIN_RECIPES,
-        show_intervals=True,
-        title="A   Shared-ligand coverage",
-    )
-    plot_diversity(
-        axes[1],
-        diversity,
-        MAIN_RECIPES,
-        title="B   Geometric breadth",
-    )
-    handles = [
-        Line2D(
-            [],
-            [],
-            color=COLORS[recipe],
-            marker=MARKERS[recipe],
-            linestyle=LINESTYLES[recipe],
-            markersize=4.5,
-            linewidth=1.8,
-            label=LABELS[recipe],
-        )
-        for recipe in MAIN_RECIPES
+    shared = reference[reference.family == "shared_ligand"]
+    endpoint = diversity[
+        (diversity.budget == 1000) & np.isclose(diversity.cluster_radius, REFERENCE_RADIUS)
     ]
-    figure.legend(
-        handles=handles,
-        loc="upper center",
-        ncol=3,
-        frameon=False,
-        fontsize=8.1,
-        bbox_to_anchor=(0.53, 1.0),
-    )
-    figure.subplots_adjust(left=0.09, right=0.985, bottom=0.16, top=0.78, wspace=0.32)
+    assert shared.molecules.eq(19).all() and shared.queries.eq(601).all()
+    assert endpoint.molecules.eq(22).all()
+    coverage = shared.pivot(index="recipe", columns="budget", values="coverage") * 100
+    clusters = endpoint.set_index("recipe")["clusters"]
+    styles = [
+        ("qwen", "Qwen", "#0072B2", "o", "-"),
+        ("qwen90_loqi10", "90:10", "#00847C", "D", "-"),
+        ("qwen75_loqi25", "75:25", "#9B6C9E", "^", (0, (4, 2))),
+        ("qwen50_loqi50", "50:50", "#603994", "v", (0, (2, 1.7))),
+        ("loqi", "LoQI", "#CE6428", "s", "-"),
+        ("rdkit_minimized", "RDKit min.", "#647483", "P", (0, (3, 2))),
+    ]
+    assert {row[0] for row in styles} == set(MAIN_RECIPES)
+    ink, muted = "#1D374A", "#51677A"
+    figure = plt.figure(figsize=(6.5, 2.65))
+    axis = figure.add_axes([.088, .209, .355, .615])
+    summary = figure.add_axes([.495, .17, .495, .692])
+    figure.text(.021, .925, "A   Shared-ligand coverage", fontsize=9.1, weight="bold", color=ink)
+    figure.text(.495, .925, "B   At 1,000 cached conformers", fontsize=9.1, weight="bold", color=ink)
+    axis.set_xscale("log")
+    axis.set_xlim(17, 1210)
+    axis.set_ylim(40, 100)
+    axis.set_xticks([20, 100, 500, 1000], ["20", "100", "500", "1,000"])
+    axis.xaxis.set_minor_locator(NullLocator())
+    axis.set_yticks(np.arange(40, 101, 10))
+    axis.set_axisbelow(True)
+    axis.grid(axis="y", lw=.65, color="#E1E7EB")
+    axis.tick_params(length=0, pad=4, labelsize=7.6, colors=muted)
+    axis.spines[["left", "top", "right"]].set_visible(False)
+    axis.spines["bottom"].set(color="#C9D6DF", linewidth=.8)
+    axis.set_xlabel("Cached conformers per ligand", labelpad=5, fontsize=8.2, color=ink)
+    axis.set_ylabel("Expected query coverage (%)", labelpad=3, fontsize=8.2, color=ink)
+
+    # The endpoint rows also key the curves in panel A.
+    summary.set_axis_off()
+    summary.set_xlim(0, 100)
+    summary.set_ylim(6.67, -.78)
+    for x, label in [(.5, "Qwen:LoQI"), (42, "Coverage"), (77, "Mean clusters")]:
+        summary.text(x, -.39, label, fontsize=7.2, color=muted, weight="bold",
+                     ha="left" if x < 1 else "center", va="center")
+    for pos in (.09, 5.13):
+        summary.axhline(pos, color="#C8D3DC", lw=.7)
+    bar_start = 54.25
+    for i, (recipe, label, color, marker, line) in enumerate(styles):
+        selected = recipe == "qwen90_loqi10"
+        weight = "bold" if selected else "normal"
+        style = dict(color=color, linestyle=line, marker=marker,
+                     markersize=4.4 if selected else 4.0, markeredgecolor="white",
+                     markeredgewidth=.42, linewidth=1.85 if selected else 1.35,
+                     zorder=5 if selected else 4 if recipe in ("qwen", "loqi") else 3)
+        axis.plot(coverage.columns, coverage.loc[recipe], **style)
+        y = .59 + i + (.17 if recipe == "rdkit_minimized" else 0)
+        if selected:
+            summary.add_patch(Rectangle((0, y - .49), 100, .98, fc="#E4F4F1", ec="none"))
+        summary.plot([1.3, 5.5, 9.7], [y, y, y], markevery=[1], **style)
+        text_style = dict(color=color if selected else ink, weight=weight, va="center")
+        summary.text(12, y, label, fontsize=7.9, ha="left", **text_style)
+        summary.text(42, y, f"{coverage.loc[recipe, 1000]:.2f}%", fontsize=7.85,
+                     ha="center", **text_style)
+        count = clusters.loc[recipe]
+        summary.barh(y, count / 280 * 32.6, height=.43, left=bar_start, color=color, ec="none")
+        summary.text(99.1, y, f"{count:.1f}", fontsize=7.8, ha="right", **text_style)
+    summary.plot([bar_start, bar_start], [.31, 6.06], color="#C8D3DC", lw=.5)
+    figure.text(.497, .083, "Coverage across 19 ligands · Clusters across 22",
+                fontsize=6.9, color=muted)
     outputs = save_figure(figure, FIGURE_BASENAME)
     plt.close(figure)
     return outputs
@@ -492,7 +479,6 @@ def render_supporting_coverage(reference: pd.DataFrame) -> list[Path]:
             reference,
             family,
             ALL_RECIPES,
-            show_intervals=False,
             title=f"{chr(65 + index)}   {FAMILY_LABELS[family]}",
         )
         if index % 2:

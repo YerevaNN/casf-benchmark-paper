@@ -83,16 +83,20 @@ molecule-level displays also describes the four-model Qwen comparison.
 
 \subsection{Pharmacophore matching and source allocation}
 
-We compare pure Qwen and LoQI, fixed mixtures, and RDKit controls using PLINDER-22
-pharmacophore queries at matched cached-conformer budgets. Shared-ligand queries
-provide the primary endpoint because they retain arrangements supported across
-experimental poses without using protein information. The primary condition
-requires six of six features within 0.5~\AA{}. Matching preserves candidate
-internal geometries, and failed validity checks consume budget without replacement.
-Coverage is evaluated alongside geometric diversity, with uncertainty estimated
-by resampling molecules. Supporting Methods under PLINDER-22 pharmacophore
-allocation experiment gives query construction, secondary families, cache
-preparation, matching, allocation, and bootstrap procedures.
+We compare Qwen, LoQI, fixed mixtures, and RDKit controls at matched budgets
+of 20, 100, 500, and 1,000 cached conformers per PLINDER ligand. For example,
+a 90:10 mixture at the largest budget contains 900 Qwen and 100 LoQI
+conformers sampled without replacement. Conformers that fail validity checks
+still count toward the budget. For each shared-ligand query in the primary
+analysis, we calculate the probability that at least one valid conformer in
+the sample matches all six feature centers within 0.5~\AA{} after rigid
+alignment. We average these probabilities across query variants within each
+parent pharmacophore, then across parent pharmacophores within each ligand,
+and finally across ligands with equal weight. We estimate uncertainty by
+resampling ligands and assess geometric diversity separately. The Supporting
+Methods describe query construction, validity checks, matching criteria,
+and bootstrap procedures under \emph{PLINDER-22 pharmacophore allocation
+experiment}.
 
 \subsection{Flexibility-dependent sampling budgets}
 

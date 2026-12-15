@@ -35,23 +35,22 @@ decisions. Our comparisons do not establish that higher-energy conformers
 account for the observed recovery. Preserving the generated coordinates allows
 users to apply minimization or energy filters suited to their application.
 
-The relative performance of Qwen and LoQI in pharmacophore matching depended
-on ensemble size. LoQI was more effective at small budgets, whereas larger
-Qwen ensembles covered more queries. Selection based on a single sampling
-budget would therefore provide an incomplete assessment of their suitability
-for library construction.
+We included LoQI because it recovered bound conformations that Qwen missed
+for some PLINDER ligands. Amprenavir illustrates both the motivation for
+combining generators and a limitation of this comparison. LoQI recovered
+27 references with its full ensemble. A smaller LoQI contribution to a
+mixed ensemble may recover fewer of them.
 
-At the larger budget, the mixed ensembles combined similar pharmacophore
-coverage with different geometric diversity. The greater cluster count retained
-by 90:10 supports this allocation when broad sampling is an objective, while
-the paired coverage comparisons provide no evidence for a uniquely optimal
-ratio. At 1,000 conformers, pure Qwen produced slightly more clusters than
-the 90:10 mixture at similar observed query coverage
-(Supporting Tables~\ref{tab:cdpkit-endpoint-coverage}
-and~\ref{tab:cdpkit-shared-contrasts}). We included LoQI for its higher
-sample precision and lower energy dispersion on PLINDER, as well as its
-advantage in query coverage at small budgets. The 90:10 mixture retained
-most of Qwen's geometric diversity.
+The pharmacophore experiment addressed how to divide the available budget
+between the two generators. LoQI had higher shared-ligand query coverage at
+20 conformers. At 1,000 conformers, the point estimate favored Qwen, but
+the paired interval included zero (Supporting
+Table~\ref{tab:cdpkit-shared-contrasts}). At this larger budget, the 90:10
+mixture retained most of Qwen's geometric diversity while achieving similar
+observed query coverage to 50:50 (Supporting
+Table~\ref{tab:cdpkit-endpoint-coverage}).
+The paired comparisons did not identify a uniquely optimal ratio or
+establish that mixing improved query coverage over Qwen alone.
 
 Shared-ligand queries are relevant to this selection because they describe
 feature arrangements recurring across observed poses without specifying a
