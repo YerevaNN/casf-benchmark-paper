@@ -28,9 +28,8 @@ that the molecule adopts when bound to a protein.
 Sampling a wider range of geometries can also introduce highly strained structures.
 Given a finite number of conformers per molecule, the challenge is to represent
 different bound shapes while limiting the inclusion of implausible geometries.
-Experimental structures provide a direct way to assess which bound shapes an
-ensemble captures. For molecules observed in several complexes, we can also ask
-how many of these conformations a single ensemble covers.
+Experimental structures provide a proxy to assess which bound shapes are more likely to appear in biologically relevant complexes. For molecules observed in several complexes, we can also ask
+how many of these conformations are covered by a single ensemble.
 
 G{\"u}nther et al.\cite{gunther2006representation} addressed this question for drugs
 observed in multiple protein complexes. They showed that a limited set of computed
@@ -67,15 +66,13 @@ ChEMBL3D and applying eligibility filters yields 94 entries for comparison with 
 conformer ensembles. A second panel drawn from the PDBbind v2020 refined
 set\cite{liu2017pdbbind,pdbbind2020release} contains 1,044 entries (the ref panel). Together, these panels
 measure recovery of observed bound geometries across different molecules and multiple
-complexes of the same molecule, and relate recovery to ensemble diversity and validity
+complexes of the same molecule, and connect recovery to ensemble diversity and validity
 under finite sampling budgets.
 
-To select generators for the dataset, we also test whether their ensembles reproduce
-pharmacophore features conserved across observed ligand poses. We compare individual
+For the final selection of the generators for the dataset, we conduct an experiment where each generator's ensemble has to recover pharmacophore hypothesis extracted from observed ligand poses. We compare individual
 generators and mixtures at matched sampling budgets. Where query coverage is similar,
 we favor the mixture that retains greater geometric diversity. To decide how many
 conformers to generate per molecule, we examine how the gain in geometric diversity
 with additional sampling depends on molecular flexibility. We apply this strategy to
 1.76 million ChEMBL34 structures and retain the generated coordinates without further
-energy minimization. The resulting dataset is intended for public release and use in
-structure-based drug design and molecular modeling.
+energy minimization. The resulting dataset is intended for public release and use in target agnostic drug discovery tasks and molecular modeling.
