@@ -165,13 +165,66 @@ def heatmap(ax,values,column_names,show_names=True):
     for spine in ax.spines.values():spine.set_visible(False)
     return im
 
-fig,axes=plt.subplots(1,2,figsize=(11.5,7.0))
-fig.subplots_adjust(left=.16,right=.985,bottom=.20,top=.94,wspace=.11)
-for i,(ax,metric,title) in enumerate(zip(axes,['cov_r_0p75','cov_p_0p75'],['A   Reference coverage (COV-R)','B   Sample precision (COV-P)'])):
-    values=pl.pivot(index='smiles',columns='label',values=metric).loc[names.index,methods].to_numpy()*100
-    im=heatmap(ax,values,short_labels,i==0);ax.set_title(title,loc='left',pad=12)
-cax=fig.add_axes([.43,.045,.32,.015]);fig.colorbar(im,cax=cax,orientation='horizontal',label='Percentage (%)')
-save(fig,'plinder-coverage-precision')
+def paired_coverage():
+    # Match ligands before comparing the unrounded fractions in the supplied pools.
+    qwen, loqi = [pl[pl.label == key].set_index('smiles').loc[names.index]
+                  for key in (QWEN, 'loqi_druglike')]
+    np.testing.assert_array_equal(qwen.num_true_confs, loqi.num_true_confs)
+    gaps = qwen.cov_r_0p75 - loqi.cov_r_0p75
+    examples = gaps.abs().nlargest(2).index
+    blue, orange, neutral = '#0072B2', '#CE6024', '#DCE6EE'
+    ink, muted, rule = '#18344E', '#516980', '#D7E2E9'
+    # Layout in points so the bar counts and fraction columns share baselines.
+    fig = plt.figure(figsize=(7.2, 111/72))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 518.4), ylim=(111, 0))
+    ax.axis('off')
+
+    def label(x, y, value, size, color=ink, bold=True, align='left'):
+        ax.text(x, y, value, fontsize=size, color=color, va='center', ha=align,
+                fontweight='bold' if bold else 'normal')
+
+    label(1, 8, 'A   Paired comparisons across 22 ligands', 9)
+    for x, color, title in [(1, blue, 'Qwen higher'), (92, neutral, 'Equal'), (151, orange, 'LoQI higher')]:
+        ax.add_patch(Rectangle((x, 22), 7, 7, color=color, lw=0))
+        label(x+10, 25.7, title, 7.9, muted)
+    for y, title, diff in [(52.5, 'Coverage', gaps), (88, 'Precision', qwen.cov_p_0p75 - loqi.cov_p_0p75)]:
+        label(1, y, title, 8.4)
+        counts = [(diff > 0).sum(), (diff == 0).sum(), (diff < 0).sum()]
+        assert sum(counts) == len(names)
+        x = 68
+        for count, color in zip(counts, [blue, neutral, orange]):
+            if count:
+                width = 162 * count / len(names)
+                ax.add_patch(Rectangle((x, y-7.5), width-.25, 15, color=color, lw=0))
+                label(x+width/2, y, count, 8.2 if count > 1 else 7.35,
+                      ink if color == neutral else 'white', align='center')
+                x += width
+
+    label(248, 8, 'B   Largest differences in reference coverage', 9)
+    label(248, 25.7, 'Ligand', 7.7, muted)
+    label(315, 25.7, 'Source', 7.7, muted)
+    label(390, 25.7, 'Refs. covered', 7.55, muted, align='center')
+    label(477, 25.7, 'Matching samples', 7.55, muted, align='center')
+    for y, ligand in zip([52.5, 88], examples):
+        label(248, y, names[ligand], 8.3)
+        for dy, source, data, color, shade in [(-8.2, 'Qwen', qwen, blue, '#E3F2FA'),
+                                               (8.2, 'LoQI', loqi, orange, '#FFF0E5')]:
+            row = data.loc[ligand]
+            higher = row.cov_r_0p75 == max(qwen.at[ligand, 'cov_r_0p75'], loqi.at[ligand, 'cov_r_0p75'])
+            if higher:
+                ax.add_patch(Rectangle((311, y+dy-7.15), 206, 14.3, color=shade, lw=0))
+            label(315, y+dy, source, 8.2, color)
+            for x, fraction, total in [(390, row.cov_r_0p75, row.num_true_confs),
+                                       (477, row.cov_p_0p75, row.n_generated)]:
+                hits = round(fraction * total)
+                np.testing.assert_allclose(hits / total, fraction, atol=1e-12, rtol=0)
+                label(x, y+dy, f'{hits}/{total:,}', 8.3, color if higher else ink, higher, 'center')
+    ax.vlines(239, 18, 106, color=rule, lw=.6)
+    for left, right in [(1, 230), (247, 517)]:
+        ax.hlines([34.5, 70.2, 105.8], left, right, color=rule, lw=.6)
+    save(fig, 'plinder-coverage-precision')
+
+paired_coverage()
 
 # Show all four v2 Qwen configurations on the same molecules.
 v2=pd.read_csv(PAPER/'results-data/qwen-size-representation/plinder-per-molecule.csv')
@@ -212,7 +265,7 @@ target=PAPER/'tables/supporting-ensemble-counts.tex';target.write_text('\n'.join
 for name in ['recovery-gains-losses.csv','cohort-composition.csv','plinder-by-molecule.csv','qwen-validity-source.csv']:
     outputs.append(HERE/name)
 (HERE/'provenance.json').write_text(json.dumps({
-    'scope':'Selected supporting figures S3–S6 and retained-count Table S1. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
+    'scope':'Supporting Figures S3–S5 and S10 and retained-count Table S7. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
     'inputs':{name:hashlib.sha256((PAPER/name).read_bytes()).hexdigest() for name in SOURCES},
     'outputs':{str(path.relative_to(PAPER)):hashlib.sha256(path.read_bytes()).hexdigest() for path in outputs},
     'checks':['All CASF hit means reproduce Table 3','Gained minus lost equals the net recovery difference','Joint descriptor margins reproduce Figure 5','All ten PLINDER generators match the archived coverage, precision and validity means','Four v2 pooled validity values reproduce Figure 7'],

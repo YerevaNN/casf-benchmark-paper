@@ -84,10 +84,11 @@ The multiple references per PLINDER ligand also allowed us to examine the
 fraction of generated conformers that matched any observed bound conformation.
 Despite similar reference coverage at 0.75~\AA{}, sample precision was
 60.5\% for LoQI and 44.8\% for Qwen (Table~\ref{tab:plinder-ensembles}).
+LoQI had higher precision for 16 of the 22 ligands
+(Supporting Figure~\ref{fig:supporting-plinder-coverage}A).
 The minimized torsion pipeline also had higher
 precision than raw torsion sampling, 55.0\% versus 37.7\%, despite producing
-fewer clusters. Molecule-level coverage and precision varied across the panel
-(Supporting Figure~\ref{fig:supporting-plinder-coverage}).
+fewer clusters.
 
 The relative coverage of Qwen and LoQI changed with matching tolerance
 (Supporting Figure~\ref{fig:plinder-thresholds}). LoQI had higher coverage at
@@ -112,9 +113,9 @@ projection.
 Qwen had the lowest mean MAT-R on PLINDER, but its performance varied
 across ligands. At 0.75~\AA{}, LoQI recovered 27 of 29 amprenavir references
 and Qwen recovered none. For imatinib, Qwen recovered 44 of 50 references
-and LoQI recovered two (Supporting Figure~\ref{fig:supporting-plinder-coverage}A).
-Amprenavir and imatinib also had the largest MAT-R values for Qwen and LoQI,
-respectively (Supporting Figure~\ref{fig:plinder-molecule-tracking}A).
+and LoQI recovered two. Only four of 1,000 LoQI conformers for amprenavir
+and 14 of 999 Qwen conformers for imatinib matched any experimental reference
+(Supporting Figure~\ref{fig:supporting-plinder-coverage}B).
 These differences motivated us to retain both generators for library
 construction.
 
@@ -131,8 +132,8 @@ At 1,000 cached conformers, coverage approached saturation for both generators
 and their mixtures when queries required four of four features within
 0.5~\AA{}. The more stringent six-of-six comparison at the same tolerance
 included 601 queries from 19 ligands.
-The query families and full evaluation scope are documented in Supporting
-Figure~\ref{fig:cdpkit-query-families} and Table~\ref{tab:cdpkit-query-scope}.
+Supporting Table~\ref{tab:cdpkit-query-scope} gives the numbers of queries
+and eligible ligands for all four query families.
 
 At a budget of 20 cached conformers, expected shared-ligand query coverage
 was 64.52\% for LoQI and 49.92\% for Qwen

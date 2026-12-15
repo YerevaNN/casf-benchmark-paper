@@ -25,12 +25,16 @@
 \end{figure}
 
 \clearpage
-\begin{landscape}
+\subsection{PLINDER coverage and precision by ligand}
 \begin{figure}[!htbp]
-\subsection{PLINDER coverage and precision by molecule}
 \centering
-\includegraphics[width=0.98\linewidth,height=0.80\textwidth,keepaspectratio]{figures/supporting/plinder-coverage-precision.pdf}
-\caption{Per-molecule PLINDER reference coverage (A) and sample precision (B) for the ten generators. Both panels use RMSD $\leq0.75$~\AA{} and the full supplied conformer pools. Molecules have the same alphabetical ordering, and both panels share a 0--100\% scale. Values are rounded to whole percentages; displayed zeros and hundreds can include values just above zero or below 100. The torsion rows use the independent ETKDG starts.}
+\includegraphics[width=\linewidth]{figures/supporting/plinder-coverage-precision.pdf}
+\caption{Reference coverage and sample precision for Qwen and LoQI on PLINDER.
+(A) Bars show how often Qwen scored higher, the generators tied, or LoQI
+scored higher across the 22 ligands. (B) The two ligands with the largest absolute differences in
+coverage. Fractions report the share of experimental references recovered
+and the share of supplied conformers matching at least one reference.
+A single conformer can cover multiple references. Both panels use the full
+supplied pools and an aligned heavy-atom RMSD cutoff of 0.75~\AA{}.}
 \label{fig:supporting-plinder-coverage}
 \end{figure}
-\end{landscape}

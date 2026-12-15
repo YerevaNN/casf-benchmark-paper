@@ -7,7 +7,7 @@ seven figures and three tables. Table 1 compares the PLINDER ensembles,
 Table 2 compares the two candidate targets on CASF core and PDBbind ref,
 and Table 3 gives production counts and structural validity. Figure 7 shows
 budget selection on PDBbind ref and diversity in the ChEMBL34 production
-sample. Figure S15 shows cluster retention and source contributions. See the
+sample. Figure S13 shows cluster retention and source contributions. See the
 [display sources](results-data/library-design/README.md) for reproduction.
 
 Tables S9 and S10 give detailed diversity and recovery measurements.

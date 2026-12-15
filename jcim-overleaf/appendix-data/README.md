@@ -19,16 +19,15 @@ budgets, and Tables S20–S22 cover production and validation.
 | S2 | PLINDER matching distance across budgets |
 | S3 | Core/ref recoveries gained and lost relative to ChEMBL3D-PB |
 | S4 | Core/ref joint size and flexibility composition |
-| S5 | PLINDER molecule-level coverage and precision |
-| S6 | PLINDER molecule-level MAT-R/P trajectories |
-| S7 | PLINDER matching-threshold sensitivity |
-| S8 | Acetazolamide torsional organization |
-| S9 | Aggregate Qwen size/representation comparison |
-| S10 | Molecule-level Qwen size/representation changes |
-| S11 | PLINDER validity by molecule and Qwen configuration |
-| S12 | Four pharmacophore query constructions |
-| S13 | All-family pharmacophore coverage curves |
-| S14 | Qwen–LoQI differences across the query-condition grid |
+| S5 | Paired Qwen and LoQI coverage and precision on PLINDER |
+| S6 | PLINDER matching-threshold sensitivity |
+| S7 | Acetazolamide torsional organization |
+| S8 | Aggregate Qwen size/representation comparison |
+| S9 | Molecule-level Qwen size/representation changes |
+| S10 | PLINDER validity by molecule and Qwen configuration |
+| S11 | All-family pharmacophore coverage curves |
+| S12 | Qwen–LoQI differences across the query-condition grid |
+| S13 | Cluster retention and source contributions in the ChEMBL34 sample |
 
 The dataset overview diagram, compact duplicate pharmacophore table, and runtime
 bar chart are excluded from both documents. Their assets remain archived. The complete
@@ -39,9 +38,11 @@ endpoint table and the numerical timing account retain their scientific evidence
 CASF gain/loss counts compare the fixed 1,000-candidate pools after PoseBusters
 with the unchanged ChEMBL3D-PB baseline. Missing hits count as misses; all 94/1,044
 identities remain in the denominator. The composition figure uses the same reference
-descriptors as the main size/flexibility analysis. PLINDER coverage uses RMSD <= 0.75 Å
-and full supplied pools; validity is assessed separately. Heatmap labels round to
-whole percentages, while calculations retain full precision.
+descriptors as the main size/flexibility analysis. Figure S5 compares unrounded
+coverage and precision at RMSD ≤ 0.75 Å in the full supplied pools. Panel B shows
+the two largest absolute Qwen–LoQI coverage differences. The complete results
+for all ten generators remain in [plinder-by-molecule.csv](plinder-by-molecule.csv).
+Figure S10 reports structural validity separately.
 
 The PLINDER torsion rows use `torsion_independent_raw_druglike` and
 `torsion_independent_minimized_druglike`. Primary Qwen is
@@ -64,7 +65,7 @@ python appendix-data/verify.py
 
 This validates source/artwork hashes, retained counts, current PLINDER and Qwen
 identities, selection/training records, and the inclusion order of all 22 tables
-and 14 figures. `build.py` rebuilds the four figures sourced in this directory
+and 13 figures. `build.py` rebuilds the four figures sourced in this directory
 (gain/loss, composition, coverage, and validity) and the retained-count table.
 Other figures retain their own archived renderers. `provenance.json` records the
 inputs and outputs belonging to this directory. No new conformer generation,

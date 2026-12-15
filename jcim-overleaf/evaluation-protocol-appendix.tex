@@ -371,9 +371,12 @@ Section~\ref{sec:qwen-training-details}. Their PDBbind ref comparison uses
 PoseBusters-passing members of the 1,000-candidate pools; PLINDER uses full
 supplied pools with validity assessed separately.
 
-The trajectories in Supporting Figure~\ref{fig:plinder-molecule-tracking} identify the union of
-molecules with the largest MAT-R or MAT-P for any displayed method; the other
-molecules are also retained. For Supporting Figure~\ref{fig:supporting-plinder-validity}, each molecule's contribution to the
+For Supporting Figure~\ref{fig:supporting-plinder-coverage}, we compared Qwen
+and LoQI within each ligand using unrounded coverage and precision at
+0.75~\AA{}. Panel B shows the two ligands with the largest absolute
+differences in reference coverage between the generators.
+
+For Supporting Figure~\ref{fig:supporting-plinder-validity}, each molecule's contribution to the
 validity change is its change in pass percentage divided by the sum of these changes
 across molecules. This decomposes the net change in the unweighted mean pass rate,
 not the pooled rate in the main comparison. Negative contributions remain negative.

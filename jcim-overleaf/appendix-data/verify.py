@@ -51,6 +51,25 @@ for cohort,path in [('core','figure-data/candidates/core-entries.csv'),('ref','r
 pl=pd.read_csv(HERE/'plinder-by-molecule.csv')
 assert len(pl)==220 and pl.label.nunique()==10 and pl.smiles.nunique()==22
 assert not pl.label.isin(['torsion_raw_druglike','torsion_minimized_22_druglike']).any()
+# Figure S5 compares unrounded fractions within ligands, before validity filtering.
+qwen = pl[pl.label == 'qwen_1p7b_v2_coordtoken_step41054'].set_index('name')
+loqi = pl[pl.label == 'loqi_druglike'].set_index('name').loc[qwen.index]
+assert len(qwen) == 22 and qwen.smiles.equals(loqi.smiles)
+coverage = qwen.cov_r_0p75 - loqi.cov_r_0p75
+precision = qwen.cov_p_0p75 - loqi.cov_p_0p75
+for diff, expected in [(coverage, (8, 11, 3)), (precision, (5, 1, 16))]:
+    assert ((diff > 0).sum(), (diff == 0).sum(), (diff < 0).sum()) == expected
+assert coverage.abs().nlargest(2).index.tolist() == ['Amprenavir', 'Imatinib']
+for ligand, data, refs, samples in [
+    ('Amprenavir', qwen, (0, 29), (0, 997)),
+    ('Amprenavir', loqi, (27, 29), (4, 1000)),
+    ('Imatinib', qwen, (44, 50), (14, 999)),
+    ('Imatinib', loqi, (2, 50), (8, 1000)),
+]:
+    row = data.loc[ligand]
+    assert (row.num_true_confs, row.n_generated) == (refs[1], samples[1])
+    np.testing.assert_allclose([row.cov_r_0p75, row.cov_p_0p75],
+                               [refs[0]/refs[1], samples[0]/samples[1]], rtol=0, atol=1e-12)
 q=pd.read_csv(HERE/'qwen-validity-source.csv')
 assert len(q)==88 and q.model.nunique()==4
 matched=pl[pl.label=='qwen_1p7b_v2_coordtoken_step41054'].merge(q[q.model=='fsq17'],on='smiles',validate='one_to_one',suffixes=('_main','_comparison'))
@@ -70,7 +89,7 @@ tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
-assert figures==['core-ref-energy','plinder-mat-r-budget','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-molecule-tracking','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation','production-cluster-retention'],figures
+assert figures==['core-ref-energy','plinder-mat-r-budget','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-all-family-coverage','cdpkit-generator-separation','production-cluster-retention'],figures
 assert 'figures/candidates/' not in si
 for forbidden in ['Mean median','tab:supporting-druglike','tab:size','tab:supporting-rmsd','fig:datasets','fig:generation-runtime','tab:pharmacophore-mixture']:
     assert forbidden not in si
@@ -235,7 +254,7 @@ for prefix in ['binned','fsq']:
 assert 'dedup_casf285_plinder23_20261007/protomer/' in json.loads((audit/'binned-dataset.json').read_text())['converter']['source']
 assert 'merged_deduplicated_20261006' in filtered['input']
 
-# The supporting molecule-tracking figure uses the same eight methods and scores.
+# The archived molecule-tracking figure uses the same eight methods and scores.
 tracking = PAPER/'plinder22-data/molecule-tracking'
 plot = pd.read_csv(tracking/'molecule_matching_values.csv')
 methods = json.loads((tracking/'methods.json').read_text())
