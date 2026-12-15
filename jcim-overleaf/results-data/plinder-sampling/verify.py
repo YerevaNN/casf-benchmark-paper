@@ -1,4 +1,4 @@
-"""Check the archived Figure 4 curves, full-pool endpoints and rendered artifacts."""
+"""Check Figure 3 and the supporting MAT-R curves, endpoints and rendered artifacts."""
 from pathlib import Path
 import hashlib
 import json

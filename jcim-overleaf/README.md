@@ -9,9 +9,11 @@ and Table 3 gives production counts and structural validity. Figure 7 reports
 diversity in the 600-structure production sample. See the
 [display sources](results-data/library-design/README.md) for reproduction.
 
-The detailed diversity and recovery tables are now Tables S9 and S10.
-Figure S1 compares the two candidate targets. The 90:10 benchmark schedule
-appears in Table S16 and the executed 10:1 production budgets in Table S19.
+Tables S9 and S10 give detailed diversity and recovery measurements.
+Table S12 reports both targets with Best RMSD and cluster counts.
+Figure S1 shows PLINDER matching distances across sampling budgets.
+The 90:10 benchmark schedule appears in Table S17 and the executed 10:1
+production budgets in Table S20.
 The dated notes below describe earlier drafts and use their original numbering.
 
 ## CASF production budgets by ligand flexibility, 4 December 2026

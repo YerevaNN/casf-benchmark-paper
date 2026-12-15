@@ -173,9 +173,7 @@ with defined energy SD. PLINDER cluster counts use the full supplied pools, wher
 energies use the PoseBusters-passing subsets. FlowR has no passing conformers for
 4-hydroxytamoxifen, so its two summaries use 21 molecules; other PLINDER methods use
 all 22. All 192,356 passing PLINDER conformers have finite energy evaluations.
-Panel B uses a logarithmic energy axis to display the large spread across methods;
-the core/ref axes remain linear.
-This summary limits the influence of molecules with exceptionally large energy spreads.
+The median limits the influence of molecules with exceptionally large energy spreads.
 Supporting Table~\ref{tab:energy-summary} also gives the mean of the standard deviations.
 For core and ref, it additionally reports the median of per-molecule mean energies and the
 median paired difference in mean energy relative to the ChEMBL3D ensemble of the same molecule. Undefined energies are omitted from the energy moments and counted separately in Supporting
@@ -196,12 +194,9 @@ capped at the available candidate count. Expected recovery averages these probab
 all 94 core or 1,044 ref entries, with empty retained pools contributing zero.
 
 We report expected recovery at an RMSD cutoff of 0.75 \AA{}. The stored
-ChEMBL3D-PB ensemble supplies a fixed recovery reference. The vertical budget marker
-is the arithmetic mean of the matched ChEMBL conformer counts before PoseBusters
-filtering across all entries in each panel (81.2 for core and 68.9 for ref).
-It is a descriptive reference, not a replacement for the entry-specific targets
-used in the ChEMBL-count experiment. These calculations describe sampling within
-the available pools; they do not extrapolate beyond them.
+ChEMBL3D-PB ensemble supplies a fixed recovery reference. Each point on a curve
+uses a common candidate target across entries. In the separate ChEMBL-count
+comparison, each entry has its own target.
 
 For PLINDER, we use the same 63 budgets and the saved reference-by-generated RMSD
 matrices for the same four methods. Sampling uses the supplied

@@ -20,19 +20,33 @@ assert changes.loc[(changes.cohort=='ref')&(changes.name=='Qwen 1.7B FSQ'),['gai
 
 counts=pd.read_csv(PAPER/'results-data/three-dataset-tables/table3.csv')
 styles=json.loads((PAPER/'sampling-data/palette.json').read_text())
+recovery_tex=(PAPER/'tables/recovery.tex').read_text().splitlines()
 for cohort,path in [('core','figure-data/candidates/core-entries.csv'),('ref','results-data/ref-panel/per-entry.csv')]:
     source=pd.read_csv(PAPER/path)
     for key,(name,*_) in styles.items():
+        rates=[]
         for target in (['chembl_count'] if key=='chembl3d_gt_pb' else ['chembl_count','fixed']):
             method=key if key=='chembl3d_gt_pb' else key+'_'+target
             rows=source[source.method==method]
             assert len(rows)==(94 if cohort=='core' else 1044)
             expected=counts[(counts.cohort==cohort)&(counts.method==name)&(counts.budget==target)].iloc[0]
+            rates.append(100 * rows.casf_best_rmsd.le(.75).mean())
+            np.testing.assert_allclose([rates[-1], rows.casf_best_rmsd.mean()],
+                                       [expected.recovery, expected.distance], rtol=1e-12)
             np.testing.assert_allclose(rows.post_pb_confs.fillna(0).mean(),expected.mean_retained,atol=1e-10)
             tex=(PAPER/'tables/supporting-ensemble-counts.tex').read_text()
             line=next(line for line in tex.splitlines() if line.startswith(name+' &'))
             index=(0 if cohort=='core' else 2)+(0 if target=='chembl_count' else 1)
             assert line.split(' & ')[index+1].replace(r' \\','')==f'{expected.mean_retained:.1f}'
+        line=next(line for line in recovery_tex if line.startswith(name+' &'))
+        start=1 if cohort=='core' else 4
+        cells=line.removesuffix(r' \\').split(' & ')[start:start+3]
+        assert cells[0]==f'{rates[0]:.1f}'
+        if key=='chembl3d_gt_pb':
+            assert cells[1:]==['---','---']
+        else:
+            assert cells[1]==f'{rates[1]:.1f}'
+            assert f'{rates[1]-rates[0]:+.1f}' in cells[2]
 
 pl=pd.read_csv(HERE/'plinder-by-molecule.csv')
 assert len(pl)==220 and pl.label.nunique()==10 and pl.smiles.nunique()==22
@@ -51,12 +65,12 @@ def expand(path):
         return expand(PAPER/(name if name.endswith('.tex') else name+'.tex'))
     return re.sub(r'\\input\{([^}]+)\}',include,text)
 si=expand(PAPER/'supporting-information.tex')
-expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','energy-summary','diversity','count-recovery','plinder-secondary','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting','production-validity','production-diversity-controls']
+expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','energy-summary','diversity','count-recovery','plinder-secondary','two-targets','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting','production-validity','production-diversity-controls']
 tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
-assert figures==['recovery','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-molecule-tracking','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation'],figures
+assert figures==['plinder-mat-r-budget','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-molecule-tracking','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation'],figures
 assert 'figures/candidates/' not in si
 for forbidden in ['Mean median','tab:supporting-druglike','tab:size','tab:supporting-rmsd','fig:datasets','fig:generation-runtime','tab:pharmacophore-mixture']:
     assert forbidden not in si

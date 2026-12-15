@@ -25,7 +25,9 @@ python jcim-overleaf/results-data/plinder-energy/verify.py
 ```
 
 Only export requires access to the recorded evaluation checkouts. Rendering uses
-archived CSVs. Figure 2 has a logarithmic energy axis for PLINDER because raw
-torsion spans a much wider range. CASF values remain unchanged. Figure 3 is unchanged.
+archived CSVs. Figure 2 plots mean cluster count against median energy SD
+for each method. The PLINDER energy axis is logarithmic because raw torsion
+spans a much wider range. CASF core and PDBbind ref share linear axes.
+Open symbols distinguish methods with nearly identical coordinates.
 Protocol/source checks are in `protocol-audit.json`; rendering input/output hashes
 are in `rendered-files.json`. Source snapshots are evidence, not pipeline entry points.

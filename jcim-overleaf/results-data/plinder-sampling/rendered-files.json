@@ -4,16 +4,18 @@
     "results-data/plinder-sampling/plinder-per-molecule-curves.csv": "0f0cae2315de77a5605f8d91547bf2706c60d8a71511a1414ec352968ba273cb",
     "sampling-data/recovery_curves.csv": "2ccad380214d856dd618f7a92d1ca6bb47d93dfe4711ed092a75c58116d2c33e",
     "results-data/core-ref-protocol/ref/recovery_curves.csv": "d0eb53d089dc080ac554cd7852680dfa36ee368aea97eca8002293a2de554cf3",
-    "results-data/core-ref-protocol/chembl-candidate-counts.csv": "70a3148bf02f79b4ec76bd7de00ed54b1cfe49c59a098eaa4f764b1caac5fa6c",
     "sampling-data/reference.json": "d60c1499c65ee5d0b528ff3ed6af4841724e926be24f824b019e2fe2f8691031",
     "results-data/core-ref-protocol/ref/reference.json": "f6fd10e4b4f6440463272ad36e99a9e0d2efbc7b7f3c3c5a6c073ab00882ab84",
     "sampling-data/palette.json": "52f6eb61c157dda74efdd3466e35d9817d49cb86e359a3c0475b81fd0fdf6227",
     "sampling-data/display.json": "dc306cc69a5da0beea4e5fbc4199c04a6ce14a5229ce9ba079c8942ee1d2643a",
-    "results-data/plinder-sampling/render.py": "6d97d4f41ebedbb5798cdf32bac080c5ef0c7af5d2a9c9e8a89837d9d885bd19"
+    "results-data/plinder-sampling/render.py": "badef37fbaece1a5df11e7b49c076ce66fea3809fb206979379e8d1f40ca49c7"
   },
   "outputs": {
-    "figures/figure-budget-combined.pdf": "d1effaba5a7cb79ddb97697d9983273b43c48e914330644367cdc131e7393963",
-    "figures/figure-budget-combined.png": "896de53a8af7677772c3b6ede3bf50e8f7499d47f2cbfb95d91a04790cae330e",
-    "figures/figure-budget-combined.svg": "4e791ff2f7b473f83dca622ea550d4a51603460c6138362158da2c28edc5a8ec"
+    "figures/figure-budget-combined.pdf": "f2e30e8f1c833a73a1e8417f327a6beae81760cb42756084afaf7f23b5ec13d9",
+    "figures/figure-budget-combined.png": "f3e1113c7769b86962e1b74dda2cb3868055b615e83182b94c51a1b4360e6c14",
+    "figures/figure-budget-combined.svg": "89d034c117eb1a323eb3fc8145baced646fd01300107036d291e9fbdceb36764",
+    "figures/supporting/plinder-mat-r-budget.pdf": "40121588d2cf15a75464a46a5e4f8e1da679a955d5f230028168f3482305e505",
+    "figures/supporting/plinder-mat-r-budget.png": "2b8adf4db62ea14d688692b6c4177a0afbf8a5cb77cc86802ea7dca41bea1227",
+    "figures/supporting/plinder-mat-r-budget.svg": "d5ccc8d13b9ff7797abd69a9acf59bbff0109033f13da89c6fb588946a5f9838"
   }
 }

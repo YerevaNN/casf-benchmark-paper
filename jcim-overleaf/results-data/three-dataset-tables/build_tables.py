@@ -1,4 +1,4 @@
-"""Render Tables 1–3 from the archived CASF and refreshed PLINDER-22 values."""
+"""Render the supporting diversity, recovery and two-target tables."""
 import csv
 import math
 from pathlib import Path
@@ -138,5 +138,5 @@ for index, method in enumerate(methods):
 notes = ("Targets count candidates before filtering. C-count matches each ligand's ChEMBL3D conformer count. "
          r'Baseline denotes the ChEMBL3D ensemble after PoseBusters filtering. Best RMSD is in \AA{}; '
          r'Hit@0.75 is a percentage; C0.5 is the mean cluster count at 0.5 \AA{}. ' + rank_note)
-write('recovery.tex', 'Recovery and geometric diversity at two candidate targets on core and ref.',
-      'tab:recovery', r'@{\extracolsep{\fill}}llrrr@{\hspace{8pt}}rrr@{}', head, body, notes)
+write('two-targets.tex', 'Recovery and geometric diversity at two candidate targets on core and ref.',
+      'tab:two-targets', r'@{\extracolsep{\fill}}llrrr@{\hspace{8pt}}rrr@{}', head, body, notes)

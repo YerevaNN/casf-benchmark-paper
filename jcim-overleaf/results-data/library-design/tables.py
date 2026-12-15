@@ -115,6 +115,35 @@ if __name__ == "__main__":
         r"""& \multicolumn{4}{c}{\textbf{Full supplied ensembles}} & \multicolumn{1}{c}{\textbf{All}} & \multicolumn{1}{c}{\textbf{Passing}} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-6}\cmidrule(lr){7-7}""",
     )
+    # Keep Table 1's generator order. The stored ensemble has only one target.
+    targets = pd.read_csv(root / "results-data/three-dataset-tables/table3.csv")
+    recovery = targets.pivot(index="method", columns=["cohort", "budget"], values="recovery")
+    body = []
+    for i, name in enumerate([*t.method, "ChEMBL3D-PB"]):
+        if i in [4, 8, 10]:
+            body.append(r"\midrule")
+        cells = [name]
+        for cohort in ["core", "ref"]:
+            matched = recovery.loc[name, (cohort, "chembl_count")]
+            fixed = recovery.loc[name, (cohort, "fixed")]
+            cells.append(f"{matched:.1f}")
+            if name == "ChEMBL3D-PB":
+                cells.extend(["---", "---"])
+            else:
+                cells.append(f"{fixed:.1f}")
+                gain = f"{fixed - matched:+.1f}"
+                cells.append(r"\cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{" + gain + "}}")
+        body.append(row(cells))
+    table(
+        "recovery",
+        "recovery",
+        r"Recovery (\%) of bound conformations within 0.75~\AA{} at two candidate targets.",
+        ["Generator"] + ["ChEMBL count", "1,000", "Gain (pp)"] * 2,
+        body,
+        r"""Both targets count candidates before PoseBusters filtering. The ChEMBL count is the number of conformers stored for each stereoisomer. Gains are differences in percentage points (pp) calculated from unrounded recovery rates. ChEMBL3D-PB is the filtered stored ensemble.""",
+        r"""& \multicolumn{3}{c}{\textbf{CASF core (94)}} & \multicolumn{3}{c}{\textbf{PDBbind ref (1,044)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}""",
+    )
     t3 = pd.read_csv(data / "table-3.csv", index_col=0)
     body = []
     for i, (label, x) in enumerate(t3.iterrows()):

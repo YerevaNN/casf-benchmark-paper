@@ -1,7 +1,8 @@
-# Figure 4: PLINDER and CASF sampling
+# Figure 3 and Supporting Figure S1
 
-The main figure contains PLINDER COV-R at 0.75 Å and MAT-R above CASF core/ref
-recovery at 0.75 Å. All four methods use the current paper identities, including
+Figure 3 shows PLINDER COV-R and recovery on CASF core and PDBbind ref
+at 0.75 Å. Figure S1 shows PLINDER MAT-R. The horizontal axes are logarithmic,
+with symbols at 10, 100 and 1,000. All four methods use the current paper identities, including
 Qwen 1.7B FSQ v2 CoordToken step41054. No geometries were generated or optimized.
 
 Render from archived curves, without the benchmark datasets:

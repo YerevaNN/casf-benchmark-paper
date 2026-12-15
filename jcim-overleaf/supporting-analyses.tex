@@ -1,11 +1,13 @@
 % Selected supporting analyses; artwork and source checks: appendix-data/build.py.
-\subsection{Core/ref recovery relative to ChEMBL3D}
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{figures/figure-3-sampling-budget.pdf}
-\caption{Recovery and diversity at two candidate targets on CASF core (A--B) and PDBbind ref (C--D). Open circles denote the ChEMBL-count target, filled circles the 1,000-candidate target, and hexagons ChEMBL3D-PB. (A, C) Recovery at 0.75 \AA{}. (B, D) Mean cluster count at 0.5 \AA{}. Lines join the two evaluated targets.}
-\label{fig:recovery}
+\includegraphics[width=.72\linewidth]{figures/supporting/plinder-mat-r-budget.pdf}
+\caption{Expected matching distance (MAT-R) across sampling budgets for the 22 PLINDER ligands. MAT-R averages the RMSD from each experimental reference to its nearest sampled conformer, first within ligands and then across ligands. Lower values indicate closer matches. Symbols mark 10, 100 and 1,000 conformers. Sampling uses the supplied ensembles up to the available pool size.}
+\label{fig:plinder-mat-r-budget}
 \end{figure}
+
+\subsection{Core/ref recovery relative to ChEMBL3D}
+\input{\manuscriptroot tables/two-targets}
 
 \begin{figure}[!htbp]
 \centering

@@ -1,16 +1,18 @@
 % Sampling-budget analysis in the main figure sequence.
-Expected recovery curves showed a budget-dependent change in method ordering
-on both single-reference panels (Figure~\ref{fig:sampling-budget}C,D). LoQI had the highest
-recovery among the four displayed methods at the smallest budget, while Qwen
-exceeded it at larger budgets and continued to improve beyond the mean ChEMBL
-conformer count. On PLINDER, LoQI's COV-R advantage narrowed with increasing
-budget but persisted at the largest budget (Figure~\ref{fig:sampling-budget}A).
-LoQI also had lower MAT-R at small budgets, whereas Qwen had the lowest MAT-R
-at 1,000 conformers (Figure~\ref{fig:sampling-budget}B).
+The relative performance of the generators changed with the sampling budget
+(Figure~\ref{fig:sampling-budget}B,C). With 10 candidates per ligand,
+LoQI had the highest expected recovery on core and ref among the four
+generators shown. At 100 candidates, Qwen had overtaken LoQI on ref,
+while LoQI still led on core. On PLINDER,
+LoQI's advantage over Qwen in expected reference coverage narrowed from
+13.4 percentage points at 10 conformers to 0.8 points at 1,000
+(Figure~\ref{fig:sampling-budget}A). LoQI also had lower MAT-R at small
+budgets, whereas Qwen had the lowest MAT-R at 1,000 conformers
+(Supporting Figure~\ref{fig:plinder-mat-r-budget}).
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/figure-budget-combined.pdf}
-\caption{Sampling performance of Qwen, LoQI, FlowR, and NExT-Mol. (A,B) Expected COV-R at 0.75 \AA{} and MAT-R on the 22-molecule PLINDER panel. (C,D) Expected recovery within 0.75 \AA{} on core and ref. Higher coverage and lower MAT-R are better. PLINDER uses supplied ensembles without a common PoseBusters filter; Core/ref sampling counts rejected candidates against the budget. Budgets are capped at each available pool. Horizontal dashed lines show stored ChEMBL3D-PB recovery; vertical dashed lines mark the mean unfiltered ChEMBL counts (81.2 on core and 68.9 on ref), rather than the entry-specific targets of the ChEMBL-count experiment. Endpoint labels give values at the largest budget.}
+\caption{Expected reference coverage and recovery at 0.75~\AA{} across sampling budgets. (A) PLINDER COV-R uses supplied ensembles without a common PoseBusters filter. (B,C) CASF core and PDBbind ref count rejected candidates against the budget. Horizontal dashed lines show stored ChEMBL3D-PB recovery. Symbols mark 10, 100 and 1,000 on the logarithmic budget axes. Each draw is capped at the available pool size.}
 \label{fig:sampling-budget}
 \end{figure}

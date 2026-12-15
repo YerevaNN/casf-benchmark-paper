@@ -2,11 +2,11 @@
 
 ## Current sampling display
 
-Figure 4 shows PLINDER COV-R and MAT-R on top, with CASF core and ref
-recovery at 0.75 Å below. Its renderer and PLINDER calculation archive are
-in `../plinder-sampling/`.
-Vertical dashed lines mark the arithmetic mean unfiltered ChEMBL counts,
-81.1596 and 68.8582. `chembl-candidate-counts.csv` archives all 94/1,044
+Figure 3 shows PLINDER COV-R, CASF core recovery and PDBbind ref recovery at
+0.75 Å. Figure S1 shows PLINDER MAT-R. Both use the
+[sampling renderer](../plinder-sampling/render.py).
+The entry-specific targets in Table 2 are separate from the fixed budgets in
+Figure 3. `chembl-candidate-counts.csv` archives all 94/1,044
 entry counts; `chembl-count-provenance.json` identifies the source mappings
 and hashes. Horizontal dashed lines retain stored ChEMBL3D-PB recovery.
 The 80% threshold frontiers remain archived but are not presented.

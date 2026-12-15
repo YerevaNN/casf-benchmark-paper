@@ -24,53 +24,47 @@ raw counterparts. At 0.5~\AA{}, coverage decreased for RDKit and changed little
 for torsion sampling (Supporting Tables~\ref{tab:diversity}
 and~\ref{tab:count-recovery}).
 
-Higher cluster counts did not consistently correspond to closer reference
-matching. We examined whether this relationship also held across the broader
-range of ligands in CASF core and PDBbind ref, each with a single experimental
-reference per entry (Figure~\ref{fig:diversity-recovery}). At the ChEMBL-count
-target, raw torsion sampling and FlowR produced similar or greater cluster counts
-than Qwen but had higher Best RMSD. LoQI and ChEMBL3D approached the references
+We also compared geometric diversity and reference matching on CASF core
+and PDBbind ref, each with a single experimental reference per entry
+(Figure~\ref{fig:diversity-recovery}). At the ChEMBL-count target, raw
+torsion sampling and FlowR produced similar or greater cluster counts than
+Qwen but had higher Best RMSD. LoQI and ChEMBL3D approached the references
 with fewer clusters. At 1.0~\AA{}, FlowR had the highest cluster count and the
 smallest fraction of conformers in the largest cluster, on average, in all
 three panels.
 
 \diversityfigure
 
-Energy dispersion also differed among geometrically diverse ensembles
-(Figure~\ref{fig:energy-dispersion}). On PLINDER, raw torsion sampling had the
-largest median within-molecule energy standard deviation, followed by Torsional
-Diffusion and Qwen. FlowR combined the highest cluster count with a lower median
-energy standard deviation than these methods; LoQI and the minimized baselines
-had smaller values still. On both single-reference panels, Qwen and FlowR had lower median
-energy standard deviations than raw torsion sampling and Torsional Diffusion.
-Mean standard deviations exceeded the medians substantially for several methods,
-including raw torsion sampling, Torsional Diffusion, and Qwen on PLINDER,
-reflecting the influence of ensembles with extreme energy dispersion
+Ensembles with similar cluster counts also differed in energy dispersion
+(Figure~\ref{fig:energy-dispersion}). On core, FlowR and raw torsion sampling
+averaged 54.1 and 54.2 clusters per ligand, respectively, yet their median
+within-ligand energy standard deviations were 11.6 and 40.5~kcal/mol.
+The difference was larger on PLINDER, where 99.8\% of raw torsion conformers
+passed the structural checks (Table~\ref{tab:plinder-ensembles}). Even among
+passing conformers, the median energy standard deviation was 3,350.5~kcal/mol
+for raw torsion sampling and 14.9~kcal/mol for FlowR. Qwen and Torsional
+Diffusion also showed extreme energy dispersion for some PLINDER ligands
 (Supporting Table~\ref{tab:energy-summary}).
 
 \energyfigure
 
-On core and ref, the ranking of generators depended on the matching tolerance
-and the number of candidates sampled. At the ChEMBL-count target, LoQI led
-the generators at 0.5~\AA{}, while Qwen had the highest recovery at
-0.75~\AA{} and the lowest Best RMSD. The mean distances for Qwen and LoQI on
-core were nearly identical. On ref, the stored ChEMBL3D ensembles exceeded every
-generator's recovery at both cutoffs (Supporting Table~\ref{tab:count-recovery}).
-
-Increasing the core/ref candidate target from the ChEMBL count to 1,000 improved
-recovery and reduced Best RMSD for every generator in both panels
-(Table~\ref{tab:recovery}). On ref, Qwen's recovery increased from 75.6\% to
-91.7\%, and Best RMSD decreased from 0.551 to 0.328~\AA{}, compared with
-78.3\% recovery for the stored ChEMBL3D ensemble. Qwen had the highest recovery
-among generators at the larger target in both panels, reaching 92.6\% on core.
-FlowR retained the highest cluster counts.
+Across generators, a higher cluster count did not consistently predict closer
+matches to bound conformations. Within each generator, however, increasing
+the candidate target from the ligand-specific ChEMBL count to 1,000 improved
+recovery at 0.75~\AA{} on both core and ref (Table~\ref{tab:recovery}).
+Gains ranged from 8.5 to 16.0 percentage points on core and from 8.7 to
+20.4 points on ref. Best RMSD also decreased for every generator
+(Supporting Table~\ref{tab:two-targets}).
 
 \input{\manuscriptroot tables/recovery}
 
-Several generators exceeded ChEMBL3D recovery at the larger target
-(Supporting Figure~\ref{fig:recovery}), although their recovered ligand sets did not fully
-contain those recovered by ChEMBL3D. On ref, Qwen recovered 155 additional
-ligands but missed 15 recovered by the stored ensemble
+At the ChEMBL count, LoQI led the generators at 0.5~\AA{}, while Qwen had the
+highest recovery at 0.75~\AA{} and the lowest Best RMSD. On ref, the stored
+ChEMBL3D ensembles exceeded every generator's recovery at both cutoffs
+(Supporting Table~\ref{tab:count-recovery}). At the larger target, Qwen had
+the highest recovery at 0.75~\AA{} on both panels, reaching 92.6\% on core
+and 91.7\% on ref. Relative to the stored ensemble, Qwen recovered 155
+additional ref ligands but missed 15 recovered by ChEMBL3D
 (Supporting Figure~\ref{fig:supporting-gains-losses}).
 
 \input{\manuscriptroot sampling-figure-options}

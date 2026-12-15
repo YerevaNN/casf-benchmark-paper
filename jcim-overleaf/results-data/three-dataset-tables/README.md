@@ -2,12 +2,14 @@
 
 ## Current display order
 
-Table 1 sorts generators by increasing unrounded PLINDER cluster count at
-0.5 Å. Table 2 sorts by decreasing unrounded PLINDER MAT-R. In both, the
+Table S9 sorts generators by increasing unrounded PLINDER cluster count at
+0.5 Å. Table S10 sorts by decreasing unrounded PLINDER MAT-R. In both, the
 best generator for the sorting metric is immediately above the separate
 ChEMBL3D-PB baseline. All columnwise bold/underline ranks exclude the baseline.
 The renderer applies these rules independently of the archived CSV row order;
-Table 3 retains its existing CASF ordering.
+Table S12 retains its existing CASF ordering. The separate
+[main table renderer](../library-design/tables.py) uses the same table3.csv
+for the recovery rates and percentage-point gains in Table 2.
 
 ## Primary Qwen checkpoint update, 4 November 2026
 
