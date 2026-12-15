@@ -33,4 +33,9 @@ for m in land['molecules']:
         nn=np.array(d['nn_ref'][pagekey]);ref=original[lookup[method,s]+'_reference'];gen=original[lookup[method,s]+'_generated']
         assert np.isfinite(nn).all()and len(nn)==len(gen)and len(ref)==len(d['ref_idx'])
         np.testing.assert_allclose((nn<.75).mean(),(gen<=.75).mean(),atol=1e-12,rtol=0)
-print('Verified two landscape examples, six source panels, canonical metric annotations, 42 reference clusterings, and source/artwork hashes.')
+svg = (PAPER / 'figures/figure-conformer-landscapes.svg').read_text()
+assert list(manifest['methods'].values()) == ['LoQI', 'Qwen 1.7B FSQ']
+assert 'FlowR' not in svg
+for letter, method in zip('ABCD', list(manifest['methods'].values()) * 2):
+    assert svg.count(f'>{letter}  {method}</text>') == 1
+print('Verified two landscape examples, four displayed panels, canonical metric annotations, 42 reference clusterings, and source/artwork hashes.')

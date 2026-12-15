@@ -1,4 +1,4 @@
-"""Render the landscape figure at its final 6.5-inch manuscript width."""
+"""Render the landscape figure at its final manuscript size."""
 from pathlib import Path
 import json
 import numpy as np
@@ -23,17 +23,19 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 8,
 
 def render():
     land = json.loads((HERE / 'landscape-data.json').read_text())
-    selected = [('loqi', 'loqi_druglike'), ('flowr', 'flowr_druglike'), ('qwen_v2_c17', QWEN)]
+    selected = [('loqi', 'loqi_druglike'), ('qwen_v2_c17', QWEN)]
+    # Keep the original limits for both molecules after hiding the FlowR column.
+    frame_sources = ('loqi', 'flowr', 'qwen_v2_c17')
     norm = Normalize(0, 3)
-    fig = plt.figure(figsize=(6.5, 5.5), layout='constrained')
-    grid = fig.add_gridspec(5, 3, height_ratios=[.09, 1, .09, 1, .065])
+    fig = plt.figure(figsize=(4.1, 5.1), layout='constrained')
+    grid = fig.add_gridspec(5, len(selected), height_ratios=[.09, 1, .09, 1, .065])
     for row, name in enumerate(['Staurosporine', 'Actinonin']):
         m = next(m for m in land['molecules'] if m['name'] == name)
         s, d = m['smiles'], m['dedup']
         ix = {k: [i for i, v in enumerate(m['pts']['s']) if m['sources'][v] == k] for k in m['sources']}
         ri = [ix['gt'][j] for j in d['ref_idx']]
         x, y = np.array(d['pts']['x']), np.array(d['pts']['y'])
-        all_indices = ri + [i for k, _ in selected for i in ix[k]]
+        all_indices = ri + [i for k in frame_sources for i in ix[k]]
         extent = max(np.ptp(x[all_indices]), np.ptp(y[all_indices])) * 1.15
         cx = (x[all_indices].min() + x[all_indices].max()) / 2
         cy = (y[all_indices].min() + y[all_indices].max()) / 2
@@ -61,7 +63,7 @@ def render():
             for spine in ax.spines.values():
                 spine.set_color('#BFC6CD')
                 spine.set_linewidth(.6)
-            ax.set_title(f"{'ABCDEF'[row * 3 + col]}  {label}",
+            ax.set_title(f"{'ABCD'[row * len(selected) + col]}  {label}",
                          loc='left', fontsize=8, pad=5)
             ax.text(.03, .97, f'COV-R {(r <= .75).mean():.1%}\nCOV-P {(g <= .75).mean():.1%}',
                     transform=ax.transAxes, va='top', fontsize=7.5, linespacing=1.3,

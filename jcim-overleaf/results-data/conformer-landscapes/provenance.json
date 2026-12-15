@@ -1,10 +1,9 @@
 {
   "scope": "Only the presented diversity landscapes and the reference clustering annotations.",
-  "main_figure": 6,
+  "main_figure": 5,
   "primary_qwen": "qwen_1p7b_v2_coordtoken_step41054",
   "methods": {
     "loqi_druglike": "LoQI",
-    "flowr_druglike": "FlowR",
     "qwen_1p7b_v2_coordtoken_step41054": "Qwen 1.7B FSQ"
   },
   "molecules": [
@@ -29,17 +28,17 @@
     "results-data/conformer-landscapes/plot-data.json": "23c29d0b4b1aa1d5f28843f8d63e7184e0faf64752657cb54f3c244f0204ec84",
     "results-data/conformer-landscapes/landscape-data.json": "1f9c9544eaa62804e8e1c6d3b347cbeab4d54c90561c30566375d669b578dbdf",
     "results-data/conformer-landscapes/reference_distances.npz": "de11ff9d02471d151bf91f23df1526a26ca4bdfb8f3455a91efc5db087a33bc0",
-    "results-data/conformer-landscapes/build_figure.py": "8373066aadb7a851dca64306975c440fd0ce62ea7ae5648e7256e98a49f46a74",
+    "results-data/conformer-landscapes/build_figure.py": "7e2ae2c2ac02e0a2352e713b18764a3b4f3afc18aacb89920455c38046c9d265",
     "results-data/conformer-landscapes/landmark-sources.json": "376fc8539277b6403f4df77519096cccbe7649c12693329e9b09c606ec5bd74f"
   },
   "outputs": {
-    "figures/figure-conformer-landscapes.pdf": "d9e8b4d551ceaf02da98db4062c275d9e93dbdd51beed6df18934d0f2ed9d849",
-    "figures/figure-conformer-landscapes.png": "84ff06fdda427cd3a835ded9e29a131696f504632aa3333d32762c1115f62fcb",
-    "figures/figure-conformer-landscapes.svg": "2303051df23b3da2f39718816560278032f533e19b6c5bf81a995f9bbb501404"
+    "figures/figure-conformer-landscapes.pdf": "f54a3d68950b084d6cecd2096d080d59ae747dc52b30fcc7c9eb01ac689ea333",
+    "figures/figure-conformer-landscapes.png": "9318d1960a630a4b680abdafb1a21277e3002e26ca80b8539296a12fcbdc2d7e",
+    "figures/figure-conformer-landscapes.svg": "d2e8baeefd4c2ac0fddb306971307057bb2e2659cfd5ac1e48abe8c4713d7b7a"
   },
   "layout": {
-    "width_inches": 6.5,
-    "height_inches": 5.5,
+    "width_inches": 4.1,
+    "height_inches": 5.1,
     "annotation_font_pt": 7.5,
     "method_title_font_pt": 8,
     "row_title_font_pt": 9
