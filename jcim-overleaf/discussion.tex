@@ -45,7 +45,15 @@ At the larger budget, the mixed ensembles combined similar pharmacophore
 coverage with different geometric diversity. The greater cluster count retained
 by 90:10 supports this allocation when broad sampling is an objective, while
 the paired coverage comparisons provide no evidence for a uniquely optimal
-ratio. Shared-ligand queries are relevant to this selection because they describe
+ratio. At 1,000 conformers, pure Qwen produced slightly more clusters than
+the 90:10 mixture at similar observed query coverage
+(Supporting Tables~\ref{tab:cdpkit-endpoint-coverage}
+and~\ref{tab:cdpkit-shared-contrasts}). We included LoQI for its higher
+sample precision and lower energy dispersion on PLINDER, as well as its
+advantage in query coverage at small budgets. The 90:10 mixture retained
+most of Qwen's geometric diversity.
+
+Shared-ligand queries are relevant to this selection because they describe
 feature arrangements recurring across observed poses without specifying a
 protein during generation. Their coverage does not, however, establish screening
 enrichment against inactive compounds or improved docking. Runtime provided

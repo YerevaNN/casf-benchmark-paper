@@ -122,9 +122,11 @@ These differences between ligands led us to ask whether combining Qwen and
 LoQI could preserve geometric diversity while covering pharmacophore features
 shared across experimental poses. We compared pure Qwen and LoQI ensembles
 with fixed mixtures using shared-ligand pharmacophore queries.
-The prespecified primary condition required six of six features within
-0.5~\AA{} and included 601 queries from 19 molecules. The query families and
-full evaluation scope are documented in Supporting
+At 1,000 cached conformers, coverage approached saturation for Qwen, LoQI,
+and their mixtures when queries required four of four features within
+0.5~\AA{}. We therefore focused on the more stringent six-of-six requirement
+at the same tolerance. This comparison included 601 queries from 19 molecules.
+The query families and full evaluation scope are documented in Supporting
 Figure~\ref{fig:cdpkit-query-families} and Table~\ref{tab:cdpkit-query-scope}.
 
 At a budget of 20 cached conformers, shared-ligand query coverage was 64.52\%
@@ -182,10 +184,13 @@ exact bond count and sensitivity to the stopping criterion are provided in
 Supporting Tables~\ref{tab:saturation-source-controls} and
 \ref{tab:saturation-coverage-sensitivity}.
 
-For the 1,763,929 structures in the filtered ChEMBL34 index, the production
-budgets were 11, 110, 880, and 1,100 attempts for structures with zero to two,
-three, four, and at least five strict rotatable bonds, respectively.
-We assigned ten Qwen attempts per LoQI attempt.
+The PDBbind ref analysis guided the choice of flexibility groups and
+approximate sampling budgets for the 1,763,929 structures in the filtered
+ChEMBL34 index. For production, we set Qwen budgets of 10, 100, 800, and
+1,000 attempts for structures with zero to two, three, four, and at least
+five strict rotatable bonds, respectively. Adding one LoQI attempt for
+every ten Qwen attempts brought the totals to 11, 110, 880, and 1,100
+attempts per structure.
 Together, the generators produced approximately 1.39 billion raw geometries,
 including 1.261 billion from Qwen and 127.2 million from LoQI
 (Table~\ref{tab:library-accounting}).

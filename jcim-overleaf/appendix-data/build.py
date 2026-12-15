@@ -134,7 +134,7 @@ for ax,cohort,letter in zip(axes,['core','ref'],['A','B']):
 cax=fig.add_axes([.31,.11,.40,.025]);fig.colorbar(im,cax=cax,orientation='horizontal',label='Ligands in panel (%)')
 save(fig,'cohort-composition')
 
-# All ten Table 4 methods, including the new independent torsion pools.
+# All ten PLINDER generators, including the independent torsion pools.
 pl=pd.read_csv(PAPER/'plinder22-data/per-molecule.csv')
 labels=json.loads((PAPER/'plinder22-data/methods.json').read_text())
 means=pd.read_csv(PAPER/'results-data/druglike_means.csv').set_index('label')
@@ -173,7 +173,7 @@ for i,(ax,metric,title) in enumerate(zip(axes,['cov_r_0p75','cov_p_0p75'],['A   
 cax=fig.add_axes([.43,.045,.32,.015]);fig.colorbar(im,cax=cax,orientation='horizontal',label='Percentage (%)')
 save(fig,'plinder-coverage-precision')
 
-# Alongside Table 4 validity, show all four v2 Qwen configurations on the same molecules.
+# Show all four v2 Qwen configurations on the same molecules.
 v2=pd.read_csv(PAPER/'results-data/qwen-size-representation/plinder-per-molecule.csv')
 # Column names are verified against the archived four-configuration export.
 qorder=['binned06','binned17','fsq06','fsq17']
@@ -189,7 +189,7 @@ v2[['model','label','smiles','name','n_generated','n_pb_pass','pb_pass_rate']].t
 fig,axes=plt.subplots(1,2,figsize=(11.5,7.0),gridspec_kw={'width_ratios':[10,4]})
 fig.subplots_adjust(left=.16,right=.985,bottom=.20,top=.94,wspace=.12)
 values=pl.pivot(index='smiles',columns='label',values='pb_pass_rate').loc[names.index,methods].to_numpy()*100
-im=heatmap(axes[0],values,short_labels);axes[0].set_title('A   Generators in Table 4',loc='left',pad=12)
+im=heatmap(axes[0],values,short_labels);axes[0].set_title('A   Ten PLINDER generators',loc='left',pad=12)
 values=v2.pivot(index='smiles',columns=qkey,values='pb_pass_rate').loc[names.index,qorder].to_numpy()*100
 heatmap(axes[1],values,['0.6B\nbinned','1.7B\nbinned','0.6B\nFSQ','1.7B\nFSQ'],False)
 axes[1].set_title('B   Four Qwen models',loc='left',pad=12)
@@ -215,6 +215,6 @@ for name in ['recovery-gains-losses.csv','cohort-composition.csv','plinder-by-mo
     'scope':'Selected supporting figures S3–S6 and retained-count Table S1. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
     'inputs':{name:hashlib.sha256((PAPER/name).read_bytes()).hexdigest() for name in SOURCES},
     'outputs':{str(path.relative_to(PAPER)):hashlib.sha256(path.read_bytes()).hexdigest() for path in outputs},
-    'checks':['All CASF hit means reproduce Table 3','Gained minus lost equals the net recovery difference','Joint descriptor margins reproduce Figure 5','All eleven PLINDER methods reproduce Table 4','Four v2 pooled validity values reproduce Figure 7'],
+    'checks':['All CASF hit means reproduce Table 3','Gained minus lost equals the net recovery difference','Joint descriptor margins reproduce Figure 5','All ten PLINDER generators match the archived coverage, precision and validity means','Four v2 pooled validity values reproduce Figure 7'],
 },indent=2)+'\n')
 print('Built four supporting figures and the retained-count table from current records.')

@@ -22,9 +22,9 @@
     "figures/supporting/plinder-coverage-precision.pdf": "60e38ee8c5394766a28241d2a442ce79eb057d3ce7dda137c0a47b2ec142dac3",
     "figures/supporting/plinder-coverage-precision.png": "af1345674624310cb5f6b87b9510b9c4758d8243fdb69007efc2ac3c2bd5899b",
     "figures/supporting/plinder-coverage-precision.svg": "e39c9827aef063187a66a2de857727ff4d16336fa22ec403417c8295ce1b795b",
-    "figures/supporting/plinder-validity.pdf": "c78ecd563d1cc5d816ddcb8a0adcc588bcecb901a8069a76bd7e710331bc88f0",
-    "figures/supporting/plinder-validity.png": "d1d77216bfe9e7f0ea33dd510b74c676783e8e3e5fee53f01b29ed3770cc4f6d",
-    "figures/supporting/plinder-validity.svg": "06935a1b75d416d7faccba4ce846767eb711d1e79ed866776e6f7ab75a38eb0e",
+    "figures/supporting/plinder-validity.pdf": "12870bdfb8f3953add9bf4a884a93a6e8a810416d853fff4e2c09afbdf7ba2c7",
+    "figures/supporting/plinder-validity.png": "5086fc7b607cadd2e6d9a44dc55db4d323111abf8ac6caf2f3894e8c41cb7213",
+    "figures/supporting/plinder-validity.svg": "80d850fa92af378474cc29632386e462db92b014f91655de5c73940b89184692",
     "tables/supporting-ensemble-counts.tex": "72986e24be21f272981d55bda1b0c0e2b33b5daa5ebe5c88e4dcece6fb13c0b6",
     "appendix-data/recovery-gains-losses.csv": "e8d2c820c20236047569c4b8cb91d895143a4b5f9ba8903e621813712e401889",
     "appendix-data/cohort-composition.csv": "dc03dbadb2ad6a9345d88455a08adc208083756cc975206b441906874ea98e11",
@@ -35,7 +35,7 @@
     "All CASF hit means reproduce Table 3",
     "Gained minus lost equals the net recovery difference",
     "Joint descriptor margins reproduce Figure 5",
-    "All eleven PLINDER methods reproduce Table 4",
+    "All ten PLINDER generators match the archived coverage, precision and validity means",
     "Four v2 pooled validity values reproduce Figure 7"
   ]
 }
