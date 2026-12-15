@@ -17,9 +17,7 @@ On PLINDER, Qwen covered nearly as many observed conformations as LoQI at
 more widely, with extreme variation for some ligands. Raw torsion sampling
 produced even more clusters at 0.5~\AA{} and much greater energy dispersion,
 yet recovered fewer bound conformations. A high cluster count can therefore
-reflect variation that contributes little to recovery. For example, NExT-Mol
-sampled a broad range of angles for one acetazolamide dihedral but rarely
-sampled one of the experimentally observed conformational families (Supporting Figure~\ref{fig:torsional-diversity-discussion}).
+reflect variation that contributes little to recovery.
 Energy dispersion helps characterize the sampled geometries, although a narrow
 distribution alone cannot establish low strain. Single-point force-field
 energies do not measure binding free energies or identify occupied conformational
@@ -35,11 +33,26 @@ decisions. Our comparisons do not establish that higher-energy conformers
 account for the observed recovery. Preserving the generated coordinates allows
 users to apply minimization or energy filters suited to their application.
 
-We included LoQI because it recovered bound conformations that Qwen missed
-for some PLINDER ligands. Amprenavir illustrates both the motivation for
-combining generators and a limitation of this comparison. LoQI recovered
-27 references with its full ensemble. A smaller LoQI contribution to a
-mixed ensemble may recover fewer of them.
+Acetazolamide illustrates how an overall cluster count can obscure uneven
+sampling of experimentally observed torsional families
+(Figure~\ref{fig:torsional-diversity-discussion}). The dihedral angles
+about two adjacent C--N bonds distinguish four families. One of these
+bonds is the amide bond (3), which the strict rotatable-bond definition
+excludes. Within family III, NExT-Mol sampled a broad range of dihedral
+angles about the C--S bond (1). Only two of its 1,000 conformers belonged
+to family II, and in both the C--S dihedral was within $3^\circ$ of zero.
+At 0.75~\AA{}, NExT-Mol recovered four of the eight references in family II
+and all 73 outside it. The four missed references came from a single PDB
+entry (8DPO) and had C--S dihedral angles ranging from approximately
+$128^\circ$ to $150^\circ$. Torsional Diffusion and Qwen sampled family II more
+frequently and recovered all eight references in it.
+
+\input{\manuscriptroot figures/figure-8}
+
+Qwen recovered all 81 acetazolamide references but none of the 29
+amprenavir references. LoQI recovered 27 of the 29 with its full ensemble,
+motivating its inclusion alongside Qwen. A smaller LoQI contribution to a
+mixed ensemble may recover fewer of these references.
 
 The pharmacophore experiment addressed how to divide the available budget
 between the two generators. LoQI had higher shared-ligand query coverage at

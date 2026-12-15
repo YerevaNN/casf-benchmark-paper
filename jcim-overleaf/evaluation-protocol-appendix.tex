@@ -413,8 +413,7 @@ to the 1.7B FSQ source in that four-configuration set; model identities for the 
 panels and the complete pooled-source definitions accompany the archived figure data.
 Classical MDS was applied to the pairwise symmetry-aware, aligned heavy-atom RMSD matrix
 of the landmarks. Remaining conformers were projected using their distances to the
-landmarks. The pooled frame was fitted using the cleaned references. Displaying only
-two methods did not refit it.
+landmarks. We retained the pooled frame when displaying a subset of methods.
 
 The two-dimensional axes have no independent chemical or energetic interpretation.
 The fraction of the positive MDS eigenvalue sum retained by the displayed axes is reported
@@ -452,23 +451,24 @@ C--S bond (quartet 6--7--8--9), bond 2 is the ring-adjacent N--C bond
 No internal coordinates were optimized or scanned. We retained the existing
 pooled MDS frame without refitting to the displayed methods.
 
-Within the most populated NExT-Mol combination of the two C--N orientations,
-we selected conformers within circular $\pm5^\circ$ windows of $180^\circ$
-for bond 2 and $0^\circ$ for bond 3. These conditions select approximately
-constant angles, rather than holding them fixed by intervention; other internal
-coordinates can vary. Circular coverage of the bond 1 angle was checked using
-the largest gap among sorted wrapped angles, avoiding an artificial range
-across the $-180^\circ/180^\circ$ boundary. For full-pool comparisons, each bond 2
-and bond 3 angle was assigned to the $0^\circ$ side ($|\theta|<90^\circ$) or the
-$180^\circ$ side ($|\theta|\geq90^\circ$), giving four geometric categories.
-We applied the same rule to references and joined their original identities
-to the canonical nearest-generated distances. Recovery within each category
-uses the inclusive 0.75~\AA{} cutoff. Varying the category boundary to
-$75^\circ$ or $105^\circ$ leaves all four NExT-Mol misses in the sparsely
-sampled category, although category populations can change. The molecule,
-angles, and display choices are exploratory; categories are not interpreted
-as biological states or energy basins, and sample frequencies are not
-thermodynamic populations.
+We classified the dihedrals of bonds 2 and 3 by their absolute angles.
+In families I and II, $|\theta_2|<90^\circ$, whereas in families III and IV,
+$|\theta_2|\geq90^\circ$. Within each pair, $|\theta_3|<90^\circ$ defines
+the first family and $|\theta_3|\geq90^\circ$ the second. We used the same
+definitions for generated conformers and experimental references. A reference
+was recovered if any conformer in the generator's full pool was within
+0.75~\AA{} of it, regardless of the conformer's family. Changing the angular
+boundary to $75^\circ$ or $105^\circ$ changed some assignments but left all
+four references missed by NExT-Mol in family II. These exploratory groupings
+describe geometry. Their frequencies do not estimate thermodynamic populations.
+
+To examine variation around bond 1 within family III, we selected NExT-Mol
+conformers with the bond 2 and 3 dihedrals within circular $\pm5^\circ$
+windows of $180^\circ$ and $0^\circ$, respectively. The 430 selected
+conformers occupied all twelve $30^\circ$ intervals of the bond 1 dihedral.
+The shortest arc containing these angles spanned $323^\circ$, calculated
+by subtracting the largest gap between successive angles on the circle
+from $360^\circ$.
 
 \paragraph{Sensitivity to the rotatable-bond definition.}
 For the 22 canonical druglike SMILES, we compared RDKit Strict, Default,
@@ -478,7 +478,8 @@ Explicit hydrogens were removed before counting. The broader rule retains
 amide, ester, and other bonds excluded by the strict rule; it agrees with
 RDKit NonStrict on this panel. Strict bond assignments were identified using
 the RDKit 2026.03.6 pattern and checked against the Strict descriptor.
-All standard counts reproduce the archived manuscript and landscape values.
+The broader definition increased the count for 10 of the 22 ligands.
+The median remained five under both definitions.
 This topology audit does not establish sampled angular variability, free
 rotation, or energetic accessibility for the full panel. Ring torsions and
 rotations of terminal heavy-atom groups are outside the broader counting rule.

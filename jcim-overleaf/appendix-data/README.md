@@ -21,13 +21,12 @@ budgets, and Tables S20–S22 cover production and validation.
 | S4 | Core/ref joint size and flexibility composition |
 | S5 | Paired Qwen and LoQI coverage and precision on PLINDER |
 | S6 | PLINDER matching-threshold sensitivity |
-| S7 | Acetazolamide torsional organization |
-| S8 | Aggregate Qwen size/representation comparison |
-| S9 | Molecule-level Qwen size/representation changes |
-| S10 | PLINDER validity by molecule and Qwen configuration |
-| S11 | All-family pharmacophore coverage curves |
-| S12 | Qwen–LoQI differences across the query-condition grid |
-| S13 | Cluster retention and source contributions in the ChEMBL34 sample |
+| S7 | Aggregate Qwen size/representation comparison |
+| S8 | Molecule-level Qwen size/representation changes |
+| S9 | PLINDER validity by molecule and Qwen configuration |
+| S10 | All-family pharmacophore coverage curves |
+| S11 | Qwen–LoQI differences across the query-condition grid |
+| S12 | Cluster retention and source contributions in the ChEMBL34 sample |
 
 The dataset overview diagram, compact duplicate pharmacophore table, and runtime
 bar chart are excluded from both documents. Their assets remain archived. The complete
@@ -42,7 +41,7 @@ descriptors as the main size/flexibility analysis. Figure S5 compares unrounded
 coverage and precision at RMSD ≤ 0.75 Å in the full supplied pools. Panel B shows
 the two largest absolute Qwen–LoQI coverage differences. The complete results
 for all ten generators remain in [plinder-by-molecule.csv](plinder-by-molecule.csv).
-Figure S10 reports structural validity separately.
+Figure S9 reports structural validity separately.
 
 The PLINDER torsion rows use `torsion_independent_raw_druglike` and
 `torsion_independent_minimized_druglike`. Primary Qwen is
@@ -65,7 +64,7 @@ python appendix-data/verify.py
 
 This validates source/artwork hashes, retained counts, current PLINDER and Qwen
 identities, selection/training records, and the inclusion order of all 22 tables
-and 13 figures. `build.py` rebuilds the four figures sourced in this directory
+and 12 figures. `build.py` rebuilds the four figures sourced in this directory
 (gain/loss, composition, coverage, and validity) and the retained-count table.
 Other figures retain their own archived renderers. `provenance.json` records the
 inputs and outputs belonging to this directory. No new conformer generation,

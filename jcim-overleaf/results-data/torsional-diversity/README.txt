@@ -1,10 +1,9 @@
 TORSIONAL DIVERSITY — MAIN FIGURE 8
 
 Scope
-This archive supports the acetazolamide passage in Discussion, the accompanying
-figure, and the Methods/evaluation-appendix explanation. Existing Results,
-Figures 1–7, tables, generator-allocation evidence, and SI numbering are retained.
-The torsional case is not evidence for the 50:50 Qwen/LoQI production allocation.
+Figure 8 in the Discussion compares acetazolamide torsional families and
+experimental reference recovery. The detailed methods are in
+evaluation-protocol-appendix.tex. The figure uses the supplied PLINDER pools.
 
 Scientific content
 - Three acetazolamide dihedrals: ring–sulfonyl C–S, ring-adjacent N–C, and amide
@@ -17,9 +16,12 @@ Scientific content
 - All three 1,000-sample pools retain the existing pooled MDS coordinates.
   Displaying the three methods does not refit the frame. Category colors use
   the two C–N angles and the explicitly defined 90-degree boundary.
-- References have category counts 0/8/2/71. NExT-Mol's counts are 359/2/431/208;
-  it misses four of the eight references in the grey category and recovers all
-  remaining references. Torsional Diffusion and Qwen recover all 81 references.
+- Families I–IV contain 0/8/2/71 experimental references. NExT-Mol's counts are 359/2/431/208;
+  it misses four of the eight references in family II (grey) and recovers all
+  remaining references. The four misses all come from PDB entry 8DPO.
+  The two NExT-Mol family II samples have C–S angles within 3° of zero.
+  Angles for the missed references range from approximately 128° to 150°.
+  Torsional Diffusion and Qwen recover all 81 references.
 - Category frequencies are saved sample/observation counts, not equilibrium
   populations. The examples and angle choices are exploratory. The category of
   the four NExT-Mol misses is stable at 75, 90, and 105 degree boundaries, but
@@ -30,17 +32,16 @@ Scientific content
   This graph audit does not measure angle variability for all molecules.
 
 Reproduction
-From jcim-overleaf with NumPy, Matplotlib, Pillow, and RDKit available:
+From jcim-overleaf with NumPy, pandas, Matplotlib and RDKit available:
 
 python results-data/torsional-diversity/render.py
-python results-data/torsional-diversity/verify.py
+python appendix-data/verify.py
 
-Rendering reads only compact files in this archive and writes the new
+Rendering reads only compact files in this archive and writes
 figures/figure-torsional-diversity.{pdf,png,svg}, plus rendered-files.json.
 It does not require the external conformer pickles, cleaned SDF directory,
 Slurm, or the benchmark's landscape build tree. The verifier uses the canonical
-plinder22-data/ nearest distances/reference records and method-data/ molecule
-identities already archived in the paper.
+plinder22-data/ nearest distances and reference records archived in the paper.
 
 Files
 figure_arrays.npz: all plotted coordinates, exact angles, category assignments,
@@ -60,16 +61,7 @@ Those original paths are provenance, not dependencies of the compact renderer.
 rendered-files.json: input and artwork hashes for the current rendering.
 
 Verification
-verify.py checks original reference identities against the canonical reference
-records, all 3,000 generated angle/category records, canonical nearest minima,
-recovery classifications, selection windows, circular span, boundary checks,
-all 22 strict/NonStrict counts, all 116 bond assignments, and artwork hashes.
-The original Qwen page has one rounded-distance cutoff disagreement; this figure
-uses the unrounded canonical minima and does not use page-rounded scores.
-
-Manuscript validation
-Source references and new figure inclusion are checked separately. The app's
-built-in compile service treated the included methods.tex as standalone despite
-an explicit root/main selection, then reported that local project compilation
-is unsupported. No source workaround, separate preview, or terminal compile was
-introduced. Full manuscript layout should be verified in Overleaf.
+The renderer checks the panel B counts against family_counts_and_recovery.csv.
+The manuscript verifier checks figure placement, artwork and input hashes,
+the dihedral classifications, unrounded reference distances, and the
+PDB identities and C–S angles reported in the Discussion.

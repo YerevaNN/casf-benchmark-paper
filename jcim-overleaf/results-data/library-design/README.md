@@ -27,7 +27,7 @@ were checked with NumPy 2.2.6, pandas 2.3.3 and Matplotlib 3.10.9.
   The renderer computes the first sustained 75% crossing separately for each
   strict rotatable-bond count using the 9:1 mixture. It assigns the cap to
   unresolved groups. These budgets describe the benchmark in Table S17.
-- **Figure 7C, Figure S13 and Table S22** use the saved per-structure counts in data/figure-7.csv.
+- **Figure 7C, Figure S12 and Table S22** use the saved per-structure counts in data/figure-7.csv.
   There are 100 structures in each flexibility group, including structures with no
   passing output. Retention uses the original cluster assignments. Counts and
   generator membership use new clusters formed after filtering. The caption is

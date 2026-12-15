@@ -1,13 +1,14 @@
 {
   "files": {
-    "figures/figure-torsional-diversity.pdf": "356da1c7fe21ca158d6f71adfa3de12b9015915c559a9ad3504cf1c582f04f3b",
-    "figures/figure-torsional-diversity.png": "baed6a69a7aa83a950a8476fc044f9905b5a32c33c1f7a32e02332b46babe005",
-    "figures/figure-torsional-diversity.svg": "b60edddb4ea1d8d78b9c0368cbb9bf7154c3f6939aafd96d1274a6a97969e320"
+    "figures/figure-torsional-diversity.pdf": "40b89f35ae448d150764b3f96e656a0e2f65a95e0e315c10947c9f5ad39017a3",
+    "figures/figure-torsional-diversity.png": "1519bca0d0f3cb2a9b0161c8f35412096c10943cc94893f7d7b387e1a5d2aeb5",
+    "figures/figure-torsional-diversity.svg": "80260469bf2fe6cd95b6e9259c937980d80ca5a02556d1a91d8232a97355a17c"
   },
   "inputs": {
     "figure_arrays.npz": "12c8275ab33fed433a5f4110a7806dc83c9d19ed858faa499e9f9d05a79f4804",
-    "evidence.json": "26d39b30e00595017c3dab43f348911e79a4b1f2bcce28992c865314fc067f92",
     "molecule.json": "b41d33240d82303a2fcfd93c64a3be02ed04e0a32383793c5d1feaa716288321",
-    "render.py": "a35fe98ca54fb4dfcd2ab1206cba53560ad7e7c50ce75755bde83b283898998e"
+    "family_counts_and_recovery.csv": "e5af90e3e1f8cbcbb7a5271f41cb9ccff27e403413b95740e6906b4a9082f3ab",
+    "reference_identities.csv": "dc5f61d25fc32170b6da33127470dc1943e4e2507746fcb001d3a8a6e1624234",
+    "render.py": "8624117ee0098a843ba3ed95a24bb6dbc4996772e098c0b93d2b7ba8538f3e55"
   }
 }

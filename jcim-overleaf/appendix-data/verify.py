@@ -89,7 +89,7 @@ tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
-assert figures==['core-ref-energy','plinder-mat-r-budget','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-all-family-coverage','cdpkit-generator-separation','production-cluster-retention'],figures
+assert figures==['core-ref-energy','plinder-mat-r-budget','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-thresholds','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-all-family-coverage','cdpkit-generator-separation','production-cluster-retention'],figures
 assert 'figures/candidates/' not in si
 for forbidden in ['Mean median','tab:supporting-druglike','tab:size','tab:supporting-rmsd','fig:datasets','fig:generation-runtime','tab:pharmacophore-mixture']:
     assert forbidden not in si
@@ -105,7 +105,10 @@ for command, figure in macros:
 assert re.findall(r'\\label\{fig:([^}]+)\}', body) == [
     'diversity-recovery', 'energy-dispersion', 'sampling-budget', 'size',
     'conformer-landscapes', 'pharmacophore-mixture', 'production-clusters',
+    'torsional-diversity-discussion',
 ]
+assert 'figures/figure-torsional-diversity.pdf' not in si
+assert body.split(r'\section{Discussion}')[1].count('figures/figure-torsional-diversity.pdf') == 1
 assert re.findall(r'\\label\{tab:([^}]+)\}', body) == [
     'plinder-ensembles', 'recovery', 'library-accounting',
 ]
@@ -131,10 +134,44 @@ for source in [main,si]:
     for name in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',source):
         assert (PAPER/name.replace(r'\manuscriptroot','').strip()).is_file(),name
 print('Verified current source/artwork hashes, 20 paired recovery comparisons, retained counts, 220 PLINDER and 88 v2 validity records.')
-print('Verified seven main figures, three main tables, citations and cross-references.')
+print('Verified eight main figures, three main tables, citations and cross-references.')
 print(f'Current SI uses {len(tables)} tables and {len(figures)} figures.')
 print('SI table order:',tables)
 print('SI figure order:',figures)
+
+# Figure 8 and the acetazolamide Discussion use the original, unrounded distances.
+azm = PAPER/'results-data/torsional-diversity'
+artwork = json.loads((azm/'rendered-files.json').read_text())
+for section, root in [('files', PAPER), ('inputs', azm)]:
+    for name, digest in artwork[section].items():
+        assert hashlib.sha256((root/name).read_bytes()).hexdigest() == digest, name
+panel = PAPER/'plinder22-data'
+entries = json.loads((panel/'entries.json').read_text())
+config = json.loads((azm/'molecule.json').read_text())
+refs = pd.read_csv(panel/'reference-records.csv').query("ccd == 'AZM'").sort_values('conf_index')
+with np.load(azm/'figure_arrays.npz') as a, np.load(panel/'nearest-distances.npz') as distances:
+    def families(ring, amide):
+        return 2 * (np.abs(ring) >= 90) + (np.abs(amide) >= 90)
+    ref_family = families(a['reference_angles'][:, 1], a['reference_angles'][:, 2])
+    np.testing.assert_array_equal(ref_family, a['reference_families'])
+    np.testing.assert_array_equal(np.bincount(ref_family), [0, 8, 2, 71])
+    for key, _, method, _ in config['methods']:
+        entry, = [e for e in entries if e['method'] == method and e['smiles'] == config['smiles']]
+        minima = distances[entry['key']+'_reference']
+        np.testing.assert_allclose(minima, a[key+'_reference_minima'], rtol=0, atol=1e-12)
+        fam = families(a[key+'_ring'], a[key+'_amide'])
+        np.testing.assert_array_equal(fam, a[key+'_fam'])
+        assert len(fam) == 1000
+        missed = minima > .75
+        if key == 'nextmol':
+            assert refs.loc[missed, 'pdb_id'].tolist() == ['8dpo'] * 4
+            assert (ref_family[missed] == 1).all() and (fam == 1).sum() == 2
+            assert np.abs(a[key+'_cs'][fam == 1]).max() < 3
+            angles = a['reference_angles'][missed, 0]
+            assert (round(angles.min()), round(angles.max())) == (128, 150)
+        else:
+            assert not missed.any()
+print('Verified Figure 8 families, RMSD matches, C–S angles and PDB identities.')
 
 # Selection counts come from executed logs, not reconstructed exclusions.
 audit=PAPER/'method-data/selection-audit'
