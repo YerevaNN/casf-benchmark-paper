@@ -23,11 +23,20 @@ were checked with NumPy 2.2.6, pandas 2.3.3 and Matplotlib 3.10.9.
   and data/production-overlap.csv. The eight rows partition the shared structure
   identifiers by atom count and whether each source supplied any passing geometry.
   A structure with passing outputs from both sources contributes once to the union.
-- **Figure 7 and Table S22** use the saved per-structure counts in data/figure-7.csv.
+- **Panels A and B of Figure 7** use the [PDBbind ref measurements](../casf-saturation-policy/README.md).
+  The renderer computes the first sustained 75% crossing separately for each
+  strict rotatable-bond count using the 9:1 mixture. It assigns the cap to
+  unresolved groups. These budgets describe the benchmark in Table S17.
+- **Figure 7C, Figure S15 and Table S22** use the saved per-structure counts in data/figure-7.csv.
   There are 100 structures in each flexibility group, including structures with no
   passing output. Retention uses the original cluster assignments. Counts and
   generator membership use new clusters formed after filtering. The caption is
-  in [figure-7.tex](../../figures/figure-7.tex).
+  in [figure-7.tex](../../figures/figure-7.tex). The production budgets come
+  from [Table S20](../../tables/production-accounting.tex). For four rotatable
+  bonds, the [production plan](https://github.com/YerevaNN/casf-benchmark/blob/3fb34c1c2ba1d163f20be04ed85e799b1b7bdbbe/src/casf_benchmark/final_generation/campaign.py#L19)
+  specified 800 Qwen attempts. This number also appears in the earlier
+  75:25 analysis in section 24.3 of the [study history](../../../docs/conformer-budget-and-geometric-saturation-study-history.md).
+  The later 9:1 benchmark selected 700 attempts across both sources.
 
 ## Optional checks against the original production releases
 

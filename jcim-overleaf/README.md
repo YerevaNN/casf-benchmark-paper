@@ -5,8 +5,9 @@
 The repository root document is [main.tex](../main.tex). The main text has
 seven figures and three tables. Table 1 compares the PLINDER ensembles,
 Table 2 compares the two candidate targets on CASF core and PDBbind ref,
-and Table 3 gives production counts and structural validity. Figure 7 reports
-diversity in the 600-structure production sample. See the
+and Table 3 gives production counts and structural validity. Figure 7 shows
+budget selection on PDBbind ref and diversity in the ChEMBL34 production
+sample. Figure S15 shows cluster retention and source contributions. See the
 [display sources](results-data/library-design/README.md) for reproduction.
 
 Tables S9 and S10 give detailed diversity and recovery measurements.
@@ -14,8 +15,8 @@ Table S12 reports both targets with Best RMSD and cluster counts.
 [Figure 2 and Figure S1](results-data/plinder-energy/README.md) show energy
 dispersion by ligand on PLINDER and by entry on CASF core and PDBbind ref.
 Figure S2 shows PLINDER matching distances across sampling budgets.
-The 90:10 benchmark schedule appears in Table S17 and the executed 10:1
-production budgets in Table S20.
+Table S17 gives the selected 9:1 benchmark schedule. Table S20 gives the
+executed production budgets by generator.
 The dated notes below describe earlier drafts and use their original numbering.
 
 ## CASF production budgets by ligand flexibility, 4 December 2026

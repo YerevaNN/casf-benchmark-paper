@@ -31,10 +31,11 @@ distinct assignment in SMILES. We recorded these sites as unresolved.
 
 \paragraph{Output accounting.}
 Table~\ref{tab:production-accounting} reports the executed attempts and saved
-geometries. Production used a 10:1 ratio of Qwen to LoQI attempts,
-equivalent to 90.91\% and 9.09\% of attempts. The 90:10 benchmark schedule
-used 10, 90, 700, and 1,000 attempts per ligand. The 52.47\% reduction
-relative to uniform sampling applies only to that schedule on PDBbind ref.
+geometries. The selected 9:1 benchmark schedule used 10, 90, 700, and
+1,000 attempts per ligand (Table~\ref{tab:saturation-policy}). The 52.47\%
+reduction relative to uniform sampling applies only to that schedule on
+PDBbind ref. The executed ChEMBL34 budgets differed from the benchmark
+budgets. Qwen accounted for 90.91\% of production attempts and LoQI for 9.09\%.
 The budgets include unsuccessful attempts and repeated geometries. Qwen recorded 11,500,409 output
 failures without replacement, and 645 structures had no accepted Qwen geometry.
 LoQI recorded a finite output for every scheduled attempt, so the combined
@@ -149,8 +150,8 @@ We used two calculations. To assess retention, we held saved-ensemble assignment
 fixed and asked whether each cluster contained a passing member. To count passing
 clusters and describe generator membership, we discarded failing geometries and
 reclustered the remainder in the same relative order. With no passing conformers,
-the passing cluster count is zero. Qwen received ten times as many attempts as
-LoQI. Membership counts describe this particular collection. They do not establish
+the passing cluster count is zero. Membership counts reflect the unequal
+budgets in Table~\ref{tab:production-accounting}. They do not establish
 the causal benefit of a generator at equal cost.
 
 To check order dependence, we repeated the clustering with each source
@@ -159,6 +160,19 @@ comparison we clustered all passing LoQI conformers and separately averaged
 the cluster counts from 20 equally sized random subsets of Qwen attempts.
 Failed attempts consumed budget. Structures with no passing conformers
 contributed zero passing clusters.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/supporting/production-cluster-retention.pdf}
+\caption{Cluster retention and source contributions in the stratified ChEMBL34
+sample of 100 structures per group. (A) Mean percentage of original clusters
+with at least one passing member, keeping cluster assignments fixed.
+(B) Percentages of clusters containing conformers from Qwen alone, both
+generators, or LoQI alone after reclustering passing conformers. Percentages
+are pooled over clusters within each group. Both analyses use a 0.5~\AA{}
+symmetry-aware heavy-atom RMSD threshold.}
+\label{fig:production-cluster-retention}
+\end{figure}
 
 \input{\manuscriptroot tables/support-sample}
 \clearpage

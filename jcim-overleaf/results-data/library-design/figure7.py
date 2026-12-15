@@ -1,4 +1,4 @@
-"""Production sample at the executed budgets, using the saved per-structure results."""
+"""Render benchmark stopping budgets and diversity in the ChEMBL34 production sample."""
 
 from pathlib import Path
 
@@ -93,77 +93,167 @@ mpl.rcParams.update(
         "axes.spines.top": False,
     }
 )
-fig = plt.figure(figsize=(8.7, 6.0))
-g = fig.add_gridspec(
-    2,
-    2,
-    left=0.093,
-    right=0.97,
-    bottom=0.11,
-    top=0.891,
-    width_ratios=[0.87, 1.13],
-    height_ratios=[1.32, 1],
-    hspace=0.78,
-    wspace=0.345,
+# Apply the stopping rule at each exact bond count before combining adjacent groups.
+policy_dir = root / "results-data/casf-saturation-policy"
+ref = pd.read_csv(policy_dir / "per-ligand.csv").query("policy == 'qwen90_loqi10'").copy()
+assert ref.threshold_angstrom.eq(0.75).all() and ref.next_batch_attempts.eq(100).all()
+bonds = "rotatable_bonds_strict"
+ref["met"] = ref.new_states_in_next_batch.le(5)
+tested = ref.groupby(["budget_attempts", bonds]).met.mean().unstack()
+counts = ref.groupby(bonds).ligand_id.nunique()
+assert counts.sum() == 1044 and tested.notna().all().all()
+sustained = tested.iloc[::-1].cummin().iloc[::-1].ge(0.75)
+stops = sustained.idxmax().where(sustained.any())
+cap = tested.index.max()
+assert stops.dropna().to_dict() == {0: 10, 1: 10, 2: 10, 3: 90, 4: 700}
+assert cap == 1000 and (stops.fillna(cap) * counts).sum() == 496230
+
+# Panels A and B use the benchmark allocation. Panel C uses the production sample.
+palette = ["#008279", "#126AA1", "#BF5A22", "#718295"]
+tiers = [("0–2", [0, 1, 2]), ("3", [3]), ("4", [4]), ("≥5", counts.index[counts.index >= 5])]
+fig = plt.figure(figsize=(6.5, 4.56))
+ax = fig.add_axes([0.088, 0.62, 0.413, 0.252])
+budget_panel = fig.add_axes([0.548, 0.542, 0.438, 0.344])
+sample = fig.add_axes([0.088, 0.114, 0.895, 0.292])
+fig.text(0.023, 0.957, "A   Diminishing returns on PDBbind ref", fontsize=9.1, weight="bold")
+fig.text(
+    0.023, 0.909, "Ligands adding ≤5 new states in the next 100 attempts", color=muted, fontsize=7.35
 )
-ax = fig.add_subplot(g[0, :])
-b = fig.add_subplot(g[1, 0])
-c = fig.add_subplot(g[1, 1])
-ax.set_title("A    Passing clusters per structure", loc="left", pad=28)
-ax.text(
-    1, 1.20, "100 structures per group", transform=ax.transAxes, ha="right", fontsize=9.2, color=muted
-)
-ax.set(ylim=(-0.25, 7.43), xlim=(-0.5, 5.5))
-ax.set_ylabel("Clusters at 0.5 Å")
+fig.text(0.546, 0.957, "B   Selected sampling budgets", fontsize=9.1, weight="bold")
+fig.text(0.546, 0.909, "Attempts per ligand at a 9:1 Qwen/LoQI ratio", color=muted, fontsize=7.35)
+ax.set_xscale("log")
+ax.set_xlim(8.8, 1160)
+ax.set_ylim(-2, 104)
+ax.set_xticks([10, 30, 100, 300, 1000], ["10", "30", "100", "300", "1,000"])
+ax.xaxis.set_minor_locator(mpl.ticker.NullLocator())
+ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
+ax.tick_params(pad=3, length=0, labelsize=7.1)
+ax.grid(axis="y", lw=0.55)
+ax.set_xlabel("Attempts per ligand  (0.75 Å state threshold)", fontsize=7.45, labelpad=5)
+ax.axhline(75, color=ink, lw=1.05, ls=(0, (3, 2)), zorder=2)
+offsets = {2: (3, -10), 3: (-5, 6), 4: (4, -12)}
+for color, (_, members) in zip(palette, tiers):
+    for rb in members:
+        y = 100 * tested[rb]
+        prominent = 2 <= rb <= 5
+        ax.plot(
+            tested.index,
+            y,
+            color=color,
+            lw=1.5 if prominent else 0.75,
+            alpha=1 if prominent else 0.5,
+            zorder=3 if prominent else 1,
+        )
+        k = stops.loc[rb]
+        if pd.isna(k):
+            continue
+        ax.scatter(k, y.loc[k], s=27 if prominent else 12, c=color, ec="white", lw=0.65, zorder=5)
+        if rb in offsets:
+            ax.annotate(
+                f"{int(k)}",
+                (k, y.loc[k]),
+                xytext=offsets[rb],
+                ha="center",
+                textcoords="offset points",
+                fontsize=7.7,
+                weight="bold",
+                color=color,
+                bbox={"fc": "white", "ec": "none", "alpha": 0.9, "pad": 0.55},
+                zorder=6,
+            )
+
+budget_panel.set_axis_off()
+budget_panel.set_xlim(0, 100)
+budget_panel.set_ylim(100, 0)
+columns = [11, 34, 58, 85]
+for x, label in zip(columns, ["Bonds", "Ligands", "Budget", "Qwen + LoQI"]):
+    budget_panel.text(x, 7, label, color=muted, fontsize=7.35, ha="center", va="center")
+budget_panel.axhline(14, lw=0.65, color=grid)
+for i, (label, members) in enumerate(tiers):
+    budgets = stops.loc[members].fillna(cap).unique()
+    assert len(budgets) == 1
+    k = int(budgets[0])
+    allocations = ref.loc[ref[bonds].isin(members) & ref.budget_attempts.eq(k)]
+    assert (
+        allocations.qwen_attempts.eq(9 * k // 10).all() and allocations.loqi_attempts.eq(k // 10).all()
+    )
+    capped = stops.loc[members].isna().all()
+    cells = [
+        label,
+        str(counts.loc[members].sum()),
+        f"{k:,}" + ("*" if capped else ""),
+        f"{9 * k // 10} + {k // 10}",
+    ]
+    y = 21.5 + i * 15
+    if i % 2 == 0:
+        budget_panel.add_patch(plt.Rectangle((0, y - 7.4), 100, 14.8, fc="#F1F5F8", ec="none"))
+    budget_panel.plot([1, 7.3], [y, y], lw=1.8, c=palette[i], solid_capstyle="round")
+    for j, (x, cell) in enumerate(zip(columns, cells)):
+        emphasized = j in (0, 2)
+        budget_panel.text(
+            15 if j == 0 else x,
+            y,
+            cell,
+            ha="center",
+            va="center",
+            fontsize=7.9,
+            weight="bold" if emphasized else "normal",
+            color=palette[i] if emphasized else ink,
+        )
+budget_panel.axhline(74, color=grid, lw=0.65)
+budget_panel.text(0, 84, "* 1,000 was the cap. No group with ≥5 bonds", color=muted, fontsize=7.1)
+budget_panel.text(0, 94, "   met the 75% rule by that budget.", color=muted, fontsize=7.1)
+
+fig.text(0.023, 0.487, "C   ChEMBL34 clusters after structural validation", weight="bold", fontsize=9.1)
+fig.text(0.982, 0.487, "100 structures per group", ha="right", fontsize=7.5, color=muted)
+sample.set_xlim(-0.5, 5.5)
+sample.set_ylim(-0.27, np.log1p(1530))
 ticks = [0, 1, 3, 10, 30, 100, 300, 1000]
-ax.set_yticks(np.log1p(ticks), ["0", "1", "3", "10", "30", "100", "300", "1,000"])
-ax.set_xticks(range(6), [lab + "\n" + f"{n:,}" for lab, n in zip(labels, a.attempts)])
-ax.tick_params(axis="x", length=0, pad=6)
-ax.tick_params(axis="y", length=2, labelsize=8.6)
-ax.text(
-    -0.013,
-    -0.084,
-    "Bonds\nAttempts",
-    transform=ax.transAxes,
-    ha="right",
-    va="top",
-    fontsize=8.8,
-    color=muted,
-    linespacing=1.24,
-)
-ax.grid(axis="y")
+sample.set_yticks(np.log1p(ticks), [f"{t:,}" for t in ticks])
+sample.set_ylabel("Clusters at 0.5 Å", fontsize=7.65)
+sample.set_xticks(range(6), labels)
+sample.set_xlabel("Strict rotatable bonds", fontsize=7.65, labelpad=4)
+sample.tick_params(length=0, labelsize=7.35, pad=4)
+assert a.attempts.iloc[3:].nunique() == 1
+sample.axvspan(2.5, 5.5, fc="#F3F7FA", ec="none", zorder=0)
+sample.grid(axis="y", lw=0.55)
+sample.text(-0.01, 1.046, "Median", transform=sample.transAxes, ha="right", fontsize=7.25, color=muted)
 rng = np.random.default_rng(7353)
-for j, grp in enumerate(groups):
-    x = d.loc[d.bin == grp]
-    jit = rng.uniform(-0.24, 0.24, len(x))
-    y = x.passing_clusters.to_numpy()
-    ax.scatter(j + jit, np.log1p(y), s=10, color=teal, edgecolors="none", alpha=0.41)
-    ax.scatter(
-        j + jit[y == 0],
+for j, group in enumerate(groups):
+    y = d.loc[d.bin == group, "passing_clusters"].to_numpy()
+    jitter = rng.uniform(-0.24, 0.24, len(y))
+    sample.scatter(j + jitter, np.log1p(y), s=6.4, color=teal, edgecolors="none", alpha=0.39)
+    sample.scatter(
+        j + jitter[y == 0],
         np.zeros((y == 0).sum()),
-        s=14,
-        color="#b43c25",
+        s=10.8,
+        color="#B43C25",
         edgecolors="white",
         lw=0.3,
         zorder=3,
     )
     q1, med, q3 = np.log1p(np.percentile(y, [25, 50, 75]))
-    ax.plot([j, j], [q1, q3], color=ink, linewidth=3.2, solid_capstyle="round")
-    ax.plot([j - 0.13, j + 0.13], [med, med], color="white", linewidth=4.5)
-    ax.plot([j - 0.13, j + 0.13], [med, med], color=ink, linewidth=2.4)
-    ax.text(
+    sample.plot([j, j], [q1, q3], color=ink, lw=2.4, solid_capstyle="round")
+    sample.plot([j - 0.13, j + 0.13], [med, med], color="white", lw=3.6)
+    sample.plot([j - 0.13, j + 0.13], [med, med], color=ink, lw=1.8)
+    sample.text(
         j,
-        1.042,
+        1.046,
         f"{a.loc[j, 'median']:g}",
         ha="center",
-        transform=ax.get_xaxis_transform(),
+        transform=sample.get_xaxis_transform(),
+        fontsize=7.9,
         weight="bold",
-        fontsize=9.5,
         color=teal,
     )
-ax.text(-0.013, 1.042, "Median", transform=ax.transAxes, ha="right", fontsize=8.7, color=muted)
-b.set_title("B    Saved clusters retained", loc="left", pad=12)
-c.set_title("C    Source of passing clusters", loc="left", pad=12)
+fig.savefig(root / "figures/figure-7.pdf", metadata={"CreationDate": None})
+plt.close(fig)
+
+# Retention and source shares describe the production sample only.
+fig, (b, c) = plt.subplots(1, 2, figsize=(8.7, 2.72), gridspec_kw={"width_ratios": [0.87, 1.13]})
+fig.subplots_adjust(left=0.093, right=0.97, top=0.824, bottom=0.315, wspace=0.345)
+b.set_title("A    Saved clusters retained", loc="left", pad=12)
+c.set_title("B    Source of passing clusters", loc="left", pad=12)
 for ax2 in (b, c):
     ax2.set(xlim=(0, 100), ylim=(5.55, -0.6))
     ax2.set_yticks(range(6), labels)
@@ -222,8 +312,7 @@ c.legend(
     handletextpad=0.5,
 )
 
-g.update(bottom=0.158)
-fig.savefig(root / "figures/figure-7.pdf", metadata={"CreationDate": None})
+fig.savefig(root / "figures/supporting/production-cluster-retention.pdf", metadata={"CreationDate": None})
 plt.close(fig)
 body = []
 tex_labels = ["0--2", "3", "4", "5--6", "7--8", r"$\geq$9"]

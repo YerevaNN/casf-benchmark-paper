@@ -70,7 +70,7 @@ tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
-assert figures==['core-ref-energy','plinder-mat-r-budget','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-molecule-tracking','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation'],figures
+assert figures==['core-ref-energy','plinder-mat-r-budget','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-molecule-tracking','plinder-thresholds','torsional-diversity-discussion','qwen-size-representation','qwen-molecule-effects','supporting-plinder-validity','cdpkit-query-families','cdpkit-all-family-coverage','cdpkit-generator-separation','production-cluster-retention'],figures
 assert 'figures/candidates/' not in si
 for forbidden in ['Mean median','tab:supporting-druglike','tab:size','tab:supporting-rmsd','fig:datasets','fig:generation-runtime','tab:pharmacophore-mixture']:
     assert forbidden not in si

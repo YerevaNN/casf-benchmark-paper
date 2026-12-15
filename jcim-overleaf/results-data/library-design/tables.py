@@ -165,7 +165,7 @@ if __name__ == "__main__":
         "Generation and structural validation for 1,763,929 ChEMBL34 structures.",
         ["Measure", "Qwen", "LoQI", "Combined"],
         body,
-        r"""Geometry counts include repeats. Passing geometries satisfy all 16 structural checks, which exclude the energy-ratio test. The last three rows use distinct structure identifiers after joining the generator records. A single passing conformer from either generator suffices for the combined count. Qwen received ten attempts per LoQI attempt.""",
+        r"""Geometry counts include repeats. Passing geometries satisfy all 16 structural checks, which exclude the energy-ratio test. The last three rows use distinct structure identifiers after joining the generator records. A single passing conformer from either generator suffices for the combined count.""",
     )
     body = []
     for i, x in t.iterrows():

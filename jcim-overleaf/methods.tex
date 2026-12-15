@@ -100,18 +100,20 @@ experiment}.
 
 \subsection{Flexibility-dependent sampling budgets}
 
-For Qwen, LoQI, and the 90:10 mixture, we measure how additional attempted slots
-add geometric states on PDBbind ref. A stopping rule groups ligands by strict
-rotatable-bond count and selects budgets with sustained low marginal novelty,
-subject to a 1,000-slot cap. Supporting Methods under Ref analysis of marginal
-geometric novelty specifies state assignment, rejected-slot handling, the
-stopping criterion, and sensitivity analyses. This analysis concerns generated
-geometric variation rather than saturation of all accessible conformations.
+For Qwen, LoQI, and the 9:1 Qwen/LoQI mixture, we count how many new
+geometric states the next 100 generation attempts add at each tested budget
+on PDBbind ref. A passing conformer defines a new state if its symmetry-aware
+heavy-atom RMSD from every earlier state representative is at least
+0.75~\AA{}. We apply the stopping rule separately to each strict
+rotatable-bond count before grouping counts with the same budget.
+The Supporting Methods describe the handling of rejected attempts and
+the sensitivity analyses under \emph{Ref analysis of marginal geometric novelty}.
 
 \subsection{Dataset construction and generation cost}
 
 Qwen and LoQI generate conformers for the same 1,763,929 structures from
-ChEMBL release 34\cite{chembl34release} with ten Qwen attempts per LoQI attempt.
+ChEMBL release 34\cite{chembl34release} using separate budgets for each
+generator and flexibility group (Supporting Table~\ref{tab:production-accounting}).
 We preserve the stereochemistry specified in ChEMBL and use a deterministic
 procedure to select one assignment where RDKit can resolve unspecified sites.
 Production budgets count attempts, without minimization,
@@ -126,7 +128,7 @@ many 0.5~\AA{} clusters retain at least one passing member and separately
 recluster the passing conformers (Supporting Section~\ref{sec:production-sample}).
 Runtime is reported in B200 GPU-hours
 per million attempts, separately from production resource totals. Supporting
-Section~\ref{sec:production-details} and Table~\ref{tab:production-accounting} give the executed budgets, index provenance,
+Section~\ref{sec:production-details} gives index provenance,
 implementation settings, timing boundaries, and production validation
 (Table~\ref{tab:production-validity}). Generation
 metadata and evaluation records accompany the analysis code.

@@ -173,39 +173,39 @@ Optimization reduced both costs and narrowed their difference. Timing boundaries
 differ between implementations, and the LoQI reference value is extrapolated
 from 200,000 attempts.
 
-Across the 1,044 PDBbind ref entries, the 90:10 mixture continued to produce
-new geometric states over a wider range of budgets for more flexible ligands.
-For each strict rotatable-bond count, we sought the first budget at
-which at least 75\% of ligands added no more than five states in the next 100
-attempted slots, with this condition met at every larger tested budget
-(Supporting Table~\ref{tab:saturation-policy}). Ligands with zero to two bonds met the
-criterion at 10 attempted slots, those with three at 90, and those with four
-at 700. For ligands with at least five bonds, the criterion was not met
-within 1,000 slots, so we retained that cap.
-The resulting schedule required 496,230 attempted slots
-for the ref panel, 52.47\% fewer than a uniform 1,000-slot budget.
+Additional sampling yielded fewer new geometries for rigid ligands than
+for flexible ligands on PDBbind ref (Figure~\ref{fig:production-clusters}A).
+To select a budget for the 9:1 Qwen/LoQI mixture, we asked when another
+100 attempts added at most five new geometric states for at least 75\% of
+ligands with a given number of strict rotatable bonds. We selected the
+first tested budget at which this criterion held and remained satisfied
+at every larger tested budget.
+
+Ligands with zero to two rotatable bonds met the criterion at 10 attempts
+and those with three met it at 90. Among ligands with four rotatable bonds,
+the fraction gaining at most five new states rose from 70.9\% at 600 attempts
+to 78.4\% at 700 and remained above 75\% thereafter. No group with five
+or more bonds met the criterion, so
+we retained the cap of 1,000 attempts (Figure~\ref{fig:production-clusters}B
+and Supporting Table~\ref{tab:saturation-policy}). Across the 1,044 ref
+ligands, this schedule required 496,230 attempts, 52.47\% fewer than a
+uniform budget of 1,000 attempts per ligand.
 
 LoQI met the stopping criterion at smaller budgets but accumulated fewer
 geometric states. At 900 attempted slots, its median state count relative to
-Qwen was 41.26\%, compared with 100.00\% for the 90:10 mixture. Results by
+Qwen was 41.26\%, compared with 100.00\% for the mixture. Results by
 exact bond count and sensitivity to the stopping criterion are provided in
 Supporting Tables~\ref{tab:saturation-source-controls} and
 \ref{tab:saturation-coverage-sensitivity}.
 
-The PDBbind ref analysis guided the choice of flexibility groups and
-approximate sampling budgets for the 1,763,929 structures in the filtered
-ChEMBL34 index. For production, we set Qwen budgets of 10, 100, 800, and
-1,000 attempts for structures with zero to two, three, four, and at least
-five strict rotatable bonds, respectively. Adding one LoQI attempt for
-every ten Qwen attempts brought the totals to 11, 110, 880, and 1,100
-attempts per structure.
+For the 1,763,929 structures in the filtered ChEMBL34 index, production
+used the same four flexibility groups with separately specified budgets
+for each generator (Supporting Table~\ref{tab:production-accounting}).
 Together, the generators produced approximately 1.39 billion raw geometries,
 including 1.261 billion from Qwen and 127.2 million from LoQI
 (Table~\ref{tab:library-accounting}).
 The combined collection contains an average of 786.8 saved geometries per
-structure. Production consumed
-519.5 B200 GPU-hours for Qwen and 90.0 for LoQI. Supporting
-Table~\ref{tab:production-accounting} gives the exact output counts by group.
+structure. Production consumed 519.5 B200 GPU-hours for Qwen and 90.0 for LoQI.
 
 Across the full production collection, 89.27\% of saved Qwen geometries and
 94.61\% of saved LoQI geometries passed the common 16-check structural-validity
@@ -222,15 +222,17 @@ failure in the larger molecules.
 
 Because multiple passing conformers can represent nearly the same geometry,
 we examined how much geometric diversity remained after validation in a
-stratified sample of 600 ChEMBL34 structures (Figure~\ref{fig:production-clusters}).
+stratified sample of 600 ChEMBL34 structures (Figure~\ref{fig:production-clusters}C).
 Of 426,096 saved conformers, 384,311 passed validation. Across six flexibility
 groups, the mean fraction of original clusters retaining a passing member
-ranged from 83.7\% to 92.0\%. Even among structures receiving the same
-1,100 attempts, the number of distinct geometries increased with flexibility.
+ranged from 83.7\% to 92.0\% (Supporting Figure~\ref{fig:production-cluster-retention}A).
+Among structures with at least five rotatable bonds, all of which received
+the same number of attempts, geometric diversity increased with flexibility.
 When we reclustered the passing conformers at 0.5~\AA{}, the median cluster
 count was 528 for five or six rotatable bonds, 856.5 for seven or eight,
 and 903 for nine or more. In the most flexible group, 9.7\% of these clusters contained
-only LoQI conformers. Supporting Table~\ref{tab:production-diversity-controls}
+only LoQI conformers (Supporting Figure~\ref{fig:production-cluster-retention}B).
+Supporting Table~\ref{tab:production-diversity-controls}
 reports the effects of clustering order and compares the two sources at equal
 numbers of attempts.
 
