@@ -43,12 +43,14 @@ counts and timing evidence remain in `../generation-production/`.
 
 ## Release sample
 
-[Table S20](../../tables/release-status.tex) describes the v3 Parquet archive
+[Table S17](../../tables/release-status.tex) describes the v3 Parquet archive
 `chembl34-qwen-loqi-valid-10pct-plus-v3.zip` (46,147,617,067 bytes).
 Its SHA-256 digest is
 `6675c3d0222e69b322d39e166b58e7bc19749aa3d9f98e6b3068133f15274b1b`.
-The summary includes the 85,311 additional structures in the coverage supplement.
-The 600-structure diversity experiment in Table S19 uses a separate sample.
+The [release summary](release-summary.json) includes descriptor quartiles,
+median shapes and energies, paired energy statistics and the 85,311 structures
+added to cover the eligible structures missing from the original draw.
+The 600-structure diversity experiment in Table S16 uses a separate sample.
 
 From this directory, reproduce the archived numbers with NumPy, pandas and
 PyArrow using the extracted release directory as the argument.

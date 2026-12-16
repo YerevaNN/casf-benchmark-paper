@@ -1,65 +1,42 @@
-\begin{table*}[htbp]
+\begin{table*}[!htbp]
 \centering\footnotesize
-\setlength{\tabcolsep}{8pt}
-\renewcommand{\arraystretch}{1.12}
-\caption{Stopping budgets by source at the central marginal geometric novelty criterion.}
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.18}
+\caption{Stopping budgets on PDBbind ref by generator and required fraction
+of ligands meeting the criterion.}
 \label{tab:saturation-source-controls}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{\hspace{8pt}}rr@{\hspace{8pt}}rrrrr@{}}
 \toprule
-\textbf{Strict rotatable bonds} & \textbf{Ligands} & \textbf{Qwen} & \textbf{LoQI} & \textbf{Qwen/LoQI 90:10} \\
+& & \multicolumn{2}{c}{\textbf{Single source, 75\%}} &
+\multicolumn{5}{c}{\textbf{9:1 Qwen/LoQI mixture}} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-9}
+Bonds & Ligands & Qwen & LoQI & 50\% & \textbf{75\%} & 80\% & 90\% & 95\% \\
 \midrule
-\rowcolor{tableShade} 0  & 55  & 10 & 10 & 10 \\
-1  & 111 & 10 & 10 & 10 \\
-\rowcolor{tableShade} 2  & 177 & 20 & 10 & 10 \\
-3  & 180 & 90 & 10 & 90 \\
-\rowcolor{tableShade} 4  & 148 & 700 & 50 & 700 \\
-5  & 131 & $>900$ & 150 & $>1{,}000$ \\
-\rowcolor{tableShade} 6  & 101 & $>900$ & 450 & $>1{,}000$ \\
-7  & 54  & $>900$ & 800 & $>1{,}000$ \\
-\rowcolor{tableShade} 8  & 41  & $>900$ & $>900$ & $>1{,}000$ \\
-9  & 16  & $>900$ & $>900$ & $>1{,}000$ \\
-\rowcolor{tableShade} 10 & 11  & $>900$ & $>900$ & $>1{,}000$ \\
-11 & 8   & $>900$ & $>900$ & $>1{,}000$ \\
-\rowcolor{tableShade} 12 & 5   & $>900$ & $>900$ & $>1{,}000$ \\
-13 & 4   & $>900$ & $>900$ & $>1{,}000$ \\
-\rowcolor{tableShade} 14 & 1   & $>900$ & $>900$ & $>1{,}000$ \\
-17 & 1   & $>900$ & $>900$ & $>1{,}000$ \\
+\rowcolor{tableShade}
+0 & 55 & 10 & 10 & 10 & \textbf{10} & 10 & 10 & 10 \\
+1 & 111 & 10 & 10 & 10 & \textbf{10} & 10 & 10 & 10 \\
+\rowcolor{tableShade}
+2 & 177 & 20 & 10 & 10 & \textbf{10} & 20 & 50 & 175 \\
+3 & 180 & 90 & 10 & 20 & \textbf{90} & 125 & 350 & 600 \\
+\rowcolor{tableShade}
+4 & 148 & 700 & 50 & 250 & \textbf{700} & 900 & $>1{,}000$ & $>1{,}000$ \\
+5 & 131 & $>900$ & 150 & 600 & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ \\
+\rowcolor{tableShade}
+6 & 101 & $>900$ & 450 & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ \\
+7 & 54 & $>900$ & 800 & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ \\
+\rowcolor{tableShade}
+$\geq 8$ & 87 & $>900$ & $>900$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ \\
 \bottomrule
 \end{tabular*}
 \par\smallskip
 \begin{minipage}{\linewidth}
-Values are the smallest tested attempted-slot budgets satisfying the sustained
-75\% population rule at 0.75~\AA{}. Pure-source policies can be tested only through
-900 because their 1,000 slots must also supply the next-100 look-ahead. An inequality
-means that the criterion was not demonstrated by the stated maximum, not that it
-would be met at the next integer budget.
-\end{minipage}
-\end{table*}
-
-\begin{table*}[htbp]
-\centering\footnotesize
-\setlength{\tabcolsep}{7pt}
-\renewcommand{\arraystretch}{1.15}
-\caption{Sensitivity of the 90:10 stopping budget to the required fraction of ligands.}
-\label{tab:saturation-coverage-sensitivity}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
-\toprule
-\textbf{Strict rotatable bonds} & \textbf{Ligands} & \textbf{50\%} & \textbf{75\%} & \textbf{80\%} & \textbf{90\%} & \textbf{95\%} \\
-\midrule
-\rowcolor{tableShade} 0 & 55 & 10 & 10 & 10 & 10 & 10 \\
-1 & 111 & 10 & 10 & 10 & 10 & 10 \\
-\rowcolor{tableShade} 2 & 177 & 10 & 10 & 20 & 50 & 175 \\
-3 & 180 & 20 & 90 & 125 & 350 & 600 \\
-\rowcolor{tableShade} 4 & 148 & 250 & 700 & 900 & $>1{,}000$ & $>1{,}000$ \\
-5 & 131 & 600 & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ \\
-\rowcolor{tableShade} $\geq 6$ & 242 & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ & $>1{,}000$ \\
-\bottomrule
-\end{tabular*}
-\par\smallskip
-\begin{minipage}{\linewidth}
-Columns vary the fraction of ligands required to add no more than five states in
-the next 100 attempted slots, with the condition sustained at every larger tested
-budget. Exact counts of at least six are combined because none satisfies any displayed
-population target within 1,000 slots.
+For each strict rotatable-bond count, the stopping budget is the first
+tested number of attempts at which the indicated fraction of ligands added
+at most five new states at 0.75~\AA{} in the next 100 attempts and the
+criterion held at every larger tested budget. Bold values show where the
+selected mixture met the 75\% criterion. An inequality indicates that the
+criterion remained unmet at the largest testable budget. Single sources
+reserve 100 of 1,000 attempts for the next batch. Counts of eight or more
+bonds gave identical outcomes in all displayed comparisons.
 \end{minipage}
 \end{table*}

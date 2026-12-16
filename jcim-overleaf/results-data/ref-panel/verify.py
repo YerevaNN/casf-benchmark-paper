@@ -6,6 +6,7 @@ import pandas as pd
 HERE=Path(__file__).resolve().parent
 PAPER=HERE.parents[1];REPO=PAPER.parent
 BASELINE='ed8b4bf'
+PLINDER_BASELINE='9a5cf4a'  # Final independent torsion pools and the current Qwen checkpoint.
 manifest=pd.read_csv(HERE/'selection.csv')
 selected=manifest[manifest.selected.astype(str).str.lower().eq('true')]
 assert len(selected)==selected.casf_heavy_isomeric_smiles.nunique()==1044
@@ -23,7 +24,12 @@ for number in [1,2,3]:
  path=T/f'table{number}.csv';data=pd.read_csv(path)
  old=list(csv.DictReader(io.StringIO(subprocess.check_output(['git','show',f'{BASELINE}:{path.relative_to(REPO)}'],cwd=REPO,text=True))))
  new=list(csv.DictReader(path.open()))
- assert [r for r in old if r['method']!='Qwen 1.7B FSQ']==[r for r in new if r['method']!='Qwen 1.7B FSQ']
+ # Non-Qwen core/ref rows predate the PLINDER torsion replacement.
+ for rows in (old, new):
+  assert all(r['cohort'] in ('core', 'ref', 'plinder') for r in rows)
+ preserved = [r for r in old if r['cohort'] != 'plinder' and r['method'] != 'Qwen 1.7B FSQ']
+ assert preserved == [r for r in new if r['cohort'] != 'plinder' and r['method'] != 'Qwen 1.7B FSQ']
+ assert path.read_bytes() == subprocess.check_output(['git','show',f'{PLINDER_BASELINE}:{path.relative_to(REPO)}'],cwd=REPO)
  for row in data[data.cohort.eq('ref')].itertuples():
   key=keys[row.method];m=key if key=='chembl3d_gt_pb' else key+'_'+(row.budget if number==3 else 'chembl_count')
   d=per[per.method.eq(m)];assert row.n_total==1044
@@ -76,14 +82,19 @@ for file,col,descriptor,bins,labels,right in [('casf-size-source.csv','heavy_ato
  assert [r for r in old if not r['method'].startswith('qwen_1p7b_')]==[r for r in new if not r['method'].startswith('qwen_1p7b_')]
 # No stale denominators or dashboard-only name in active manuscript source.
 for path in PAPER.rglob('*.tex'):
- if 'preview' in path.parts:continue
+ if 'preview' in path.parts or path.name == 'casf-rewrite.tex':continue
  text=re.sub(r'(?<!\\)%[^\n]*','',path.read_text())
+ # The selection funnel and training exclusions explicitly use the pre-deduplication cohort.
+ if path.name == 'training-appendix.tex':
+  text = text.replace('1,236 ref candidates', '')
+ if path.name == 'selection-appendix.tex':
+  text = text.replace('Retained matched complexes & 94 & 1,236', '')
+  text = text.replace('1,236 matched ref complexes', '').replace('casf-ref-dedup-v1-20261030', '')
  assert not re.search(r'1,236|1236|1,220|835,97[23]|ref[ _-]dedup',text),(path,'stale ref description')
-# Non-Qwen PLINDER measurements remain byte-for-byte equal as CSV fields.
-for name in ['plinder22-data/per-molecule.csv']:
- old=list(csv.DictReader(io.StringIO(subprocess.check_output(['git','show',f'{BASELINE}:jcim-overleaf/{name}'],cwd=REPO,text=True))))
- new=list(csv.DictReader((PAPER/name).open()))
- assert [r for r in old if not r['label'].startswith('qwen_1p7b_')]==[r for r in new if not r['label'].startswith('qwen_1p7b_')],name
+# All ten PLINDER methods must match the finalized independent torsion archive.
+name = 'plinder22-data/per-molecule.csv'
+assert (PAPER/name).read_bytes() == subprocess.check_output(
+    ['git','show', f'{PLINDER_BASELINE}:jcim-overleaf/{name}'], cwd=REPO)
 # Table regeneration is deterministic and does not modify the reviewed source.
 for script, files in [
     ('results-data/three-dataset-tables/build_tables.py', ['tables/two-targets.tex', 'tables/core-ref-secondary.tex']),

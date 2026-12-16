@@ -57,19 +57,18 @@ are supplied with the code.
 \begin{table}[htbp]
 \centering
 \small
-\setlength{\tabcolsep}{5pt}
-\caption{Qwen training exposure for the size and representation comparison. Input tokens exclude padding and include record separators;
-supervised targets exclude masked positions. Counts describe records and tokens,
-not distinct molecules.}
+\setlength{\tabcolsep}{3pt}
+\caption{Training exposure per checkpoint for the 0.6B and 1.7B Qwen models.
+Both sizes used the same counts within each representation. Input tokens
+include record separators and exclude padding. Supervised targets exclude
+masked positions. A molecule can contribute multiple records.}
 \label{tab:qwen-training}
 \begin{tabular}{lrrrr}
 \toprule
-Model & Records & Updates & Input tokens & Supervised targets \\
+Encoding & Records & Updates & Input tokens & Supervised targets \\
 \midrule
-0.6B binned & 183,835,937 & 66,057 & 38,617,041,975 & 38,433,206,038 \\
-1.7B binned & 183,835,937 & 66,057 & 38,617,041,975 & 38,433,206,038 \\
-0.6B FSQ & 187,398,101 & 41,054 & 24,094,469,044 & 23,907,070,943 \\
-1.7B FSQ & 187,398,101 & 41,054 & 24,094,469,044 & 23,907,070,943 \\
+Binned & 183,835,937 & 66,057 & 38,617,041,975 & 38,433,206,038 \\
+FSQ & 187,398,101 & 41,054 & 24,094,469,044 & 23,907,070,943 \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -125,7 +125,7 @@ def expand(path):
         return expand(PAPER/(name if name.endswith('.tex') else name+'.tex'))
     return re.sub(r'\\input\{([^}]+)\}',include,text)
 si=expand(PAPER/'supporting-information.tex')
-expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','two-targets','core-ref-secondary','plinder-secondary','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting','production-validity','production-diversity-controls','release-summary']
+expected_tables=['selection-counts','plinder23-screen','plinder23-molecules','generators','qwen-training','two-targets','core-ref-secondary','plinder-secondary','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','production-accounting','saturation-source-controls','production-validity','production-diversity-controls','release-summary']
 tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
@@ -260,13 +260,14 @@ assert encoded['checkpoint_sha256']==release['checkpoint_sha256']
 tex=(PAPER/'training-appendix.tex').read_text()
 configs=json.loads((PAPER/'results-data/qwen-size-representation/training-configurations.json').read_text())
 generations=json.loads((PAPER/'results-data/qwen-size-representation/generation-metadata.json').read_text())
-for key,label in [('binned06','0.6B binned'),('binned17','1.7B binned'),('fsq06','0.6B FSQ'),('fsq17','1.7B FSQ')]:
+for key in ['binned06','binned17','fsq06','fsq17']:
+    label = 'Binned' if key.startswith('binned') else 'FSQ'
     final=json.loads((audit/f'{key}-final-update.json').read_text())
     exposure=final['exposure']
     assert exposure['completed_epochs']==1
     assert final['update']==configs[key]['config']['training']['optimizer_updates']
     row=' & '.join([label]+[f'{exposure[k]:,}' for k in ['documents','completed_updates','real_input_tokens','supervised_targets']])
-    assert row in tex,row
+    assert tex.count(row) == 1, row
     representation='binned' if key.startswith('binned') else 'fsq'
     dataset=json.loads((audit/f'{representation}-dataset.json').read_text())
     assert exposure['documents']==dataset['counts']['train']['accepted']
@@ -324,7 +325,7 @@ for name, digest in qwen_figure['approved_artwork'].items():
 for name, digest in qwen_figure['archive_sha256'].items():
     assert hashlib.sha256((comparison/name).read_bytes()).hexdigest() == digest, name
 
-# S8D and E pair each PLINDER ligand with itself, using the full supplied pools.
+# S6D and E pair each PLINDER ligand with itself, using the full supplied pools.
 mat = scored.pivot(index='name', columns='model', values='mat_r')
 rates = scored.pivot(index='name', columns='model', values='pb_pass_rate') * 100
 assert mat.shape == rates.shape == (22, 4)
@@ -378,6 +379,69 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 module.main()
 
+inventory = pd.read_csv(PAPER/'method-data/plinder22-molecules.csv')
+assert len(inventory) == 22 and inventory.num_true_confs.sum() == 1067
+assert inventory.num_true_confs.quantile([0, .5, 1]).tolist() == [8, 40, 117]
+assert '8 to 117 experimental references (median 40)' in si
+summary = pd.read_csv(PAPER/'method-data/plinder22-summary.csv', index_col='descriptor')
+assert summary.shape == (8, 3)
+np.testing.assert_allclose(summary, inventory[summary.index].agg(['min', 'median', 'max']).T)
+assert 'tab:energy-summary' not in main and 'energy-summary.csv' in si
+
+# Compare the displayed thresholds with each exact bond count before pooling.
+rules = pd.read_csv(PAPER/'results-data/casf-saturation-policy/coverage-rules.csv')
+bonds = 'rotatable_bonds_strict'
+populations = rules.drop_duplicates(bonds).set_index(bonds).ligands
+assert populations.sum() == 1044
+assert rules.groupby(bonds).ligands.nunique().eq(1).all()
+control_rows = table_rows('supporting-saturation-policy')
+assert len(control_rows) == 9
+for i, cells in enumerate(control_rows):
+    group = rules[rules[bonds].clip(upper=8).eq(i)]
+    assert cells[0] == (str(i) if i < 8 else r'$\geq 8$')
+    assert int(cells[1]) == group.drop_duplicates(bonds).ligands.sum()
+    comparisons = [('qwen_only', .75), ('loqi_only', .75)] + [
+        ('qwen90_loqi10', target) for target in [.5, .75, .8, .9, .95]]
+    for cell, (policy, target) in zip(cells[2:], comparisons, strict=True):
+        block = group[group.policy.eq(policy) & group.coverage_target.eq(target)]
+        assert len(block) == group[bonds].nunique()
+        assert block.smallest_tested_sustained_budget.nunique(dropna=False) == 1
+        stop = block.smallest_tested_sustained_budget.iloc[0]
+        if pd.isna(stop):
+            maximum = int(block.maximum_tested_budget.iloc[0])
+            assert cell == '$>' + f'{maximum:,}'.replace(',', '{,}') + '$'
+        else:
+            assert re.sub(r'\\textbf\{(\d+)\}', r'\1', cell) == str(int(stop))
+
+# The benchmark and production counts come from different populations.
+budgets = table_rows('production-accounting')
+campaign = PAPER/'results-data/generation-production'
+q_totals = json.loads((campaign/'qwen_campaign_complete.json').read_text())['by_generation_budget']
+l_totals = json.loads((campaign/'loqi_observed_statistics.json').read_text())['combined_population']['by_budget']
+selected = rules[rules.policy.eq('qwen90_loqi10') & rules.coverage_target.eq(.75)]
+total = 0
+for group, row in zip([2,3,4,5], budgets[:-1], strict=True):
+    subset = selected[selected[bonds].clip(lower=2, upper=5).eq(group)]
+    assert subset.smallest_tested_sustained_budget.nunique(dropna=False) == 1
+    k = subset.smallest_tested_sustained_budget.iloc[0]
+    cap = pd.isna(k)
+    k = 1000 if cap else int(k)
+    assert row[0] == {2:'0--2',3:'3',4:'4',5:r'$\geq 5$'}[group]
+    assert int(row[1]) == subset.ligands.sum()
+    assert row[2] == f'{k:,}' + (r'\textsuperscript{*}' if cap else '')
+    assert row[3] == f'{9*k//10} + {k//10}'
+    total += k * subset.ligands.sum()
+    q, l = row[5].replace(',', '').split(' + ')
+    left, right = q_totals[q], l_totals[l]
+    assert left['molecules'] == right['molecules'] == int(row[4].replace(',', ''))
+    assert left['attempts'] == left['molecules'] * int(q)
+    assert right['attempts'] == right['molecules'] * int(l)
+    assert row[6:] == [f"{left['accepted_geometries']:,}", f"{right['successes']:,}"]
+assert total == 496230 and f'{100*(1-total/1044000):.2f}' == '52.47'
+for i in [1,4,6,7]:
+    assert sum(int(row[i].replace(',', '')) for row in budgets[:-1]) == int(budgets[-1][i].replace(',', ''))
+print('Verified PLINDER inventory, all exact stopping rules, paired schedules and production totals.')
+
 # Completed production structural validation is distinct from the benchmark PB gate.
 validation_dir = PAPER/'results-data/production-validation'
 spec = importlib.util.spec_from_file_location('production_validation', validation_dir/'build.py')
@@ -388,10 +452,16 @@ assert production['qwen']['structurally_valid_conformers'] == 1125474049
 assert production['loqi']['structurally_valid_conformers'] == 120367086
 assert production['qwen']['structurally_valid_conformers'] + production['loqi']['structurally_valid_conformers'] == 1245841135
 production_table = (PAPER/'tables/production-validity.tex').read_text()
+main_counts = (PAPER/'tables/table-3.tex').read_text()
 for name in ['qwen', 'loqi', 'loqi-lt128', 'loqi-ge128']:
     row = production[name]
-    assert f"{row['structurally_valid_conformers']:,}" in production_table
-    assert f"{100*row['conditional_structural_validity']:.2f}" in production_table
+    target = main_counts if name in ['qwen','loqi'] else production_table
+    for key in ['unique_ligands','successful_generations','structurally_valid_conformers','molecules_with_any_valid']:
+        assert f"{row[key]:,}" in target
+    for key in ['conditional_structural_validity','molecule_coverage']:
+        assert f"{100*row[key]:.2f}" in target
+assert f"{100*production['qwen']['end_to_end_valid_yield']:.2f}" in production_table
+assert f"{production['qwen']['validator_error_rows']} validator errors" in production_table
 assert 'assess validity and' not in (PAPER/'production-appendix.tex').read_text()
 print('Verified full production validity counts, pooled rates and supporting table.')
 
@@ -404,16 +474,16 @@ paired = release['paired']
 assert sum(x['structures'] for x in columns[:2]) - paired['both_sources'] == release['combined']['structures']
 for key in ['conformers', 'scored']:
     assert sum(x[key] for x in columns[:2]) == release['combined'][key]
-for key, fmt in [
-    ('structures', ',d'), ('conformers', ',d'), ('scored', ',d'),
-    ('mmff94s_kcal_mol', '.2f'), ('radius_gyration_A', '.2f'), ('npr1', '.3f'), ('npr2', '.3f')
-]:
-    assert ' & '.join(format(x[key], fmt) for x in columns) in table, key
-for key, quartiles in release['structure_quartiles'].items():
-    decimals = {'molecular_weight':1, 'logp':2, 'tpsa_A2':1, 'fraction_csp3':2}.get(key, 0)
-    assert ' & '.join(f'{x:.{decimals}f}' for x in quartiles) in table, key
-for value in [paired['both_scored'], paired['both_sources']]:
-    assert f'{value:,}' in table
-assert f"{100 * paired['loqi_lower'] / paired['both_scored']:.2f}" in table
-assert f"{paired['median_qwen_minus_loqi']:.1f}~kcal" in table
+for key in ['structures','conformers','scored']:
+    assert ' & '.join(f'{x[key]:,}' for x in columns) in table
+assert ' & '.join(f'{v:,.0f}' for v in release['structure_quartiles']['conformers']) in table
+assert all(f'{value:,}' in table for value in [paired['both_sources'],release['supplement']])
+assert 'release-summary.json' in table
+assert len(release['structure_quartiles']) == 11
+for values in release['structure_quartiles'].values():
+    assert len(values) == 3 and sorted(values) == values
+for entry in columns:
+    assert 0 < entry['scored'] <= entry['conformers']
+    assert all(np.isfinite(entry[k]) for k in ['mmff94s_kcal_mol','radius_gyration_A','npr1','npr2'])
+assert 0 < paired['loqi_lower'] <= paired['both_scored'] <= paired['both_sources']
 print('Verified the ChEMBL34 release table against the v3 summary.')

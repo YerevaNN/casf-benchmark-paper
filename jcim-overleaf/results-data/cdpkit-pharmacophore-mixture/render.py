@@ -208,6 +208,9 @@ def build_main_table(coverage: pd.DataFrame, diversity: pd.DataFrame) -> None:
             f"{shade}{LATEX_LABELS[recipe]} & {100 * shared.loc[recipe, 20]:.2f} & "
             f"{100 * shared.loc[recipe, 1000]:.2f} & {endpoint_diversity.loc[recipe]:.2f} \\\\"
         )
+    contrast_rows.insert(8, r"\addlinespace[3pt]")
+    contrast_rows.insert(5, r"\addlinespace[3pt]")
+
     content = r"""% Rebuild with results-data/cdpkit-pharmacophore-mixture/render.py.
 \begin{table*}[htbp]
 \centering\footnotesize
@@ -239,19 +242,19 @@ def build_supporting_tables(
     validity: pd.DataFrame,
 ) -> None:
     reference = reference_coverage(coverage)
-    primary_n = (
-        reference[reference["budget"] == 20]
-        .groupby("family", as_index=True)["molecules"]
-        .first()
-    )
+    stringent = reference[["family", "queries", "parents", "molecules"]].drop_duplicates()
+    stringent = stringent.set_index("family", verify_integrity=True)
     scope_index = scope.set_index("family")
     scope_rows = []
+    family_heads = []
     for family in FAMILIES:
-        row = scope_index.loc[family]
+        row, subset = scope_index.loc[family], stringent.loc[family]
         scope_rows.append(
-            f"{FAMILY_LABELS[family]} & {int(row['queries']):,} & {int(row['parents']):,} & "
-            f"{int(row['molecules_with_queries'])} & {int(primary_n.loc[family])} \\\\"
+            f"{FAMILY_LABELS[family]} & {row.queries:,} & {row.parents:,} & {row.molecules_with_queries} & "
+            f"{subset.queries:,} & {subset.parents:,} & {subset.molecules}" + r" \\"
         )
+        words = FAMILY_LABELS[family].replace("Individual", "Ind.").replace(" ", r"\\")
+        family_heads.append(r"\shortstack{" + words + r"\\$n=" + str(subset.molecules) + r"$}")
 
     k1000 = reference[reference["budget"] == 1000].pivot(
         index="recipe", columns="family", values="coverage"
@@ -277,11 +280,13 @@ def build_supporting_tables(
     for index, recipe in enumerate(["qwen", "loqi", "rdkit_raw", "rdkit_minimized"]):
         row = validity_index.loc[recipe]
         shade = "\\rowcolor{tableShade}\n" if index % 2 == 0 else ""
+        percent = 100 * row.valid_for_coverage / row.supplied
+        shown = r"$>99.99$" if 99.99 < percent < 100 else f"{percent:.2f}"
         validity_rows.append(
             f"{shade}{LATEX_LABELS[recipe]} & {int(row['supplied']):,} & "
             f"{int(row['pb_pass']):,} & {int(row['coordinate_identity_pass']):,} & "
             f"{int(row['valid_for_coverage']):,} & "
-            f"{100 * row['valid_for_coverage'] / row['supplied']:.2f} \\\\"
+            f"{shown} \\\\"
         )
 
     contrast_specs = [
@@ -301,21 +306,29 @@ def build_supporting_tables(
         for budget, label, left, right in contrast_specs
     ]
 
+    contrast_rows.insert(8, r"\addlinespace[3pt]")
+    contrast_rows.insert(5, r"\addlinespace[3pt]")
+
     content = r"""% Rebuild with results-data/cdpkit-pharmacophore-mixture/render.py.
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Scope of the four CDPKit pharmacophore-query families.}
+\caption{Pharmacophore queries, parent hypotheses and eligible ligands.}
 \label{tab:cdpkit-query-scope}
-\begin{tabular}{lrrrr}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{\hspace{8pt}}rrr@{}}
 \toprule
-\textbf{Family} & \textbf{Queries} & \textbf{Parents} & \textbf{Any-query molecules} & \textbf{Reference-cell molecules} \\
+& \multicolumn{3}{c}{\textbf{All queries}} & \multicolumn{3}{c}{\textbf{Six of six at 0.5~\AA{}}} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Family & Queries & Parents & Ligands & Queries & Parents & Ligands \\
 \midrule
 """ + "\n".join(scope_rows) + r"""
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \par\smallskip
-\begin{minipage}{0.95\linewidth}\footnotesize
-Query counts span all feature requirements and radii. The primary manuscript cell uses the main construction rule, six of six features, and a 0.5~\AA{} tolerance. Shared-family eligibility is lower because a supported shared hypothesis and held-out comparison could not be constructed for every molecule.
+\begin{minipage}{\linewidth}\footnotesize
+Each parent hypothesis can yield multiple feature subsets. Reusing a query
+at different tolerances does not increase the query count. Ligands contribute
+only when they have at least one eligible query in the indicated family.
 \end{minipage}
 \end{table}
 
@@ -326,14 +339,14 @@ Query counts span all feature requirements and radii. The primary manuscript cel
 \label{tab:cdpkit-endpoint-coverage}
 \begin{tabular}{lrrrrrr}
 \toprule
-\textbf{Allocation} & \shortstack{\textbf{Ind.}\\\textbf{ligand}} & \shortstack{\textbf{Shared}\\\textbf{ligand}} & \shortstack{\textbf{Ind.}\\\textbf{interaction}} & \shortstack{\textbf{Shared}\\\textbf{protein}} & \textbf{Clusters} & \shortstack{\textbf{Eff.}\\\textbf{clusters}} \\
+Allocation & """ + " & ".join(family_heads) + r""" & Clusters & \shortstack{Effective\\clusters} \\
 \midrule
 """ + "\n".join(endpoint_rows) + r"""
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{minipage}{0.95\linewidth}\footnotesize
-Coverage values are percentages for the six-of-six, 0.5~\AA{} condition. Mean greedy and exponential-Shannon effective cluster counts use a 0.5~\AA{} RMSD threshold and average 20 reproducible draws across 22 molecules. Qwen is listed first in mixed allocations. Coverage averages subsets within a parent, parents within a molecule, and then molecules equally.
+Coverage is a percentage over $n$ eligible ligands for six of six features at 0.5~\AA{}. Mean greedy and exponential-Shannon effective cluster counts use a 0.5~\AA{} RMSD threshold and average 20 reproducible draws across 22 molecules. Qwen is listed first in mixed allocations. Coverage averages subsets within a parent, parents within a molecule, and then molecules equally.
 \end{minipage}
 \end{table*}
 
@@ -350,7 +363,9 @@ Coverage values are percentages for the six-of-six, 0.5~\AA{} condition. Mean gr
 \end{tabular}
 \par\smallskip
 \begin{minipage}{0.95\linewidth}\footnotesize
-Counts pool 1,000 cached conformers for each of 22 molecules. A final valid conformer passes PoseBusters, stored-graph identity, and coordinate-derived identity checks. Rejected entries consume cached-conformer budget and are not replaced.
+Each of the 22 ligands contributed 1,000 cached conformers per source.
+A completion pass added 53 accepted conformers to the 21,947 Qwen conformers
+in Table~\ref{tab:plinder-secondary}. A final valid conformer passes PoseBusters, stored-graph identity, and coordinate-derived identity checks. Rejected entries consume cached-conformer budget and are not replaced.
 \end{minipage}
 \end{table}
 

@@ -1,31 +1,35 @@
-\begin{table*}[htbp]
+\begin{table*}[!htbp]
 \centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.20}
-\caption{Executed dataset-generation budgets and saved outputs by strict rotatable-bond count.}
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.18}
+\caption{Selected benchmark budgets on PDBbind ref and executed production
+budgets on ChEMBL34 by strict rotatable-bond count.}
 \label{tab:production-accounting}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{\hspace{7pt}}rr@{\hspace{7pt}}rr@{}}
 \toprule
- & & \multicolumn{2}{c}{Attempts per structure} & \multicolumn{2}{c}{Saved geometries} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Strict rotatable bonds & Structures & Qwen & LoQI & Qwen & LoQI \\
+& \multicolumn{3}{c}{\textbf{PDBbind ref}} &
+\multicolumn{2}{c}{\textbf{ChEMBL34}} &
+\multicolumn{2}{c}{\textbf{Saved geometries}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Bonds & Ligands & Total & Q + L & Structures & Q + L & Qwen & LoQI \\
 \midrule
 \rowcolor{tableShade}
-0--2 & 243,885 & 10 & 1 & 2,416,491 & 243,885 \\
-3 & 218,893 & 100 & 10 & 21,739,326 & 2,188,930 \\
+0--2 & 343 & 10 & 9 + 1 & 243,885 & 10 + 1 & 2,416,491 & 243,885 \\
+3 & 180 & 90 & 81 + 9 & 218,893 & 100 + 10 & 21,739,326 & 2,188,930 \\
 \rowcolor{tableShade}
-4 & 266,345 & 800 & 80 & 211,554,269 & 21,307,600 \\
-$\geq 5$ & 1,034,806 & 1,000 & 100 & 1,024,999,655 & 103,480,600 \\
+4 & 148 & 700 & 630 + 70 & 266,345 & 800 + 80 & 211,554,269 & 21,307,600 \\
+$\geq 5$ & 373 & 1,000\textsuperscript{*} & 900 + 100 & 1,034,806 & 1,000 + 100 & 1,024,999,655 & 103,480,600 \\
 \midrule
-Total & 1,763,929 & --- & --- & 1,260,709,741 & 127,221,015 \\
+Total & 1,044 & --- & --- & 1,763,929 & --- & 1,260,709,741 & 127,221,015 \\
 \bottomrule
 \end{tabular*}
 \par\smallskip
 \begin{minipage}{\linewidth}
-Total attempted generations were 1,272,210,150 for Qwen and 127,221,015 for LoQI.
-Combined saved outputs total 1,387,930,756, averaging 786.8 geometries per structure.
-Saved counts reflect each generator's output-acceptance procedure, not a common
-physical-validity filter. These executed budgets are distinct from the
-ref schedule evaluated in the main text.
+Q + L gives Qwen and LoQI attempts per structure. The benchmark total is
+their sum per ligand. \textsuperscript{*}The stopping criterion remained
+unmet, so the benchmark used the 1,000-attempt cap. The 52.47\% reduction
+in attempts applies only to PDBbind ref. Production included extra Qwen
+attempts to allow for potential validation losses. Saved counts precede
+the common structural checks.
 \end{minipage}
 \end{table*}

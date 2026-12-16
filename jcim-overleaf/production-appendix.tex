@@ -30,12 +30,8 @@ RDKit flagged potential stereochemical sites for which it could not retain a
 distinct assignment in SMILES. We recorded these sites as unresolved.
 
 \paragraph{Output accounting.}
-Table~\ref{tab:production-accounting} reports the executed attempts and saved
-geometries. The selected 9:1 benchmark schedule used 10, 90, 700, and
-1,000 attempts per ligand (Table~\ref{tab:saturation-policy}). The 52.47\%
-reduction relative to uniform sampling applies only to that schedule on
-PDBbind ref. The executed ChEMBL34 budgets differed from the benchmark
-budgets. Qwen accounted for 90.91\% of production attempts and LoQI for 9.09\%.
+Table~\ref{tab:production-accounting} reports the executed ChEMBL34
+budgets alongside the selected PDBbind ref budgets. Qwen accounted for 90.91\% of production attempts and LoQI for 9.09\%.
 The budgets include unsuccessful attempts and repeated geometries. Qwen recorded 11,500,409 output
 failures without replacement, and 645 structures had no accepted Qwen geometry.
 LoQI recorded a finite output for every scheduled attempt, so the combined
@@ -47,8 +43,6 @@ LoQI success records describe coordinate output for its prepared molecular graph
 These acceptance definitions do not establish molecular stereochemical correctness or PoseBusters
 validity. Neither source was energy-minimized, energy-selected, or deduplicated
 by conformer geometry during production.
-
-\input{\manuscriptroot tables/production-accounting}
 
 \paragraph{Generation implementations.}
 Qwen used the primary 1.7B FSQ checkpoint at step 41,054 with vLLM 0.34.0,
@@ -191,7 +185,14 @@ We drew a uniform 10\% sample without replacement from each generator's
 conformers that passed all 16 checks. For each of the 85,311 eligible
 structures absent from the draw, we added one conformer chosen at random
 from its pooled passing conformers. The release spans 495,421 distinct
-nonempty Murcko scaffolds (Table~\ref{tab:release-summary}).
+nonempty Murcko scaffolds. Table~\ref{tab:release-summary} gives the released
+counts by generator and the distribution of ensemble sizes.
+
+The companion file \texttt{release-summary.json} reports molecular
+descriptor quartiles and conformer medians. Shape descriptors use heavy
+atoms with principal moments ordered $I_1 \leq I_2 \leq I_3$. Paired energy
+differences use each structure's median scored energy from Qwen minus that
+from LoQI at the observed ensemble sizes.
 
 The 46.15~GB archive (v3) includes isomeric SMILES, molecular descriptors,
 unminimized coordinates, generator and attempt identifiers, and validation

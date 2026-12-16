@@ -1,21 +1,26 @@
 \section{Sampling budgets by ligand flexibility}
 \label{sec:si-budgets}
 
-The stopping rule was evaluated for every exact strict rotatable-bond count before
-forming the budget ranges summarized in Supporting Table~\ref{tab:saturation-policy}. Supporting
-Table~\ref{tab:saturation-source-controls} reports Qwen, LoQI, and the 90:10 mixture
-separately. LoQI reaches smaller stopping budgets but also produces fewer states.
+We evaluated the stopping rule separately for each strict rotatable-bond
+count before combining adjacent counts with the same outcome.
+Table~\ref{tab:production-accounting} compares the selected benchmark budgets
+with the attempts used for production.
+
+\input{\manuscriptroot tables/production-accounting}
+
+Table~\ref{tab:saturation-source-controls} compares the single generators
+with the 9:1 mixture and varies the fraction of ligands required to meet
+the criterion. LoQI generally reached the criterion at smaller budgets
+but also produced fewer states.
 At the common budget of 900 attempted slots, the median LoQI-to-Qwen state-count ratio
 is 41.26\%, whereas the median 90:10-to-Qwen ratio is 100.00\% (interquartile range,
 95.39--100.00\%). The mixture produces more states than Qwen for 228 ligands, the same
 number for 304, and fewer for 512. The stopping budget is therefore interpreted together
 with the total state yield rather than as a source-efficiency ranking.
 
-The 75\% population target is an operating choice rather than an estimated physical
-constant. Supporting Table~\ref{tab:saturation-coverage-sensitivity} shows the resulting
-budgets when the target is varied from 50\% to 95\%. The rigid groups are stable across
-these choices, whereas the three- and four-bond recommendations increase substantially
-under stricter population requirements.
+We chose 75\% as the population target. Increasing the target from
+75\% to 95\% raised the stopping budget from 90 to 600 attempts for
+ligands with three rotatable bonds. For ligands with four rotatable bonds,
+the 95\% criterion remained unmet at 1,000 attempts.
 
-\input{\manuscriptroot tables/saturation-policy}
 \input{\manuscriptroot tables/supporting-saturation-policy}

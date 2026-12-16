@@ -34,21 +34,17 @@ staurosporine structure (PDB 2OIC). Removing these three singletons left
 \textbf{1,067 reference conformations}. We aligned the retained structures
 for each ligand using a fixed triplet of anchor atoms.
 
-\clearpage
-\input{tables/plinder23-statistics}
-
 The retained references span 552 distinct PDB entries and 1,045 PLINDER systems
-(Tables~\ref{tab:plinder23-statistics} and~\ref{tab:plinder23-molecules}).
+(Table~\ref{tab:plinder23-molecules}).
 A system can contain several ligand instances, and different systems can contain
 nearly identical conformations. For example, 716 pleconaril instances yielded
 eight representatives. Each representative receives equal weight within its
-ligand, irrespective of the number of copies it represents. The number of
-references per ligand ranges from 8 to 117, with a median of 40.
+ligand, irrespective of the number of copies it represents.
 
 The companion \texttt{plinder22-molecules.csv} lists the molecular identities,
-descriptors, and selection frequencies. The source file index and reference
+descriptors, and selection frequencies. The file \texttt{plinder22-summary.csv}
+gives the minimum, median, and maximum for each descriptor. The source file index and reference
 manifest link each representative to its PDB entry, PLINDER system, and group
 members.
 
-\clearpage
 \input{tables/plinder23-molecules}

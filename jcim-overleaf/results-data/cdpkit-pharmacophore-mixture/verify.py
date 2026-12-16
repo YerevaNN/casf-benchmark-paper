@@ -184,6 +184,18 @@ def main() -> None:
     for recipe in ["qwen", "loqi", "qwen90_loqi10", "qwen75_loqi25", "qwen50_loqi50", "rdkit_minimized"]:
         assert f">{shared_endpoint[recipe]:.2%}</text>" in figure, recipe
         assert f">{diversity_reference.loc[1000, recipe]:.1f}</text>" in figure, recipe
+    scope = pd.read_csv(HERE / "query-scope.csv").set_index("family")
+    eligible = reference[["family", "queries", "parents", "molecules"]].drop_duplicates()
+    assert len(eligible) == 4 and scope.queries.sum() == 57459 and scope.parents.sum() == 809
+    for row in eligible.itertuples():
+        total = scope.loc[row.family]
+        counts = [total.queries, total.parents, total.molecules_with_queries,
+                  row.queries, row.parents, row.molecules]
+        label = row.family.replace("_", " ").capitalize()
+        assert label + " & " + " & ".join(f"{v:,}" for v in counts) in supporting_table
+        assert f"$n={row.molecules}$" in supporting_table
+    assert "21,947" in supporting_table and "added 53" in supporting_table
+    assert "21,999 & $>99.99$" in supporting_table
     assert "90:10 minus 50:50 & -0.30 [-2.91, 1.68]" in supporting_table
     assert "2,688" in appendix and "57,459" in appendix
     assert "shared-ligand" in results and "53.1 more clusters" in results

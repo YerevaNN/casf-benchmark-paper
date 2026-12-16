@@ -334,8 +334,8 @@ for i, z in a.iterrows():
 table(
     "support-sample",
     "production-diversity-controls",
-    "Order sensitivity and equal-attempt comparisons in the production sample.",
-    ["Bonds", r"No pass", r"Mixed", r"Qwen first", r"LoQI first", r"Attempts", r"Qwen", r"LoQI"],
+    "Order sensitivity and equal-attempt comparisons in the stratified sample of 600 production structures.",
+    ["Bonds", r"No pass", r"Shuffled", r"Qwen first", r"LoQI first", r"Attempts", r"Qwen", r"LoQI"],
     body,
     r"""Each group contains 100 structures. No pass counts structures with zero passing conformers. Joint columns report mean passing clusters per structure in a single reproducible shuffled order and with each generator first, preserving within-source order. For the separate-source comparison, we used all LoQI attempts and averaged 20 random Qwen subsets of equal attempt count per structure. Rejected or missing attempts yield no conformer. Empty passing ensembles contribute zero clusters.""",
     r"""& & \multicolumn{3}{c}{\textbf{Joint, executed budgets}} & \multicolumn{3}{c}{\textbf{Equal attempts per source}} \\

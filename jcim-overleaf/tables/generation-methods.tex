@@ -1,46 +1,46 @@
-% Exact source: method-data/generation-methods.csv.
+% Full settings in method-data/generation-methods.csv.
 \begingroup
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.12}
 \footnotesize
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.125\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.195\linewidth}>{\raggedright\arraybackslash}p{0.215\linewidth}@{}}
-\caption{Evaluated generation pipelines and the stored comparison ensemble. Published method descriptions and inspected core/ref adapters are distinguished in the notes.}\label{tab:generators}\\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
+\caption{Generation and processing on CASF core and PDBbind ref before
+PoseBusters filtering.}\label{tab:generators}\\
 \toprule
-Method & Representation / sampling & Training data and model & Input / initialization & Processing before common core/ref filtering \\
+Pipeline & Model or method & Starting point & Processing \\
 \midrule
 \endfirsthead
-\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\
 \toprule
-Method & Representation / sampling & Training data and model & Input / initialization & Processing before common core/ref filtering \\
+Pipeline & Model or method & Starting point & Processing \\
 \midrule
 \endhead
-\midrule
-\multicolumn{5}{r}{Continued on the next page}\\
-\endfoot
 \bottomrule
-\endlastfoot
-ChEMBL3D-PB\cite{nikitin2025loqi} & Stored optimized conformers & ChEMBL3D reference resource & Matched stereoisomer and its stored coordinates & PoseBusters filtering; no new generation \\[3pt]
-RDKit raw\cite{wang2020etkdg} & ETKDGv3 distance geometry with experimental torsion preferences & No learned model & Molecular graph; random-coordinate embedding & Chirality enforcement and finite-coordinate check; no added minimization \\[3pt]
-RDKit minimized\cite{wang2020etkdg} & ETKDGv3 distance geometry with experimental torsion preferences & No learned model & Same embedding procedure; separately sampled pool & MMFF94s minimization, up to 500 iterations \\[3pt]
-Torsion raw & Uniform perturbation of eligible torsions & No learned model & Stored matched geometry; displacements within $\pm$120$^\circ$ & Steric clash filtering \\[3pt]
-Torsion minimized & Uniform perturbation of eligible torsions & No learned model & Same seed procedure; separately sampled pool & Clash filtering, MMFF94s minimization, repeat clash check \\[3pt]
-LoQI\cite{nikitin2025loqi} & Stereochemistry-aware equivariant coordinate diffusion & Low-energy ChEMBL3D structures; released diffusion model & Stereochemical molecular graph; Gaussian coordinate prior & Direct coordinate output; no added minimization in the inspected core/ref adapter \\[3pt]
-Torsional Diffusion\cite{jing2022torsional} & Diffusion over rotatable-bond torsion angles & GEOM-DRUGS; drugs\_default model & RDKit seed conformers with randomized torsions & Preserves seed local geometry; optional MMFF relaxation is disabled by default in the adapter \\[3pt]
-MCF drugs-L\cite{wang2024mcf} & Diffusion of coordinate fields over graph Laplacian features & GEOM-DRUGS; large MCF model & Graph spectral features and Gaussian coordinate noise; RDKit graph preparation & Coordinate rescaling; no added minimization in the inspected core/ref adapter \\[3pt]
-NExT-Mol DMT-L\cite{liu2025nextmol} & Coordinate diffusion transformer with atom and pair representations & GEOM-DRUGS; DMT-L, without MoLlama conditioning & Molecular graph; Gaussian coordinate noise & Direct coordinate output; no added minimization in the inspected core/ref adapter \\[3pt]
-FlowR\cite{cremer2025flowr} & Equivariant flow matching with the molecular graph held fixed & Published ligand pretraining: ZINC3D, PubChem3D, Enamine REAL, OMol25; local v2.2\_mol model & Ligand-only generation; harmonic graph-based coordinate prior & Force-field cleanup (MMFF, UFF fallback) and stereochemistry checks \\[3pt]
-Qwen 1.7B FSQ\cite{geikyan2026coordtoken} & Autoregressive generation of discrete coordinate tokens & Filtered conformer corpus; Qwen3-1.7B-Base, one epoch, step 41,054 & Molecular SMILES; sequential coordinate-token sampling & FSQ coordinate decoding before common validity filtering \\[3pt]
+\endfoot
+RDKit raw\cite{wang2020etkdg} & ETKDGv3 & Random coordinates & Enforce chirality and check finite coordinates \\
+RDKit minimized & ETKDGv3 & Independent embedding & MMFF94s minimization for up to 500 iterations \\
+\addlinespace
+Torsion raw & Uniform torsion shifts within $\pm120^\circ$ & Matched ChEMBL3D geometry & Reject steric clashes \\
+Torsion minimized & Same perturbation rule & Independent draws from the same start & Check clashes before and after MMFF94s minimization \\
+\midrule
+Torsional Diffusion\cite{jing2022torsional} & GEOM-DRUGS, drugs\_default & RDKit conformers with randomized torsions & Preserve local geometry. Optional MMFF relaxation is off by default \\
+MCF drugs-L\cite{wang2024mcf} & GEOM-DRUGS, large MCF & Graph spectral features and Gaussian noise & Rescale coordinates \\
+NExT-Mol DMT-L\cite{liu2025nextmol} & GEOM-DRUGS, DMT-L without MoLlama & Molecular graph and Gaussian noise & Direct coordinate output \\
+FlowR\cite{cremer2025flowr} & Ligand-only v2.2\_mol & Harmonic graph prior & MMFF cleanup with UFF fallback and stereochemistry checks \\
+Qwen 1.7B FSQ\cite{geikyan2026coordtoken} & Qwen3-1.7B-Base, one epoch & Molecular SMILES & Decode sampled FSQ coordinate tokens \\
+LoQI\cite{nikitin2025loqi} & Released ChEMBL3D diffusion model & Stereochemical graph and Gaussian noise & Direct coordinate output \\
+\midrule
+ChEMBL3D-PB\cite{nikitin2025loqi} & Stored baseline & Matched stereoisomer & Use stored coordinates without regeneration \\
 \end{longtable}
-\noindent Descriptions combine the original method papers and repositories with the inspected core/ref adapters. FlowR training resources describe the published ligand-pretraining recipe; the exact training lineage of the local v2.2\_mol checkpoint still requires confirmation. NExT-Mol DMT-L is evaluated without MoLlama conditioning. Optional upstream processing is not assumed to have been enabled. All core/ref ensembles subsequently undergo the specified PoseBusters filtering. Available run manifests and configuration records are indexed in the companion repository. Qwen training and benchmark exclusions are described in the training appendix and Table~\ref{tab:qwen-training}.
+\noindent The settings describe the inspected core/ref adapters. The training
+lineage of the local FlowR checkpoint remains unconfirmed. The companion file
+\texttt{generation-methods.csv} gives model details. Table~\ref{tab:qwen-training}
+reports Qwen training exposure.
 % AUTHOR: verify exact run metadata; do not substitute current upstream defaults for historical settings.
 \par\smallskip
-\noindent For PLINDER, torsion sampling starts from one ETKDGv3 conformer built from
-isomeric SMILES, without experimental coordinates. Raw and minimized pools are sampled
-separately from that geometry, each with 1,000 retained conformers. The minimized pipeline
-applies clash checks before and after MMFF94s optimization and rejects stereochemical
-mismatches. In contrast, PLINDER RDKit minimization operates on the saved raw conformers
-in their original order. Both allow 500 optimization iterations and retain outputs
-that reach this limit. Validity checks use the reference atom order; coverage and
-clustering use the full supplied pools.
+\noindent On PLINDER, both torsion pipelines start from one ETKDGv3
+conformer per ligand and use independent samples. RDKit minimization uses
+the saved raw conformers in their original order. Clustering and reference
+matching use the full supplied pools. Section~\ref{sec:si-evaluation}
+details the generation and filtering procedures.
 \par
 \endgroup

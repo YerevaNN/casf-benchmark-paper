@@ -1,21 +1,26 @@
 % Rebuild with results-data/cdpkit-pharmacophore-mixture/render.py.
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{Scope of the four CDPKit pharmacophore-query families.}
+\caption{Pharmacophore queries, parent hypotheses and eligible ligands.}
 \label{tab:cdpkit-query-scope}
-\begin{tabular}{lrrrr}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{\hspace{8pt}}rrr@{}}
 \toprule
-\textbf{Family} & \textbf{Queries} & \textbf{Parents} & \textbf{Any-query molecules} & \textbf{Reference-cell molecules} \\
+& \multicolumn{3}{c}{\textbf{All queries}} & \multicolumn{3}{c}{\textbf{Six of six at 0.5~\AA{}}} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Family & Queries & Parents & Ligands & Queries & Parents & Ligands \\
 \midrule
-Individual ligand & 11,430 & 132 & 22 & 21 \\
-Shared ligand & 26,388 & 318 & 20 & 19 \\
-Individual interaction & 7,191 & 132 & 22 & 18 \\
-Shared protein & 12,450 & 227 & 18 & 11 \\
+Individual ligand & 11,430 & 132 & 22 & 612 & 126 & 21 \\
+Shared ligand & 26,388 & 318 & 20 & 601 & 124 & 19 \\
+Individual interaction & 7,191 & 132 & 22 & 271 & 72 & 18 \\
+Shared protein & 12,450 & 227 & 18 & 186 & 48 & 11 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \par\smallskip
-\begin{minipage}{0.95\linewidth}\footnotesize
-Query counts span all feature requirements and radii. The primary manuscript cell uses the main construction rule, six of six features, and a 0.5~\AA{} tolerance. Shared-family eligibility is lower because a supported shared hypothesis and held-out comparison could not be constructed for every molecule.
+\begin{minipage}{\linewidth}\footnotesize
+Each parent hypothesis can yield multiple feature subsets. Reusing a query
+at different tolerances does not increase the query count. Ligands contribute
+only when they have at least one eligible query in the indicated family.
 \end{minipage}
 \end{table}
 
@@ -26,7 +31,7 @@ Query counts span all feature requirements and radii. The primary manuscript cel
 \label{tab:cdpkit-endpoint-coverage}
 \begin{tabular}{lrrrrrr}
 \toprule
-\textbf{Allocation} & \shortstack{\textbf{Ind.}\\\textbf{ligand}} & \shortstack{\textbf{Shared}\\\textbf{ligand}} & \shortstack{\textbf{Ind.}\\\textbf{interaction}} & \shortstack{\textbf{Shared}\\\textbf{protein}} & \textbf{Clusters} & \shortstack{\textbf{Eff.}\\\textbf{clusters}} \\
+Allocation & \shortstack{Ind.\\ligand\\$n=21$} & \shortstack{Shared\\ligand\\$n=19$} & \shortstack{Ind.\\interaction\\$n=18$} & \shortstack{Shared\\protein\\$n=11$} & Clusters & \shortstack{Effective\\clusters} \\
 \midrule
 \rowcolor{tableShade}
 Qwen & 84.92 & 92.70 & 85.76 & 88.03 & 279.63 & 233.19 \\
@@ -44,7 +49,7 @@ RDKit minimized & 60.63 & 68.83 & 60.91 & 55.36 & 102.42 & 89.27 \\
 \end{tabular}
 \par\smallskip
 \begin{minipage}{0.95\linewidth}\footnotesize
-Coverage values are percentages for the six-of-six, 0.5~\AA{} condition. Mean greedy and exponential-Shannon effective cluster counts use a 0.5~\AA{} RMSD threshold and average 20 reproducible draws across 22 molecules. Qwen is listed first in mixed allocations. Coverage averages subsets within a parent, parents within a molecule, and then molecules equally.
+Coverage is a percentage over $n$ eligible ligands for six of six features at 0.5~\AA{}. Mean greedy and exponential-Shannon effective cluster counts use a 0.5~\AA{} RMSD threshold and average 20 reproducible draws across 22 molecules. Qwen is listed first in mixed allocations. Coverage averages subsets within a parent, parents within a molecule, and then molecules equally.
 \end{minipage}
 \end{table*}
 
@@ -61,12 +66,14 @@ Qwen & 22,000 & 20,347 & 21,275 & 20,063 & 91.20 \\
 LoQI & 22,000 & 19,948 & 21,479 & 19,772 & 89.87 \\
 \rowcolor{tableShade}
 RDKit raw & 22,000 & 22,000 & 22,000 & 22,000 & 100.00 \\
-RDKit minimized & 22,000 & 21,999 & 22,000 & 21,999 & 100.00 \\
+RDKit minimized & 22,000 & 21,999 & 22,000 & 21,999 & $>99.99$ \\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{minipage}{0.95\linewidth}\footnotesize
-Counts pool 1,000 cached conformers for each of 22 molecules. A final valid conformer passes PoseBusters, stored-graph identity, and coordinate-derived identity checks. Rejected entries consume cached-conformer budget and are not replaced.
+Each of the 22 ligands contributed 1,000 cached conformers per source.
+A completion pass added 53 accepted conformers to the 21,947 Qwen conformers
+in Table~\ref{tab:plinder-secondary}. A final valid conformer passes PoseBusters, stored-graph identity, and coordinate-derived identity checks. Rejected entries consume cached-conformer budget and are not replaced.
 \end{minipage}
 \end{table}
 
@@ -83,9 +90,11 @@ Counts pool 1,000 cached conformers for each of 22 molecules. A final valid conf
 1,000 & 90:10 minus Qwen & +0.71 [-0.38, 2.19] \\
 1,000 & 75:25 minus Qwen & +0.99 [-0.91, 3.69] \\
 1,000 & 50:50 minus Qwen & +1.00 [-1.89, 4.94] \\
+\addlinespace[3pt]
 1,000 & 50:50 minus 75:25 & +0.01 [-1.13, 1.28] \\
 1,000 & 90:10 minus 75:25 & -0.29 [-1.59, 0.59] \\
 1,000 & 90:10 minus 50:50 & -0.30 [-2.91, 1.68] \\
+\addlinespace[3pt]
 1,000 & 50:50 minus RDKit minimized & \textbf{+24.87 [12.51, 38.72]} \\
 \bottomrule
 \end{tabular}

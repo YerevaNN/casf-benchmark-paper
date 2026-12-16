@@ -65,9 +65,8 @@ At the ChEMBL count, LoQI led the generators at 0.5~\AA{}, while Qwen had the
 highest recovery at 0.75~\AA{} and the lowest Best RMSD. On ref, the stored
 ChEMBL3D ensembles exceeded every generator's recovery at both cutoffs
 (Table~\ref{tab:recovery} and Supporting Table~\ref{tab:core-ref-secondary}).
-At the larger target, Qwen had
-the highest recovery at 0.75~\AA{} on both panels, reaching 92.6\% on core
-and 91.7\% on ref. Relative to the stored ensemble, Qwen recovered 155
+At the larger target, Qwen had the highest recovery at 0.75~\AA{} on both panels,
+reaching 92.6\% on core and 91.7\% on ref. Relative to the stored ensemble, Qwen recovered 155
 additional ref ligands but missed 15 recovered by ChEMBL3D
 (Supporting Figure~\ref{fig:supporting-gains-losses}).
 
@@ -189,16 +188,15 @@ the fraction gaining at most five new states rose from 70.9\% at 600 attempts
 to 78.4\% at 700 and remained above 75\% thereafter. No group with five
 or more bonds met the criterion, so
 we retained the cap of 1,000 attempts (Figure~\ref{fig:production-clusters}B
-and Supporting Table~\ref{tab:saturation-policy}). Across the 1,044 ref
+and Supporting Table~\ref{tab:production-accounting}). Across the 1,044 ref
 ligands, this schedule required 496,230 attempts, 52.47\% fewer than a
 uniform budget of 1,000 attempts per ligand.
 
 LoQI met the stopping criterion at smaller budgets but accumulated fewer
 geometric states. At 900 attempted slots, its median state count relative to
-Qwen was 41.26\%, compared with 100.00\% for the mixture. Results by
-exact bond count and sensitivity to the stopping criterion are provided in
-Supporting Tables~\ref{tab:saturation-source-controls} and
-\ref{tab:saturation-coverage-sensitivity}.
+Qwen was 41.26\%, compared with 100.00\% for the mixture. Supporting
+Table~\ref{tab:saturation-source-controls} compares the stopping budgets
+by bond count and shows how they vary with the required fraction of ligands.
 
 For the 1,763,929 structures in the filtered ChEMBL34 index, production
 used the same four flexibility groups with separately specified budgets
@@ -214,12 +212,13 @@ structure. Production consumed 519.5 B200 GPU-hours for Qwen and 90.0 for LoQI.
 Across the full production collection, 89.27\% of saved Qwen geometries and
 94.61\% of saved LoQI geometries passed the common 16-check structural-validity
 profile, giving 1,245,841,135 passing conformers in total
-(Supporting Table~\ref{tab:production-validity}). At least one conformer passed
+(Table~\ref{tab:library-accounting}). At least one conformer passed
 for 98.54\% of structures with Qwen and 97.83\% with LoQI. LoQI supplied a
 passing conformer for 1,923 structures for which Qwen supplied none, bringing
 the combined total to 1,740,174 structures (98.65\%). LoQI validity was
 94.88\% below 128 total atoms (including hydrogens) but 20.12\% at or above
-that size. Disagreement in tetrahedral chirality was the largest source of
+that size (Supporting Table~\ref{tab:production-validity}).
+Disagreement in tetrahedral chirality was the largest source of
 failure in the larger molecules.
 
 \input{\manuscriptroot tables/table-3}

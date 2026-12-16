@@ -260,7 +260,7 @@ available hypothesis. At most five deterministic, non-collinear subsets are reta
 for each requirement using seed 20261118. The same query is reused at 0.5, 0.75,
 and 1.0~\AA{} positional tolerances, so changing the radius does not rebuild the
 hypothesis. The realized grid contains 57,459 unique query contents from 809 parent
-hypotheses (Supporting Table~\ref{tab:cdpkit-query-scope}), evaluated in 2,688 primary
+hypotheses, evaluated in 2,688 primary
 combinations of query family, feature requirement, tolerance, source allocation,
 and budget. References, folds,
 query rules, seeds, validity rules, and source hashes were frozen before full
@@ -268,13 +268,10 @@ candidate screening. Exact-match, rigid-motion, missing-feature, omitted-feature
 radius-boundary, mirror-identity, duplicate-record, record-axis, and source-coordinate
 controls were checked before the complete screen.
 
-The main stringent cell requires six of six features within 0.5~\AA{}. The
-individual-ligand arm contains 612 subset queries from 126 parents and 21 molecules;
-the shared-ligand arm contains 601 queries from 124 parents and 19 molecules.
-The corresponding interaction arms contain 271 queries from 72 parents and 18
-molecules and 186 queries from 48 parents and 11 molecules, respectively. Queries
-derived from the same molecule are correlated; the molecule, rather than the query,
-is therefore the resampling unit.
+The stringent comparison requires six of six features within 0.5~\AA{}.
+Supporting Table~\ref{tab:cdpkit-query-scope} gives the eligible query,
+parent and ligand counts for each family. We resampled ligands because
+queries derived from the same ligand are correlated.
 
 The allocation grid contains pure Qwen and LoQI, Qwen/LoQI ratios of 90:10, 75:25,
 50:50, and 25:75, and the two RDKit controls. Cached-conformer budgets of 20, 100, 500,
