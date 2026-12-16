@@ -5,7 +5,13 @@
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/supporting/recovery-gains-losses.pdf}
-\caption{Recovery gained and lost relative to ChEMBL3D-PB on CASF core (A) and PDBbind ref (B). Solid bars count ligands recovered only by the generated ensemble; hatched bars count ligands recovered only by the stored ensemble. Recovery requires a PoseBusters-passing conformer within 0.75~\AA{}. Generated ensembles use the 1,000-candidate target; the stored ensemble is unchanged. Shared hits and shared misses are omitted. Panel axes have different ranges.}
+\caption{Recovery gains and losses relative to ChEMBL3D-PB on CASF core (A)
+and PDBbind ref (B). Hatched bars count ligands recovered only by the stored
+ensemble (losses) and solid bars count those recovered only by the generated
+ensemble (gains). Recovery requires a PoseBusters-passing conformer within
+0.75~\AA{} of the reference. Generated ensembles use the 1,000-candidate
+target. Stored ensembles are unchanged. Tick intervals represent 5 ligands
+in A and 50 in B.}
 \label{fig:supporting-gains-losses}
 \end{figure}
 

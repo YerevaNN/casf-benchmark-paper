@@ -10,7 +10,6 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
-from matplotlib.ticker import FuncFormatter
 import numpy as np
 import pandas as pd
 
@@ -90,26 +89,47 @@ for cohort, n in [('core',94),('ref',1044)]:
             composition.append(dict(cohort=cohort,size=str(heavy),rotors=str(rotor),count=int(counts.loc[rotor,heavy]),percent=100*counts.loc[rotor,heavy]/n))
 changes=pd.DataFrame(changes); changes.to_csv(HERE/'recovery-gains-losses.csv',index=False)
 composition=pd.DataFrame(composition);composition.to_csv(HERE/'cohort-composition.csv',index=False)
-fig,axes=plt.subplots(1,2,figsize=(8,4.0),sharey=True)
-fig.subplots_adjust(left=.23,right=.98,bottom=.16,top=.91,wspace=.26)
-order=keys # shared established method order, Qwen last
-for ax,cohort,letter in zip(axes,['core','ref'],['A','B']):
-    d=changes[changes.cohort==cohort].set_index('method').loc[order]
-    maximum=max(d.gained.max(),d.lost.max()); pad=max(1,.035*maximum)
-    for y,(key,r) in enumerate(d.iterrows()):
-        color=styles[key][1]
-        ax.barh(y,-r.lost,color='white',edgecolor=color,hatch='///',height=.63,lw=.9)
-        ax.barh(y,r.gained,color=color,height=.63)
-        ax.text(-r.lost-pad,y,str(r.lost),ha='right',va='center',fontsize=8)
-        ax.text(r.gained+pad,y,str(r.gained),ha='left',va='center',fontsize=8)
-    ax.set_title(f'{letter}   {dict(core="CASF", ref="PDBbind")[cohort]} {cohort} ({int(d.n.iloc[0]):,})',loc='left',pad=12)
-    ax.axvline(0,color=INK,lw=.8)
-    ax.set_xlim(-d.lost.max()-5*pad,d.gained.max()+5*pad)
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda x,pos:f'{abs(x):g}'))
-    ax.set_xlabel('Stored only  ←  Ligands  →  Generated only',labelpad=10)
-    ax.grid(axis='x',color='#E7EBEE',lw=.6);ax.set_axisbelow(True)
-axes[0].set_yticks(range(len(order)),[styles[k][0] for k in order]);axes[0].invert_yaxis()
-save(fig,'recovery-gains-losses')
+
+def recovery_gains_losses():
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 3.05), sharey=True)
+    fig.subplots_adjust(left=.198, right=.99, bottom=.089, top=.845, wspace=.135)
+    ink, muted = '#15334B', '#466073'
+    panels = [('core', 'A   CASF core', 1), ('ref', 'B   PDBbind ref', 10)]
+    for ax, (cohort, title, scale) in zip(axes, panels):
+        panel = changes[changes.cohort == cohort].set_index('method').loc[keys]
+        ax.set_title(f'{title} ({panel.n.iloc[0]:,} ligands)', loc='center',
+                     pad=17, fontsize=9.5, color=ink, weight='bold')
+        # Keep the zero lines and tick positions aligned. Ref counts use a tenfold scale.
+        ticks = np.arange(-10, 16, 5) * scale
+        ax.set_xticks(ticks, [str(abs(t)) for t in ticks])
+        ax.set_xlim(-15.5 * scale, 19.5 * scale)
+        ax.set_ylim(len(keys) - .5, -.5)
+        ax.spines['left'].set_visible(False)
+        ax.spines['bottom'].set_color('#AEBFCC')
+        ax.tick_params(axis='y', length=0, pad=4, labelsize=8.4, colors=ink)
+        ax.tick_params(axis='x', length=2.2, pad=3, labelsize=7.5, colors=muted)
+        ax.grid(axis='x', color='#E0E9EF', lw=.56)
+        ax.set_axisbelow(True)
+        ax.axvline(0, color=ink, lw=.85, zorder=3)
+        ax.axhline(keys.index('loqi_raw') - .5, color='#CEDCE4', lw=.55)
+        for x, label, alignment in [(-6, '←  Stored only', 'right'), (6, 'Generated only  →', 'left')]:
+            ax.annotate(label, (0, 1), xycoords=ax.get_xaxis_transform(),
+                        xytext=(x, 2), textcoords='offset points', ha=alignment,
+                        va='bottom', fontsize=8, color=muted)
+        for y, (key, row) in enumerate(panel.iterrows()):
+            color = styles[key][1]
+            if row.lost:
+                ax.barh(y, -row.lost, color='white', edgecolor=color, hatch='///', height=.6, lw=.75)
+            ax.barh(y, row.gained, color=color, height=.6)
+            for end, gap, align in [(-row.lost, -3, 'right'), (row.gained, 3, 'left')]:
+                ax.annotate(str(abs(end)), (end, y), xytext=(gap, 0), textcoords='offset points',
+                            ha=align, va='center', fontsize=8, color=ink,
+                            bbox=dict(fc='white', ec='none', pad=.25))
+    axes[0].set_yticks(range(len(keys)), [styles[key][0] for key in keys])
+    save(fig, 'recovery-gains-losses')
+
+
+recovery_gains_losses()
 
 fig,axes=plt.subplots(1,2,figsize=(8,3.5))
 fig.subplots_adjust(left=.14,right=.98,bottom=.34,top=.89,wspace=.55)
