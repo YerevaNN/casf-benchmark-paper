@@ -32,10 +32,13 @@ alongside mean cluster counts at 0.5 Å. One minimized torsion value below
 Figure S1 uses the archived per-entry files for [CASF core](../../energy-data/per_molecule.csv)
 and [PDBbind ref](../core-ref-protocol/ref/per_molecule.csv). Both panels use
 the passing ensembles at each entry's ChEMBL count, including the stored
-baseline in a separate row. The shared scale is linear through 1 kcal/mol
-to include zeros and logarithmic above 1. Vertical offsets separate dots
-within rows. All three panels order generators by increasing mean cluster
-count on that panel's measurable entries.
+baseline in a separate row. Each row reports the number of entries with a
+defined energy SD and the mean cluster count at 0.5 Å for those same entries.
+The boxes and median ticks show the middle 50% and median of the entry SDs.
+Quartiles use linear interpolation on the original values, including zeros
+and extremes. All displayed quartiles are positive and share a logarithmic
+scale. Both panels follow increasing CASF core mean cluster count. Figure 2
+retains the PLINDER ordering. The plotted summaries are in `figure-points.csv`.
 
 Protocol/source checks are in `protocol-audit.json`; rendering input/output hashes
 are in `rendered-files.json`. Source snapshots are evidence, not pipeline entry points.

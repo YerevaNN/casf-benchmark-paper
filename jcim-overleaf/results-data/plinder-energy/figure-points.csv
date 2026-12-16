@@ -41,6 +41,28 @@ core,FlowR,median_energy_std,11.590867674680114,94
 core,Torsion raw,median_energy_std,40.50150047575613,94
 core,Qwen 1.7B FSQ,median_energy_std,15.665414070078931,94
 core,ChEMBL3D-PB,median_energy_std,2.6893698646152,94
+core,RDKit minimized,q25_energy_std,1.0152698396152615,94
+core,Torsion minimized,q25_energy_std,0.7884722408688434,94
+core,LoQI,q25_energy_std,1.5931799549679486,94
+core,MCF drugs-L,q25_energy_std,2.5393990157452624,93
+core,NExT-Mol DMT-L,q25_energy_std,2.4825063139831087,92
+core,RDKit raw,q25_energy_std,4.499339022177738,94
+core,Torsional Diffusion,q25_energy_std,5.801971891171484,94
+core,FlowR,q25_energy_std,2.974134492202267,94
+core,Torsion raw,q25_energy_std,11.688175848358233,94
+core,Qwen 1.7B FSQ,q25_energy_std,4.833078144723614,94
+core,ChEMBL3D-PB,q25_energy_std,0.9329448096655597,94
+core,RDKit minimized,q75_energy_std,5.1087436774606525,94
+core,Torsion minimized,q75_energy_std,5.844985805102629,94
+core,LoQI,q75_energy_std,6.655528572374035,94
+core,MCF drugs-L,q75_energy_std,9.431803420340684,93
+core,NExT-Mol DMT-L,q75_energy_std,7.862846213478095,92
+core,RDKit raw,q75_energy_std,15.563537419307739,94
+core,Torsional Diffusion,q75_energy_std,100.88526587860649,94
+core,FlowR,q75_energy_std,20.995432498307405,94
+core,Torsion raw,q75_energy_std,98.23562542825388,94
+core,Qwen 1.7B FSQ,q75_energy_std,31.10113655232347,94
+core,ChEMBL3D-PB,q75_energy_std,4.409052770674621,94
 ref,RDKit minimized,mean_clusters_0p5,22.980824544582934,1043
 ref,Torsion minimized,mean_clusters_0p5,22.08724832214765,1043
 ref,LoQI,mean_clusters_0p5,23.07758620689655,1044
@@ -63,3 +85,25 @@ ref,FlowR,median_energy_std,9.037717281142488,1040
 ref,Torsion raw,median_energy_std,31.108173747706363,1039
 ref,Qwen 1.7B FSQ,median_energy_std,13.859713850327235,1043
 ref,ChEMBL3D-PB,median_energy_std,2.837514504371126,1044
+ref,RDKit minimized,q25_energy_std,1.1740386919545613,1043
+ref,Torsion minimized,q25_energy_std,1.265560141064956,1043
+ref,LoQI,q25_energy_std,1.4200767656901323,1044
+ref,MCF drugs-L,q25_energy_std,2.648539002175853,1032
+ref,NExT-Mol DMT-L,q25_energy_std,2.5217262373501996,1032
+ref,RDKit raw,q25_energy_std,4.363623638186251,1044
+ref,Torsional Diffusion,q25_energy_std,6.145175930870774,1037
+ref,FlowR,q25_energy_std,2.4623271467946872,1040
+ref,Torsion raw,q25_energy_std,8.09118455153478,1039
+ref,Qwen 1.7B FSQ,q25_energy_std,5.2755007099294335,1043
+ref,ChEMBL3D-PB,q25_energy_std,1.535708894631145,1044
+ref,RDKit minimized,q75_energy_std,5.303415887412676,1043
+ref,Torsion minimized,q75_energy_std,5.2927302149618205,1043
+ref,LoQI,q75_energy_std,5.433945428010851,1044
+ref,MCF drugs-L,q75_energy_std,8.272009518649696,1032
+ref,NExT-Mol DMT-L,q75_energy_std,7.509785946637557,1032
+ref,RDKit raw,q75_energy_std,14.25378496441899,1044
+ref,Torsional Diffusion,q75_energy_std,67.38022506339261,1037
+ref,FlowR,q75_energy_std,22.96525144957962,1040
+ref,Torsion raw,q75_energy_std,104.649613611207,1039
+ref,Qwen 1.7B FSQ,q75_energy_std,36.82941059909773,1043
+ref,ChEMBL3D-PB,q75_energy_std,4.714029271084985,1044

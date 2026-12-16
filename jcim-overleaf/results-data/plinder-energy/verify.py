@@ -34,13 +34,16 @@ for r in summary.itertuples():
         rtol=1e-12,
     )
 points = pd.read_csv(HERE / 'figure-points.csv')
-assert len(points) == 64
+assert not points.duplicated(['cohort', 'method', 'metric']).any()
+assert set(points.cohort) == {'plinder', 'core', 'ref'}
 for cohort, data in [
     ('plinder', summary),
     ('core', pd.read_csv(PAPER / 'energy-data/summary.csv')),
     ('ref', pd.read_csv(PAPER / 'results-data/core-ref-protocol/ref/summary.csv')),
 ]:
+    metrics = {'mean_clusters_0p5', 'median_energy_std'}
     if cohort != 'plinder':
+        metrics.update(['q25_energy_std', 'q75_energy_std'])
         root = PAPER / ('energy-data' if cohort == 'core' else 'results-data/core-ref-protocol/ref')
         entries = pd.read_csv(root / 'per_molecule.csv')
         assert not entries.duplicated(['method', 'mol_id']).any()
@@ -52,11 +55,17 @@ for cohort, data in [
             defined = group.loc[group.n_energy.gt(0)]
             assert len(defined) == row.n_molecules == defined.clusters_0p5.count()
             assert defined.n_energy.sum() == row.n_conformers
+            assert np.isfinite(defined.std_energy).all() and (defined.std_energy >= 0).all()
+            data.loc[row.Index, ['q25_energy_std', 'q75_energy_std']] = np.quantile(
+                defined.std_energy, [.25, .75], method='linear',
+            )
             np.testing.assert_allclose(
                 [defined.std_energy.median(), defined.clusters_0p5.mean()],
                 [row.median_energy_std, row.mean_clusters_0p5], rtol=1e-12,
             )
-    for r in points[points.cohort.eq(cohort)].itertuples():
+    plotted = points[points.cohort.eq(cohort)]
+    assert set(plotted.metric) == metrics and len(plotted) == len(data) * len(metrics)
+    for r in plotted.itertuples():
         original = data[data.label.eq(r.method)].iloc[0]
         np.testing.assert_allclose(r.value, original[r.metric], rtol=1e-12)
         assert r.n_molecules == original.n_molecules
@@ -73,4 +82,4 @@ assert hashlib.sha256((HERE / 'source-plinder-panel.py').read_bytes()).hexdigest
 assert audit['protocol']['coordinate_optimization'] is False
 for function in ['common_hydrogen_mmff_energy', 'energy_summary']:
     assert all(audit['function_comparisons'][function].values())
-print('Verified PLINDER, CASF core and PDBbind ref records, 64 plotted summaries and both figures.')
+print(f'Verified PLINDER, CASF core and PDBbind ref records, {len(points)} plotted summaries and both figures.')
