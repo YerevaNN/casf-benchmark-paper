@@ -16,7 +16,7 @@ Tables S9 and S10 give detailed diversity and recovery measurements.
 Table S12 reports both targets with Best RMSD and cluster counts.
 [Figure 2 and Figure S1](results-data/plinder-energy/README.md) show energy
 dispersion by ligand on PLINDER and by entry on CASF core and PDBbind ref.
-Figure S2 shows PLINDER matching distances across sampling budgets.
+The [PLINDER matching distances](results-data/plinder-sampling/README.md) are archived for all 63 budgets.
 Table S17 gives the selected 9:1 benchmark schedule. Table S20 gives the
 executed production budgets by generator.
 Table S23 summarizes the [10% ChEMBL34 release](results-data/production-validation/README.md#release-sample).

@@ -51,7 +51,7 @@ for cohort,path in [('core','figure-data/candidates/core-entries.csv'),('ref','r
 pl=pd.read_csv(HERE/'plinder-by-molecule.csv')
 assert len(pl)==220 and pl.label.nunique()==10 and pl.smiles.nunique()==22
 assert not pl.label.isin(['torsion_raw_druglike','torsion_minimized_22_druglike']).any()
-# Figure S5 compares unrounded fractions within ligands, before validity filtering.
+# The paired PLINDER figure compares unrounded fractions within ligands, before validity filtering.
 qwen = pl[pl.label == 'qwen_1p7b_v2_coordtoken_step41054'].set_index('name')
 loqi = pl[pl.label == 'loqi_druglike'].set_index('name').loc[qwen.index]
 assert len(qwen) == 22 and qwen.smiles.equals(loqi.smiles)
@@ -89,7 +89,7 @@ tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
-assert figures==['core-ref-energy','plinder-mat-r-budget','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-thresholds','supporting-plinder-validity','qwen-size-representation','cdpkit-all-family-coverage','cdpkit-generator-separation','production-cluster-retention'],figures
+assert figures==['core-ref-energy','supporting-gains-losses','supporting-composition','supporting-plinder-coverage','plinder-thresholds','supporting-plinder-validity','qwen-size-representation','cdpkit-all-family-coverage','cdpkit-generator-separation','production-cluster-retention'],figures
 assert 'figures/candidates/' not in si
 for forbidden in ['Mean median','tab:supporting-druglike','tab:size','tab:supporting-rmsd','fig:datasets','fig:generation-runtime','tab:pharmacophore-mixture']:
     assert forbidden not in si
