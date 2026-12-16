@@ -1,15 +1,12 @@
 % Sampling-budget analysis in the main figure sequence.
-The relative performance of the generators changed with the sampling budget
-(Figure~\ref{fig:sampling-budget}B,C). With 10 candidates per ligand,
-LoQI had the highest expected recovery on core and ref among the four
-generators shown. At 100 candidates, Qwen had overtaken LoQI on ref,
-while LoQI still led on core. On PLINDER,
-LoQI's advantage over Qwen in expected reference coverage narrowed from
+Qwen's advantage on core and ref emerged as the budget increased.
+At a fixed budget of 10 candidates per ligand, LoQI had the highest
+expected recovery on both panels among the four generators in
+Figure~\ref{fig:sampling-budget}B,C. By 100 candidates, Qwen had
+overtaken LoQI on ref, while LoQI still led on core. On PLINDER,
+LoQI's lead over Qwen in expected reference coverage narrowed from
 13.4 percentage points at 10 conformers to 0.8 points at 1,000
-(Figure~\ref{fig:sampling-budget}A). At 10 conformers, LoQI had a lower
-expected MAT-R than Qwen (0.762 versus 0.824~\AA{}). At 1,000 conformers,
-Qwen had the lower MAT-R (0.396 versus 0.417~\AA{},
-Table~\ref{tab:plinder-ensembles}).
+(Figure~\ref{fig:sampling-budget}A).
 
 \begin{figure}[!htbp]
 \centering
