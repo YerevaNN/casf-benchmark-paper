@@ -73,8 +73,11 @@ def save(fig, name):
     plt.close(fig)
 
 
-fig, axes = plt.subplots(1, 3, figsize=(9, 2.8))
-fig.subplots_adjust(left=.067, right=.979, top=.75, bottom=.22, wspace=.285)
+plt.rcParams.update({'axes.titlesize': 11, 'axes.labelsize': 9.8,
+                     'xtick.labelsize': 9.3, 'ytick.labelsize': 9.3,
+                     'axes.labelcolor': '#142E43', 'text.color': '#142E43'})
+fig, axes = plt.subplots(1, 3, figsize=(9, 2.95))
+fig.subplots_adjust(left=.072, right=.979, top=.74, bottom=.23, wspace=.33)
 for ax, title in zip(axes, ['A   PLINDER', 'B   CASF core', 'C   PDBbind ref']):
     ax.set_title(title, loc='left', weight='bold', pad=7)
 curves(axes[0], plinder, 'coverage')
@@ -82,9 +85,9 @@ for ax, source in zip(axes[1:], [core, ref]):
     data = pd.read_csv(source / 'recovery_curves.csv')
     curves(ax, data[data.threshold.eq(display['hit_threshold'])], 'recovery')
     reference = json.loads((source / 'reference.json').read_text())['hit_rates']['0.75']
-    ax.axhline(100 * reference, color='#637282', lw=1.15, ls=(0, (5, 3)), label='Stored ChEMBL3D-PB')
+    ax.axhline(100 * reference, color=palette['chembl3d_gt_pb'][1], lw=1.15, ls=(0, (5, 3)), label='Stored ChEMBL3D-PB')
 handles, labels = axes[1].get_legend_handles_labels()
-fig.legend(handles, labels, loc='upper center', ncol=5, frameon=False, fontsize=9.4,
+fig.legend(handles, labels, loc='upper center', ncol=5, frameon=False, fontsize=10.1,
            handlelength=2.35, handletextpad=.55, columnspacing=1.8)
 save(fig, display['figure_name'])
 

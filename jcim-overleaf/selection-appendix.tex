@@ -17,12 +17,14 @@ are sequential and mutually exclusive, so a structure rejected at an earlier sta
 is not counted again. These are panel-selection counts, before
 generation or PoseBusters filtering of conformer ensembles.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
 \centering
 \caption{Structure selection for the core and ref panels. Exclusion rows give the
 number removed at that step; retained rows give the number remaining.}
 \label{tab:selection-counts}
-\begin{tabular}{@{}p{0.70\linewidth}rr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
 Selection step & Core & Ref \\
 \midrule
@@ -41,7 +43,7 @@ Removed by selecting one crystal per ligand identity & 0 & 192 \\
 \midrule
 Final evaluation complexes & 94 & 1,044 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 The matching procedure reads the supplied MOL2 structures with RDKit and generates

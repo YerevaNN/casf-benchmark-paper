@@ -81,9 +81,9 @@ ChEMBL34 structures, grouped by total atom count including hydrogens.}
 Measure & Qwen & LoQI & Qwen & LoQI \\
 \midrule
 """
-    for index, (label, key, percent) in enumerate(rows):
-        if index % 2 == 0:
-            text += '\\rowcolor{tableShade}\n'
+    for label, key, percent in rows:
+        if key == 'molecules_with_any_valid':
+            text += '\\midrule\n'
         values = [f'{100*data[name][key]:.2f}' if percent else f'{data[name][key]:,}'
                   for name in columns]
         text += label + ' & ' + ' & '.join(values) + r' \\' + '\n'

@@ -16,7 +16,7 @@ def head(labels):
     return row([r"\shortstack{" + label + "}" for label in labels])
 
 
-def table(name, label, title, labels, body, note, group="", size="small"):
+def table(name, label, title, labels, body, note, group=""):
     prefix = (
         r"""\begin{table*}[!htbp]
 \centering
@@ -27,12 +27,9 @@ def table(name, label, title, labels, body, note, group="", size="small"):
         + label
         + r"""}
 \par\smallskip
-\sffamily """
-        + chr(92)
-        + size
-        + r"""
+\sffamily\footnotesize
 \setlength{\tabcolsep}{2.3pt}
-\renewcommand{\arraystretch}{1.28}
+\renewcommand{\arraystretch}{1.14}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l"""
         + "r" * (len(labels) - 1)
         + r"""@{}}
@@ -65,9 +62,9 @@ def table(name, label, title, labels, body, note, group="", size="small"):
 
 def color(i):
     if i == 8:
-        return r"\cellcolor[HTML]{E3F1FA}"
+        return r"\cellcolor{qwenTint}"
     if i == 9:
-        return r"\cellcolor[HTML]{FEEFE3}"
+        return r"\cellcolor{loqiTint}"
     return ""
 
 
@@ -132,7 +129,7 @@ if __name__ == "__main__":
             else:
                 cells.append(f"{fixed:.1f}")
                 gain = f"{fixed - matched:+.1f}"
-                cells.append(r"\cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{" + gain + "}}")
+                cells.append(r"\cellcolor{combinedTint}\textcolor{gainInk}{\textbf{" + gain + "}}")
         body.append(row(cells))
     table(
         "recovery",
@@ -149,7 +146,7 @@ if __name__ == "__main__":
     for i, (label, x) in enumerate(t3.iterrows()):
         if i == 3:
             body.append(r"\midrule")
-        shade = r"\cellcolor[HTML]{E2F1EE}" if i in [2, 3] else ""
+        shade = r"\cellcolor{combinedTint}" if i in [2, 3] else ""
         cells = [f"{v:,}" for v in x]
         if shade:
             cells[-1] = r"\textbf{" + cells[-1] + "}"
@@ -200,5 +197,4 @@ if __name__ == "__main__":
         ],
         body,
         r"""The two count columns pool all conformers. Other columns average the full supplied ensembles with equal weight per ligand. Largest gives the fraction in the largest 1.0~\AA{} cluster. Coverage and precision here use the stricter 0.5~\AA{} cutoff. MAT-P averages the distance from each generated conformer to the nearest experimental reference.""",
-        size="footnotesize",
     )

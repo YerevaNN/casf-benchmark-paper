@@ -7,7 +7,7 @@ We grouped ligand instances in the PLINDER 2024-06/v2 file
 stereoisomers. The physicochemical criteria in Table~\ref{tab:plinder23-screen}
 retained 25,392 of 51,280 identities (49.5\%).
 
-\input{tables/plinder23-screen}
+\input{\manuscriptroot tables/plinder23-screen}
 
 We ranked eligible ligands by the number of distinct PDB entries, breaking ties
 by the number of PLINDER systems. This ordering limits the influence of structures
@@ -34,6 +34,9 @@ staurosporine structure (PDB 2OIC). Removing these three singletons left
 \textbf{1,067 reference conformations}. We aligned the retained structures
 for each ligand using a fixed triplet of anchor atoms.
 
+\input{\manuscriptroot tables/plinder23-molecules}
+\FloatBarrier
+
 The retained references span 552 distinct PDB entries and 1,045 PLINDER systems
 (Table~\ref{tab:plinder23-molecules}).
 A system can contain several ligand instances, and different systems can contain
@@ -46,5 +49,3 @@ descriptors, and selection frequencies. The file \texttt{plinder22-summary.csv}
 gives the minimum, median, and maximum for each descriptor. The source file index and reference
 manifest link each representative to its PDB entry, PLINDER system, and group
 members.
-
-\input{tables/plinder23-molecules}

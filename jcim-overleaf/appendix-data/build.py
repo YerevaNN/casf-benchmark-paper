@@ -9,6 +9,7 @@ import json
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle
 import numpy as np
 import pandas as pd
@@ -176,8 +177,8 @@ def paired_coverage():
     np.testing.assert_array_equal(qwen.num_true_confs, loqi.num_true_confs)
     gaps = qwen.cov_r_0p75 - loqi.cov_r_0p75
     examples = gaps.abs().nlargest(2).index
-    blue, orange, neutral = '#0072B2', '#CE6024', '#DCE6EE'
-    ink, muted, rule = '#18344E', '#516980', '#D7E2E9'
+    blue, orange, neutral = styles[QWEN][1], styles['loqi_raw'][1], '#DCE6EE'
+    ink, muted, rule = '#142E43', '#435E71', '#D7E2E9'
     # Layout in points so the bar counts and fraction columns share baselines.
     fig = plt.figure(figsize=(7.2, 111/72))
     ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 518.4), ylim=(111, 0))
@@ -211,8 +212,8 @@ def paired_coverage():
     label(477, 25.7, 'Matching samples', 7.55, muted, align='center')
     for y, ligand in zip([52.5, 88], examples):
         label(248, y, names[ligand], 8.3)
-        for dy, source, data, color, shade in [(-8.2, 'Qwen', qwen, blue, '#E3F2FA'),
-                                               (8.2, 'LoQI', loqi, orange, '#FFF0E5')]:
+        for dy, source, data, color, shade in [(-8.2, 'Qwen', qwen, blue, '#E3F1FA'),
+                                               (8.2, 'LoQI', loqi, orange, '#FEEFE3')]:
             row = data.loc[ligand]
             higher = row.cov_r_0p75 == max(qwen.at[ligand, 'cov_r_0p75'], loqi.at[ligand, 'cov_r_0p75'])
             if higher:
@@ -270,8 +271,10 @@ def plinder_validity():
     fig = plt.figure(figsize=(width / 72, (bottom + 1) / 72))
     ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(bottom + 1, 0))
     ax.axis('off')
-    ink, muted, rule = '#0E273A', '#516980', '#AABECB'
-    colors = plt.get_cmap('Blues_r')
+    ink, muted, rule = '#142E43', '#435E71', '#AABECB'
+    # A dark warm cell marks a low pass rate. Blue encodes high recovery in Figure 4.
+    colors = LinearSegmentedColormap.from_list(
+        'validity', ['#8F2B34', '#BB4E3D', '#F2B39A', '#FCE2D5', '#F8FAFC'])
 
     def text(x, y, label, size=8, color=ink, bold=False, align='center'):
         ax.text(x, y, label, ha=align, va='center', color=color, fontsize=size,
@@ -285,23 +288,25 @@ def plinder_validity():
     for j, title in [(0, 'RDKit'), (2, 'Torsion')]:
         text((edges[j] + edges[j + 2]) / 2, 5.9, title, 8, bold=True)
         ax.hlines(11.5, edges[j] + 2, edges[j + 2] - 2, color=rule, lw=.55)
-    for j, (_, label, _) in enumerate(columns):
+    header_colors = {styles[k][0]: styles[k][1] for k in (QWEN, 'loqi_raw')}
+    for j, (method, label, _) in enumerate(columns):
         if j < 4:
             text(centers[j], 17.7, label, 7.4)
         else:
-            text(centers[j], 11.5, label, 7.5, bold=True)
+            color = header_colors.get(method, ink)
+            text(centers[j], 11.5, label, 7.5, color=color, bold=True)
 
     ax.pcolormesh(edges, top + np.arange(len(names) + 1) * row_height, values,
                   cmap=colors, vmin=0, vmax=100, edgecolors='white', linewidth=.52)
     # Subtle rules help the eye follow a ligand across all ten columns.
     ax.hlines(top + np.arange(5, len(names), 5) * row_height, 1, width - 1,
-              color='#BFCFD9', lw=.4)
+              color='#BFCFD9', lw=.5)
     for i, ligand in enumerate(names):
         y = top + (i + .5) * row_height
         text(1, y, ligand, 8.1, align='left')
         for j, value in enumerate(values[i]):
             label = f'{value:.1f}' if 0 < value < 100 else f'{value:.0f}'
-            color = 'white' if value < 35 else '#657B8A' if value == 100 else ink
+            color = 'white' if value < 32 else '#597084' if value == 100 else ink
             text(centers[j], y, label, 8, color)
     ax.hlines([top, bottom], 1, width - 1, color=muted, lw=.65)
     save(fig, 'plinder-validity')

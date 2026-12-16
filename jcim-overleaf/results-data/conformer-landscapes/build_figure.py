@@ -18,7 +18,7 @@ palette = json.loads((PAPER / 'sampling-data/palette.json').read_text())
 colors = {v[0]: v[1] for v in palette.values()}
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 8,
                      'pdf.fonttype': 42, 'svg.fonttype': 'none',
-                     'text.color': '#29323C', 'axes.labelcolor': '#29323C'})
+                     'text.color': '#142E43', 'axes.labelcolor': '#142E43'})
 
 
 def render():
@@ -43,7 +43,7 @@ def render():
         heading = fig.add_subplot(grid[row * 2, :])
         heading.axis('off')
         heading.text(0, .5, f'{name} · {len(ri)} references · {np.mean(counts):.1f} clusters at 0.5 Å',
-                     va='center', fontsize=9, fontweight='medium')
+                     va='center', fontsize=8.6, fontweight='bold')
         for col, (page_key, method) in enumerate(selected):
             ax = fig.add_subplot(grid[row * 2 + 1, col])
             label = DATA['methods'][method]
@@ -64,7 +64,7 @@ def render():
                 spine.set_color('#BFC6CD')
                 spine.set_linewidth(.6)
             ax.set_title(f"{'ABCD'[row * len(selected) + col]}  {label}",
-                         loc='left', fontsize=8, pad=5)
+                         loc='left', fontsize=8, weight='bold', color=colors[label], pad=5)
             ax.text(.03, .97, f'COV-R {(r <= .75).mean():.1%}\nCOV-P {(g <= .75).mean():.1%}',
                     transform=ax.transAxes, va='top', fontsize=7.5, linespacing=1.3,
                     bbox={'facecolor': 'white', 'edgecolor': 'none', 'alpha': .9, 'pad': 1.5})

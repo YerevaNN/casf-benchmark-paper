@@ -44,13 +44,13 @@ for i, method in enumerate(METHODS):
     if baseline:
         paired.append(r'\hdashline')
         secondary.append(r'\hdashline')
-    elif i % 2 == 0:
-        secondary.append(r'\rowcolor{tableShade}')
+    elif i:
+        paired.append(r'\addlinespace[2pt]')
+        if i in (4, 8):
+            secondary.append(r'\midrule')
 
     extra = [method]
     for budget in (['chembl_count'] if baseline else ['chembl_count', 'fixed']):
-        if not baseline and i % 2 == 0:
-            paired.append(r'\rowcolor{tableShade}')
         target = 'Stored' if baseline else 'ChEMBL' if budget == 'chembl_count' else '1,000'
         cells = [method if budget == 'chembl_count' else '', target]
         for cohort in ('core', 'ref'):

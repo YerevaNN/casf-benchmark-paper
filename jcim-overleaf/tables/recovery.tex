@@ -3,27 +3,27 @@
 \caption{Recovery (\%) of bound conformations within 0.75~\AA{} at two candidate targets.}
 \label{tab:recovery}
 \par\smallskip
-\sffamily \small
+\sffamily\footnotesize
 \setlength{\tabcolsep}{2.3pt}
-\renewcommand{\arraystretch}{1.28}
+\renewcommand{\arraystretch}{1.14}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
 & \multicolumn{3}{c}{\textbf{CASF core (94)}} & \multicolumn{3}{c}{\textbf{PDBbind ref (1,044)}} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 \shortstack{Generator} & \shortstack{ChEMBL count} & \shortstack{1,000} & \shortstack{Gain (pp)} & \shortstack{ChEMBL count} & \shortstack{1,000} & \shortstack{Gain (pp)} \\
 \midrule
-RDKit raw & 66.0 & 80.9 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+14.9}} & 67.5 & 81.0 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+13.5}} \\
-RDKit minimized & 70.2 & 78.7 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+8.5}} & 67.5 & 76.2 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+8.7}} \\
-Torsion raw & 66.0 & 78.7 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+12.8}} & 58.7 & 76.5 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+17.8}} \\
-Torsion minimized & 68.1 & 79.8 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+11.7}} & 65.1 & 76.4 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+11.3}} \\
+RDKit raw & 66.0 & 80.9 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+14.9}} & 67.5 & 81.0 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+13.5}} \\
+RDKit minimized & 70.2 & 78.7 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+8.5}} & 67.5 & 76.2 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+8.7}} \\
+Torsion raw & 66.0 & 78.7 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+12.8}} & 58.7 & 76.5 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+17.8}} \\
+Torsion minimized & 68.1 & 79.8 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+11.7}} & 65.1 & 76.4 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+11.3}} \\
 \midrule
-Torsional Diffusion & 73.4 & 89.4 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+16.0}} & 68.7 & 85.8 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+17.1}} \\
-MCF drugs-L & 71.3 & 86.2 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+14.9}} & 69.8 & 83.8 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+14.0}} \\
-NExT-Mol DMT-L & 76.6 & 86.2 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+9.6}} & 70.1 & 84.2 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+14.1}} \\
-FlowR & 70.2 & 86.2 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+16.0}} & 64.8 & 85.2 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+20.4}} \\
+Torsional Diffusion & 73.4 & 89.4 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+16.0}} & 68.7 & 85.8 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+17.1}} \\
+MCF drugs-L & 71.3 & 86.2 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+14.9}} & 69.8 & 83.8 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+14.0}} \\
+NExT-Mol DMT-L & 76.6 & 86.2 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+9.6}} & 70.1 & 84.2 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+14.1}} \\
+FlowR & 70.2 & 86.2 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+16.0}} & 64.8 & 85.2 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+20.4}} \\
 \midrule
-Qwen 1.7B FSQ & 79.8 & 92.6 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+12.8}} & 75.6 & 91.7 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+16.1}} \\
-LoQI & 74.5 & 86.2 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+11.7}} & 73.1 & 86.3 & \cellcolor[HTML]{EFF7F5}\textcolor[HTML]{00675F}{\textbf{+13.2}} \\
+Qwen 1.7B FSQ & 79.8 & 92.6 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+12.8}} & 75.6 & 91.7 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+16.1}} \\
+LoQI & 74.5 & 86.2 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+11.7}} & 73.1 & 86.3 & \cellcolor{combinedTint}\textcolor{gainInk}{\textbf{+13.2}} \\
 \midrule
 ChEMBL3D-PB & 78.7 & --- & --- & 78.3 & --- & --- \\
 \bottomrule

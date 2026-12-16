@@ -50,7 +50,7 @@ plt.rcParams.update(
         "svg.fonttype": "none",
         "svg.hashsalt": "qwen-combined",
         "savefig.facecolor": "white",
-        "text.color": "#25313D",
+        "text.color": "#142E43",
         "lines.solid_capstyle": "round",
     }
 )
@@ -58,13 +58,13 @@ W, H = 540, 341
 fig = plt.figure(figsize=(W / 72, H / 72))
 ax = fig.add_axes([0, 0, 1, 1], xlim=(0, W), ylim=(H, 0))
 ax.axis("off")
-ink = "#25313D"
-muted = "#536271"
+ink = "#142E43"
+muted = "#435E71"
 grid = "#DFE5EA"
 rule = "#ABB6C0"
 reps = ["Binned", "FSQ"]
 colors = ["#AA589B", "#0072B2"]
-highlight = "#C75B19"
+highlight = "#006E68"
 
 
 def txt(x, y, s, size=8, c=ink, align="left", weight="normal", white=False, **kw):
@@ -198,9 +198,9 @@ def draw_ligands(j, a, b):
         xend = xt - 3 if ha == "left" else xt + 3
         if name == selected[0] and j == 1:
             xend = xt + 5
-            line(x, y, xend, yt - 6, "#BD794F", 0.7, z=3)
+            line(x, y, xend, yt - 6, "#45968F", 0.7, z=3)
         else:
-            line(x, y, xend, yt, "#BD794F", 0.7, z=3)
+            line(x, y, xend, yt, "#45968F", 0.7, z=3)
         txt(xt, yt, name, 7.65, ink, ha, "bold", white=True)
 
 

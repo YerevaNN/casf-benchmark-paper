@@ -22,7 +22,7 @@ Section & & Page \\
 \section{Evaluation panels}
 \label{sec:si-panels}
 \input{\manuscriptroot selection-appendix}
-\clearpage
+\FloatBarrier
 \input{\manuscriptroot plinder23-appendix}
 \clearpage
 
@@ -30,16 +30,18 @@ Section & & Page \\
 \label{sec:si-generators}
 \input{\manuscriptroot tables/generation-methods}
 \input{\manuscriptroot training-appendix}
-\clearpage
+\FloatBarrier
 
 \input{\manuscriptroot evaluation-protocol-appendix}
-\clearpage
+\FloatBarrier
 
 \section{Supporting structural analyses}
 \label{sec:si-structural}
 \subsection{Ensemble sizes, diversity and reference matching}
 \input{\manuscriptroot tables/two-targets}
+\FloatBarrier
 \input{\manuscriptroot tables/core-ref-secondary}
+\FloatBarrier
 
 \begin{figure}[!htbp]
 \centering
@@ -55,6 +57,7 @@ separately.}
 \label{fig:core-ref-energy}
 \end{figure}
 \input{\manuscriptroot supporting-analyses}
+\FloatBarrier
 \input{\manuscriptroot plinder-thresholds-appendix}
 \input{\manuscriptroot plinder-validity-appendix}
 \clearpage

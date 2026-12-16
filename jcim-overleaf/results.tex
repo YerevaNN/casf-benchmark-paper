@@ -32,6 +32,7 @@ clusters per ligand, yet Best RMSD ranged from 0.55~\AA{} for Qwen to
 close to the bound conformation as Qwen on average with half as many
 clusters (Supporting Table~\ref{tab:two-targets}).
 
+\FloatBarrier
 \diversityfigure
 
 Geometric diversity alone also gave little indication of how widely
@@ -50,14 +51,13 @@ for LoQI to 60.0~kcal/mol for Qwen.
 
 \energyfigure
 
+\FloatBarrier
 Across generators, a higher cluster count did not consistently predict
 closer matches to bound conformations. Within each generator, however,
 increasing the candidate target from the ligand-specific ChEMBL count to
 1,000 improved recovery at 0.75~\AA{} on both core and ref. Gains ranged
 from 8.5 to 20.4 percentage points across the two panels
 (Table~\ref{tab:recovery}).
-
-\input{\manuscriptroot tables/recovery}
 
 At the ChEMBL count, the stored ChEMBL3D ensembles recovered more
 bound conformations on ref than any generator at both 0.75 and
@@ -68,6 +68,8 @@ Qwen recovered 155 bound conformations that ChEMBL3D missed, while
 ChEMBL3D recovered 15 that Qwen missed
 (Supporting Figure~\ref{fig:supporting-gains-losses}).
 
+\input{\manuscriptroot tables/recovery}
+\FloatBarrier
 \input{\manuscriptroot sampling-figure-options}
 
 Even at 1,000 candidates, recovery fell sharply with increasing ligand
@@ -81,6 +83,7 @@ groups.
 
 \sizefigure
 
+\FloatBarrier
 A single close match sufficed to recover a ligand on core or ref,
 regardless of how often the generator sampled that shape. For the PLINDER
 ligands, we could also measure how frequently generated conformers
@@ -101,6 +104,7 @@ together they covered two-thirds of the observed conformations. For Qwen,
 1.1\% of the conformers accounted for 42.7\% coverage.
 
 \conformerlandscapefigure
+\FloatBarrier
 
 Across PLINDER, LoQI had higher sample precision for 16 of the 22 ligands.
 For reference coverage, the two generators tied on 11 ligands, and the
@@ -136,6 +140,8 @@ At 1,000 conformers, the point estimate favored Qwen over LoQI by
 2.85 percentage points, although the paired interval included zero
 (Supporting Table~\ref{tab:cdpkit-shared-contrasts}).
 
+\mixturepolicyfigure
+
 At this larger budget, the 90:10, 75:25, and 50:50 Qwen/LoQI mixtures
 covered 93.40--93.70\% of the queries, close to the 92.70\% obtained
 with Qwen alone. All three mixtures exceeded the stronger RDKit control.
@@ -156,8 +162,7 @@ Of the mixtures with similar query coverage, 90:10 retained the most
 clusters, nearly as many as Qwen alone. We therefore selected this
 ratio for the subsequent analysis of sampling budgets.
 
-\mixturepolicyfigure
-
+\FloatBarrier
 The choice of mixture left open how many conformers to generate for
 each ligand. On PDBbind ref, where recovery declined with increasing
 flexibility, we examined how many new geometric states another 100
@@ -208,6 +213,9 @@ to 18.12\% for Qwen and from 94.88\% to 20.12\% for LoQI
 frequent failure in this group was disagreement with the specified
 tetrahedral chirality.
 
+\input{\manuscriptroot figures/figure-7}
+\FloatBarrier
+
 Because many passing conformers can represent nearly the same geometry,
 we examined which clusters survived validation in a stratified sample
 of 600 ChEMBL34 structures. Across the six flexibility groups, the mean
@@ -226,8 +234,7 @@ share of the sampling budget, LoQI was the sole source of conformers
 in 9.7\% of clusters in the most flexible group
 (Supporting Figure~\ref{fig:production-cluster-retention}B).
 
-\input{\manuscriptroot figures/figure-7}
-
+\FloatBarrier
 Alongside the full set of 1,245,841,135 passing conformers, we plan
 to release a smaller download of 124,669,425 conformers that covers
 the same structures (Supporting Table~\ref{tab:release-summary}).

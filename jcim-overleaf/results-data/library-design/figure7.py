@@ -1,5 +1,6 @@
 """Render benchmark stopping budgets and diversity in the ChEMBL34 production sample."""
 
+import json
 from pathlib import Path
 
 import matplotlib as mpl
@@ -66,12 +67,13 @@ a = pd.DataFrame(summary)
 a.to_csv(Path(__file__).resolve().parent / "data/figure-7-summary.csv", index=False)
 print(a.round(2).to_string(index=False))
 print(d[["saved", "passing", "zero"]].sum(), len(d[d.total_atom_count >= 128]))
-ink = "#142f43"
+ink = "#142E43"
 muted = "#425f70"
 grid = "#d6e2e4"
 teal = "#006e68"
-blue = "#0072B2"
-orange = "#ce5b22"
+generator_colors = json.loads((root / "sampling-data/palette.json").read_text())
+blue = generator_colors["qwen_1p7b_v2_coordtoken_step41054"][1]
+orange = generator_colors["loqi_raw"][1]
 mpl.rcParams.update(
     {
         "font.family": "DejaVu Sans",
@@ -340,5 +342,4 @@ table(
     r"""Each group contains 100 structures. No pass counts structures with zero passing conformers. Joint columns report mean passing clusters per structure in a single reproducible shuffled order and with each generator first, preserving within-source order. For the separate-source comparison, we used all LoQI attempts and averaged 20 random Qwen subsets of equal attempt count per structure. Rejected or missing attempts yield no conformer. Empty passing ensembles contribute zero clusters.""",
     r"""& & \multicolumn{3}{c}{\textbf{Joint, executed budgets}} & \multicolumn{3}{c}{\textbf{Equal attempts per source}} \\
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}""",
-    size="footnotesize",
 )

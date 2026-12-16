@@ -1,6 +1,7 @@
 % Rebuild with results-data/cdpkit-pharmacophore-mixture/render.py.
 \begin{table}[htbp]
 \centering\footnotesize
+\renewcommand{\arraystretch}{1.14}
 \caption{Pharmacophore queries, parent hypotheses and eligible ligands.}
 \label{tab:cdpkit-query-scope}
 \setlength{\tabcolsep}{2pt}
@@ -30,51 +31,47 @@ family and condition.
 
 \begin{table*}[htbp]
 \centering\footnotesize
+\renewcommand{\arraystretch}{1.14}
 \setlength{\tabcolsep}{3.2pt}
 \caption{Expected stringent pharmacophore-query coverage and geometric breadth at budget 1,000.}
 \label{tab:cdpkit-endpoint-coverage}
-\begin{tabular}{lrrrrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
 Allocation & \shortstack{Ind.\\ligand\\$n=21$} & \shortstack{Shared\\ligand\\$n=19$} & \shortstack{Ind.\\interaction\\$n=18$} & \shortstack{Shared\\protein\\$n=11$} & Clusters & \shortstack{Effective\\clusters} \\
 \midrule
-\rowcolor{tableShade}
 Qwen & 84.92 & 92.70 & 85.76 & 88.03 & 279.63 & 233.19 \\
 Qwen/LoQI 90:10 & 86.24 & 93.40 & 86.84 & 88.61 & 273.60 & 220.03 \\
-\rowcolor{tableShade}
 Qwen/LoQI 75:25 & 86.57 & 93.69 & 87.37 & 88.60 & 256.74 & 185.09 \\
 Qwen/LoQI 50:50 & 86.31 & 93.70 & 87.24 & 87.08 & 220.46 & 131.76 \\
-\rowcolor{tableShade}
 Qwen/LoQI 25:75 & 85.09 & 93.08 & 86.02 & 84.15 & 172.75 & 92.97 \\
 LoQI & 79.37 & 89.85 & 79.72 & 75.82 & 100.68 & 66.72 \\
-\rowcolor{tableShade}
 RDKit raw & 61.27 & 66.71 & 46.07 & 53.64 & 144.61 & 120.13 \\
 RDKit minimized & 60.63 & 68.83 & 60.91 & 55.36 & 102.42 & 89.27 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \par\smallskip
-\begin{minipage}{0.95\linewidth}\footnotesize
+\begin{minipage}{\linewidth}\footnotesize
 Coverage is a percentage over $n$ eligible ligands for six of six features at 0.5~\AA{}. Mean greedy and exponential-Shannon effective cluster counts use a 0.5~\AA{} RMSD threshold and average 20 reproducible draws across 22 molecules. Qwen is listed first in mixed allocations. Coverage averages subsets within a parent, parents within a molecule, and then molecules equally.
 \end{minipage}
 \end{table*}
 
 \begin{table}[htbp]
 \centering\footnotesize
+\renewcommand{\arraystretch}{1.14}
 \caption{Candidate validity accounting for the pharmacophore allocation experiment.}
 \label{tab:cdpkit-validity}
-\begin{tabular}{lrrrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
 \textbf{Source} & \textbf{Cached} & \textbf{PB pass} & \textbf{Coordinate identity pass} & \textbf{Final valid} & \textbf{Valid (\%)} \\
 \midrule
-\rowcolor{tableShade}
 Qwen & 22,000 & 20,347 & 21,275 & 20,063 & 91.20 \\
 LoQI & 22,000 & 19,948 & 21,479 & 19,772 & 89.87 \\
-\rowcolor{tableShade}
 RDKit raw & 22,000 & 22,000 & 22,000 & 22,000 & 100.00 \\
 RDKit minimized & 22,000 & 21,999 & 22,000 & 21,999 & $>99.99$ \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \par\smallskip
-\begin{minipage}{0.95\linewidth}\footnotesize
+\begin{minipage}{\linewidth}\footnotesize
 Each of the 22 ligands contributed 1,000 cached conformers per source.
 A completion pass added 53 accepted conformers to the 21,947 Qwen conformers
 in Table~\ref{tab:plinder-secondary}. A final valid conformer passes PoseBusters, stored-graph identity, and coordinate-derived identity checks. Rejected entries consume cached-conformer budget and are not replaced.
@@ -83,9 +80,10 @@ in Table~\ref{tab:plinder-secondary}. A final valid conformer passes PoseBusters
 
 \begin{table}[htbp]
 \centering\footnotesize
+\renewcommand{\arraystretch}{1.14}
 \caption{Paired shared-ligand coverage contrasts under the stringent query condition.}
 \label{tab:cdpkit-shared-contrasts}
-\begin{tabular}{rll}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
 \toprule
 \textbf{Budget} & \textbf{Contrast} & \textbf{Difference (pp [95\% interval])} \\
 \midrule
@@ -101,9 +99,9 @@ in Table~\ref{tab:plinder-secondary}. A final valid conformer passes PoseBusters
 \addlinespace[3pt]
 1,000 & 50:50 minus RDKit minimized & \textbf{+24.87 [12.51, 38.72]} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \par\smallskip
-\begin{minipage}{0.95\linewidth}\footnotesize
+\begin{minipage}{\linewidth}\footnotesize
 Differences use six-of-six queries at 0.5~\AA{} and resample the 19 eligible molecules. Bold intervals exclude zero. Intervals are exploratory and are not adjusted for the full query grid.
 \end{minipage}
 \end{table}

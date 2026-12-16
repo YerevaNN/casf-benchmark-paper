@@ -54,7 +54,7 @@ Training exposure differs between representations (Table~\ref{tab:qwen-training}
 so the comparison does not isolate encoding alone. Full training configurations
 are supplied with the code.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
@@ -63,14 +63,15 @@ Both sizes used the same counts within each representation. Input tokens
 include record separators and exclude padding. Supervised targets exclude
 masked positions. A molecule can contribute multiple records.}
 \label{tab:qwen-training}
-\begin{tabular}{lrrrr}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
 Encoding & Records & Updates & Input tokens & Supervised targets \\
 \midrule
 Binned & 183,835,937 & 66,057 & 38,617,041,975 & 38,433,206,038 \\
 FSQ & 187,398,101 & 41,054 & 24,094,469,044 & 23,907,070,943 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 Generation requests 1,000 samples per molecule at temperature 1.0 and top-$p$ 1.0.

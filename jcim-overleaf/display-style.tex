@@ -1,0 +1,30 @@
+% Shared by the review manuscript and the separate Supporting Information.
+\usepackage{caption}
+\usepackage{placeins}
+\definecolor{displayInk}{HTML}{142E43}
+\definecolor{displayRule}{HTML}{7E94A4}
+\definecolor{tableShade}{HTML}{F3F7FA}
+\definecolor{qwenTint}{HTML}{E3F1FA}
+\definecolor{loqiTint}{HTML}{FEEFE3}
+\definecolor{combinedTint}{HTML}{E4F4F1}
+\definecolor{gainInk}{HTML}{006E68}
+\definecolor{plinderTeal}{HTML}{00866B}
+\captionsetup{font=small,labelfont={bf,sf,color=displayInk},labelsep=period,
+  justification=raggedright,singlelinecheck=false,skip=7pt}
+\captionsetup[table]{position=top,skip=6pt}
+\captionsetup[longtable]{position=top,margin=0pt}
+\AtBeginEnvironment{tabular}{\sffamily\color{displayInk}}
+\AtBeginEnvironment{tabular*}{\sffamily\color{displayInk}}
+\AtBeginEnvironment{longtable}{\sffamily\color{displayInk}}
+\AtBeginEnvironment{minipage}{\sffamily}
+\arrayrulecolor{displayRule}
+\setlength{\heavyrulewidth}{0.8pt}
+\setlength{\lightrulewidth}{0.45pt}
+\setlength{\cmidrulewidth}{0.4pt}
+\renewcommand{\topfraction}{0.82}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.16}
+\renewcommand{\floatpagefraction}{0.80}
+\setlength{\textfloatsep}{17pt plus 3pt minus 2pt}
+\setlength{\intextsep}{15pt plus 3pt minus 2pt}
+\setlength{\floatsep}{22pt plus 3pt minus 2pt}

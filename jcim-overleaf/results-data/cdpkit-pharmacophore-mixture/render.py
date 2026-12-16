@@ -11,6 +11,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 from matplotlib.ticker import NullLocator
@@ -75,15 +76,16 @@ FAMILY_LABELS = {
     "individual_interaction": "Individual interaction",
     "shared_protein": "Shared protein",
 }
+PALETTE = json.loads((ROOT / "sampling-data/palette.json").read_text())
 COLORS = {
-    "qwen": "#0072B2",
-    "loqi": "#E69F00",
-    "qwen90_loqi10": "#009E9A",
-    "qwen75_loqi25": "#009E73",
-    "qwen50_loqi50": "#7B3294",
+    "qwen": PALETTE["qwen_1p7b_v2_coordtoken_step41054"][1],
+    "loqi": PALETTE["loqi_raw"][1],
+    "qwen90_loqi10": "#006E68",
+    "qwen75_loqi25": "#9B6C9E",
+    "qwen50_loqi50": "#603994",
     "qwen25_loqi75": "#CC79A7",
-    "rdkit_raw": "#6F7A83",
-    "rdkit_minimized": "#343B43",
+    "rdkit_raw": PALETTE["rdkit_random_raw"][1],
+    "rdkit_minimized": PALETTE["rdkit_random_minimized"][1],
 }
 MARKERS = {
     "qwen": "o",
@@ -208,9 +210,6 @@ def build_main_table(coverage: pd.DataFrame, diversity: pd.DataFrame) -> None:
             f"{shade}{LATEX_LABELS[recipe]} & {100 * shared.loc[recipe, 20]:.2f} & "
             f"{100 * shared.loc[recipe, 1000]:.2f} & {endpoint_diversity.loc[recipe]:.2f} \\\\"
         )
-    contrast_rows.insert(8, r"\addlinespace[3pt]")
-    contrast_rows.insert(5, r"\addlinespace[3pt]")
-
     content = r"""% Rebuild with results-data/cdpkit-pharmacophore-mixture/render.py.
 \begin{table*}[htbp]
 \centering\footnotesize
@@ -264,26 +263,24 @@ def build_supporting_tables(
         & np.isclose(diversity["cluster_radius"], REFERENCE_RADIUS)
     ].set_index("recipe")
     endpoint_rows = []
-    for index, recipe in enumerate(ALL_RECIPES):
-        shade = "\\rowcolor{tableShade}\n" if index % 2 == 0 else ""
+    for recipe in ALL_RECIPES:
         values = " & ".join(
             f"{100 * k1000.loc[recipe, family]:.2f}" for family in FAMILIES
         )
         endpoint_rows.append(
-            f"{shade}{LATEX_LABELS[recipe]} & {values} & "
+            f"{LATEX_LABELS[recipe]} & {values} & "
             f"{endpoint_diversity.loc[recipe, 'clusters']:.2f} & "
             f"{endpoint_diversity.loc[recipe, 'effective_clusters']:.2f} \\\\"
         )
 
     validity_rows = []
     validity_index = validity.set_index("method")
-    for index, recipe in enumerate(["qwen", "loqi", "rdkit_raw", "rdkit_minimized"]):
+    for recipe in ["qwen", "loqi", "rdkit_raw", "rdkit_minimized"]:
         row = validity_index.loc[recipe]
-        shade = "\\rowcolor{tableShade}\n" if index % 2 == 0 else ""
         percent = 100 * row.valid_for_coverage / row.supplied
         shown = r"$>99.99$" if 99.99 < percent < 100 else f"{percent:.2f}"
         validity_rows.append(
-            f"{shade}{LATEX_LABELS[recipe]} & {int(row['supplied']):,} & "
+            f"{LATEX_LABELS[recipe]} & {int(row['supplied']):,} & "
             f"{int(row['pb_pass']):,} & {int(row['coordinate_identity_pass']):,} & "
             f"{int(row['valid_for_coverage']):,} & "
             f"{shown} \\\\"
@@ -312,6 +309,7 @@ def build_supporting_tables(
     content = r"""% Rebuild with results-data/cdpkit-pharmacophore-mixture/render.py.
 \begin{table}[htbp]
 \centering\footnotesize
+\renewcommand{\arraystretch}{1.14}
 \caption{Pharmacophore queries, parent hypotheses and eligible ligands.}
 \label{tab:cdpkit-query-scope}
 \setlength{\tabcolsep}{2pt}
@@ -338,35 +336,37 @@ family and condition.
 
 \begin{table*}[htbp]
 \centering\footnotesize
+\renewcommand{\arraystretch}{1.14}
 \setlength{\tabcolsep}{3.2pt}
 \caption{Expected stringent pharmacophore-query coverage and geometric breadth at budget 1,000.}
 \label{tab:cdpkit-endpoint-coverage}
-\begin{tabular}{lrrrrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
 Allocation & """ + " & ".join(family_heads) + r""" & Clusters & \shortstack{Effective\\clusters} \\
 \midrule
 """ + "\n".join(endpoint_rows) + r"""
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \par\smallskip
-\begin{minipage}{0.95\linewidth}\footnotesize
+\begin{minipage}{\linewidth}\footnotesize
 Coverage is a percentage over $n$ eligible ligands for six of six features at 0.5~\AA{}. Mean greedy and exponential-Shannon effective cluster counts use a 0.5~\AA{} RMSD threshold and average 20 reproducible draws across 22 molecules. Qwen is listed first in mixed allocations. Coverage averages subsets within a parent, parents within a molecule, and then molecules equally.
 \end{minipage}
 \end{table*}
 
 \begin{table}[htbp]
 \centering\footnotesize
+\renewcommand{\arraystretch}{1.14}
 \caption{Candidate validity accounting for the pharmacophore allocation experiment.}
 \label{tab:cdpkit-validity}
-\begin{tabular}{lrrrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
 \textbf{Source} & \textbf{Cached} & \textbf{PB pass} & \textbf{Coordinate identity pass} & \textbf{Final valid} & \textbf{Valid (\%)} \\
 \midrule
 """ + "\n".join(validity_rows) + r"""
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \par\smallskip
-\begin{minipage}{0.95\linewidth}\footnotesize
+\begin{minipage}{\linewidth}\footnotesize
 Each of the 22 ligands contributed 1,000 cached conformers per source.
 A completion pass added 53 accepted conformers to the 21,947 Qwen conformers
 in Table~\ref{tab:plinder-secondary}. A final valid conformer passes PoseBusters, stored-graph identity, and coordinate-derived identity checks. Rejected entries consume cached-conformer budget and are not replaced.
@@ -375,17 +375,18 @@ in Table~\ref{tab:plinder-secondary}. A final valid conformer passes PoseBusters
 
 \begin{table}[htbp]
 \centering\footnotesize
+\renewcommand{\arraystretch}{1.14}
 \caption{Paired shared-ligand coverage contrasts under the stringent query condition.}
 \label{tab:cdpkit-shared-contrasts}
-\begin{tabular}{rll}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
 \toprule
 \textbf{Budget} & \textbf{Contrast} & \textbf{Difference (pp [95\% interval])} \\
 \midrule
 """ + "\n".join(contrast_rows) + r"""
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \par\smallskip
-\begin{minipage}{0.95\linewidth}\footnotesize
+\begin{minipage}{\linewidth}\footnotesize
 Differences use six-of-six queries at 0.5~\AA{} and resample the 19 eligible molecules. Bold intervals exclude zero. Intervals are exploratory and are not adjusted for the full query grid.
 \end{minipage}
 \end{table}
@@ -424,15 +425,15 @@ def render_main_figure(reference: pd.DataFrame, diversity: pd.DataFrame) -> list
     coverage = shared.pivot(index="recipe", columns="budget", values="coverage") * 100
     clusters = endpoint.set_index("recipe")["clusters"]
     styles = [
-        ("qwen", "Qwen", "#0072B2", "o", "-"),
-        ("qwen90_loqi10", "90:10", "#00847C", "D", "-"),
-        ("qwen75_loqi25", "75:25", "#9B6C9E", "^", (0, (4, 2))),
-        ("qwen50_loqi50", "50:50", "#603994", "v", (0, (2, 1.7))),
-        ("loqi", "LoQI", "#CE6428", "s", "-"),
-        ("rdkit_minimized", "RDKit min.", "#647483", "P", (0, (3, 2))),
+        ("qwen", "Qwen", COLORS["qwen"], "o", "-"),
+        ("qwen90_loqi10", "90:10", COLORS["qwen90_loqi10"], "D", "-"),
+        ("qwen75_loqi25", "75:25", COLORS["qwen75_loqi25"], "^", (0, (4, 2))),
+        ("qwen50_loqi50", "50:50", COLORS["qwen50_loqi50"], "v", (0, (2, 1.7))),
+        ("loqi", "LoQI", COLORS["loqi"], "s", "-"),
+        ("rdkit_minimized", "RDKit min.", COLORS["rdkit_minimized"], "P", (0, (3, 2))),
     ]
     assert {row[0] for row in styles} == set(MAIN_RECIPES)
-    ink, muted = "#1D374A", "#51677A"
+    ink, muted = "#142E43", "#435E71"
     figure = plt.figure(figsize=(6.5, 2.65))
     axis = figure.add_axes([.088, .209, .355, .615])
     summary = figure.add_axes([.495, .17, .495, .692])
@@ -538,18 +539,23 @@ def render_supporting_grid(coverage: pd.DataFrame) -> list[Path]:
     figure, axes = plt.subplots(2, 4, figsize=(7.6, 4.8))
     figure.subplots_adjust(left=.075, right=.90, top=.85, bottom=.10, wspace=.28, hspace=.61)
     specs = [("coverage", "A   Query coverage", .96),
-             ("gated_match_fraction", "B   Valid matching conformers / cached conformers", .48)]
+             ("gated_match_fraction", "B   Valid matching conformers / cached conformers", .451)]
+    # Negative differences favor LoQI, positive ones favor Qwen.
+    contrast = LinearSegmentedColormap.from_list(
+        "coverage_difference",
+        ["#8C3614", COLORS["loqi"], "#FDFDFD", COLORS["qwen"], "#093C65"],
+    )
     for row, (metric, title, title_y) in enumerate(specs):
         paired = selected.pivot(index=["family", "condition", "radius_angstrom"],
                                 columns="recipe", values=metric)
         differences = 100 * (paired.qwen - paired.loqi)
         assert len(differences) == 84 and np.isfinite(differences).all()
         limit = max(1., float(differences.abs().max()))
-        figure.text(.075, title_y, title, fontsize=8.5)
+        figure.text(.075, title_y, title, fontsize=9.5, weight="bold")
         for col, family in enumerate(families):
             axis = axes[row, col]
             values = differences.loc[family].unstack("radius_angstrom").loc[conditions, radii]
-            image = axis.imshow(values, aspect="auto", cmap="RdBu", vmin=-limit, vmax=limit)
+            image = axis.imshow(values, aspect="auto", cmap=contrast, vmin=-limit, vmax=limit)
             axis.set_xticks(range(3), ["0.5", "0.75", "1.0"], fontsize=7.2)
             axis.set_yticks(range(7), conditions, fontsize=7.2)
             axis.tick_params(length=0, pad=3)
@@ -561,7 +567,7 @@ def render_supporting_grid(coverage: pd.DataFrame) -> list[Path]:
             for y, x in np.ndindex(values.shape):
                 value = values.iloc[y, x]
                 axis.text(x, y, f"{value:+.1f}", ha="center", va="center", fontsize=7.2,
-                          color="white" if abs(value) > .55 * limit else "black")
+                          color="white" if abs(value) > .43 * limit else "#142E43")
         position = axes[row, -1].get_position()
         cax = figure.add_axes([.925, position.y0, .013, position.height])
         colorbar = figure.colorbar(image, cax=cax)
@@ -630,8 +636,8 @@ def main() -> None:
             "xtick.labelsize": 8,
             "ytick.labelsize": 8,
             "axes.edgecolor": "#8B929A",
-            "axes.labelcolor": "#29323C",
-            "text.color": "#29323C",
+            "axes.labelcolor": "#142E43",
+            "text.color": "#142E43",
             "xtick.color": "#535D68",
             "ytick.color": "#535D68",
             "axes.linewidth": 0.65,
@@ -666,6 +672,7 @@ def main() -> None:
         HERE / "validity-method-counts.csv",
         HERE / "query-example-geometries.json",
         HERE / "generator-separation-grid.pdf",
+        ROOT / "sampling-data/palette.json",
         Path(__file__),
     ]
     (HERE / "rendered-files.json").write_text(
