@@ -104,13 +104,16 @@ model size more consistently improved structural validity on PLINDER
 (Supporting Figure~\ref{fig:qwen-size-representation}). Differences in
 training data and token exposure prevent attributing the matching
 advantage solely to coordinate representation, and the absence of
-replicate runs limits conclusions about stability. For all four models,
-we excluded core and PLINDER ligands and their close analogues from
-training, while the ref exclusions covered identity matches only. The
-different composition of the panels prevents isolating the effect of
-these policies. Equivalent exclusions for external generators and
-residual overlap with training or tokenizer development data remain
-unverified.
+replicate runs limits conclusions about stability.
+
+For both tokenizer training and continued pretraining of Qwen3, we
+excluded core and PLINDER ligands and their close analogues, whereas
+the ref exclusions covered identity matches only. Because the panels
+contain different ligands, we cannot isolate the effect of excluding
+analogues. We did not independently check for residual overlap after
+filtering or for overlap with the tokenizer development set or the
+original Qwen3 pretraining corpus. We could not verify equivalent
+exclusions for external generators.
 
 In the ChEMBL34 collection, even a low pass rate per conformer could
 leave most molecules represented. For structures with at least 128

@@ -11,7 +11,8 @@ We ranked eligible ligands by the number of distinct PDB entries, breaking ties
 by the number of PLINDER systems. This ordering limits the influence of structures
 with many copies of the same ligand. We manually selected 23 drugs and other
 drug-like ligands, excluding common crystallization additives, metabolites, and
-cofactors. We excluded all 23 identities from Qwen training.
+cofactors. We used all 23 ligands to filter the training data for both
+the coordinate tokenizer and the language models (Section~\ref{sec:qwen-training-details}).
 
 We matched 2,455 of the 2,470 shortlisted ligand instances to PLINDER
 coordinates and used them without

@@ -25,7 +25,7 @@ Torsional Diffusion\cite{jing2022torsional} & GEOM-DRUGS, drugs\_default & RDKit
 MCF drugs-L\cite{wang2024mcf} & GEOM-DRUGS, large MCF & Graph spectral features and Gaussian noise & Rescale coordinates \\
 NExT-Mol DMT-L\cite{liu2025nextmol} & GEOM-DRUGS, DMT-L without MoLlama & Molecular graph and Gaussian noise & Direct coordinate output \\
 FlowR\cite{cremer2025flowr} & Ligand-only v2.2\_mol & Harmonic graph prior & MMFF cleanup with UFF fallback and stereochemistry checks \\
-Qwen 1.7B FSQ & Qwen3-1.7B-Base, one epoch & Molecular SMILES & Decode sampled FSQ coordinate tokens \\
+Qwen 1.7B FSQ & Qwen3-1.7B-Base after continued pretraining & Molecular SMILES & Decode sampled FSQ coordinate tokens \\
 LoQI\cite{nikitin2026loqi} & Released ChEMBL3D diffusion model & Stereochemical graph and Gaussian noise & Direct coordinate output \\
 \midrule
 ChEMBL3D-PB\cite{nikitin2026loqi} & Stored baseline & Matched stereoisomer & Use stored coordinates without regeneration \\

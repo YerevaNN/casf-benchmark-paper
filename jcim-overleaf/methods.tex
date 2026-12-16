@@ -19,15 +19,22 @@ and random torsion sampling, each with and without MMFF94s
 minimization.\cite{halgren1999mmff94s} The six learned methods
 (Supporting Table~\ref{tab:generators}) were Torsional Diffusion,\cite{jing2022torsional}
 MCF,\cite{wang2024mcf} NExT-Mol,\cite{liu2025nextmol}
-FlowR,\cite{cremer2025flowr} LoQI,\cite{nikitin2026loqi} and a
-Qwen3-1.7B-Base model\cite{yang2025qwen3} trained to generate coordinates
-using CoordToken finite scalar quantization (FSQ).\cite{geikyan2026coordtoken}
-We also compared FSQ with binned coordinates at two model sizes
-(0.6B and 1.7B). For all four Qwen models, we excluded the CASF core
-and PLINDER ligands and their structural analogues from training.
-For ref we excluded identity matches only (Supporting
-Section~\ref{sec:qwen-training-details}). We could not verify equivalent
-exclusions for external models.
+FlowR,\cite{cremer2025flowr} LoQI,\cite{nikitin2026loqi} and our Qwen
+conformer generator.
+
+We trained the coordinate tokenizer and the language models on a
+common collection of conformers filtered to exclude benchmark ligands.
+For CASF core and PLINDER, we removed the benchmark ligands and their
+structural analogues (Morgan fingerprint Tanimoto similarity $>0.4$).
+For PDBbind ref, we removed only exact matches under our molecular
+identity rules (Supporting Section~\ref{sec:qwen-training-details}).
+
+Our tokenizer used finite scalar quantization (FSQ) to encode
+coordinates and remained fixed during language-model training.\cite{geikyan2026coordtoken}
+We continued pretraining Qwen3-0.6B-Base and Qwen3-1.7B-Base\cite{yang2025qwen3}
+for one epoch in separate runs with FSQ codes and with binned coordinates.
+Of these four models, we used the 1.7B FSQ model for comparisons with
+the other generators.
 
 \subsection{Recovery, geometric diversity, and energy dispersion}
 

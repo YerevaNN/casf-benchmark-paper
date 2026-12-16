@@ -1,13 +1,13 @@
-\subsection{CoordToken and Qwen training}
+\subsection{Tokenizer training and continued pretraining of Qwen3}
 \label{sec:qwen-training-details}
 
 \subsubsection{Representation and training collection}
 
-CoordToken\cite{geikyan2026coordtoken} encodes centered heavy-atom
-coordinates in SMILES order, with one discrete code per atom and one
-per molecule. We trained the tokenizer for two epochs on 187,398,101
-conformer records and kept the encoder and decoder fixed during Qwen
-training. The largest sources were PubChem3D\cite{bolton2011pubchem}
+We trained a separate tokenizer for this study using the CoordToken
+architecture and training procedure of Geikyan et al.\cite{geikyan2026coordtoken}
+The tokenizer uses finite scalar quantization (FSQ) to encode centered
+heavy-atom coordinates in SMILES order, with one code per atom and one
+per molecule. The largest sources of conformers were PubChem3D\cite{bolton2011pubchem}
 and ZINC.\cite{irwin2005zinc} The collection also included
 nablaDFT,\cite{khrabrov2022nabla} GEOM,\cite{axelrod2022geom}
 and ChEMBL3D.\cite{nikitin2026loqi} We split the
@@ -16,29 +16,38 @@ excluding benchmark molecules.
 
 \subsubsection{Benchmark exclusions}
 
-For identity matching, we neutralized copies of the molecules and
+The same benchmark exclusions applied to tokenizer training and to
+continued pretraining of all four language models. For identity matching,
+we neutralized copies of the molecules and
 converted them to canonical tautomers, leaving the training structures
 unchanged. We treated molecules as equivalent if they shared either the
 connectivity block of the normalized InChIKey or the stereochemistry-independent
 RDKit HetAtomProtomer hash. We also checked the original identities
 and canonical tautomers.
 
-For the 285 CASF core and 23 shortlisted PLINDER ligands, we searched for
-analogues of both the benchmark molecules and their identity matches.
-We excluded molecules with Morgan fingerprint Tanimoto similarity
-$>0.4$ (radius 2, 2,048 bits, no chirality) and their identity matches.
-We did not repeat the similarity search on the analogues. For the
-1,236 eligible ref complexes, we excluded identity matches only.
-All four Qwen models used these exclusions.
+We removed identity matches to the 285 CASF core and 23 shortlisted
+PLINDER ligands. Using both the ligands and their identity matches as
+queries, we also removed analogues with a Tanimoto similarity $>0.4$
+and all identity matches to those analogues. We used Morgan fingerprints
+(radius 2, 2,048 bits, no chirality) and did not repeat the similarity
+search on the analogues. For the 1,236 eligible PDBbind ref complexes,
+we removed exact identity matches only.
+
+We trained the tokenizer for two epochs on the 187,398,101 remaining
+conformer records. We then fixed its encoder and decoder and used the
+same records for continued pretraining of both FSQ models.
 
 \subsubsection{Language-model training and generation}
 
-We initialized the models from Qwen3-0.6B-Base or
-Qwen3-1.7B-Base.\cite{yang2025qwen3} Given a SMILES prompt, the models
+We followed the pretraining procedure of Geikyan et al.\cite{geikyan2026coordtoken}
+using the filtered collection described above. Starting from Qwen3-0.6B-Base
+and Qwen3-1.7B-Base,\cite{yang2025qwen3} we continued pretraining for one
+epoch per coordinate representation without subsequent task-specific
+fine-tuning. Given a SMILES prompt, the models
 predicted a SMILES sequence containing either FSQ codes or coordinates
 quantized into 256 bins from $-12$ to $12$~\AA{} with two overflow
-symbols. Training used next-token cross-entropy, masking padding and
-record boundaries, for one epoch without task-specific fine-tuning.
+symbols. We masked padding and record boundaries in the next-token
+cross-entropy loss.
 We used AdamW with 144 sequences of 4,096 tokens per update, a 500-update
 warmup to $8\times10^{-4}$, and linear decay over the final 10\% of training.
 Our primary model was the 1.7B FSQ model at step 41,054. The representations

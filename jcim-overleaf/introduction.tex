@@ -59,12 +59,19 @@ ETKDGv3\cite{wang2020etkdg} uses distance geometry and experimental torsional
 preferences, while random torsion sampling provides a baseline for broad geometric
 exploration. Torsional Diffusion\cite{jing2022torsional} learns to generate
 conformers by changing torsion angles. LoQI\cite{nikitin2026loqi} was developed to
-generate low-energy conformers. We trained a Qwen model\cite{yang2025qwen3} to
-generate molecular coordinates autoregressively using
-CoordToken.\cite{geikyan2026coordtoken} We also include MCF,\cite{wang2024mcf}
+generate low-energy conformers. We also include MCF,\cite{wang2024mcf}
 NExT-Mol,\cite{liu2025nextmol} and FlowR.\cite{cremer2025flowr} Comparisons among
 the learned methods reflect differences in training data and processing as
 well as in model architecture.
+
+In earlier work, we trained language models to generate conformers by
+combining SMILES strings and atomic coordinates in a single
+sequence.\cite{bedrosian2025conformers} For the present study, we trained
+our own coordinate tokenizer following the CoordToken method of Geikyan
+et al.\cite{geikyan2026coordtoken} We then continued pretraining
+Qwen3-1.7B-Base\cite{yang2025qwen3} to predict the resulting coordinate
+tokens from a molecule's SMILES string. Unless otherwise specified, we
+refer to this conformer generator as Qwen.
 
 We evaluate coverage of multiple bound conformations using 22 molecules selected
 from PLINDER,\cite{durairaj2024plinder} an annotated collection of protein--ligand
