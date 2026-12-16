@@ -21,8 +21,7 @@ Qwen achieved the lowest mean PLINDER MAT-R, followed by LoQI, whereas LoQI
 had the highest reference coverage at both 0.5 and 0.75~\AA{}. The minimized classical
 pipelines produced fewer clusters and higher coverage at 0.75~\AA{} than their
 raw counterparts. At 0.5~\AA{}, coverage decreased for RDKit and changed little
-for torsion sampling (Supporting Tables~\ref{tab:diversity}
-and~\ref{tab:count-recovery}).
+for torsion sampling (Supporting Table~\ref{tab:plinder-secondary}).
 
 We also compared geometric diversity and reference matching on CASF core
 and PDBbind ref, each with a single experimental reference per entry
@@ -31,7 +30,8 @@ torsion sampling and FlowR produced similar or greater cluster counts than
 Qwen but had higher Best RMSD. LoQI and ChEMBL3D approached the references
 with fewer clusters. At 1.0~\AA{}, FlowR had the highest cluster count and the
 smallest fraction of conformers in the largest cluster, on average, in all
-three panels.
+three panels (Supporting Tables~\ref{tab:core-ref-secondary}
+and~\ref{tab:plinder-secondary}).
 
 \diversityfigure
 
@@ -46,8 +46,8 @@ showed extreme energy dispersion for some ligands.
 On both core and ref, FlowR and raw torsion sampling produced nearly
 identical mean cluster counts (Supporting Figure~\ref{fig:core-ref-energy}).
 On core, for example, they averaged 54.1 and 54.2 clusters per ligand,
-respectively, yet their median energy standard deviations were 11.6 and
-40.5~kcal/mol (Supporting Table~\ref{tab:energy-summary}).
+yet their median energy standard deviations were 11.6 and
+40.5~kcal/mol, respectively.
 
 \energyfigure
 
@@ -64,7 +64,8 @@ Gains ranged from 8.5 to 16.0 percentage points on core and from 8.7 to
 At the ChEMBL count, LoQI led the generators at 0.5~\AA{}, while Qwen had the
 highest recovery at 0.75~\AA{} and the lowest Best RMSD. On ref, the stored
 ChEMBL3D ensembles exceeded every generator's recovery at both cutoffs
-(Supporting Table~\ref{tab:count-recovery}). At the larger target, Qwen had
+(Table~\ref{tab:recovery} and Supporting Table~\ref{tab:core-ref-secondary}).
+At the larger target, Qwen had
 the highest recovery at 0.75~\AA{} on both panels, reaching 92.6\% on core
 and 91.7\% on ref. Relative to the stored ensemble, Qwen recovered 155
 additional ref ligands but missed 15 recovered by ChEMBL3D

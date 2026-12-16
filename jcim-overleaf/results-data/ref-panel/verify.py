@@ -85,8 +85,12 @@ for name in ['plinder22-data/per-molecule.csv']:
  new=list(csv.DictReader((PAPER/name).open()))
  assert [r for r in old if not r['label'].startswith('qwen_1p7b_')]==[r for r in new if not r['label'].startswith('qwen_1p7b_')],name
 # Table regeneration is deterministic and does not modify the reviewed source.
-for script,names in [('results-data/three-dataset-tables/build_tables.py',['diversity','count-recovery','recovery']),('results-data/ref-panel/build_supporting.py',['supporting-recovery','size']),('results-data/core-ref-protocol/build_energy_table.py',['energy-summary'])]:
- before={n:(PAPER/f'tables/{n}.tex').read_bytes() for n in names}
- subprocess.run([sys.executable,str(PAPER/script)],check=True,capture_output=True)
- assert all((PAPER/f'tables/{n}.tex').read_bytes()==v for n,v in before.items()),script
+for script, files in [
+    ('results-data/three-dataset-tables/build_tables.py', ['tables/two-targets.tex', 'tables/core-ref-secondary.tex']),
+    ('results-data/ref-panel/build_supporting.py', ['tables/supporting-recovery.tex', 'tables/size.tex']),
+    ('results-data/core-ref-protocol/build_energy_table.py', ['results-data/energy-summary.csv']),
+]:
+    before = {name: (PAPER/name).read_bytes() for name in files}
+    subprocess.run([sys.executable, str(PAPER/script)], check=True, capture_output=True)
+    assert all((PAPER/name).read_bytes() == data for name, data in before.items()), script
 print('Verified 1,044 unique selected identities, 21 ref pools, all ref table metrics, energy summaries, sampling endpoints, and size/flexibility strata. Non-Qwen values preserved; no stale ref counts in TeX.')

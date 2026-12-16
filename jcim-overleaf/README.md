@@ -12,14 +12,17 @@ acetazolamide torsional families and recovery in the Discussion.
 Figure S8 shows cluster retention and source contributions. See the
 [display sources](results-data/library-design/README.md) for reproduction.
 
-Tables S9 and S10 give detailed diversity and recovery measurements.
-Table S12 reports both targets with Best RMSD and cluster counts.
+Table S7 pairs retained counts, Best RMSD and cluster counts at both targets.
+Table S8 gives the 1.0 Å cluster measures and recovery at 0.5 Å on core and ref.
+Table S9 gives the secondary PLINDER results.
 [Figure 2 and Figure S1](results-data/plinder-energy/README.md) show energy
 dispersion by ligand on PLINDER and by entry on CASF core and PDBbind ref.
+The [companion energy file](results-data/energy-summary.csv) retains unrounded
+summaries and calculation counts for every panel and method.
 The [PLINDER matching distances](results-data/plinder-sampling/README.md) are archived for all 63 budgets.
-Table S17 gives the selected 9:1 benchmark schedule. Table S20 gives the
+Table S14 gives the selected 9:1 benchmark schedule. Table S17 gives the
 executed production budgets by generator.
-Table S23 summarizes the [10% ChEMBL34 release](results-data/production-validation/README.md#release-sample).
+Table S20 summarizes the [10% ChEMBL34 release](results-data/production-validation/README.md#release-sample).
 The dated notes below describe earlier drafts and use their original numbering.
 
 ## CASF production budgets by ligand flexibility, 4 December 2026

@@ -2,14 +2,20 @@
 
 ## Current display order
 
-Table S9 sorts generators by increasing unrounded PLINDER cluster count at
-0.5 Å. Table S10 sorts by decreasing unrounded PLINDER MAT-R. In both, the
-best generator for the sorting metric is immediately above the separate
-ChEMBL3D-PB baseline. All columnwise bold/underline ranks exclude the baseline.
-The renderer applies these rules independently of the archived CSV row order;
-Table S12 retains its existing CASF ordering. The separate
-[main table renderer](../library-design/tables.py) uses the same table3.csv
-for the recovery rates and percentage-point gains in Table 2.
+Run `python results-data/three-dataset-tables/build_tables.py` from
+`jcim-overleaf/`. The paired targets and secondary core/ref measures use the
+main Table 1 method order, followed by a separate stored baseline.
+
+- [Paired targets](../../tables/two-targets.tex) uses table3.csv for retained
+  counts, Best RMSD and mean cluster counts at 0.5 Å. Empty ensembles count
+  as zero in retained counts. Continuous metrics use defined entries.
+- [Secondary measures](../../tables/core-ref-secondary.tex) uses table1.csv
+  for mean cluster counts and largest-cluster shares at 1.0 Å, and table2.csv
+  for 0.5 Å recovery over all entries at the ChEMBL count.
+
+The [main table renderer](../library-design/tables.py) supplies the
+0.75 Å hit rates and gains in Table 2 and the PLINDER comparisons.
+The earlier separate table assets remain archived.
 
 ## Primary Qwen checkpoint update, 4 November 2026
 

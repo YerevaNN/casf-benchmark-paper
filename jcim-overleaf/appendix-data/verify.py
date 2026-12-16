@@ -21,6 +21,18 @@ assert changes.loc[(changes.cohort=='ref')&(changes.name=='Qwen 1.7B FSQ'),['gai
 counts=pd.read_csv(PAPER/'results-data/three-dataset-tables/table3.csv')
 styles=json.loads((PAPER/'sampling-data/palette.json').read_text())
 recovery_tex=(PAPER/'tables/recovery.tex').read_text().splitlines()
+
+def table_rows(name):
+    tex = (PAPER / 'tables' / f'{name}.tex').read_text()
+    body = tex.split(r'\midrule', 1)[1].split(r'\bottomrule', 1)[0]
+    return [line.removesuffix(r' \\').split(' & ') for line in body.splitlines() if ' & ' in line]
+
+target_rows = table_rows('two-targets')
+secondary_rows = table_rows('core-ref-secondary')
+assert len(target_rows) == 21 and len(secondary_rows) == 11
+assert [r[0] for r in target_rows if r[0]] == [r[0] for r in secondary_rows]
+cluster_data = pd.read_csv(PAPER/'results-data/three-dataset-tables/table1.csv').set_index(['method', 'cohort'])
+cutoff_data = pd.read_csv(PAPER/'results-data/three-dataset-tables/table2.csv').set_index(['method', 'cohort'])
 for cohort,path in [('core','figure-data/candidates/core-entries.csv'),('ref','results-data/ref-panel/per-entry.csv')]:
     source=pd.read_csv(PAPER/path)
     for key,(name,*_) in styles.items():
@@ -34,10 +46,19 @@ for cohort,path in [('core','figure-data/candidates/core-entries.csv'),('ref','r
             np.testing.assert_allclose([rates[-1], rows.casf_best_rmsd.mean()],
                                        [expected.recovery, expected.distance], rtol=1e-12)
             np.testing.assert_allclose(rows.post_pb_confs.fillna(0).mean(),expected.mean_retained,atol=1e-10)
-            tex=(PAPER/'tables/supporting-ensemble-counts.tex').read_text()
-            line=next(line for line in tex.splitlines() if line.startswith(name+' &'))
-            index=(0 if cohort=='core' else 2)+(0 if target=='chembl_count' else 1)
-            assert line.split(' & ')[index+1].replace(r' \\','')==f'{expected.mean_retained:.1f}'
+            col = 2 if cohort == 'core' else 5
+            index = next(i for i, r in enumerate(target_rows) if r[0] == name)
+            row = target_rows[index + (target == 'fixed')]
+            assert row[1] == ('Stored' if key == 'chembl3d_gt_pb' else 'ChEMBL' if target == 'chembl_count' else '1,000')
+            assert row[col:col+3] == [f'{expected.mean_retained:,.1f}', f'{expected.distance:.3f}', f'{expected.clusters:.1f}']
+            if target == 'chembl_count':
+                div = cluster_data.loc[name, cohort]
+                hit = cutoff_data.loc[name, cohort]
+                np.testing.assert_allclose([div.clusters_0p5, div.clusters_1p0, hit.distance, hit.recovery_0p75,
+                                            hit.recovery_0p5], [expected.clusters, rows.greedy_clusters_1p0.mean(),
+                                            expected.distance, expected.recovery, 100*rows.casf_best_rmsd.le(.5).mean()])
+                other = next(r for r in secondary_rows if r[0] == name)
+                assert other[col-1:col+2] == [f'{div.clusters_1p0:.1f}', f'{div.largest_percent:.1f}', f'{hit.recovery_0p5:.1f}']
         line=next(line for line in recovery_tex if line.startswith(name+' &'))
         start=1 if cohort=='core' else 4
         cells=line.removesuffix(r' \\').split(' & ')[start:start+3]
@@ -47,6 +68,26 @@ for cohort,path in [('core','figure-data/candidates/core-entries.csv'),('ref','r
         else:
             assert cells[1]==f'{rates[1]:.1f}'
             assert f'{rates[1]-rates[0]:+.1f}' in cells[2]
+
+energy = pd.read_csv(PAPER/'results-data/energy-summary.csv')
+assert len(energy) == 32 and not energy.duplicated(['panel', 'method_id']).any()
+for panel, size, source in [('PLINDER', 22, 'results-data/plinder-energy/summary.csv'),
+                            ('CASF core', 94, 'energy-data/summary.csv'),
+                            ('PDBbind ref', 1044, 'results-data/core-ref-protocol/ref/summary.csv')]:
+    archive = pd.read_csv(PAPER/source).set_index('method')
+    summary = energy[energy.panel == panel].set_index('method_id').loc[archive.index]
+    assert (summary.method == archive.label).all() and summary.entries.eq(size).all()
+    np.testing.assert_array_equal(summary.passing_conformers, archive.n_conformers + archive.n_failed)
+    for field, key in [('defined_energy_sd','n_molecules'), ('finite_energies','n_conformers'),
+                       ('undefined_energies','n_failed'), ('median_energy_sd_kcal_mol','median_energy_std'),
+                       ('mean_energy_sd_kcal_mol','mean_energy_std'), ('median_mean_energy_kcal_mol','median_mean_energy'),
+                       ('median_paired_difference_vs_chembl3d_pb_kcal_mol','median_mean_energy_delta_chembl')]:
+        if key in archive:
+            np.testing.assert_allclose(summary[field], archive[key], rtol=1e-12)
+        else:
+            assert panel == 'PLINDER' and summary[field].isna().all()
+assert energy.loc[energy.undefined_energies.gt(0), ['panel','method','undefined_energies']].values.tolist() == [['PDBbind ref','FlowR',1]]
+print('Verified both merged core/ref tables and all 32 companion energy summaries.')
 
 pl=pd.read_csv(HERE/'plinder-by-molecule.csv')
 assert len(pl)==220 and pl.label.nunique()==10 and pl.smiles.nunique()==22
@@ -84,7 +125,7 @@ def expand(path):
         return expand(PAPER/(name if name.endswith('.tex') else name+'.tex'))
     return re.sub(r'\\input\{([^}]+)\}',include,text)
 si=expand(PAPER/'supporting-information.tex')
-expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','supporting-ensemble-counts','energy-summary','diversity','count-recovery','plinder-secondary','two-targets','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting','production-validity','production-diversity-controls','release-summary']
+expected_tables=['selection-counts','plinder23-screen','plinder23-statistics','plinder23-molecules','generators','qwen-training','two-targets','core-ref-secondary','plinder-secondary','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','saturation-policy','saturation-source-controls','saturation-coverage-sensitivity','production-accounting','production-validity','production-diversity-controls','release-summary']
 tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables

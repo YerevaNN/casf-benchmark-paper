@@ -308,25 +308,12 @@ def plinder_validity():
 
 plinder_validity()
 
-# Retained ensemble sizes are supporting evidence not shown in the main budget table.
-lines=[r'% Rebuild with appendix-data/build.py.',r'\begin{table}[htbp]',r'\centering\small',r'\caption{Mean retained ensemble sizes at the two candidate targets.}',r'\label{tab:supporting-ensemble-counts}',r'\begin{tabular}{lrrrr}',r'\toprule',r' & \multicolumn{2}{c}{CASF core (94)} & \multicolumn{2}{c}{PDBbind ref (1,044)} \\',r'\cmidrule(lr){2-3}\cmidrule(l){4-5}',r'Method & ChEMBL count & 1,000 & ChEMBL count & 1,000 \\',r'\midrule']
-for key in keys+[REF]:
-    label=styles[key][0];cells=[]
-    if key==REF:lines.append(r'\hdashline')
-    for cohort in ['core','ref']:
-        for budget in ['chembl_count','fixed']:
-            if key==REF and budget=='fixed':cells.append('---');continue
-            row=table[(table.method==label)&(table.cohort==cohort)&(table.budget==budget)].iloc[0]
-            cells.append(f'{row.mean_retained:.1f}')
-    lines.append(label+' & '+' & '.join(cells)+r' \\')
-lines += [r'\bottomrule',r'\end{tabular}',r'\par\smallskip',r'\begin{minipage}{\linewidth}',r'\footnotesize Counts are measured after PoseBusters filtering and averaged over all entries, including empty outputs. ChEMBL3D-PB is the same stored ensemble at both targets and is shown once. Rejected conformers are not replaced.',r'\end{minipage}',r'\end{table}']
-target=PAPER/'tables/supporting-ensemble-counts.tex';target.write_text('\n'.join(lines)+'\n');outputs.append(target)
 for name in ['recovery-gains-losses.csv','cohort-composition.csv','plinder-by-molecule.csv','qwen-validity-source.csv']:
     outputs.append(HERE/name)
 (HERE/'provenance.json').write_text(json.dumps({
-    'scope':'Supporting Figures S2, S3 and S5, archived cohort composition and retained-count Table S7. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
+    'scope':'Supporting Figures S2, S3 and S5 and archived cohort composition. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
     'inputs':{name:hashlib.sha256((PAPER/name).read_bytes()).hexdigest() for name in SOURCES},
     'outputs':{str(path.relative_to(PAPER)):hashlib.sha256(path.read_bytes()).hexdigest() for path in outputs},
     'checks':['Core and ref hit rates match the archived table3.csv','Gained minus lost equals the net recovery difference','Joint descriptor margins reproduce Figure 4','All ten PLINDER generators match the archived coverage, precision and validity means','Four v2 pooled validity values reproduce Figure S6C'],
 },indent=2)+'\n')
-print('Built three supporting figures, the archived composition plot and the retained-count table.')
+print('Built three supporting figures and the archived composition plot.')

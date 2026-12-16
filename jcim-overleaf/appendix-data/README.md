@@ -8,11 +8,12 @@ and dataset construction/runtime.
 
 ## Display inventory
 
-Tables S1–S8 cover selection, ligand identities, generators, Qwen training,
-retained ensemble sizes and energy. Tables S9–S12 give the structural comparisons.
-Tables S13–S16 report the pharmacophore analysis. Tables S17–S19 describe sampling
-budgets, and Tables S20–S22 cover production and validation. Table S23 summarizes
-the [10% ChEMBL34 release](../results-data/production-validation/README.md#release-sample).
+Tables S1–S6 cover selection, ligand identities, generators and Qwen training.
+Table S7 pairs both candidate targets, Table S8 gives secondary core/ref
+measures and Table S9 covers PLINDER. The [energy summaries](../results-data/energy-summary.csv)
+are companion data. Tables S10–S13 cover the pharmacophore analysis. Tables S14–S16
+describe sampling budgets, and Tables S17–S19 cover production and validation.
+Table S20 summarizes the [10% ChEMBL34 release](../results-data/production-validation/README.md#release-sample).
 
 | Figure | Content |
 | --- | --- |
@@ -29,7 +30,7 @@ The [PLINDER MAT-R curves](../results-data/plinder-sampling/plinder-curves.csv),
 [joint size and flexibility counts](cohort-composition.csv) and
 [coverage curves for all four query families](../figures/supporting/cdpkit-all-family-coverage.pdf)
 remain archived. The Results section reports the MAT-R comparison at 10 and 1,000 conformers.
-Main Figure 4 reports group sizes, and Table S14 compares all four families at 1,000 conformers.
+Main Figure 4 reports group sizes, and Table S11 compares all four families at 1,000 conformers.
 
 The dataset overview diagram, compact duplicate pharmacophore table, and runtime
 bar chart are excluded from both documents. Their assets remain archived. The complete
@@ -65,13 +66,15 @@ are in `../results-data/generation-production/output-format-notes.md`.
 From `jcim-overleaf/`, run:
 
 ```bash
+python results-data/three-dataset-tables/build_tables.py
+python results-data/core-ref-protocol/build_energy_table.py
 python appendix-data/verify.py
 ```
 
 This validates source/artwork hashes, retained counts, current PLINDER and Qwen
-identities, selection/training records, and the inclusion order of all 23 tables
+identities, selection/training records, and the inclusion order of all 20 tables
 and 8 figures. `build.py` rebuilds the four figures sourced in this directory
-(gain/loss, composition, coverage, and validity) and the retained-count table.
+(gain/loss, archived composition, coverage and validity).
 Other figures retain their own archived renderers. `provenance.json` records the
 inputs and outputs belonging to this directory. No new conformer generation,
 optimization, filtering, or alignment is involved in reorganizing the appendix.

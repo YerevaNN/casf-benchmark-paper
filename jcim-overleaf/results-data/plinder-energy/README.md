@@ -14,8 +14,14 @@ Both summaries use molecules with defined energy SD: 21 for FlowR (no passing
 4-hydroxytamoxifen conformer), 22 for every other method. This is why FlowR's mean
 cluster count here differs from Table 1. All 192,356 passing conformers have finite
 energy. Individual conformer energies and per-molecule means were not exported by
-this PLINDER pipeline, so mean-energy and ChEMBL paired-difference columns in S8
-remain CASF-only. The per-molecule SD summaries suffice to reproduce the figure.
+this PLINDER pipeline. The corresponding two columns in the
+[companion CSV](../energy-summary.csv) are blank for PLINDER.
+The file retains the original values for all 32 panel and method combinations.
+SDs are within-entry population SDs. The median and mean summarize these SDs
+across entries with defined values. Core/ref paired differences subtract
+the stored ChEMBL3D-PB mean energy for each matched entry before taking the
+median. The sole undefined energy was a FlowR conformer on PDBbind ref.
+The 4-hydroxytamoxifen exception on PLINDER is an empty passing pool.
 
 ```bash
 python jcim-overleaf/results-data/plinder-energy/export.py

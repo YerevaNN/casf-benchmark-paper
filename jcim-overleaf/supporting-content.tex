@@ -37,12 +37,11 @@ Section & & Page \\
 
 \section{Supporting structural analyses}
 \label{sec:si-structural}
-\subsection{Retained ensemble sizes}
-ChEMBL3D-PB denotes the stored comparison ensemble after PoseBusters filtering.
-\input{\manuscriptroot tables/supporting-ensemble-counts}
-\clearpage
-\input{\manuscriptroot tables/energy-summary}
-\begin{figure}[p]
+\subsection{Core/ref ensemble sizes, diversity and reference matching}
+\input{\manuscriptroot tables/two-targets}
+\input{\manuscriptroot tables/core-ref-secondary}
+
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/supporting/core-ref-energy-dispersion.pdf}
 \caption{Geometric diversity and energy dispersion on (A) CASF core and
@@ -55,12 +54,6 @@ are ordered by mean cluster count on CASF core, with ChEMBL3D-PB shown
 separately.}
 \label{fig:core-ref-energy}
 \end{figure}
-\clearpage
-\subsection{Geometric diversity and reference matching}
-\input{\manuscriptroot tables/diversity}
-\input{\manuscriptroot tables/count-recovery}
-\clearpage
-\input{\manuscriptroot tables/support-plinder}
 \input{\manuscriptroot supporting-analyses}
 \input{\manuscriptroot plinder-thresholds-appendix}
 \input{\manuscriptroot plinder-validity-appendix}

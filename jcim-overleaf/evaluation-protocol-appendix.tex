@@ -177,10 +177,15 @@ The median limits the influence of molecules with exceptionally large energy spr
 For core and ref, we calculate the quartiles in Supporting
 Figure~\ref{fig:core-ref-energy} by linear interpolation of the untransformed
 energy SDs, including zeros.
-Supporting Table~\ref{tab:energy-summary} also gives the mean of the standard deviations.
-For core and ref, it additionally reports the median of per-molecule mean energies and the
-median paired difference in mean energy relative to the ChEMBL3D ensemble of the same molecule. Undefined energies are omitted from the energy moments and counted separately in Supporting
-Table~\ref{tab:energy-summary}; all finite values, including extreme values, remain in the summaries.
+
+All 78,058 retained core conformers and 734,951 of 734,952 retained ref
+conformers had finite energies. We omitted one undefined FlowR energy on
+ref and retained all finite values, including extremes. The companion file
+\texttt{energy-summary.csv} reports the number of entries with a defined
+energy SD, the mean and median SD, and the number of finite and undefined
+energies for each method. For core and ref, it also reports the median
+of the per-entry mean energies and the median paired difference in mean
+energy between each method and ChEMBL3D-PB for the same entry.
 Energy spread describes dispersion under this force field; it is neither a count of energy
 basins nor a binding free energy.
 
@@ -397,8 +402,8 @@ Supporting Figure~\ref{fig:supporting-gains-losses} compares each fixed-target c
 the same ligands, counting entries recovered only by the generator and those recovered
 only by the stored ensemble. At the ChEMBL-count target, 92--94 core and
 1,032--1,044 ref ensembles have defined measurements, depending on the method.
-Mean retained counts include zero-sized ensembles (Supporting Table~\ref{tab:supporting-ensemble-counts}).
-Energy-pool counts and calculation completeness are given in Supporting Table~\ref{tab:energy-summary}.
+Mean retained counts include zero-sized ensembles (Supporting
+Table~\ref{tab:two-targets}).
 
 Available generation manifests, sampling settings, and per-molecule evaluation
 records accompany the analysis code. Their scope and any unrecorded execution

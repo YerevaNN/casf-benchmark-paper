@@ -1,5 +1,5 @@
 {
-  "scope": "Supporting Figures S2, S3 and S5, archived cohort composition and retained-count Table S7. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.",
+  "scope": "Supporting Figures S2, S3 and S5 and archived cohort composition. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.",
   "inputs": {
     "figure-data/candidates/core-entries.csv": "280b0314fcc4c4ef7e90782c57d0177f2f14cbc249b23766204a088b8a65266b",
     "results-data/ref-panel/per-entry.csv": "bda372d804a63378d48df5ca7c3d637b0173f520b45c3a54238dc54812e125b7",
@@ -25,7 +25,6 @@
     "figures/supporting/plinder-validity.pdf": "c09851ea306a53c58f0ee986180ec357e4ebd8855ca1715500fb24479df0cf9d",
     "figures/supporting/plinder-validity.png": "fb0d3c74f16ed2591b2565df7e4f2b78b4de5ee5ae13fc14fe12ad2e0e6464f3",
     "figures/supporting/plinder-validity.svg": "3f0cc99a4ba231e21e379397e885c2819dd2c073de2b6ff099d5fd11cbc5e4bd",
-    "tables/supporting-ensemble-counts.tex": "72986e24be21f272981d55bda1b0c0e2b33b5daa5ebe5c88e4dcece6fb13c0b6",
     "appendix-data/recovery-gains-losses.csv": "e8d2c820c20236047569c4b8cb91d895143a4b5f9ba8903e621813712e401889",
     "appendix-data/cohort-composition.csv": "dc03dbadb2ad6a9345d88455a08adc208083756cc975206b441906874ea98e11",
     "appendix-data/plinder-by-molecule.csv": "c2ed4070fcb5026743992661554d6773f489fc97dfb4908b816c9b9f30e671e4",
