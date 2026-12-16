@@ -1,14 +1,14 @@
 \section{Conclusions}
 \label{sec:conclusions}
 
-The energy of an isolated ligand cannot by itself determine which conformations
-to retain for structure-based drug design. We used experimental structures to
-assess how well each ensemble represented the shapes observed upon binding.
-Ensembles with similar coverage differed substantially in geometric diversity
-and energy dispersion. We selected a 90:10 mixture of Qwen
-and LoQI because it retained the greatest geometric diversity among the three
-mixtures at similar pharmacophore coverage. Sampling budgets varied with
-molecular flexibility.
+Qwen and LoQI recovered similar fractions of the observed bound shapes
+at large budgets, despite substantial differences in geometric diversity
+and energy dispersion. LoQI sampled those shapes more frequently, which
+favored recovery at small budgets. At 1,000 conformers per ligand, we
+selected the 90:10 Qwen/LoQI mixture because it retained the most
+geometric clusters among the three mixtures with similar pharmacophore coverage.
+More flexible ligands continued to yield new geometries at budgets
+where additional sampling contributed little for rigid ligands.
 
 We retained approximately 1.39 billion conformers for 1.76 million ChEMBL34
 structures without further energy minimization. We plan to release all

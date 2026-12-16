@@ -1,19 +1,18 @@
 \section{Pharmacophore allocation}
 \label{sec:si-pharmacophore}
 
-The primary allocation endpoint is the shared-ligand family at the six-of-six,
-0.5~\AA{} setting because it retains a feature core supported across multiple ligand
-poses without using protein information. Individual-ligand queries provide ligand-only
-corroboration. Individual-interaction and shared-protein queries test binding-site
-relevance after generation. The tables below retain all four families, eight recipes,
-candidate validity counts, and the principal paired shared-ligand contrasts. Mean
-greedy and effective cluster counts supply global geometric-breadth measures alongside
-task-specific coverage; no combined score or optimal ratio is fitted. The complete
-condition grid documents saturation and reversals outside the main display.
+The number of ligands contributing to the six-feature comparison ranged
+from 11 for shared protein queries to 21 for individual ligand queries
+(Table~\ref{tab:cdpkit-query-scope}). For the 19 ligands with shared
+ligand queries, coverage at 1,000 conformers varied little among the
+three mixtures containing at least 50\% Qwen. The same mixtures differed
+more for shared protein queries (Table~\ref{tab:cdpkit-endpoint-coverage}).
+Differences between query families reflect both the features required
+and the ligands eligible for each comparison.
 
-Table~\ref{tab:cdpkit-endpoint-coverage} gives the complete 1,000-conformer
-comparison. Table~\ref{tab:cdpkit-shared-contrasts} reports paired
-differences in shared-ligand coverage across budgets.
+Table~\ref{tab:cdpkit-validity} reports the number of conformers that
+passed the validity checks. Table~\ref{tab:cdpkit-shared-contrasts}
+gives paired differences in shared-ligand coverage.
 
 \input{\manuscriptroot tables/supporting-pharmacophore-mixture}
 
@@ -22,12 +21,9 @@ differences in shared-ligand coverage across budgets.
 \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{figures/supporting/cdpkit-generator-separation-grid.pdf}
 \caption{Qwen-minus-LoQI differences at 1,000 cached conformers across
 four query families, seven feature requirements, and three positional tolerances.
-The upper row shows expected at-least-one-hit query coverage; the lower row shows
-the fraction of cached conformers that pass the validity gate and match a query. Values are percentage-point
-differences; positive values favor Qwen and negative values favor LoQI. Each row
-has its own color scale. Cells are not independent because the same molecules,
-parents, and source pools contribute to multiple settings. The archived primary
-grid also includes three smaller budgets, giving 336 conditions in total.
-Exploratory bootstrap intervals are not adjusted for the grid search.}
+The upper row shows the probability that at least one valid conformer
+matches a query. The lower row shows the fraction of all sampled conformers
+that are valid matches. Positive differences in percentage points favor
+Qwen and negative differences favor LoQI. Each row has its own color scale. The same ligands and conformers contribute to multiple cells.}
 \label{fig:cdpkit-generator-separation}
 \end{figure}

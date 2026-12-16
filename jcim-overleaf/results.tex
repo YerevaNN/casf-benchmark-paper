@@ -5,21 +5,19 @@
 
 % The primary Qwen comparisons use the 1.7B FSQ v2 step-41054 checkpoint.
 
-Across the 22 PLINDER ligands, Qwen and LoQI achieved similar coverage
-of experimentally observed bound conformations despite sampling very
-different numbers of distinct geometries (Table~\ref{tab:plinder-ensembles}).
-At a clustering threshold of 0.5~\AA{}, Qwen produced nearly three times
-as many clusters per ligand as LoQI, yet both covered about 91\% of the
-references on average at 0.75~\AA{}. FlowR produced the most clusters
-of any generator but covered a smaller fraction of the references (85.4\%).
+Qwen produced nearly three times as many geometric clusters per ligand
+as LoQI at 0.5~\AA{}, yet the two ensembles covered similar fractions
+of the experimental conformations within 0.75~\AA{}. Across the
+22 PLINDER ligands, mean coverage was 91.0\% for Qwen and 91.8\% for
+LoQI (Table~\ref{tab:plinder-ensembles}). FlowR produced the most
+clusters of any generator but covered fewer references (85.4\%).
 
 \input{\manuscriptroot tables/table-1}
 
 Although LoQI covered slightly more references at 0.75~\AA{}, Qwen came
 closest to the experimental conformations on average, as measured by
 the mean distance from each reference to its nearest generated conformer
-(MAT-R, Figure~\ref{fig:diversity-recovery}A). The effect of the matching
-cutoff was also apparent for RDKit. Minimizing the same conformers
+(MAT-R, Figure~\ref{fig:diversity-recovery}A). For RDKit, minimizing the same conformers
 increased coverage at 0.75~\AA{} but reduced it at 0.5~\AA{} (Supporting
 Table~\ref{tab:plinder-secondary}).
 
@@ -28,17 +26,15 @@ reference, we compared generators at the number of conformers stored
 in ChEMBL3D for each ligand (Figure~\ref{fig:diversity-recovery}B,C).
 On ref, Qwen, FlowR, and raw torsion sampling each produced about 44
 clusters per ligand, yet Best RMSD ranged from 0.55~\AA{} for Qwen to
-0.72~\AA{} for raw torsion sampling. Conversely, on core, LoQI came as
-close to the bound conformation as Qwen on average with half as many
-clusters (Supporting Table~\ref{tab:two-targets}).
+0.72~\AA{} for raw torsion sampling. On core, LoQI and Qwen achieved similar
+Best RMSDs, although LoQI produced half as many clusters (Supporting Table~\ref{tab:two-targets}).
 
 \FloatBarrier
 \diversityfigure
 
-Geometric diversity alone also gave little indication of how widely
-energies varied within an ensemble. On PLINDER, FlowR and raw torsion
-sampling produced the most clusters, yet the median within-ligand
-standard deviation of MMFF94s energies was 14.9~kcal/mol for FlowR and
+The two methods that produced the most clusters on PLINDER differed
+sharply in energy dispersion. The median within-ligand standard
+deviation of MMFF94s energies was 14.9~kcal/mol for FlowR and
 3,350.5~kcal/mol for raw torsion sampling
 (Figure~\ref{fig:energy-dispersion}). We measured this spread among
 conformers that passed the structural checks, which included 99.8\% of
@@ -52,10 +48,8 @@ for LoQI to 60.0~kcal/mol for Qwen.
 \energyfigure
 
 \FloatBarrier
-Across generators, a higher cluster count did not consistently predict
-closer matches to bound conformations. Within each generator, however,
-increasing the candidate target from the ligand-specific ChEMBL count to
-1,000 improved recovery at 0.75~\AA{} on both core and ref. Gains ranged
+For every generator, increasing the candidate target from the ligand-specific
+ChEMBL count to 1,000 improved recovery at 0.75~\AA{} on both core and ref. Gains ranged
 from 8.5 to 20.4 percentage points across the two panels
 (Table~\ref{tab:recovery}).
 
@@ -94,8 +88,8 @@ maintained higher precision throughout the range from 0.5 to 1.0~\AA{},
 even though Qwen covered more references at the wider cutoff
 (Supporting Figure~\ref{fig:plinder-thresholds}).
 
-Staurosporine and actinonin illustrate how differently the observed
-shapes of a ligand can be distributed (Figure~\ref{fig:conformer-landscapes}).
+The experimental references differed in how many distinct shapes they
+represented (Figure~\ref{fig:conformer-landscapes}).
 The 117 staurosporine references formed only about three clusters at
 0.5~\AA{}, and most conformers from either generator lay close to a
 reference. The 82 actinonin references spanned about 35 clusters.
@@ -116,21 +110,17 @@ Qwen recovered none. For imatinib, 14 of 999 Qwen conformers covered 44 of
 
 \pairedplinderfigure
 
-These contrasting results suggested a potential benefit of combining
-the two generators. Dividing a fixed budget between them, however, could
-also leave out the few conformers responsible for most of the coverage
-of a given ligand. We therefore compared mixtures with each generator
-alone at the same total number of conformers per ligand.
+Combining Qwen and LoQI could recover shapes missed by either generator
+alone. At a fixed budget, however, drawing fewer conformers from each
+generator could also eliminate the few matches seen for amprenavir
+or imatinib.
 
-For a library intended for use across protein targets, we were interested
-in spatial arrangements of chemical features that recur across bound
-poses. A conformer can reproduce such an arrangement even when other
-parts of the molecule adopt different orientations. We aligned pairs
-of experimental poses of the same ligand and used the features they
-shared to construct 601 pharmacophore queries from 19 PLINDER ligands
-(Supporting Table~\ref{tab:cdpkit-query-scope}). Each shared-ligand
-query required a single valid conformer to match all six features within
-0.5~\AA{}.
+We tested the mixtures on arrangements of chemical features that recurred
+across bound poses of the same ligand. Aligning pairs of experimental
+poses yielded 601 shared-ligand pharmacophore queries from 19 PLINDER
+ligands (Supporting Table~\ref{tab:cdpkit-query-scope}). Each query
+required a single valid conformer to match all six features within
+0.5~\AA{}, even if other parts of the molecule differed in orientation.
 
 At 20 cached conformers per ligand, expected query coverage was
 14.60 percentage points higher for LoQI than for Qwen (95\% paired
@@ -159,21 +149,16 @@ conformers, the 90:10 mixture yielded 53.1 more clusters per ligand than
 $-0.30$ percentage points (95\% paired bootstrap interval, $-2.91$ to
 $+1.68$ points, Supporting Table~\ref{tab:cdpkit-shared-contrasts}).
 Of the mixtures with similar query coverage, 90:10 retained the most
-clusters, nearly as many as Qwen alone. We therefore selected this
-ratio for the subsequent analysis of sampling budgets.
+clusters, nearly as many as Qwen alone. We therefore used this
+mixture to estimate sampling budgets by ligand flexibility.
 
 \FloatBarrier
-The choice of mixture left open how many conformers to generate for
-each ligand. On PDBbind ref, where recovery declined with increasing
-flexibility, we examined how many new geometric states another 100
-generation attempts would add to the 9:1 mixture
-(Figure~\ref{fig:production-clusters}A). For each strict rotatable-bond
-count, we selected the first tested budget at which at least 75\% of
-ligands gained at most five new states, provided this criterion held
-at every larger tested budget.
-
-Ligands with up to two rotatable bonds met the criterion at 10 attempts
-and those with three met it at 90. For ligands with four rotatable bonds,
+On PDBbind ref, the 9:1 mixture reached the stopping criterion at 10
+attempts for ligands with up to two rotatable bonds and at 90 attempts
+for those with three (Figure~\ref{fig:production-clusters}A). In both
+groups, at least 75\% of ligands gained at most five new states in the
+next 100 attempts at that budget and all larger budgets tested.
+For ligands with four rotatable bonds,
 the fraction gaining at most five new states rose from 70.9\% at 600
 attempts to 78.4\% at 700 and remained above 75\% thereafter. No group
 with five or more bonds met the criterion, so we retained the cap of
@@ -235,9 +220,8 @@ in 9.7\% of clusters in the most flexible group
 (Supporting Figure~\ref{fig:production-cluster-retention}B).
 
 \FloatBarrier
-Alongside the full set of 1,245,841,135 passing conformers, we plan
-to release a smaller download of 124,669,425 conformers that covers
-the same structures (Supporting Table~\ref{tab:release-summary}).
+The planned release includes all 1,245,841,135 passing conformers and
+a subset of 124,669,425 conformers representing the same structures (Supporting Table~\ref{tab:release-summary}).
 To preserve this coverage, we sampled 10\% of each generator's passing
 conformers and added one conformer for each structure
 absent from the initial sample.

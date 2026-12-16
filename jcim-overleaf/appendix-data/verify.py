@@ -165,6 +165,10 @@ for source in (main, si):
     assert len(labels) == len(set(labels))
     assert refs <= set(labels), refs - set(labels)
     assert citations <= keys, citations - keys
+    # Ignore the preamble and graphics paths when checking manuscript prose.
+    prose = source.split(r'\begin{document}', 1)[1]
+    prose = re.sub(r'\\includegraphics(?:\[[^]]*\])?\{[^}]+\}', '', prose)
+    assert not re.search(r'\bfiles?\b|\.(?:csv|json|parquet|md|mol2|sdf|pdf|tex)\b|\\path\{', prose, re.I)
 assert 'figures/candidates/' not in main and 'Additional figure candidates for review' not in main
 assert expand(PAPER/'supporting-content.tex') in main
 assert expand(PAPER/'supporting-content.tex') in si
@@ -388,7 +392,7 @@ assert '8 to 117 experimental references (median 40)' in si
 summary = pd.read_csv(PAPER/'method-data/plinder22-summary.csv', index_col='descriptor')
 assert summary.shape == (8, 3)
 np.testing.assert_allclose(summary, inventory[summary.index].agg(['min', 'median', 'max']).T)
-assert 'tab:energy-summary' not in main and 'energy-summary.csv' in si
+assert 'tab:energy-summary' not in main
 
 # Compare the displayed thresholds with each exact bond count before pooling.
 rules = pd.read_csv(PAPER/'results-data/casf-saturation-policy/coverage-rules.csv')
@@ -418,8 +422,10 @@ for i, cells in enumerate(control_rows):
 # The benchmark and production counts come from different populations.
 budgets = table_rows('production-accounting')
 campaign = PAPER/'results-data/generation-production'
-q_totals = json.loads((campaign/'qwen_campaign_complete.json').read_text())['by_generation_budget']
-l_totals = json.loads((campaign/'loqi_observed_statistics.json').read_text())['combined_population']['by_budget']
+qwen_campaign = json.loads((campaign/'qwen_campaign_complete.json').read_text())
+loqi_campaign = json.loads((campaign/'loqi_observed_statistics.json').read_text())
+q_totals = qwen_campaign['by_generation_budget']
+l_totals = loqi_campaign['combined_population']['by_budget']
 selected = rules[rules.policy.eq('qwen90_loqi10') & rules.coverage_target.eq(.75)]
 total = 0
 for group, row in zip([2,3,4,5], budgets[:-1], strict=True):
@@ -491,14 +497,15 @@ for key in ['structures','conformers','scored']:
     assert ' & '.join(f'{x[key]:,}' for x in columns) in table
 assert ' & '.join(f'{v:,.0f}' for v in release['structure_quartiles']['conformers']) in table
 assert all(f'{value:,}' in table for value in [paired['both_sources'],release['supplement']])
-assert 'release-summary.json' in table
 for count in [production['qwen']['structurally_valid_conformers'] + production['loqi']['structurally_valid_conformers'],
               release['combined']['conformers'], release['combined']['structures']]:
     assert f'{count:,}' in results and f'{count:,}' in (PAPER/'acs-template.tex').read_text()
-timing = json.loads((campaign/'runtime-values.json').read_text())
-for implementation in ['reference', 'optimized']:
-    for cost in timing[implementation].values():
-        assert f'{cost:.2f} ' in si
+# Only production totals are reported in the SI. Implementation timings
+# are documented with the production evidence.
+qwen_hours = qwen_campaign['allocated_b200_gpu_hours']
+loqi_hours = loqi_campaign['allocation_accounting']['combined']['allocated_gpu_hours']
+for hours in [qwen_hours, loqi_hours]:
+    assert f'{hours:.2f}' in si and f'{hours:.1f}' in results
 assert len(release['structure_quartiles']) == 11
 for values in release['structure_quartiles'].values():
     assert len(values) == 3 and sorted(values) == values

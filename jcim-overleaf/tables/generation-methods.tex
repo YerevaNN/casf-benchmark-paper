@@ -1,4 +1,3 @@
-% Full settings in method-data/generation-methods.csv.
 \begingroup
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.12}
@@ -26,21 +25,15 @@ Torsional Diffusion\cite{jing2022torsional} & GEOM-DRUGS, drugs\_default & RDKit
 MCF drugs-L\cite{wang2024mcf} & GEOM-DRUGS, large MCF & Graph spectral features and Gaussian noise & Rescale coordinates \\
 NExT-Mol DMT-L\cite{liu2025nextmol} & GEOM-DRUGS, DMT-L without MoLlama & Molecular graph and Gaussian noise & Direct coordinate output \\
 FlowR\cite{cremer2025flowr} & Ligand-only v2.2\_mol & Harmonic graph prior & MMFF cleanup with UFF fallback and stereochemistry checks \\
-Qwen 1.7B FSQ\cite{geikyan2026coordtoken} & Qwen3-1.7B-Base, one epoch & Molecular SMILES & Decode sampled FSQ coordinate tokens \\
-LoQI\cite{nikitin2025loqi} & Released ChEMBL3D diffusion model & Stereochemical graph and Gaussian noise & Direct coordinate output \\
+Qwen 1.7B FSQ & Qwen3-1.7B-Base, one epoch & Molecular SMILES & Decode sampled FSQ coordinate tokens \\
+LoQI\cite{nikitin2026loqi} & Released ChEMBL3D diffusion model & Stereochemical graph and Gaussian noise & Direct coordinate output \\
 \midrule
-ChEMBL3D-PB\cite{nikitin2025loqi} & Stored baseline & Matched stereoisomer & Use stored coordinates without regeneration \\
+ChEMBL3D-PB\cite{nikitin2026loqi} & Stored baseline & Matched stereoisomer & Use stored coordinates without regeneration \\
 \end{longtable}
-\noindent The settings describe the inspected core/ref adapters. The training
-lineage of the local FlowR checkpoint remains unconfirmed. The companion file
-\texttt{generation-methods.csv} gives model details. Table~\ref{tab:qwen-training}
-reports Qwen training exposure.
-% AUTHOR: verify exact run metadata; do not substitute current upstream defaults for historical settings.
-\par\smallskip
-\noindent On PLINDER, both torsion pipelines start from one ETKDGv3
-conformer per ligand and use independent samples. RDKit minimization uses
-the saved raw conformers in their original order. Clustering and reference
-matching use the full supplied pools. Section~\ref{sec:si-evaluation}
-details the generation and filtering procedures.
+\noindent We could not confirm the training history of the FlowR checkpoint.
+On PLINDER, both torsion methods used independent samples from one
+ETKDGv3 starting geometry per ligand. RDKit minimization used the same
+conformers as the raw RDKit comparison.
+% AUTHOR: verify exact run metadata against the historical settings.
 \par
 \endgroup

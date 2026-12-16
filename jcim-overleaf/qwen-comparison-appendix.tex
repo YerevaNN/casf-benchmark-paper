@@ -2,8 +2,9 @@ At both model sizes, FSQ gave lower mean matching distances than binned
 coordinates on PDBbind ref and PLINDER (Figure~\ref{fig:qwen-size-representation}A,B).
 On PDBbind ref, FSQ gave closer matches for approximately 66\% of ligands
 at each size. Increasing model size within a representation improved matching
-for 50--54\% of ligands. Differences in training exports and token exposure preclude
-attributing the FSQ advantage solely to encoding.
+for 50--54\% of ligands. The models also differed in training set size and token exposure
+(Table~\ref{tab:qwen-training}), so this comparison cannot isolate the
+effect of the encoding.
 
 On PLINDER, the 1.7B FSQ model had a higher pooled PoseBusters pass rate
 than the 0.6B model (92.5\% vs 82.7\%) but a slightly higher mean MAT-R

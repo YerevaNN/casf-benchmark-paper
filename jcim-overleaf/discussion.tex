@@ -2,24 +2,21 @@
 \section{Discussion}
 \label{sec:discussion}
 
-The choice of a conformer generator depends in part on how many
-conformers of each molecule will ultimately be used. On PLINDER, a
-small sample from LoQI covered more of the observed bound conformations
-than an equally sized sample from Qwen, although their full ensembles
-achieved similar coverage. LoQI concentrated more of its samples near
-observed bound shapes, whereas Qwen explored a broader range of
-geometries. As the ensemble grows, even a shape that the generator
-samples rarely can contribute to recovery.
+For a library limited to a few conformers per ligand, LoQI would have
+covered more of the PLINDER references than Qwen. LoQI concentrated
+more of its samples near observed bound shapes, whereas Qwen sampled
+a wider range of geometries. With enough draws, even infrequently
+sampled shapes contributed to recovery, and the difference in mean
+coverage fell below one percentage point at 1,000 conformers.
 
-The same consideration applies when evaluating a new generator against
-an existing library. On PDBbind ref, Qwen improved on the optimized
-ChEMBL3D ensembles at the larger candidate budget, but fell short when
-we matched the number of candidates per ligand. Even at the larger
-budget, replacing the stored ensembles with Qwen's would have sacrificed
-some matches despite the substantial gain in overall recovery.
+On PDBbind ref, the choice of budget reversed the comparison between
+Qwen and ChEMBL3D. The stored ensembles recovered more references
+when we matched the number of candidates per ligand. Qwen recovered
+more at 1,000 candidates, although replacing the stored ensembles
+would still have lost 15 matches.
 
-Within a single ligand, frequent observations of similar shapes can
-likewise obscure gaps in coverage. NExT-Mol recovered 77 of the 81
+Even high recovery for an individual ligand can conceal gaps in the
+range of shapes represented. NExT-Mol recovered 77 of the 81
 acetazolamide references, yet missed half of the eight in torsional
 family II (Figure~\ref{fig:torsional-diversity-discussion}). The four
 families differ in their orientations about two adjacent C--N bonds,
@@ -64,8 +61,8 @@ very few of them. These examples motivated including both generators,
 but the choice of proportions rested on a different measure. We used
 shared-ligand pharmacophores because they describe features that recur
 across complexes without requiring a protein target during generation.
-A mixture can cover these queries even if it misses some of the
-whole-ligand conformations recovered by each generator alone.
+A mixture can cover these queries even if it misses an
+experimental shape that one generator recovered on its own.
 
 At 1,000 conformers, the three mixtures in
 Figure~\ref{fig:pharmacophore-mixture} covered similar fractions of the
@@ -73,20 +70,17 @@ queries. Only 19 ligands contributed to this comparison, and the high
 coverage at this budget left little room to distinguish the mixtures.
 The paired comparisons did not identify a uniquely optimal ratio or
 establish a coverage advantage over Qwen alone (Supporting
-Table~\ref{tab:cdpkit-shared-contrasts}). Once the mixtures had shown
-similar coverage, their differences in geometric diversity gave us a
-reason to favor 90:10. At 20 conformers, a larger contribution from LoQI
+Table~\ref{tab:cdpkit-shared-contrasts}). We favored 90:10 because it
+preserved nearly as many clusters as Qwen alone. At 20 conformers, a larger contribution from LoQI
 improved coverage of the six-feature queries, so the same choice need
 not suit a smaller budget.
 
-For the sampling budgets, we used the rate at which new geometries
-appeared as the ensemble grew. Even a generator that explores a narrow
-range of shapes can quickly reach a point where additional sampling
-yields few new geometries, as LoQI did on ref. Meeting the stopping
-criterion therefore leaves open how much of the accessible
-conformational space the ensemble covers. For moderately flexible ligands,
-the budget also depended strongly on how many ligands had to meet the
-criterion. Raising this fraction from 75\% to 95\% increased the budget
+A generator that repeatedly samples a narrow range of geometries may
+quickly meet the stopping criterion. LoQI reached it earlier than the
+mixture for several flexibility groups on ref, yet produced fewer
+distinct states at the same budget. The choice of budget also depended
+on the fraction of ligands required to meet the criterion. Raising this
+fraction from 75\% to 95\% increased the budget
 for ligands with three rotatable bonds from 90 to 600 attempts
 (Supporting Table~\ref{tab:saturation-source-controls}). The estimates
 depend on the geometric threshold and the imputed positions of rejected
@@ -95,8 +89,7 @@ saturation unresolved. The reduction in attempts on ref does not
 quantify runtime savings or establish how much experimental recovery
 the shorter ensembles retain.
 
-The reference panels limit how far these findings extend. Both core
-and ref contain only ligands represented in ChEMBL3D, and the 22
+Both core and ref contain only ligands represented in ChEMBL3D, and the 22
 PLINDER ligands were selected manually. Even for a ligand with many
 solved complexes, the observed structures provide an incomplete record
 of the shapes it can adopt. A conformer with no experimental match could
@@ -135,11 +128,11 @@ Differences in numerical execution between benchmarking and production
 further limit extrapolation of reference coverage to the full collection
 (Supporting Section~\ref{sec:production-details}).
 
-The rare matches observed for amprenavir and imatinib have a practical
-implication for use of the collection. Although the two planned downloads
-cover the same molecules, a shape represented by only a few conformers
-in the full set may be absent from the smaller one. The extent to which
-subsampling preserves bound shapes and shared features remains unknown.
-As McNutt et al.\cite{mcnutt2023conformers} found, better structural
-recovery need not improve screening performance. We have yet to evaluate
+For amprenavir, just four LoQI conformers accounted for all 27 recovered
+references. Subsampling can therefore eliminate rare matches even when
+many other conformers of the same molecule remain. We do not yet know
+how often this occurs in the smaller ChEMBL34 collection. The full collection
+may also have drawbacks for screening. McNutt et al.\cite{mcnutt2023conformers}
+found that larger ensembles could reduce pharmacophore screening
+performance by increasing false positives. We have yet to evaluate
 either set directly in docking, screening, or model training.

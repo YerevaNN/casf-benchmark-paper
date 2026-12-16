@@ -1,7 +1,3 @@
-% Methods references verified on 25 September 2026. See METHODS_NOTES.md.
-% Introduction additions verified on 30 September 2026 against DOI metadata,
-% arXiv, and the PLINDER authors' CITATION.cff.
-
 @article{su2019casf,
   author = {Su, Minyi and Yang, Qifan and Du, Yu and Feng, Guoqin and Liu, Zhihai and Li, Yan and Wang, Renxiao},
   title = {Comparative Assessment of Scoring Functions: The {CASF-2016} Update},
@@ -18,6 +14,9 @@
   title = {Improving Conformer Generation for Small Rings and Macrocycles Based on Distance Geometry and Experimental Torsional-Angle Preferences},
   journal = {Journal of Chemical Information and Modeling},
   year = {2020},
+  volume = {60},
+  number = {4},
+  pages = {2044--2058},
   doi = {10.1021/acs.jcim.0c00025}
 }
 
@@ -27,6 +26,7 @@
   journal = {Chemical Science},
   year = {2024},
   volume = {15},
+  number = {9},
   pages = {3130--3139},
   doi = {10.1039/D3SC04185A}
 }
@@ -42,14 +42,13 @@
   doi = {10.1093/nar/gkw287}
 }
 
-@online{nikitin2025loqi,
+@article{nikitin2026loqi,
+  ids = {nikitin2025loqi},
   author = {Nikitin, Filipp and Anstine, Dylan M. and Zubatyuk, Roman and Paliwal, Saee Gopal and Isayev, Olexandr},
   title = {Scalable Low-Energy Molecular Conformer Generation with Quantum Mechanical Accuracy},
-  year = {2025},
-  organization = {ChemRxiv},
-  note = {Preprint},
-  doi = {10.26434/chemrxiv-2025-k4h7v},
-  url = {https://doi.org/10.26434/chemrxiv-2025-k4h7v}
+  journal = {Nature Computational Science},
+  year = {2026},
+  doi = {10.1038/s43588-026-01072-z}
 }
 
 @inproceedings{jing2022torsional,
@@ -57,7 +56,9 @@
   title = {Torsional Diffusion for Molecular Conformer Generation},
   booktitle = {Advances in Neural Information Processing Systems},
   year = {2022},
-  url = {https://proceedings.neurips.cc/paper/2022/file/994545b2308bbbbc97e3e687ea9e464f-Paper-Conference.pdf}
+  volume = {35},
+  pages = {24240--24253},
+  url = {https://proceedings.neurips.cc/paper_files/paper/2022/hash/994545b2308bbbbc97e3e687ea9e464f-Abstract-Conference.html}
 }
 
 @inproceedings{wang2024mcf,
@@ -77,7 +78,7 @@
   title = {{NExT-Mol}: {3D} Diffusion Meets {1D} Language Modeling for {3D} Molecule Generation},
   booktitle = {International Conference on Learning Representations},
   year = {2025},
-  url = {https://arxiv.org/abs/2502.12638}
+  url = {https://openreview.net/forum?id=p66a00KLWN}
 }
 
 @online{cremer2025flowr,
@@ -86,7 +87,8 @@
   year = {2025},
   eprinttype = {arxiv},
   eprint = {2510.02578},
-  note = {Preprint; version 6, May 2026},
+  note = {Preprint, version 6, May 2026},
+  doi = {10.48550/arXiv.2510.02578},
   url = {https://arxiv.org/abs/2510.02578v6}
 }
 
@@ -131,17 +133,6 @@
   doi = {10.1038/s41597-022-01288-4}
 }
 
-@online{levine2025omol,
-  author = {Levine, Daniel S. and Shuaibi, Muhammed and Spotte-Smith, Evan Walter Clark and Taylor, Michael G. and Hasyim, Muhammad R. and Michel, Kyle and Batatia, Ilyes and Cs{\'a}nyi, G{\'a}bor and Dzamba, Misko and Eastman, Peter and Frey, Nathan C. and Fu, Xiang and Gharakhanyan, Vahe and Krishnapriyan, Aditi S. and Rackers, Joshua A. and Raja, Sanjeev and Rizvi, Ammar and Rosen, Andrew S. and Ulissi, Zachary and Vargas, Santiago and Zitnick, C. Lawrence and Blau, Samuel M. and Wood, Brandon M.},
-  title = {The Open Molecules 2025 ({OMol25}) Dataset, Evaluations, and Models},
-  year = {2025},
-  eprinttype = {arxiv},
-  eprint = {2505.08762},
-  note = {Preprint; version 2, March 2026},
-  doi = {10.48550/arXiv.2505.08762},
-  url = {https://arxiv.org/abs/2505.08762v2}
-}
-
 @online{durairaj2024plinder,
   author = {Durairaj, Janani and Adeshina, Yusuf and Cao, Zhonglin and Zhang, Xuejin and Oleinikovas, Vladas and Duignan, Thomas and McClure, Zachary and Robin, Xavier and Studer, Gabriel and Kovtun, Daniel and Rossi, Emanuele and Zhou, Guoqing and Veccham, Srimukh and Isert, Clemens and Peng, Yuxing and Sundareson, Prabindh and Akdel, Mehmet and Corso, Gabriele and St{\"a}rk, Hannes and Tauriello, Gerardo and Carpenter, Zachary and Bronstein, Michael and Kucukbenli, Emine and Schwede, Torsten and Naef, Luca},
   title = {{PLINDER}: The Protein-Ligand Interactions Dataset and Evaluation Resource},
@@ -163,15 +154,12 @@
   doi = {10.1002/(SICI)1096-987X(199905)20:7<720::AID-JCC7>3.0.CO;2-X}
 }
 
-
-% CoordToken metadata from the author-supplied neurips_2026.pdf, 6 November 2026.
-% TODO: confirm the final public bibliographic record and permanent manuscript URL.
-@misc{geikyan2026coordtoken,
+@inproceedings{geikyan2026coordtoken,
   author = {Geikyan, Filya and Tarasov, Vladimir and Bedrosian, Menua and Abelyan, Narek and Khachatrian, Hrant},
   title = {{CoordToken}: Tokenization of {3D} Molecules for Autoregressive Generation and Geometry Refinement},
   year = {2026},
-  note = {AI for Drug Discovery (AI4DD) Workshop, NeurIPS 2026},
-  url = {https://github.com/YerevaNN/CoordToken}
+  booktitle = {{NeurIPS} 2026 Workshop on {AI} for Drug Discovery: Bridging the Translation Gap},
+  url = {https://openreview.net/forum?id=A0QEfcC2J9}
 }
 
 @online{yang2025qwen3,
@@ -197,16 +185,56 @@
 
 @online{pdbbind2020release,
   author = {{PDBbind}},
-  title = {{PDBbind v2020}: Refined-Set Index and Ligand Structure Archives},
+  title = {{PDBbind} Refined Set v.2020},
+  date = {2021-07},
   url = {https://www.pdbbind-plus.org.cn/download},
-  urldate = {2026-12-14},
-  note = {Refined-set index updated July 2021; exact archive URLs and SHA-256 hashes are supplied in the companion selection records}
+  urldate = {2026-12-16}
 }
 
 @misc{chembl34release,
   author = {Blackshaw, James and Adasme Mora, Melissa Francisca and Arcila Toro, Ricardo and Bosc, Nicolas and Corbett, Sybilla and De Veij, Marleen and Félix, Eloy and Hunter, Fiona and Ioannidis, Harris and Kizilören, Tevfik and Leach, Andrew and Manners, Emma and Margariños, María Paula and Mendez Lopez, David and Mosquera Morales, Juan Felipe and Smit, Ines and Zdrazil, Barbara},
   title = {{ChEMBL} Database Release 34},
-  publisher = {EMBL-EBI},
+  howpublished = {{EMBL-EBI}},
   year = {2024},
   doi = {10.6019/CHEMBL.database.34}
+}
+
+@online{cdpkit130,
+  author = {{CDPKit}},
+  title = {{CDPKit} 1.3.0 Documentation},
+  year = {2026},
+  url = {https://cdpkit.org/},
+  urldate = {2026-12-16}
+}
+
+@article{bolton2011pubchem,
+  author = {Bolton, Evan E. and Chen, Jie and Kim, Sunghwan and Han, Lianyi and He, Siqian and Shi, Wenyao and Simonyan, Vahan and Sun, Yan and Thiessen, Paul A. and Wang, Jiyao and Yu, Bo and Zhang, Jian and Bryant, Stephen H.},
+  title = {{PubChem3D}: A New Resource for Scientists},
+  journal = {Journal of Cheminformatics},
+  year = {2011},
+  volume = {3},
+  eid = {32},
+  doi = {10.1186/1758-2946-3-32}
+}
+
+@article{irwin2005zinc,
+  author = {Irwin, John J. and Shoichet, Brian K.},
+  title = {{ZINC} -- A Free Database of Commercially Available Compounds for Virtual Screening},
+  journal = {Journal of Chemical Information and Modeling},
+  year = {2005},
+  volume = {45},
+  number = {1},
+  pages = {177--182},
+  doi = {10.1021/ci049714+}
+}
+
+@article{khrabrov2022nabla,
+  author = {Khrabrov, Kuzma and Shenbin, Ilya and Ryabov, Alexander and Tsypin, Artem and Telepov, Alexander and Alekseev, Anton and Grishin, Alexander and Strashnov, Pavel and Zhilyaev, Petr and Nikolenko, Sergey and Kadurin, Artur},
+  title = {{nablaDFT}: Large-Scale Conformational Energy and Hamiltonian Prediction Benchmark and Dataset},
+  journal = {Physical Chemistry Chemical Physics},
+  year = {2022},
+  volume = {24},
+  number = {42},
+  pages = {25853--25863},
+  doi = {10.1039/D2CP03966D}
 }

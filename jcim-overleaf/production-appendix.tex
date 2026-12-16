@@ -29,135 +29,82 @@ the remaining 1,763,929 structures. For 466 of these,
 RDKit flagged potential stereochemical sites for which it could not retain a
 distinct assignment in SMILES. We recorded these sites as unresolved.
 
-\paragraph{Output accounting.}
-Table~\ref{tab:production-accounting} reports the executed ChEMBL34
-budgets alongside the selected PDBbind ref budgets. Qwen accounted for 90.91\% of production attempts and LoQI for 9.09\%.
-The budgets include unsuccessful attempts and repeated geometries. Qwen recorded 11,500,409 output
-failures without replacement, and 645 structures had no accepted Qwen geometry.
-LoQI recorded a finite output for every scheduled attempt, so the combined
-collection covers all 1,763,929 indexed structures. Qwen output failures account
-for 0.904\% of its attempts. Qwen's saved-output
-checks require a parsed, decoded geometry with the requested molecular graph and
-finite coordinates; integrity checks also verify atom counts and coordinate offsets.
-LoQI success records describe coordinate output for its prepared molecular graph.
-These acceptance definitions do not establish molecular stereochemical correctness or PoseBusters
-validity. Neither source was energy-minimized, energy-selected, or deduplicated
-by conformer geometry during production.
+\paragraph{Generation and budgets.}
+Table~\ref{tab:production-accounting} distinguishes the PDBbind ref
+budgets from the numbers of attempts used for ChEMBL34. We allowed
+additional Qwen attempts for potential validation failures. Qwen
+accounted for 90.91\% of production attempts and LoQI for 9.09\%.
+We kept repeated geometries and neither minimized the outputs nor
+selected them by energy.
 
-\paragraph{Generation implementations.}
-Qwen used the primary 1.7B FSQ checkpoint at step 41,054 with vLLM 0.34.0,
-BF16 model execution, temperature 1, top-$p$ 1, top-$k$ 50, and at most 1,000 new
-tokens. Independent GPU replicas used per-attempt deterministic seeds, up to
-2,048 active sequences, 4,096 batched tokens, and FP32 FSQ decoding in batches of
-256, overlapped with generation. The reference implementation used Hugging Face
-generation and scalar decoding. LoQI retained its checkpoint and 25 diffusion
-steps, adding hydrogens during graph preparation and sampling isolated ligands
-without postprocessing. Its optimized path used custom Triton kernels and CUDA
-Graph replay with mixed precision for 1,759,169 structures with fewer than 128
-atoms including hydrogens. A separate strict-FP32 path covered the remaining
-4,760 structures. Exact checkpoint, source, seed, batching, and environment
-records are archived with the production evidence.
+For Qwen we used the 1.7B FSQ model at step 41,054 with vLLM 0.34.0,
+temperature 1, top-$p$ 1, top-$k$ 50, and a limit of 1,000 new tokens.
+The model ran in BF16 and the decoder in FP32. We retained decoded
+conformers with the requested molecular graph and finite coordinates.
+Of the Qwen attempts, 11,500,409 failed without replacement, leaving
+645 structures without a Qwen conformer.
 
-\paragraph{Timing scope.}
-All four timing runs used four B200 GPUs.
-We multiply each recorded duration in hours by four and normalize by the number
-of attempts in millions. For Qwen, the reference implementation took
-6,607.736~s for one million attempts (7.34 B200 GPU-hours per million).
-The optimized implementation took 471.814~s plus 14.577~s of metadata
-preparation (0.54 GPU-hours per million). The LoQI reference implementation
-used eager FP32 execution with graph-preparation reuse and batch tuning.
-Its allocation took 2,186~s for 200,000 attempts, giving an estimated
-12.14 GPU-hours per million under linear extrapolation. The optimized
-LoQI allocation took 572~s for one million attempts (0.64 GPU-hours
-per million). The runs differed in timing boundaries, request composition,
-hydrogen handling, and output acceptance, which limits comparisons of
-speed between generators.
+LoQI used 25 diffusion steps with explicit hydrogens and produced
+finite coordinates on every attempt. We used mixed precision for
+1,759,169 structures with fewer than 128 atoms including hydrogens
+and FP32 for the remaining 4,760. The change in implementation at this
+boundary complicates the interpretation of size effects on LoQI validity.
 
-For full production, we multiplied each allocation's duration by its GPU
-count and summed across allocations. Production consumed 519.48 B200
-GPU-hours for Qwen and 89.97 for LoQI. These totals include Qwen recovery
-work and exclude optimization, pilot qualification, and subsequent analysis.
-Qwen reached 16 concurrently allocated GPUs and LoQI four; production elapsed
-times therefore cannot be compared as equal-size GPU allocations. Output identifiers, seeds, atom ordering, and hydrogen conventions accompany the
-saved geometries; storage details are archived in
-\path{results-data/generation-production/output-format-notes.md}.
+\paragraph{Generation time.}
+We summed the product of elapsed hours and allocated B200 GPUs across
+production runs. Qwen used 519.48 GPU-hours including recovery runs,
+and LoQI used 89.97. These totals exclude development, pilot runs, and
+subsequent analysis. Workloads and numbers of concurrent GPUs differed
+between generators.
 
-\paragraph{Structural validation of the production collection.}
-All saved geometries from Qwen and both LoQI components were evaluated with the
-same 16-check profile using PoseBusters 0.6.5 and RDKit 2026.3.5. The identity
-reference was the input molecular graph without coordinates; stereochemistry
-was inferred from the generated geometry. The composite required finite coordinates;
-successful loading of generated and reference molecules; sanitization; InChI
-conversion; connected atoms; absence of radicals; matching molecular formula,
-bonds, tetrahedral chirality, and double-bond stereochemistry; acceptable bond
-lengths and angles; absence of internal clashes; and planar aromatic rings and
-double bonds. Geometry checks ignored hydrogens. The profile used InChI option
-\texttt{w}, relative bond-length and bond-angle tolerance 0.25, van der Waals
-clash threshold 0.30, and planarity tolerance 0.25~\AA{}. The energy-ratio test
-was excluded. The frozen configuration and software records accompany the code.
+\paragraph{Structural validation.}
+We applied the same 16 checks to every saved conformer using PoseBusters
+0.6.5 and RDKit 2026.3.5. We inferred stereochemistry from the generated
+coordinates and compared it with the input molecular graph. We required
+finite coordinates, successful molecular preparation and InChI conversion,
+a connected graph without radicals, and agreement in formula, bonding,
+tetrahedral chirality, and double-bond stereochemistry. We used the
+benchmark tolerances for bond lengths, angles, clashes, and planarity
+and omitted the energy-ratio test. Missing checks and validation errors
+counted as failures.
 
-A conformer passed only if every primary check passed. Missing checks and
-validator exceptions counted as failures of the composite; the 58 Qwen
-validator-error records were retained in the denominator. Conditional validity
-uses saved geometries as its denominator, whereas end-to-end valid yield uses
-all generation attempts. Molecule coverage is the fraction of indexed molecules
-with at least one passing conformer. LoQI totals sum its disjoint components,
-which together cover the same molecular population as Qwen; their budgets differ
-by design.
-
-For combined coverage we joined the records by unique input structure identifier.
-All 1,763,929 identifiers matched, with consistent strict rotatable-bond counts,
-atom counts and validation profiles. Both sources supplied a passing conformer for
-1,723,693 structures, Qwen alone for 14,558 and LoQI alone for 1,923. Neither
-source supplied a passing conformer for the remaining 23,755.
-Table~\ref{tab:production-validity} compares both generators on the same
-structures within each size group. The 128-atom boundary also separates
-the two LoQI implementations, so the comparison cannot isolate the effect
-of molecular size on LoQI validity.
+We calculated the pass rate among saved conformers and the yield per
+attempt separately. To measure how many structures retained at least one
+conformer, we combined the two sources by structure identity. Both
+generators contributed passing conformers for 1,723,693 structures,
+Qwen alone for 14,558 and LoQI alone for 1,923. Neither did so for
+the remaining 23,755 (Table~\ref{tab:production-validity}).
 
 \input{\manuscriptroot tables/production-validity}
 
-For LoQI molecules with at least 128 total atoms, only 107,057 of 460,806
-conformers passed tetrahedral-chirality agreement (23.23\%), compared with
-92,700 passing the complete composite (20.12\%). All scheduled conformers in this group were produced. Individual
-check failures overlap and are not additive. Per-check outcomes and molecular
-strata are supplied with the analysis records.
+For LoQI, 107,057 of 460,806 conformers of the larger molecules agreed
+with the specified tetrahedral chirality (23.23\%), and 92,700 passed
+all checks (20.12\%). A conformer could fail several checks.
 
 \subsection{Geometric diversity of the production sample}
 \label{sec:production-sample}
-We grouped structures by strict rotatable-bond count (0--2, 3, 4, 5--6, 7--8 and
-$\geq$9). Within each group, we ranked structures by heavy-atom count, breaking
-ties by identifier. We split this ordering into five blocks of nearly equal size
-and drew 20 structures without replacement from each block (NumPy default
-generator, seed 20261215). Each group therefore includes 100 structures. We
-retained all sampled structures, including those with no passing conformer. We
-report results separately for each group because the groups differ in size in the
-full library.
 
-We read the saved coordinates and validation results, checked attempt identifiers
-against the molecular summaries, removed hydrogens, verified identical isomeric
-graphs and aligned atom order by a chirality-aware graph match. We calculated
-symmetry-aware, aligned heavy-atom RMSDs with RDKit 2026.03.5, allowing up to one
-million atom maps with conjugated terminal-group symmetrization. Each molecule had
-a reproducible random ordering of the combined saved geometries using its
-identifier and seed 20261215. Greedy clustering assigned each geometry to the
-nearest existing representative below 0.5~\AA{} or started a new cluster.
-Representatives remained fixed.
+We grouped structures by strict rotatable-bond count (0--2, 3, 4, 5--6,
+7--8, and $\geq9$). Within each group, we ranked structures by heavy-atom
+count, breaking ties by identifier, and divided them into five blocks
+of nearly equal size. We sampled 20 structures per block without
+replacement (seed 20261215), giving 100 per group. We retained structures
+with no passing conformers and analyzed each group separately.
 
-We used two calculations. To assess retention, we held saved-ensemble assignments
-fixed and asked whether each cluster contained a passing member. To count passing
-clusters and describe generator membership, we discarded failing geometries and
-reclustered the remainder in the same relative order. With no passing conformers,
-the passing cluster count is zero. Membership counts reflect the unequal
-budgets in Table~\ref{tab:production-accounting}. They do not establish
-the causal benefit of a generator at equal cost.
+After removing hydrogens and aligning atom order by a chirality-aware graph
+match, we shuffled the combined ensemble for each structure using its
+identifier and seed 20261215. We applied the same greedy clustering
+procedure as in the benchmark at 0.5~\AA{}. For retention, we kept the
+original clusters fixed and counted those with at least one passing member.
+For cluster counts and source contributions, we reclustered only passing
+conformers in their original relative order. An empty ensemble contributed
+zero clusters.
 
-To check order dependence, we repeated the clustering with each source
-first while preserving the order within sources. For an equal-attempt
-comparison we clustered all passing LoQI conformers and separately averaged
-the cluster counts from 20 equally sized random subsets of Qwen attempts.
-Failed attempts consumed budget. Structures with no passing conformers
-contributed zero passing clusters.
+We repeated the clustering with each generator first, preserving the order
+within each source. For the comparison at equal budgets, we drew 20 random subsets of Qwen
+attempts, each matching the number of LoQI attempts for that structure.
+We compared the mean number of passing clusters across these draws with
+the count for LoQI. Failures counted against both budgets.
 
 \begin{figure}[!htbp]
 \centering
@@ -174,46 +121,38 @@ symmetry-aware heavy-atom RMSD threshold.}
 
 \input{\manuscriptroot tables/support-sample}
 
-\subsection{Numerical qualification}
-Structural validation does not establish equivalence between optimized production
-and benchmark sampling. Qwen's decoder comparison found a maximum coordinate
-component difference of 0.01395~\AA{} and no robust chiral flips relative to
-scalar decoding. LoQI's implementation comparison passed a valid-only diversity
-assessment but not its unfiltered diversity criterion; the large-molecule path
-had a diversity ratio of 0.9276 against a 0.95 requirement. These implementation
-comparisons are separate from the structural validation of the production collection.
+\subsection{Numerical differences between implementations}
+The largest difference in any coordinate between the production and
+scalar Qwen decoders was 0.01395~\AA{}. We found no robust changes in the sign of chiral volumes relative to
+scalar decoding. LoQI met the diversity criterion relative to its
+reference implementation when we restricted the comparison to valid
+conformers. Before filtering, the implementation for larger
+molecules yielded a diversity ratio of 0.9276, below the required 0.95.
+The structural checks alone cannot establish that the production and
+benchmark implementations sampled equivalent ensembles.
 
 \FloatBarrier
-\subsection{ChEMBL34 release information}
-The planned full release contains all 1,245,841,135 conformers that passed
-the 16 structural checks. To provide a smaller download covering the same
-1,740,174 structures, we drew a uniform 10\% sample without replacement
-from each generator's passing conformers. For each of the 85,311 eligible
-structures absent from the draw, we added one conformer chosen at random
-from its pooled passing conformers. The smaller archive spans 495,421 distinct
-nonempty Murcko scaffolds. Table~\ref{tab:release-summary} gives the counts by generator
-and the distribution of ensemble sizes in this subset.
+\subsection{ChEMBL34 release}
 
-The companion file \texttt{release-summary.json} reports molecular
-descriptor quartiles and conformer medians. Shape descriptors use heavy
-atoms with principal moments ordered $I_1 \leq I_2 \leq I_3$. Paired energy
-differences use each structure's median scored energy from Qwen minus that
-from LoQI at the observed ensemble sizes.
+We plan to release all 1,245,841,135 passing conformers and a subset
+representing the same 1,740,174 structures. We sampled 10\% of each
+generator's passing conformers uniformly without replacement. For each
+of the 85,311 structures absent from that sample, we added one randomly
+chosen passing conformer from either source. The subset spans 495,421
+distinct nonempty Murcko scaffolds (Table~\ref{tab:release-summary}).
 
-The 46.15~GB subset archive (v3) includes isomeric SMILES, molecular descriptors,
-unminimized coordinates, generator and attempt identifiers, and validation
-results. We attempted MMFF94s single-point energy calculations for all
-1,245,841,135 passing conformers, rebuilding hydrogens on copies with fixed
-heavy atoms. Scores were available for 99.77\% of conformers in the subset. Energy did
-not affect selection.
+We calculated MMFF94s single-point energies after rebuilding hydrogens
+with the heavy atoms fixed. Energies were available for 99.77\% of the
+subset and played no role in selection.
 
 \input{\manuscriptroot tables/release-status}
 
-We corrected 927 molecular templates without changing the generated coordinates.
-For the 5,247 conformers whose original template and input SMILES differed,
-we compared the stereochemistry inferred by RDKit from the coordinates with
-the input assignments. The archive flags 85 discrepancies across 20 structures.
-This targeted review does not estimate the discrepancy rate across the release.
+We corrected 927 molecular templates without changing the generated
+coordinates. For 5,247 conformers whose original template differed from
+the input SMILES, we compared the stereochemistry inferred by RDKit
+from the coordinates with the input assignments. We flagged 85
+discrepancies across 20 structures. This targeted check cannot estimate
+the discrepancy rate in the full collection.
 
-\textbf{[TODO: provide permanent public links and checksums for both downloads and the index,
-pinned implementation sources, and reader instructions.]}
+% TODO: Supply permanent public links, checksums and access instructions for
+% both releases, the structure index and the corresponding implementations.

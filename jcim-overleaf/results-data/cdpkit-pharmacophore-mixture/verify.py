@@ -215,7 +215,7 @@ def main() -> None:
         and "90:10" in appendix
     )
     assert "shared-ligand queries" in figure_definitions
-    assert "generation-attempt counts" in appendix and "matched computational cost" in appendix
+    assert "Generation effort and computational cost differed between sources" in " ".join(appendix.split())
     assert "did not identify a uniquely optimal ratio" in discussion
     assert "90:10" in conclusions and "similar pharmacophore coverage" in conclusions
 

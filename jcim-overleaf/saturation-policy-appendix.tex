@@ -8,17 +8,14 @@ with the attempts used for production.
 
 \input{\manuscriptroot tables/production-accounting}
 
-Table~\ref{tab:saturation-source-controls} compares the single generators
-with the 9:1 mixture and varies the fraction of ligands required to meet
-the criterion. LoQI generally reached the criterion at smaller budgets
-but also produced fewer states.
-At the common budget of 900 attempted slots, the median LoQI-to-Qwen state-count ratio
-is 41.26\%, whereas the median 90:10-to-Qwen ratio is 100.00\% (interquartile range,
-95.39--100.00\%). The mixture produces more states than Qwen for 228 ligands, the same
-number for 304, and fewer for 512. The stopping budget is therefore interpreted together
-with the total state yield rather than as a source-efficiency ranking.
+LoQI generally reached the stopping criterion earlier than the mixture
+(Table~\ref{tab:saturation-source-controls}), but at 900 attempts its
+median state count relative to Qwen was only 41.26\%. The corresponding
+median for the mixture was 100.00\% (interquartile range, 95.39--100.00\%).
+The mixture yielded more states than Qwen for 228 ligands, the same
+number for 304, and fewer for 512.
 
-We chose 75\% as the population target. Increasing the target from
+Increasing the target from
 75\% to 95\% raised the stopping budget from 90 to 600 attempts for
 ligands with three rotatable bonds. For ligands with four rotatable bonds,
 the 95\% criterion remained unmet at 1,000 attempts.
