@@ -17,16 +17,19 @@ the [10% ChEMBL34 release](../results-data/production-validation/README.md#relea
 | Figure | Content |
 | --- | --- |
 | S1 | [CASF core and PDBbind ref cluster counts and energy dispersion](../results-data/plinder-energy/README.md) |
-| S2 | PLINDER matching distance across budgets |
-| S3 | Core/ref recoveries gained and lost relative to ChEMBL3D-PB |
-| S4 | Core/ref joint size and flexibility composition |
-| S5 | Paired Qwen and LoQI coverage and precision on PLINDER |
-| S6 | PLINDER matching-threshold sensitivity |
-| S7 | PLINDER PoseBusters pass rates for the ten generators |
-| S8 | [Qwen matching and validity across models and PLINDER ligands](../results-data/qwen-size-representation/README.md) |
-| S9 | All-family pharmacophore coverage curves |
-| S10 | Qwen–LoQI differences across the query-condition grid |
-| S11 | Cluster retention and source contributions in the ChEMBL34 sample |
+| S2 | Core/ref recoveries gained and lost relative to ChEMBL3D-PB |
+| S3 | Paired Qwen and LoQI coverage and precision on PLINDER |
+| S4 | PLINDER matching-threshold sensitivity |
+| S5 | PLINDER PoseBusters pass rates for the ten generators |
+| S6 | [Qwen matching and validity across models and PLINDER ligands](../results-data/qwen-size-representation/README.md) |
+| S7 | Qwen–LoQI differences across the query-condition grid |
+| S8 | Cluster retention and source contributions in the ChEMBL34 sample |
+
+The [PLINDER MAT-R curves](../results-data/plinder-sampling/plinder-curves.csv),
+[joint size and flexibility counts](cohort-composition.csv) and
+[coverage curves for all four query families](../figures/supporting/cdpkit-all-family-coverage.pdf)
+remain archived. The Results section reports the MAT-R comparison at 10 and 1,000 conformers.
+Main Figure 4 reports group sizes, and Table S14 compares all four families at 1,000 conformers.
 
 The dataset overview diagram, compact duplicate pharmacophore table, and runtime
 bar chart are excluded from both documents. Their assets remain archived. The complete
@@ -36,12 +39,12 @@ endpoint table and the numerical timing account retain their scientific evidence
 
 CASF gain/loss counts compare the fixed 1,000-candidate pools after PoseBusters
 with the unchanged ChEMBL3D-PB baseline. Missing hits count as misses; all 94/1,044
-identities remain in the denominator. The composition figure uses the same reference
-descriptors as the main size/flexibility analysis. Figure S5 compares unrounded
+identities remain in the denominator. The archived composition figure uses the same reference
+descriptors as the main size/flexibility analysis. Figure S3 compares unrounded
 coverage and precision at RMSD ≤ 0.75 Å in the full supplied pools. Panel B shows
 the two largest absolute Qwen–LoQI coverage differences. The complete results
 for all ten generators remain in [plinder-by-molecule.csv](plinder-by-molecule.csv).
-Figure S7 reports structural validity separately. Figure S8 pairs changes in
+Figure S5 reports structural validity separately. Figure S6 pairs changes in
 MAT-R with changes in the pass rate for all 22 ligands.
 
 The PLINDER torsion rows use `torsion_independent_raw_druglike` and
@@ -65,7 +68,7 @@ python appendix-data/verify.py
 
 This validates source/artwork hashes, retained counts, current PLINDER and Qwen
 identities, selection/training records, and the inclusion order of all 23 tables
-and 11 figures. `build.py` rebuilds the four figures sourced in this directory
+and 8 figures. `build.py` rebuilds the four figures sourced in this directory
 (gain/loss, composition, coverage, and validity) and the retained-count table.
 Other figures retain their own archived renderers. `provenance.json` records the
 inputs and outputs belonging to this directory. No new conformer generation,

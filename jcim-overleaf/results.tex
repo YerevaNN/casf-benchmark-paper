@@ -74,9 +74,9 @@ additional ref ligands but missed 15 recovered by ChEMBL3D
 
 Recovery generally decreased with molecular size and flexibility on core
 and ref, with different degrees of decline across methods
-(Figure~\ref{fig:size}). The larger ref panel provided more populated groups;
-rankings in the sparse core groups were less well supported
-(Supporting Figure~\ref{fig:supporting-composition}).
+(Figure~\ref{fig:size}). Only two core ligands had at least 40 heavy atoms
+and four had at least nine rotatable bonds, limiting comparisons among
+generators in these groups.
 
 \sizefigure
 
@@ -160,10 +160,10 @@ mixtures at similar observed query coverage.
 
 Individual-ligand and protein-informed queries similarly separated the learned
 sources from RDKit at 1,000 conformers, although rankings among the learned
-allocations varied (Supporting Figure~\ref{fig:cdpkit-all-family-coverage} and
-Table~\ref{tab:cdpkit-endpoint-coverage}). The dependence on feature requirements
-and matching tolerance is reported in Supporting
-Figure~\ref{fig:cdpkit-generator-separation}.
+allocations varied (Supporting Table~\ref{tab:cdpkit-endpoint-coverage}).
+Supporting Figure~\ref{fig:cdpkit-generator-separation} shows how the
+differences between Qwen and LoQI varied with the number of required
+features and the matching tolerance.
 
 \mixturepolicyfigure
 

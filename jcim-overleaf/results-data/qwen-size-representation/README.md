@@ -1,6 +1,6 @@
 # Qwen size and representation comparison
 
-Supporting Figure S8 compares four Qwen configurations. Panels A–C show
+Supporting Figure S6 compares four Qwen configurations. Panels A–C show
 mean Best RMSD on PDBbind ref, mean MAT-R on PLINDER and pooled PLINDER
 PoseBusters pass rates. Each of panels D and E shows 22 paired ligand
 changes in MAT-R and pass rate. Panel D compares binned coordinates with FSQ

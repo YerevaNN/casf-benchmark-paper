@@ -31,8 +31,8 @@ python jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/render.py
 
 Figure 6 shows expected shared-ligand coverage across budgets and compares
 coverage with mean cluster counts at 1,000 cached conformers. The renderer
-also creates the supporting tables and figures for all four families.
-The compact endpoint table is archived separately from the manuscript.
+also creates the supporting tables and Figure S7 for all four families.
+The all-family coverage curves and compact endpoint table remain archived.
 `provenance.json` records source hashes and
 `rendered-files.json` records the compact inputs and rendered outputs.
 

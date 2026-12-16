@@ -9,7 +9,7 @@ and Table 3 gives production counts and structural validity. Figure 7 shows
 budget selection on PDBbind ref and diversity in the ChEMBL34 production
 sample. [Figure 8](results-data/torsional-diversity/README.txt) compares
 acetazolamide torsional families and recovery in the Discussion.
-Figure S11 shows cluster retention and source contributions. See the
+Figure S8 shows cluster retention and source contributions. See the
 [display sources](results-data/library-design/README.md) for reproduction.
 
 Tables S9 and S10 give detailed diversity and recovery measurements.

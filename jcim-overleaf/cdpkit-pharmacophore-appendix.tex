@@ -12,25 +12,10 @@ task-specific coverage; no combined score or optimal ratio is fitted. The comple
 condition grid documents saturation and reversals outside the main display.
 
 Table~\ref{tab:cdpkit-endpoint-coverage} gives the complete 1,000-conformer
-comparison. At 20 conformers, shared-ligand coverage was 49.92\% for Qwen and
-64.52\% for LoQI; the paired contrasts across budgets are reported in
-Table~\ref{tab:cdpkit-shared-contrasts} and the curves in
-Figure~\ref{fig:cdpkit-all-family-coverage}.
+comparison. Table~\ref{tab:cdpkit-shared-contrasts} reports paired
+differences in shared-ligand coverage across budgets.
 
 \input{\manuscriptroot tables/supporting-pharmacophore-mixture}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{figures/supporting/cdpkit-all-family-coverage.pdf}
-\caption{Expected stringent pharmacophore-query coverage across all four families,
-eight allocation recipes, and four cached-conformer budgets. Individual ligand (A)
-and shared ligand (B) are ligand-only evaluations; individual interaction (C) and
-shared protein (D) use protein information during query construction. Every query
-requires six of six features within 0.5~\AA{}. Curves show molecule-weighted means;
-paired molecule-bootstrap intervals for the primary shared-ligand contrasts are
-reported in Supporting Table~\ref{tab:cdpkit-shared-contrasts}.}
-\label{fig:cdpkit-all-family-coverage}
-\end{figure}
 
 \begin{figure}[!htbp]
 \centering
