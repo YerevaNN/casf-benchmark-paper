@@ -3,13 +3,16 @@
 ## Current manuscript
 
 The repository root document is [main.tex](../main.tex). The main text has
-eight figures and three tables. Table 1 compares the PLINDER ensembles,
+nine figures and three tables. Table 1 compares the PLINDER ensembles,
 Table 2 compares the two candidate targets on CASF core and PDBbind ref,
-and Table 3 gives production counts and structural validity. Figure 7 shows
+and Table 3 gives production counts and structural validity.
+[Figure 6](figures/supporting/plinder-coverage-precision.pdf) compares Qwen and LoQI
+by ligand, followed by the pharmacophore allocation experiment in Figure 7.
+Figure 8 shows
 budget selection on PDBbind ref and diversity in the ChEMBL34 production
-sample. [Figure 8](results-data/torsional-diversity/README.txt) compares
+sample. [Figure 9](results-data/torsional-diversity/README.txt) compares
 acetazolamide torsional families and recovery in the Discussion.
-Figure S8 shows cluster retention and source contributions. See the
+Figure S7 shows cluster retention and source contributions. See the
 [display sources](results-data/library-design/README.md) for reproduction.
 
 Table S6 pairs retained counts, Best RMSD and cluster counts at both targets.
@@ -23,8 +26,10 @@ The [PLINDER matching distances](results-data/plinder-sampling/README.md) are ar
 [Table S13](tables/production-accounting.tex) compares the 9:1 benchmark
 schedule with the executed budgets. Table S14 reports source controls
 and sensitivity to the stopping criterion. See the [SI inventory](appendix-data/README.md)
-for the full list of 17 tables and eight figures.
-Table S17 summarizes the [10% ChEMBL34 release](results-data/production-validation/README.md#release-sample).
+for the full list of 17 tables and seven figures.
+The planned downloads cover the same 1,740,174 structures. The full dataset contains
+1,245,841,135 passing conformers. Table S17 summarizes the
+[smaller download](results-data/production-validation/README.md#release-sample).
 The dated notes below describe earlier drafts and use their original numbering.
 
 ## CASF production budgets by ligand flexibility, 4 December 2026

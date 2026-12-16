@@ -187,6 +187,15 @@ def main() -> None:
     scope = pd.read_csv(HERE / "query-scope.csv").set_index("family")
     eligible = reference[["family", "queries", "parents", "molecules"]].drop_duplicates()
     assert len(eligible) == 4 and scope.queries.sum() == 57459 and scope.parents.sum() == 809
+    assert scope.variants.sum() == 19153 and (scope.queries == 3 * scope.variants).all()
+    assert scope.parents_with_queries.sum() == 795
+    primary = coverage[["family", "condition", "radius_angstrom", "queries"]].drop_duplicates()
+    assert len(primary) == 4 * 7 * 3
+    assert primary.groupby("family").queries.sum().equals(scope.primary_records)
+    assert scope.primary_records.sum() == 35688
+    assert "one record at each of three tolerances" in supporting_table
+    for value in ["19,153", "35,688", "795", "809"]:
+        assert value in appendix
     for row in eligible.itertuples():
         total = scope.loc[row.family]
         counts = [total.queries, total.parents, total.molecules_with_queries,

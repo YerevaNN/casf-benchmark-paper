@@ -126,6 +126,13 @@ def main() -> None:
 
     queries = pd.read_csv(required["query_manifest"], low_memory=False)
     parents = pd.read_csv(required["parent_manifest"], low_memory=False)
+    # The manifest assigns a distinct query ID to each tolerance for a fixed subset.
+    variant = ["family", "parent_id", "condition", "subset_rank"]
+    assert queries["query_id"].is_unique and parents["parent_id"].is_unique
+    assert queries["parent_id"].isin(parents["parent_id"]).all()
+    assert set(queries["radius_angstrom"]) == {0.5, 0.75, 1.0}
+    assert not queries.duplicated(variant + ["radius_angstrom"]).any()
+    assert queries.groupby(variant).size().eq(3).all()
     scope = []
     for family in sorted(queries["family"].unique()):
         family_queries = queries[queries["family"] == family]
@@ -135,6 +142,9 @@ def main() -> None:
                 "family": family,
                 "queries": len(family_queries),
                 "parents": len(family_parents),
+                "variants": len(family_queries.drop_duplicates(variant)),
+                "parents_with_queries": family_queries["parent_id"].nunique(),
+                "primary_records": len(primary_arms(family_queries)),
                 "molecules_with_queries": family_queries["smiles_id"].nunique(),
             }
         )

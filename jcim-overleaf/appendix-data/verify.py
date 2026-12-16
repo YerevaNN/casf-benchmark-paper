@@ -130,7 +130,7 @@ tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
 # Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
-assert figures==['core-ref-energy','supporting-gains-losses','supporting-plinder-coverage','plinder-thresholds','supporting-plinder-validity','qwen-size-representation','cdpkit-generator-separation','production-cluster-retention'],figures
+assert figures==['core-ref-energy','supporting-gains-losses','plinder-thresholds','supporting-plinder-validity','qwen-size-representation','cdpkit-generator-separation','production-cluster-retention'],figures
 assert 'figures/candidates/' not in si
 for forbidden in ['Mean median','tab:supporting-druglike','tab:size','tab:supporting-rmsd','fig:datasets','fig:generation-runtime','tab:pharmacophore-mixture']:
     assert forbidden not in si
@@ -145,9 +145,11 @@ for command, figure in macros:
     body = body.replace(command, figure)
 assert re.findall(r'\\label\{fig:([^}]+)\}', body) == [
     'diversity-recovery', 'energy-dispersion', 'sampling-budget', 'size',
-    'conformer-landscapes', 'pharmacophore-mixture', 'production-clusters',
+    'conformer-landscapes', 'plinder-coverage-precision', 'pharmacophore-mixture', 'production-clusters',
     'torsional-diversity-discussion',
 ]
+paired_plot = 'figures/supporting/plinder-coverage-precision.pdf'
+assert body.count(paired_plot) == 1 and paired_plot not in si
 assert 'figures/figure-torsional-diversity.pdf' not in si
 assert body.split(r'\section{Discussion}')[1].count('figures/figure-torsional-diversity.pdf') == 1
 assert re.findall(r'\\label\{tab:([^}]+)\}', body) == [
@@ -175,12 +177,12 @@ for source in [main,si]:
     for name in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',source):
         assert (PAPER/name.replace(r'\manuscriptroot','').strip()).is_file(),name
 print('Verified current source/artwork hashes, 20 paired recovery comparisons, retained counts, 220 PLINDER and 88 v2 validity records.')
-print('Verified eight main figures, three main tables, citations and cross-references.')
+print('Verified nine main figures, three main tables, citations and cross-references.')
 print(f'Current SI uses {len(tables)} tables and {len(figures)} figures.')
 print('SI table order:',tables)
 print('SI figure order:',figures)
 
-# Figure 8 and the acetazolamide Discussion use the original, unrounded distances.
+# Figure 9 and the acetazolamide Discussion use the original, unrounded distances.
 azm = PAPER/'results-data/torsional-diversity'
 artwork = json.loads((azm/'rendered-files.json').read_text())
 for section, root in [('files', PAPER), ('inputs', azm)]:
@@ -212,7 +214,7 @@ with np.load(azm/'figure_arrays.npz') as a, np.load(panel/'nearest-distances.npz
             assert (round(angles.min()), round(angles.max())) == (128, 150)
         else:
             assert not missed.any()
-print('Verified Figure 8 families, RMSD matches, C–S angles and PDB identities.')
+print('Verified Figure 9 families, RMSD matches, C–S angles and PDB identities.')
 
 # Selection counts come from executed logs, not reconstructed exclusions.
 audit=PAPER/'method-data/selection-audit'
@@ -325,7 +327,7 @@ for name, digest in qwen_figure['approved_artwork'].items():
 for name, digest in qwen_figure['archive_sha256'].items():
     assert hashlib.sha256((comparison/name).read_bytes()).hexdigest() == digest, name
 
-# S6D and E pair each PLINDER ligand with itself, using the full supplied pools.
+# S5D and E pair each PLINDER ligand with itself, using the full supplied pools.
 mat = scored.pivot(index='name', columns='model', values='mat_r')
 rates = scored.pivot(index='name', columns='model', values='pb_pass_rate') * 100
 assert mat.shape == rates.shape == (22, 4)
@@ -453,13 +455,24 @@ assert production['loqi']['structurally_valid_conformers'] == 120367086
 assert production['qwen']['structurally_valid_conformers'] + production['loqi']['structurally_valid_conformers'] == 1245841135
 production_table = (PAPER/'tables/production-validity.tex').read_text()
 main_counts = (PAPER/'tables/table-3.tex').read_text()
-for name in ['qwen', 'loqi', 'loqi-lt128', 'loqi-ge128']:
+for name in ['qwen', 'loqi', 'qwen-lt128', 'loqi-lt128', 'qwen-ge128', 'loqi-ge128']:
     row = production[name]
     target = main_counts if name in ['qwen','loqi'] else production_table
     for key in ['unique_ligands','successful_generations','structurally_valid_conformers','molecules_with_any_valid']:
         assert f"{row[key]:,}" in target
     for key in ['conditional_structural_validity','molecule_coverage']:
         assert f"{100*row[key]:.2f}" in target
+# Verify the generator order within each size group, including the rates in Results.
+by_size = [production[k] for k in ['qwen-lt128', 'loqi-lt128', 'qwen-ge128', 'loqi-ge128']]
+validity_rows = table_rows('production-validity')
+results = (PAPER/'results.tex').read_text()
+for row, key in zip(validity_rows, ['successful_generations', 'structurally_valid_conformers',
+                                   'conditional_structural_validity', 'molecules_with_any_valid',
+                                   'molecule_coverage'], strict=True):
+    expected = [f"{100*src[key]:.2f}" if '(\\%)' in row[0] else f"{src[key]:,}" for src in by_size]
+    assert row[1:] == expected
+    if key == 'conditional_structural_validity':
+        assert all(value + r'\%' in results for value in expected)
 assert f"{100*production['qwen']['end_to_end_valid_yield']:.2f}" in production_table
 assert f"{production['qwen']['validator_error_rows']} validator errors" in production_table
 assert 'assess validity and' not in (PAPER/'production-appendix.tex').read_text()
@@ -479,6 +492,13 @@ for key in ['structures','conformers','scored']:
 assert ' & '.join(f'{v:,.0f}' for v in release['structure_quartiles']['conformers']) in table
 assert all(f'{value:,}' in table for value in [paired['both_sources'],release['supplement']])
 assert 'release-summary.json' in table
+for count in [production['qwen']['structurally_valid_conformers'] + production['loqi']['structurally_valid_conformers'],
+              release['combined']['conformers'], release['combined']['structures']]:
+    assert f'{count:,}' in results and f'{count:,}' in (PAPER/'acs-template.tex').read_text()
+timing = json.loads((campaign/'runtime-values.json').read_text())
+for implementation in ['reference', 'optimized']:
+    for cost in timing[implementation].values():
+        assert f'{cost:.2f} ' in si
 assert len(release['structure_quartiles']) == 11
 for values in release['structure_quartiles'].values():
     assert len(values) == 3 and sorted(values) == values

@@ -1,7 +1,7 @@
 # PLINDER and production displays
 
 From the jcim-overleaf directory, run the following commands to reproduce
-the tables and Figure 7 from the archived measurements. The display scripts
+the tables and Figure 8 from the archived measurements. The display scripts
 were checked with NumPy 2.2.6, pandas 2.3.3 and Matplotlib 3.10.9.
 
     python results-data/library-design/archive_inputs.py
@@ -23,11 +23,11 @@ were checked with NumPy 2.2.6, pandas 2.3.3 and Matplotlib 3.10.9.
   and data/production-overlap.csv. The eight rows partition the shared structure
   identifiers by atom count and whether each source supplied any passing geometry.
   A structure with passing outputs from both sources contributes once to the union.
-- **Panels A and B of Figure 7** use the [PDBbind ref measurements](../casf-saturation-policy/README.md).
+- **Panels A and B of Figure 8** use the [PDBbind ref measurements](../casf-saturation-policy/README.md).
   The renderer computes the first sustained 75% crossing separately for each
   strict rotatable-bond count using the 9:1 mixture. It assigns the cap to
   unresolved groups. These budgets describe the benchmark in Table S13.
-- **Figure 7C, Figure S8 and Table S16** use the saved per-structure counts in data/figure-7.csv.
+- **Figure 8C, Figure S7 and Table S16** use the saved per-structure counts in data/figure-7.csv.
   There are 100 structures in each flexibility group, including structures with no
   passing output. Retention uses the original cluster assignments. Counts and
   generator membership use new clusters formed after filtering. The caption is
@@ -50,6 +50,7 @@ data/production-sources.json. The original extraction used PyArrow and RDKit
     python results-data/library-design/production_clusters.py
     python results-data/library-design/check_production.py
 
-The first script matches the structures, records the overlap and selects the
+The first script matches the structures, records the overlap, exports
+[data/qwen-validity-by-size.csv](data/qwen-validity-by-size.csv) for Table S15, and selects the
 sample using seed 20261215. The second computes cluster counts from the saved
 coordinates. The last checks one structure per group by direct pairwise alignment.

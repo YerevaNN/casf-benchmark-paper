@@ -63,6 +63,14 @@ def make_sample():
     for source, rate in [(q, 18.12), (l, 20.12)]:
         group = source.loc[large]
         assert round(100 * group.structural_valid.sum() / group.generation_succeeded.sum(), 2) == rate
+    # LoQI has separate release summaries for these groups. Save matching Qwen counts.
+    qwen_groups = q.groupby(large.rename("atoms_ge128")).agg(
+        unique_ligands=("structural_valid", "size"),
+        successful_generations=("generation_succeeded", "sum"),
+        structurally_valid_conformers=("structural_valid", "sum"),
+        molecules_with_any_valid=("structural_valid", lambda x: x.gt(0).sum()),
+    )
+    qwen_groups.to_csv(DATA / "qwen-validity-by-size.csv")
     overlap = pd.DataFrame({
         "atoms_ge128": large,
         "qwen_pass": q.structural_valid.gt(0),

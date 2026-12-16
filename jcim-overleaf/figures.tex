@@ -31,6 +31,20 @@
 \label{fig:conformer-landscapes}
 \end{figure}}
 
+\newcommand{\pairedplinderfigure}{%
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/supporting/plinder-coverage-precision.pdf}
+\caption{Reference coverage and sample precision for Qwen and LoQI on PLINDER.
+(A) Number of ligands for which each generator scored higher or the two tied.
+(B) The two ligands with the largest absolute differences in coverage.
+For each ligand, the fractions report recovered references out of all
+references and matching conformers out of all supplied conformers.
+A single conformer can cover multiple references. Both panels use the full
+supplied pools and an aligned heavy-atom RMSD cutoff of 0.75~\AA{}.}
+\label{fig:plinder-coverage-precision}
+\end{figure}}
+
 \newcommand{\mixturepolicyfigure}{%
 \begin{figure*}[!htbp]
 \centering

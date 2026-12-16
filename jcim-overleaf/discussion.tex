@@ -68,10 +68,7 @@ establish that mixing improved query coverage over Qwen alone.
 Shared-ligand queries are relevant to this selection because they describe
 feature arrangements recurring across observed poses without specifying a
 protein during generation. Their coverage does not, however, establish screening
-enrichment against inactive compounds or improved docking. Runtime provided
-additional operational support for a Qwen-heavy allocation, but optimization
-substantially reduced the difference between implementations; diversity at
-comparable observed query coverage remains the stronger justification.
+enrichment against inactive compounds or improved docking.
 
 The flexibility-dependent schedule offers a way to reduce generation for
 ligands that contribute few additional geometric states. Earlier stopping is
@@ -121,9 +118,8 @@ The ChEMBL34 collection provides generated geometries for studying molecular
 structure and developing models for structure-based drug design, including
 pharmacophore-conditioned generation. Full-population validation identifies
 structurally valid subsets and molecules for which successful generation does
-not guarantee a valid geometry. The low validity
-in LoQI's large-molecule subset supports retaining validation flags and
-size-dependent quality summaries with the resource. These checks establish
+not guarantee a valid geometry. The low pass rates for both generators on structures with at least
+128 atoms support reporting validation results by molecular size. These checks establish
 identity and local geometric consistency, but do not establish low energy,
 conformational diversity, or biological relevance. In the stratified production
 sample, most geometric clusters retained a passing member in every flexibility

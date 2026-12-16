@@ -317,18 +317,22 @@ def build_supporting_tables(
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{\hspace{8pt}}rrr@{}}
 \toprule
-& \multicolumn{3}{c}{\textbf{All queries}} & \multicolumn{3}{c}{\textbf{Six of six at 0.5~\AA{}}} \\
+& \multicolumn{3}{c}{\textbf{All conditions}} & \multicolumn{3}{c}{\textbf{Six of six at 0.5~\AA{}}} \\
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
-Family & Queries & Parents & Ligands & Queries & Parents & Ligands \\
+Family & Records & Parents built & Ligands & Queries & Parents used & Ligands \\
 \midrule
 """ + "\n".join(scope_rows) + r"""
 \bottomrule
 \end{tabular*}
 \par\smallskip
 \begin{minipage}{\linewidth}\footnotesize
-Each parent hypothesis can yield multiple feature subsets. Reusing a query
-at different tolerances does not increase the query count. Ligands contribute
-only when they have at least one eligible query in the indicated family.
+Each query variant contributes one record at each of three tolerances
+(0.5, 0.75, and 1.0~\AA{}). The left columns include the three-pose
+sensitivity analyses and all parent hypotheses constructed, including those
+that yielded no eligible query. The right columns count eligible queries
+and their parents in the primary analysis at a single tolerance.
+Ligand counts include only ligands with an eligible query in the indicated
+family and condition.
 \end{minipage}
 \end{table}
 

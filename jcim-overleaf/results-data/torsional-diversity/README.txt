@@ -1,7 +1,7 @@
-TORSIONAL DIVERSITY — MAIN FIGURE 8
+TORSIONAL DIVERSITY — MAIN FIGURE 9
 
 Scope
-Figure 8 in the Discussion compares acetazolamide torsional families and
+Figure 9 in the Discussion compares acetazolamide torsional families and
 experimental reference recovery. The detailed methods are in
 evaluation-protocol-appendix.tex. The figure uses the supplied PLINDER pools.
 

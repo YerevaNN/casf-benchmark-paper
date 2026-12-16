@@ -29,12 +29,20 @@ python jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/archive.py
 python jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/render.py
 ```
 
-Figure 6 shows expected shared-ligand coverage across budgets and compares
+Figure 7 shows expected shared-ligand coverage across budgets and compares
 coverage with mean cluster counts at 1,000 cached conformers. The renderer
-also creates the supporting tables and Figure S7 for all four families.
+also creates the supporting tables and Figure S6 for all four families.
 The all-family coverage curves and compact endpoint table remain archived.
 `provenance.json` records source hashes and
 `rendered-files.json` records the compact inputs and rendered outputs.
+
+## Query counts in Table S9
+
+[Query scope](query-scope.csv) counts 809 constructed parents, of which 795
+yielded eligible queries. Each family, parent, requirement and subset rank
+defines a variant. The three positional tolerances give 57,459 records for
+19,153 variants, including the three-pose sensitivity analyses. The primary
+grid uses 35,688 records. The six-of-six columns describe its 0.5 Å subset.
 
 ## Interpretation boundary
 
@@ -50,7 +58,7 @@ more clusters per ligand than 50:50, with a paired coverage difference of
 −0.30 percentage points (95% bootstrap interval −2.91 to +1.68).
 The main display shows the three mixtures,
 the pure sources, and the stronger shared-ligand RDKit control. The 25:75 allocation,
-RDKit raw, all four query families, and the complete grid remain in the Supporting Information. No combined
+RDKit raw, all four query families, and the complete grid are documented in the SI and companion data. No combined
 coverage--diversity or coverage--runtime score is constructed, and
 generation time is excluded because the generators were not benchmarked under a
 common hardware and execution protocol.

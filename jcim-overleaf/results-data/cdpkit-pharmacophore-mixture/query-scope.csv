@@ -1,5 +1,5 @@
-family,queries,parents,molecules_with_queries
-individual_interaction,7191,132,22
-individual_ligand,11430,132,22
-shared_ligand,26388,318,20
-shared_protein,12450,227,18
+family,queries,parents,variants,parents_with_queries,primary_records,molecules_with_queries
+individual_interaction,7191,132,2397,121,7191,22
+individual_ligand,11430,132,3810,132,11430,22
+shared_ligand,26388,318,8796,318,11721,20
+shared_protein,12450,227,4150,224,5346,18

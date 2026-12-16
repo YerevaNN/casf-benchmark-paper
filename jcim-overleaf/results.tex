@@ -84,8 +84,6 @@ The multiple references per PLINDER ligand also allowed us to examine the
 fraction of generated conformers that matched any observed bound conformation.
 Despite similar reference coverage at 0.75~\AA{}, sample precision was
 60.5\% for LoQI and 44.8\% for Qwen (Table~\ref{tab:plinder-ensembles}).
-LoQI had higher precision for 16 of the 22 ligands
-(Supporting Figure~\ref{fig:supporting-plinder-coverage}A).
 The minimized torsion pipeline also had higher
 precision than raw torsion sampling, 55.0\% versus 37.7\%, despite producing
 fewer clusters.
@@ -110,20 +108,25 @@ projection.
 
 \conformerlandscapefigure
 
-Qwen had the lowest mean MAT-R on PLINDER, but its performance varied
-across ligands. At 0.75~\AA{}, LoQI recovered 27 of 29 amprenavir references
-and Qwen recovered none. For imatinib, Qwen recovered 44 of 50 references
-and LoQI recovered two. Only four of 1,000 LoQI conformers for amprenavir
-and 14 of 999 Qwen conformers for imatinib matched any experimental reference
-(Supporting Figure~\ref{fig:supporting-plinder-coverage}B).
-These differences motivated us to retain both generators for library
-construction.
+Similar mean coverage concealed large differences for individual ligands.
+At 0.75~\AA{}, Qwen covered more references for eight ligands, LoQI for
+three, and the two tied for eleven. LoQI had higher sample precision for
+16 of the 22 ligands (Figure~\ref{fig:plinder-coverage-precision}A).
+The largest coverage differences favored opposite generators
+(Figure~\ref{fig:plinder-coverage-precision}B). LoQI recovered 27 of 29
+amprenavir references and Qwen recovered none. For imatinib, Qwen recovered
+44 of 50 references and LoQI recovered two. Only four of 1,000 LoQI
+conformers for amprenavir and 14 of 999 Qwen conformers for imatinib matched
+any experimental reference.
 
-A conformer can reproduce the spatial arrangement of chemical features
+\pairedplinderfigure
+
+These ligand-specific differences motivated us to test mixtures of Qwen
+and LoQI. A conformer can reproduce an arrangement of chemical features
 shared across bound poses even when its whole-ligand RMSD exceeds the
-recovery threshold. We therefore asked how the allocation of a fixed
-conformer budget between Qwen and LoQI affected coverage of these
-arrangements. We constructed shared-ligand pharmacophore queries by aligning
+recovery threshold. We therefore asked how dividing a fixed conformer
+budget between the two generators affected coverage of these arrangements.
+We constructed shared-ligand pharmacophore queries by aligning
 two experimental poses of the same ligand and retaining features common to
 both. A query was covered if at least one valid conformer of that ligand
 matched all required features simultaneously.
@@ -167,13 +170,6 @@ features and the matching tolerance.
 
 \mixturepolicyfigure
 
-Reference implementation costs were 7.34 B200 GPU-hours per million attempts
-for Qwen and an estimated 12.14 for LoQI. The corresponding optimized costs
-were 0.54 and 0.64 GPU-hours (Supporting Section~\ref{sec:production-details}).
-Optimization reduced both costs and narrowed their difference. Timing boundaries
-differ between implementations, and the LoQI reference value is extrapolated
-from 200,000 attempts.
-
 Additional sampling yielded fewer new geometries for rigid ligands than
 for flexible ligands on PDBbind ref (Figure~\ref{fig:production-clusters}A).
 To select a budget for the 9:1 Qwen/LoQI mixture, we asked when another
@@ -215,11 +211,15 @@ profile, giving 1,245,841,135 passing conformers in total
 (Table~\ref{tab:library-accounting}). At least one conformer passed
 for 98.54\% of structures with Qwen and 97.83\% with LoQI. LoQI supplied a
 passing conformer for 1,923 structures for which Qwen supplied none, bringing
-the combined total to 1,740,174 structures (98.65\%). LoQI validity was
-94.88\% below 128 total atoms (including hydrogens) but 20.12\% at or above
-that size (Supporting Table~\ref{tab:production-validity}).
-Disagreement in tetrahedral chirality was the largest source of
-failure in the larger molecules.
+the combined total to 1,740,174 structures (98.65\%).
+
+Both generators had lower pass rates for large structures
+(Supporting Table~\ref{tab:production-validity}). Among structures with
+fewer than 128 atoms including hydrogens, 89.49\% of saved Qwen conformers
+and 94.88\% of saved LoQI conformers passed. For the 4,760 structures with
+at least 128 atoms, the respective rates were 18.12\% and 20.12\%.
+Disagreement in tetrahedral chirality was the most frequent failure
+for LoQI in this group.
 
 \input{\manuscriptroot tables/table-3}
 
@@ -240,3 +240,9 @@ reports the effects of clustering order and compares the two sources at equal
 numbers of attempts.
 
 \input{\manuscriptroot figures/figure-7}
+
+We plan to release all 1,245,841,135 passing conformers and a smaller
+download of 124,669,425 conformers covering the same 1,740,174 structures
+(Supporting Table~\ref{tab:release-summary}). For the smaller download,
+we sampled 10\% of each generator's passing conformers and added one
+conformer for each structure absent from the sample.

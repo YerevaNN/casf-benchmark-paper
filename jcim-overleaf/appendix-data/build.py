@@ -311,9 +311,9 @@ plinder_validity()
 for name in ['recovery-gains-losses.csv','cohort-composition.csv','plinder-by-molecule.csv','qwen-validity-source.csv']:
     outputs.append(HERE/name)
 (HERE/'provenance.json').write_text(json.dumps({
-    'scope':'Supporting Figures S2, S3 and S5 and archived cohort composition. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
+    'scope':'Main Figure 6, Supporting Figures S2 and S4, and archived cohort composition. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
     'inputs':{name:hashlib.sha256((PAPER/name).read_bytes()).hexdigest() for name in SOURCES},
     'outputs':{str(path.relative_to(PAPER)):hashlib.sha256(path.read_bytes()).hexdigest() for path in outputs},
-    'checks':['Core and ref hit rates match the archived table3.csv','Gained minus lost equals the net recovery difference','Joint descriptor margins reproduce Figure 4','All ten PLINDER generators match the archived coverage, precision and validity means','Four v2 pooled validity values reproduce Figure S6C'],
+    'checks':['Core and ref hit rates match the archived table3.csv','Gained minus lost equals the net recovery difference','Joint descriptor margins reproduce Figure 4','All ten PLINDER generators match the archived coverage, precision and validity means','Four v2 pooled validity values reproduce Figure S5C'],
 },indent=2)+'\n')
-print('Built three supporting figures and the archived composition plot.')
+print('Built the paired PLINDER figure, two supporting figures and the archived composition plot.')

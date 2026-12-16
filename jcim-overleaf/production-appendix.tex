@@ -61,20 +61,22 @@ records are archived with the production evidence.
 \paragraph{Timing scope.}
 All four timing runs used four B200 GPUs.
 We multiply each recorded duration in hours by four and normalize by the number
-of attempts in millions. Full-production GPU-hours instead sum the recorded
-allocation durations weighted by their allocated GPU counts.
-Qwen's reference run took 6,607.736~s for one million attempts; its optimized run
-took 471.814~s plus 14.577~s of metadata preparation. The LoQI reference allocation
-took 2,186~s for 200,000 attempts, giving 12.14 GPU-hours per million under linear
-extrapolation. It used eager FP32 execution with graph-preparation reuse and
-batch tuning. The optimized LoQI million-attempt allocation took 572~s. Timing
-boundaries, request composition, hydrogen handling, and output acceptance differ
-between methods, so these measurements describe implementation costs rather than
-a controlled cross-model speed comparison.
+of attempts in millions. For Qwen, the reference implementation took
+6,607.736~s for one million attempts (7.34 B200 GPU-hours per million).
+The optimized implementation took 471.814~s plus 14.577~s of metadata
+preparation (0.54 GPU-hours per million). The LoQI reference implementation
+used eager FP32 execution with graph-preparation reuse and batch tuning.
+Its allocation took 2,186~s for 200,000 attempts, giving an estimated
+12.14 GPU-hours per million under linear extrapolation. The optimized
+LoQI allocation took 572~s for one million attempts (0.64 GPU-hours
+per million). The runs differed in timing boundaries, request composition,
+hydrogen handling, and output acceptance, which limits comparisons of
+speed between generators.
 
-Full production consumed 519.48 B200 GPU-hours for Qwen and 89.97 for LoQI.
-These totals include the recorded generation allocations, including Qwen recovery
-work, but exclude optimization, pilot qualification, and subsequent analysis.
+For full production, we multiplied each allocation's duration by its GPU
+count and summed across allocations. Production consumed 519.48 B200
+GPU-hours for Qwen and 89.97 for LoQI. These totals include Qwen recovery
+work and exclude optimization, pilot qualification, and subsequent analysis.
 Qwen reached 16 concurrently allocated GPUs and LoQI four; production elapsed
 times therefore cannot be compared as equal-size GPU allocations. Output identifiers, seeds, atom ordering, and hydrogen conventions accompany the
 saved geometries; storage details are archived in
@@ -107,9 +109,11 @@ For combined coverage we joined the records by unique input structure identifier
 All 1,763,929 identifiers matched, with consistent strict rotatable-bond counts,
 atom counts and validation profiles. Both sources supplied a passing conformer for
 1,723,693 structures, Qwen alone for 14,558 and LoQI alone for 1,923. Neither
-source supplied a passing conformer for the remaining 23,755. On the matched
-subset of 4,760 structures with at least 128 total atoms, 18.12\% of Qwen and
-20.12\% of LoQI saved conformers passed.
+source supplied a passing conformer for the remaining 23,755.
+Table~\ref{tab:production-validity} compares both generators on the same
+structures within each size group. The 128-atom boundary also separates
+the two LoQI implementations, so the comparison cannot isolate the effect
+of molecular size on LoQI validity.
 
 \input{\manuscriptroot tables/production-validity}
 
@@ -181,12 +185,14 @@ comparisons are separate from the structural validation of the production collec
 
 \clearpage
 \subsection{ChEMBL34 release information}
-We drew a uniform 10\% sample without replacement from each generator's
-conformers that passed all 16 checks. For each of the 85,311 eligible
+The planned full release contains all 1,245,841,135 conformers that passed
+the 16 structural checks. To provide a smaller download covering the same
+1,740,174 structures, we drew a uniform 10\% sample without replacement
+from each generator's passing conformers. For each of the 85,311 eligible
 structures absent from the draw, we added one conformer chosen at random
-from its pooled passing conformers. The release spans 495,421 distinct
-nonempty Murcko scaffolds. Table~\ref{tab:release-summary} gives the released
-counts by generator and the distribution of ensemble sizes.
+from its pooled passing conformers. The smaller archive spans 495,421 distinct
+nonempty Murcko scaffolds. Table~\ref{tab:release-summary} gives the counts by generator
+and the distribution of ensemble sizes in this subset.
 
 The companion file \texttt{release-summary.json} reports molecular
 descriptor quartiles and conformer medians. Shape descriptors use heavy
@@ -194,11 +200,11 @@ atoms with principal moments ordered $I_1 \leq I_2 \leq I_3$. Paired energy
 differences use each structure's median scored energy from Qwen minus that
 from LoQI at the observed ensemble sizes.
 
-The 46.15~GB archive (v3) includes isomeric SMILES, molecular descriptors,
+The 46.15~GB subset archive (v3) includes isomeric SMILES, molecular descriptors,
 unminimized coordinates, generator and attempt identifiers, and validation
 results. We attempted MMFF94s single-point energy calculations for all
 1,245,841,135 passing conformers, rebuilding hydrogens on copies with fixed
-heavy atoms. Scores were available for 99.77\% of the release. Energy did
+heavy atoms. Scores were available for 99.77\% of conformers in the subset. Energy did
 not affect selection.
 
 \input{\manuscriptroot tables/release-status}
@@ -209,5 +215,5 @@ we compared the stereochemistry inferred by RDKit from the coordinates with
 the input assignments. The archive flags 85 discrepancies across 20 structures.
 This targeted review does not estimate the discrepancy rate across the release.
 
-\textbf{[TODO: provide permanent public dataset and index links, checksums,
+\textbf{[TODO: provide permanent public links and checksums for both downloads and the index,
 pinned implementation sources, and reader instructions.]}

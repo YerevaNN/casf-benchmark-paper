@@ -30,8 +30,12 @@ represent the same geometry.
 
 The common profile tests identity, stereochemistry, and local geometry. Energy,
 ensemble diversity, and experimental-conformation recovery are outside its scope.
-The large-molecule LoQI subset's 20.12% validity is an observed result, not a
-pending validation. The prior implementation-level diversity qualification is a
+[Table S15](../../tables/production-validity.tex) uses the two LoQI summaries
+and [Qwen counts by size](../library-design/data/qwen-validity-by-size.csv).
+The [extraction script](../library-design/production_sample.py) checks the input
+hashes and matches identifiers and atom counts before aggregating. For the
+same 4,760 structures with at least 128 atoms, 18.12% of saved Qwen conformers
+and 20.12% of saved LoQI conformers passed. The prior implementation-level diversity qualification is a
 separate concern and is not resolved by these structural checks.
 
 The completed report and full protocol are in the benchmark repository at
@@ -43,7 +47,9 @@ counts and timing evidence remain in `../generation-production/`.
 
 ## Release sample
 
-[Table S17](../../tables/release-status.tex) describes the v3 Parquet archive
+The planned full download contains 1,245,841,135 passing conformers across
+1,740,174 structures. [Table S17](../../tables/release-status.tex) describes
+the smaller download covering those same structures, the v3 Parquet archive
 `chembl34-qwen-loqi-valid-10pct-plus-v3.zip` (46,147,617,067 bytes).
 Its SHA-256 digest is
 `6675c3d0222e69b322d39e166b58e7bc19749aa3d9f98e6b3068133f15274b1b`.

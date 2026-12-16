@@ -1,5 +1,5 @@
 {
-  "scope": "Supporting Figures S2, S3 and S5 and archived cohort composition. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.",
+  "scope": "Main Figure 6, Supporting Figures S2 and S4, and archived cohort composition. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.",
   "inputs": {
     "figure-data/candidates/core-entries.csv": "280b0314fcc4c4ef7e90782c57d0177f2f14cbc249b23766204a088b8a65266b",
     "results-data/ref-panel/per-entry.csv": "bda372d804a63378d48df5ca7c3d637b0173f520b45c3a54238dc54812e125b7",
@@ -35,6 +35,6 @@
     "Gained minus lost equals the net recovery difference",
     "Joint descriptor margins reproduce Figure 4",
     "All ten PLINDER generators match the archived coverage, precision and validity means",
-    "Four v2 pooled validity values reproduce Figure S6C"
+    "Four v2 pooled validity values reproduce Figure S5C"
   ]
 }
