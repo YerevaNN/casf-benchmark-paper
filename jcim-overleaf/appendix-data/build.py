@@ -9,7 +9,6 @@ import json
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.colors import Normalize
 from matplotlib.patches import Rectangle
 from matplotlib.ticker import FuncFormatter
 import numpy as np
@@ -149,22 +148,6 @@ for method in methods:
         np.testing.assert_allclose(d[field].mean(),means.loc[method,target],atol=1e-12)
     np.testing.assert_allclose(d.n_pb_pass.sum()/d.n_generated.sum(),means.loc[method,'pooled_pb_pass'],atol=1e-12)
 pl[['label','smiles','name','num_true_confs','n_generated','n_pb_pass','cov_r_0p75','cov_p_0p75']].to_csv(HERE/'plinder-by-molecule.csv',index=False)
-short_labels=['RDKit\nraw','RDKit\nminimized','Torsion\nraw','Torsion\nminimized','LoQI','Torsional\nDiffusion','MCF\ndrugs-L','NExT-Mol\nDMT-L','FlowR','Qwen 1.7B\nFSQ']
-
-def heatmap(ax,values,column_names):
-    im=ax.imshow(values,cmap='Blues',norm=Normalize(0,100),aspect='auto')
-    for y,x in np.ndindex(values.shape):
-        value=values[y,x]
-        ax.text(x,y,f'{value:.0f}%',ha='center',va='center',fontsize=8.5,color='white' if value>=60 else INK)
-    ax.set_xticks(range(len(column_names)),column_names,fontsize=8.3)
-    ax.xaxis.tick_top()
-    ax.set_yticks(range(22),names.tolist(),fontsize=9)
-    ax.tick_params(which='both',length=0)
-    ax.set_xticks(np.arange(-.5,len(column_names)),minor=True)
-    ax.set_yticks(np.arange(-.5,22),minor=True)
-    ax.grid(which='minor',color='white',lw=.55)
-    for spine in ax.spines.values():spine.set_visible(False)
-    return im
 
 def paired_coverage():
     # Match ligands before comparing the unrounded fractions in the supplied pools.
@@ -241,14 +224,69 @@ for key in qorder:
     np.testing.assert_allclose(100*d.n_pb_pass.sum()/d.n_generated.sum(),exp,atol=1e-10)
 v2[['model','label','smiles','name','n_generated','n_pb_pass','pb_pass_rate']].to_csv(HERE/'qwen-validity-source.csv',index=False)
 
-# This heatmap uses the ten Table 1 generators, with one column for the primary Qwen.
-fig,ax=plt.subplots(figsize=(8.9,5.75))
-fig.subplots_adjust(left=.168,right=.993,bottom=.135,top=.925)
-values=pl.pivot(index='smiles',columns='label',values='pb_pass_rate').loc[names.index,methods].to_numpy()*100
-im=heatmap(ax,values,short_labels)
-cax=fig.add_axes([.37,.081,.42,.018])
-fig.colorbar(im,cax=cax,orientation='horizontal',label='PoseBusters pass (%)')
-save(fig,'plinder-validity')
+def plinder_validity():
+    # Follow Table 1 so the raw/minimized pairs and Qwen/LoQI are adjacent.
+    columns = [
+        ('RDKit raw', 'Raw', 29), ('RDKit minimized', 'Minimized', 43),
+        ('Torsion raw', 'Raw', 29), ('Torsion minimized', 'Minimized', 43),
+        ('Torsional Diffusion', 'Torsional\nDiffusion', 45),
+        ('MCF drugs-L', 'MCF\ndrugs-L', 35), ('NExT-Mol DMT-L', 'NExT-Mol\nDMT-L', 44),
+        ('FlowR', 'FlowR', 34), ('Qwen 1.7B FSQ', 'Qwen\n1.7B FSQ', 43),
+        ('LoQI', 'LoQI', 33),
+    ]
+    np.testing.assert_allclose(pl.pb_pass_rate, pl.n_pb_pass / pl.n_generated, rtol=1e-12)
+    rates = pl.pivot(index='smiles', columns='label', values='pb_pass_rate').rename(columns=labels)
+    assert set(rates.columns) == {name for name, _, _ in columns}
+    values = 100 * rates.loc[names.index, [name for name, _, _ in columns]].to_numpy()
+    assert np.isfinite(values).all() and values.min() >= 0 and values.max() <= 100
+    assert np.array_equal(values.round(1) == 100, values == 100)
+
+    # All dimensions are points at the 6.5-inch manuscript text width.
+    width, top, row_height = 468, 24, 10.35
+    bottom = top + row_height * len(names)
+    edges = np.r_[0, np.cumsum([w for _, _, w in columns])]
+    edges += width - edges[-1] - 1
+    centers = (edges[:-1] + edges[1:]) / 2
+    fig = plt.figure(figsize=(width / 72, (bottom + 1) / 72))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(bottom + 1, 0))
+    ax.axis('off')
+    ink, muted, rule = '#0E273A', '#516980', '#AABECB'
+    colors = plt.get_cmap('Blues_r')
+
+    def text(x, y, label, size=8, color=ink, bold=False, align='center'):
+        ax.text(x, y, label, ha=align, va='center', color=color, fontsize=size,
+                weight='bold' if bold else 'normal', linespacing=1.10)
+
+    text(1, 6.4, 'PB pass rate (%)', 8.1, bold=True, align='left')
+    text(1, 17.4, '0', 7.4, muted, align='left')
+    text(edges[0] - 5, 17.4, '100', 7.4, muted, align='right')
+    ax.imshow(np.linspace(0, 1, 256)[None, :], cmap=colors, aspect='auto',
+              extent=(9, edges[0] - 22, 20, 14.8), interpolation='nearest')
+    for j, title in [(0, 'RDKit'), (2, 'Torsion')]:
+        text((edges[j] + edges[j + 2]) / 2, 5.9, title, 8, bold=True)
+        ax.hlines(11.5, edges[j] + 2, edges[j + 2] - 2, color=rule, lw=.55)
+    for j, (_, label, _) in enumerate(columns):
+        if j < 4:
+            text(centers[j], 17.7, label, 7.4)
+        else:
+            text(centers[j], 11.5, label, 7.5, bold=True)
+
+    ax.pcolormesh(edges, top + np.arange(len(names) + 1) * row_height, values,
+                  cmap=colors, vmin=0, vmax=100, edgecolors='white', linewidth=.52)
+    # Subtle rules help the eye follow a ligand across all ten columns.
+    ax.hlines(top + np.arange(5, len(names), 5) * row_height, 1, width - 1,
+              color='#BFCFD9', lw=.4)
+    for i, ligand in enumerate(names):
+        y = top + (i + .5) * row_height
+        text(1, y, ligand, 8.1, align='left')
+        for j, value in enumerate(values[i]):
+            label = f'{value:.1f}' if 0 < value < 100 else f'{value:.0f}'
+            color = 'white' if value < 35 else '#657B8A' if value == 100 else ink
+            text(centers[j], y, label, 8, color)
+    ax.hlines([top, bottom], 1, width - 1, color=muted, lw=.65)
+    save(fig, 'plinder-validity')
+
+plinder_validity()
 
 # Retained ensemble sizes are supporting evidence not shown in the main budget table.
 lines=[r'% Rebuild with appendix-data/build.py.',r'\begin{table}[htbp]',r'\centering\small',r'\caption{Mean retained ensemble sizes at the two candidate targets.}',r'\label{tab:supporting-ensemble-counts}',r'\begin{tabular}{lrrrr}',r'\toprule',r' & \multicolumn{2}{c}{CASF core (94)} & \multicolumn{2}{c}{PDBbind ref (1,044)} \\',r'\cmidrule(lr){2-3}\cmidrule(l){4-5}',r'Method & ChEMBL count & 1,000 & ChEMBL count & 1,000 \\',r'\midrule']
@@ -266,9 +304,9 @@ target=PAPER/'tables/supporting-ensemble-counts.tex';target.write_text('\n'.join
 for name in ['recovery-gains-losses.csv','cohort-composition.csv','plinder-by-molecule.csv','qwen-validity-source.csv']:
     outputs.append(HERE/name)
 (HERE/'provenance.json').write_text(json.dumps({
-    'scope':'Supporting Figures S3–S5 and S7 and retained-count Table S7. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
+    'scope':'Supporting Figures S2, S3 and S5, archived cohort composition and retained-count Table S7. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
     'inputs':{name:hashlib.sha256((PAPER/name).read_bytes()).hexdigest() for name in SOURCES},
     'outputs':{str(path.relative_to(PAPER)):hashlib.sha256(path.read_bytes()).hexdigest() for path in outputs},
-    'checks':['All CASF hit means reproduce Table 3','Gained minus lost equals the net recovery difference','Joint descriptor margins reproduce Figure 5','All ten PLINDER generators match the archived coverage, precision and validity means','Four v2 pooled validity values reproduce Figure S8C'],
+    'checks':['Core and ref hit rates match the archived table3.csv','Gained minus lost equals the net recovery difference','Joint descriptor margins reproduce Figure 4','All ten PLINDER generators match the archived coverage, precision and validity means','Four v2 pooled validity values reproduce Figure S6C'],
 },indent=2)+'\n')
-print('Built four supporting figures and the retained-count table from current records.')
+print('Built three supporting figures, the archived composition plot and the retained-count table.')

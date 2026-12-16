@@ -44,8 +44,10 @@ descriptors as the main size/flexibility analysis. Figure S3 compares unrounded
 coverage and precision at RMSD ≤ 0.75 Å in the full supplied pools. Panel B shows
 the two largest absolute Qwen–LoQI coverage differences. The complete results
 for all ten generators remain in [plinder-by-molecule.csv](plinder-by-molecule.csv).
-Figure S5 reports structural validity separately. Figure S6 pairs changes in
-MAT-R with changes in the pass rate for all 22 ligands.
+Figure S5 shows PoseBusters pass rates for all 22 ligands in Table 1 generator
+order. Darker cells indicate lower pass rates. A value of 100 means every
+conformer passed. Intermediate percentages are rounded to one decimal place.
+Figure S6 pairs changes in MAT-R with changes in the pass rate for all 22 ligands.
 
 The PLINDER torsion rows use `torsion_independent_raw_druglike` and
 `torsion_independent_minimized_druglike`. Primary Qwen is
