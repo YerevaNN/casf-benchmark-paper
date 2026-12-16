@@ -1,97 +1,122 @@
 \section{Introduction}
 \label{sec:introduction}
 
-Small molecules do not have a single biologically relevant three-dimensional
-shape. The same molecule can adopt different conformations when bound to different
-proteins.\cite{friedrich2018diversity} For applications involving protein binding,
-a practical goal of conformer generation is therefore to produce a finite set of
-structures that captures these different bound shapes.
+Many tasks in structure-based drug discovery rely on finding suitable
+three-dimensional conformations of small molecules. However, the number of
+possible conformations of a molecule grows rapidly with its
+flexibility.\cite{vainio2007ensembles} While geometric validity checks and
+energy-based filtering can substantially reduce the conformational space that
+needs to be explored, identifying conformations relevant to a given task remains
+challenging. Indeed, experimental structures of protein--ligand complexes show
+that the same molecule can adopt different conformations when bound to different
+proteins.\cite{friedrich2018diversity} For applications involving protein
+binding, a practical goal of conformer generation is therefore to produce a
+finite set of structures that captures these different bound shapes.
 
-Molecular docking uses ligand conformations as starting points for predicting
-binding poses.\cite{mcnutt2023conformers} Shape searches and pharmacophore screens
-rely on a library containing a conformer with the appropriate shape or arrangement
-of chemical features.\cite{sunseri2016pharmit} Generating conformers without
-specifying a protein allows the same library to be used across targets. Such
-libraries also provide training data for models that learn molecular
-geometry.\cite{axelrod2022geom}
+In shape-based virtual screening, a molecule may be overlooked if none of its
+precomputed conformers sufficiently resemble the query
+structure.\cite{sunseri2016pharmit} Generated conformers are also widely used as
+initial ligand geometries for molecular docking and as inputs for pharmacophore
+screening.\cite{mcnutt2023conformers} Generating conformers independently of a
+particular protein target allows us to construct large collections of molecular
+conformations that can be reused across these applications. Of particular
+interest to us is the use of such datasets for training generative models of
+molecular conformations.\cite{axelrod2022geom}
 
-Large conformational datasets often emphasize low-energy structures.
-GEOM\cite{axelrod2022geom} collects conformers within an energy window, while
-ChEMBL3D\cite{nikitin2026loqi} contains hundreds of millions of optimized
-geometries. The energy of an isolated ligand, however, does not account for
-interactions with a protein. In a binding site, these interactions can favor a
-conformation that is less stable in isolation.\cite{mcnutt2023conformers}
-Restricting a library to the lowest-energy conformers may therefore leave out
-shapes that the molecule adopts when bound to a protein.
+In recent years, we have seen the release of several large collections of
+molecular geometries, including GEOM,\cite{axelrod2022geom}
+ChEMBL3D,\cite{nikitin2026loqi} and OMol25.\cite{levine2025omol25} Both GEOM and
+ChEMBL3D emphasize low-energy conformations. Filtering out invalid
+structures\cite{buttenschoen2024posebusters} and minimizing the energy of
+generated conformers are natural steps in constructing such datasets, as they
+help eliminate physically implausible geometries and relieve conformational
+strain.\cite{mcnutt2023conformers} However, the usefulness of an ensemble
+depends not only on how many distinct conformers it contains but also on whether
+these conformers include shapes relevant to the task at hand. When such datasets
+are used to train generative models, preferentially selecting low-energy
+conformations may limit the range of molecular geometries these models are
+exposed to.
 
-Sampling a wider range of geometries can also introduce highly strained
-structures. Given a finite number of conformers per molecule, the challenge is to
-represent different bound shapes while limiting the inclusion of implausible
-geometries. Experimental structures provide examples of the shapes a molecule can
-adopt when bound to a protein. For molecules observed in several complexes, we can
-ask how many of these conformations a single ensemble covers.
+Studies of experimentally determined protein--ligand complexes have shown that
+the conformation a ligand adopts upon binding is not always its lowest-energy
+conformation in isolation.\cite{perola2004conformational} When constructing a
+conformer library, an interesting question is how well the resulting ensembles
+cover experimentally observed bound conformations. Ligands observed in complex
+with multiple proteins provide us with several examples of biologically relevant
+conformations of the same molecule.\cite{friedrich2018diversity} This allows us
+to investigate whether preserving greater geometric diversity within an ensemble
+improves coverage of these conformations, particularly for applications where
+the target protein is unknown beforehand.
 
-G{\"u}nther et al.\cite{gunther2006representation} addressed this question for
-drugs observed in multiple protein complexes. They showed that a limited set of
-computed conformers could represent many of the observed shapes and that
-restricting the ensemble to conformers with low strain energy could reduce
-coverage. The ability to represent several bound conformations of the same
-molecule is particularly relevant when a library is prepared before its eventual
-targets are known.
+G{\"u}nther et al.\cite{gunther2006representation} compared the conformations of
+drugs observed in different protein complexes with those generated
+computationally. They showed that a relatively small set of computed conformers
+could represent many of the bound conformations of a given drug. Restricting the
+ensemble to conformers with low strain energy, however, could reduce coverage.
 
-McNutt et al.\cite{mcnutt2023conformers} distinguished the effects of minimizing
-individual conformers and selecting conformers by energy. Minimization improved
-some generated geometries. When more than one conformer was retained, selecting
-the lowest-energy members of a larger ensemble generally did little to improve
-recovery of bound conformations. They also found that larger ensembles could
-improve recovery while increasing false positives in pharmacophore screening.
+More recently, McNutt et al.\cite{mcnutt2023conformers} distinguished between
+minimizing the energy of individual conformers and selecting conformers based on
+their energy. They found that energy minimization improved the geometry of some
+generated conformers. However, when more than one conformer was retained,
+selecting the lowest-energy conformers from a larger ensemble generally did
+little to improve the recovery of bound conformations. They also showed that
+larger ensembles could improve recovery but lead to more false positives in
+pharmacophore screening.
 
-Here we use recovery of experimentally observed conformations to select generators
-for a dataset that can be used across protein targets. We examine how widely each
-generator samples, how energies vary within each ensemble, and how often generated
-conformers lie close to observed structures. Two ensembles can cover the same
-bound shapes even if one contains only a few close matches. The frequency of those
-matches matters when a library retains only a small sample of conformers for each
-molecule.
+Motivated by these findings, we set out to construct a large-scale library of
+molecular conformations that covers a broad region of each molecule's
+conformational space while maintaining physical validity. To this end, we ask
+how well recent generative models recover experimentally observed bound
+conformations when the number of samples per molecule is limited. Two methods
+may achieve similar coverage given a sufficiently large number of samples, yet
+differ considerably in their ability to do so with fewer samples. This is
+especially relevant when constructing libraries encompassing millions of
+molecules, where the cost of generating and storing conformers becomes a
+limiting factor. We therefore compare recent generative models with more
+traditional approaches across a range of molecular sizes, flexibilities, and
+sampling budgets. We also examine how the energies of the generated conformers
+vary within each ensemble.
 
-The generators differ in how they explore conformational space. RDKit
-ETKDGv3\cite{wang2020etkdg} uses distance geometry and experimental torsional
-preferences, while random torsion sampling provides a baseline for broad geometric
-exploration. Torsional Diffusion\cite{jing2022torsional} learns to generate
-conformers by changing torsion angles. LoQI\cite{nikitin2026loqi} was developed to
-generate low-energy conformers. We also include MCF,\cite{wang2024mcf}
-NExT-Mol,\cite{liu2025nextmol} and FlowR.\cite{cremer2025flowr} Comparisons among
-the learned methods reflect differences in training data and processing as
-well as in model architecture.
+We selected methods that explore conformational space in different ways to
+examine whether they complement one another in recovering bound conformations.
+As classical baselines, we use RDKit ETKDGv3,\cite{wang2020etkdg} which combines
+distance geometry with experimental torsional preferences, and random torsion
+sampling, which varies the torsion angles of an initial conformer. Among the
+diffusion models, Torsional Diffusion\cite{jing2022torsional} operates on
+torsion angles, while MCF,\cite{wang2024mcf} NExT-Mol,\cite{liu2025nextmol} and
+LoQI\cite{nikitin2026loqi} operate on atomic coordinates. LoQI was specifically
+trained on ChEMBL3D to generate low-energy conformers. We also include
+FlowR,\cite{cremer2025flowr} which uses flow matching to generate atomic
+coordinates. Finally, we include an autoregressive language model
+(Qwen)\cite{yang2025qwen3} trained for this study to generate molecular
+conformations from SMILES strings, following the approach of Bedrosian and
+Khachatrian\cite{bedrosian2025conformers} and the coordinate tokenization method
+of Geikyan et al.\cite{geikyan2026coordtoken}
 
-In earlier work, we trained language models to generate conformers by
-combining SMILES strings and atomic coordinates in a single
-sequence.\cite{bedrosian2025conformers} For the present study, we trained
-our own coordinate tokenizer following the CoordToken method of Geikyan
-et al.\cite{geikyan2026coordtoken} We then continued pretraining
-Qwen3-1.7B-Base\cite{yang2025qwen3} to predict the resulting coordinate
-tokens from a molecule's SMILES string. Unless otherwise specified, we
-refer to this conformer generator as Qwen.
+We select 22 drugs and other drug-like molecules from
+PLINDER,\cite{durairaj2024plinder} an annotated collection of protein--ligand
+complexes derived from the Protein Data Bank.\cite{wwpdb2019archive} We obtain
+multiple experimental structures of each ligand, in some cases bound to
+different proteins, and retain 1,067 bound conformations in total. To cover a
+wider range of molecular sizes and flexibilities, we also include 94 entries
+from the CASF-2016 core set\cite{su2019casf} and 1,044 from a subset of the
+PDBbind v2020 refined set.\cite{liu2017pdbbind,pdbbind2020release} For each
+ligand in these two sets, we use a single experimental conformation and compare
+the generated ensembles with the ChEMBL3D ensemble\cite{nikitin2026loqi} for the
+same stereoisomer. We exclude the ligands in all three evaluation sets from the
+data used to train our coordinate tokenizer and to continue pretraining Qwen.
 
-We evaluate coverage of multiple bound conformations using 22 molecules selected
-from PLINDER,\cite{durairaj2024plinder} an annotated collection of protein--ligand
-complexes from the Protein Data Bank. To examine recovery across a wider range
-of molecules, we use two additional panels with one experimental reference per
-ligand. The first comprises 94 eligible entries from the CASF-2016 core
-set,\cite{su2019casf} and the second comprises 1,044 entries from a subset of
-the PDBbind v2020 refined set.\cite{liu2017pdbbind,pdbbind2020release} For
-each ligand in these panels, we compare the generated conformers with the
-ensemble stored in ChEMBL3D for the same stereoisomer.
-
-A conformer can reproduce the arrangement of several chemical features even when
-the rest of the molecule adopts a different shape. To select generators for the
-library, we therefore test how often individual generators and their mixtures
-reproduce pharmacophores shared by multiple experimental poses of a ligand. We
-compare them at matched sampling budgets and, where query coverage is similar,
-favor the mixture that retains greater geometric diversity. To decide how many
-conformers to generate per molecule, we examine how the gain in geometric
-diversity with additional sampling depends on molecular flexibility. We apply this
-strategy to 1.76 million ChEMBL34 structures\cite{chembl34release} and retain the
-generated coordinates without further energy minimization. We plan to release the
-resulting library for use in molecular modeling and drug discovery across protein
-targets.
+We find that, at large sampling budgets, Qwen and LoQI achieve similar average
+coverage of experimentally observed conformations on PLINDER, despite
+substantial differences in the geometric diversity of their ensembles. The two
+models also exhibit complementary performance across individual molecules. To
+investigate whether combining these models can benefit downstream applications,
+we introduce a pharmacophore matching task as a proxy for ligand-based virtual
+screening and evaluate different combinations of the two generators. We also
+find that flexible molecules continue to yield new geometries at sampling
+budgets where the gains for rigid molecules are small. Based on these
+evaluations, we combine the two generators and adopt a flexibility-dependent
+sampling strategy to construct a conformational library of
+ChEMBL34\cite{chembl34release} molecules. We plan to publicly release the 1.25
+billion conformers that passed our structural validity checks, covering 1.74
+million molecular structures.
