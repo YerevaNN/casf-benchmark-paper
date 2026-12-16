@@ -1,33 +1,24 @@
-\begin{table*}[!htbp]
-\centering\footnotesize
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.18}
-\caption{Selected benchmark budgets on PDBbind ref and executed production
-budgets on ChEMBL34 by strict rotatable-bond count.}
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4pt}
+\caption{Attempts per structure for the 9:1 mixture on PDBbind ref and for each
+generator on ChEMBL34.}
 \label{tab:production-accounting}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{\hspace{7pt}}rr@{\hspace{7pt}}rr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-& \multicolumn{3}{c}{\textbf{PDBbind ref}} &
-\multicolumn{2}{c}{\textbf{ChEMBL34}} &
-\multicolumn{2}{c}{\textbf{Saved geometries}} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
-Bonds & Ligands & Total & Q + L & Structures & Q + L & Qwen & LoQI \\
+Rotatable bonds & \shortstack{PDBbind ref\\total} & \shortstack{ChEMBL34\\Qwen} & \shortstack{ChEMBL34\\LoQI} & \shortstack{ChEMBL34\\total} \\
 \midrule
-0--2 & 343 & 10 & 9 + 1 & 243,885 & 10 + 1 & 2,416,491 & 243,885 \\
-3 & 180 & 90 & 81 + 9 & 218,893 & 100 + 10 & 21,739,326 & 2,188,930 \\
-4 & 148 & 700 & 630 + 70 & 266,345 & 800 + 80 & 211,554,269 & 21,307,600 \\
-$\geq 5$ & 373 & 1,000\textsuperscript{*} & 900 + 100 & 1,034,806 & 1,000 + 100 & 1,024,999,655 & 103,480,600 \\
-\midrule
-Total & 1,044 & --- & --- & 1,763,929 & --- & 1,260,709,741 & 127,221,015 \\
+0--2 & 10 & 10 & 1 & 11 \\
+3 & 90 & 100 & 10 & 110 \\
+4 & 700 & 800 & 80 & 880 \\
+$\geq 5$ & 1,000 & 1,000 & 100 & 1,100 \\
 \bottomrule
 \end{tabular*}
 \par\smallskip
 \begin{minipage}{\linewidth}
-Q + L gives Qwen and LoQI attempts per structure. The benchmark total is
-their sum per ligand. \textsuperscript{*}The stopping criterion remained
-unmet, so the benchmark used the 1,000-attempt cap. The 52.47\% reduction
-in attempts applies only to PDBbind ref. Production included extra Qwen
-attempts to allow for potential validation losses. Saved counts precede
-the common structural checks.
+For ligands with five or more rotatable bonds, the stopping criterion
+remained unmet on PDBbind ref. We capped the benchmark budget at 1,000
+attempts.
 \end{minipage}
-\end{table*}
+\end{table}

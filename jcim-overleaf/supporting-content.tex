@@ -1,39 +1,47 @@
 % Shared by the main review manuscript and standalone Supporting Information.
 \providecommand{\manuscriptroot}{}
 \setcounter{section}{0}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{S\arabic{equation}}
 \setcounter{secnumdepth}{3}
 \setlength{\emergencystretch}{2em}
 \renewcommand{\thesection}{S\arabic{section}}
 \ifdefined\theHsection\renewcommand{\theHsection}{supporting.\arabic{section}}\fi
 
 \noindent\textbf{Contents}\par\smallskip
-\noindent\begin{tabular}{@{}llr@{}}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l>{\raggedright\arraybackslash}p{0.73\linewidth}r@{}}
+\toprule
 Section & & Page \\
-\ref{sec:si-panels} & Evaluation panels & \pageref{sec:si-panels} \\
-\ref{sec:si-generators} & Conformer generators and training & \pageref{sec:si-generators} \\
-\ref{sec:si-evaluation} & Evaluation procedures & \pageref{sec:si-evaluation} \\
+\midrule
+\ref{sec:si-panels} & Selection of experimental references & \pageref{sec:si-panels} \\
+\ref{sec:si-generators} & Conformer generation & \pageref{sec:si-generators} \\
+\ref{sec:si-evaluation} & Recovery, geometric diversity, and energy dispersion & \pageref{sec:si-evaluation} \\
+\ref{sec:si-sampling} & Pharmacophore matching and sampling budgets & \pageref{sec:si-sampling} \\
+\ref{sec:production-details} & Library construction & \pageref{sec:production-details} \\
 \ref{sec:si-structural} & Supporting structural analyses & \pageref{sec:si-structural} \\
 \ref{sec:si-qwen} & Model size and coordinate representation & \pageref{sec:si-qwen} \\
 \ref{sec:si-pharmacophore} & Pharmacophore allocation & \pageref{sec:si-pharmacophore} \\
 \ref{sec:si-budgets} & Sampling budgets by ligand flexibility & \pageref{sec:si-budgets} \\
-\ref{sec:production-details} & Dataset construction, validation, and runtime & \pageref{sec:production-details} \\
-\end{tabular}
+\ref{sec:si-library-results} & Structural validation and composition of the ChEMBL34 library & \pageref{sec:si-library-results} \\
+\bottomrule
+\end{tabular*}
 
-\section{Evaluation panels}
+\section{Selection of experimental references}
 \label{sec:si-panels}
-\input{\manuscriptroot selection-appendix}
-\FloatBarrier
 \input{\manuscriptroot plinder23-appendix}
-\clearpage
+\input{\manuscriptroot selection-appendix}
+\input{\manuscriptroot tables/plinder23-screen}
+\input{\manuscriptroot tables/plinder23-molecules}
+\FloatBarrier
 
-\section{Conformer generators and training}
-\label{sec:si-generators}
-\input{\manuscriptroot tables/generation-methods}
 \input{\manuscriptroot training-appendix}
 \FloatBarrier
 
 \input{\manuscriptroot evaluation-protocol-appendix}
 \FloatBarrier
+
+\input{\manuscriptroot production-appendix}
+\clearpage
 
 \section{Supporting structural analyses}
 \label{sec:si-structural}
@@ -70,5 +78,5 @@ separately.}
 \clearpage
 \input{\manuscriptroot saturation-policy-appendix}
 \clearpage
-\input{\manuscriptroot production-appendix}
+\input{\manuscriptroot production-results}
 \clearpage

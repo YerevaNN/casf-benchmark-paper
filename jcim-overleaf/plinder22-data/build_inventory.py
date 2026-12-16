@@ -16,13 +16,14 @@ old['selection_rank'] = old['rank']
 old['rank'] = range(1,23)
 old.to_csv(PAPER / 'method-data/plinder22-molecules.csv', index=False)
 f = PAPER / 'tables/plinder23-molecules.tex'
-s = f.read_text(); start = s.index('1 & Staurosporine'); end = s.index('\\end{longtable}', start)
-rows = []
-for r in old.itertuples():
-    rows.append(f'{r.rank} & {r.name} & {r.ccd} & {r.n_pdbs} & {r.n_systems} & {r.num_true_confs} & {r.mw:.1f} & {r.heavy_atoms} & {r.rotb}' + r'\\')
-s = s[:start] + '\n'.join(rows) + '\n' + s[end:]
-s = s.replace('The 23 selected molecules in saved PDB-frequency order. CCD denotes the Chemical Component Dictionary code; reference counts describe the evaluated coordinate collection.', 'The 22 evaluated molecules in selection order. CCD denotes the Chemical Component Dictionary code. Counts refer to the cleaned panel. Each ligand has 8 to 117 experimental references (median 40).')
-f.write_text(s)
+s = f.read_text()
+start = s.index('\n', s.index(r'\midrule')) + 1
+end = s.index(r'\bottomrule', start)
+rows = [
+    f'{r.name} ({r.ccd}) & {r.n_pdbs} & {r.n_systems} & {r.num_true_confs}' + r' \\'
+    for r in old.itertuples()
+]
+f.write_text(s[:start] + '\n'.join(rows) + '\n' + s[end:])
 # Keep all descriptive statistics in a companion CSV when only the inventory is printed.
 metrics = ['n_pdbs', 'n_systems', 'num_true_confs', 'mw', 'heavy_atoms', 'rotb', 'clogp', 'tpsa']
 stats = old[metrics].agg(['min', 'median', 'max']).T

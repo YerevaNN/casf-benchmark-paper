@@ -1,104 +1,177 @@
 \section{Methods}
 \label{sec:methods}
 
-\subsection{Experimental references and conformer generation}
+\subsection{Experimental references}
 
-We generated conformers without specifying a protein and compared their
-internal geometries with those of experimentally observed ligands. For
-22 ligands selected from PLINDER,\cite{durairaj2024plinder} we retained
-1,067 bound conformations after removing near duplicates and checking
-molecular identity and stereochemistry. Two additional panels provided
-one experimental reference per ligand and a stored ChEMBL3D
-ensemble\cite{nikitin2026loqi} for the same stereoisomer. These panels
-comprised 94 CASF-2016 core entries\cite{su2019casf} and 1,044 entries
-from a subset of the PDBbind v2020 refined set (ref).\cite{liu2017pdbbind,pdbbind2020release}
-Supporting Section~\ref{sec:si-panels} describes ligand selection.
+We selected drugs and other drug-like molecules from
+PLINDER\cite{durairaj2024plinder} for which multiple experimental structures
+were available in the Protein Data Bank.\cite{wwpdb2019archive} After
+removing near duplicates and verifying molecular identity and
+stereochemistry, we retained 1,067 bound conformations of 22 ligands. Having
+8 to 117 experimental references per ligand allowed us to evaluate how well
+each generator covered the range of conformations observed in
+protein--ligand complexes. For the CASF-2016 core set
+(core)\cite{su2019casf} and the PDBbind v2020 refined set
+(ref),\cite{liu2017pdbbind,pdbbind2020release} we matched ligands to the
+same stereoisomer in ChEMBL3D\cite{nikitin2026loqi} and retained one crystal
+structure per ligand. For each of the 94 core and 1,044 ref ligands
+(Supporting Section~\ref{sec:si-panels}, Table~\ref{tab:selection-counts}),
+we counted the conformers stored in ChEMBL3D for the matching stereoisomer
+before PoseBusters\cite{buttenschoen2024posebusters} filtering. We used this
+number, which we refer to as the \emph{ChEMBL count}, as the sampling budget
+when comparing each generator with ChEMBL3D.
 
-For the four classical baselines we used RDKit ETKDGv3\cite{wang2020etkdg}
-and random torsion sampling, each with and without MMFF94s
-minimization.\cite{halgren1999mmff94s} The six learned methods
-(Supporting Table~\ref{tab:generators}) were Torsional Diffusion,\cite{jing2022torsional}
+\subsection{Conformer generation}
+
+We generated conformers without specifying a target protein, aiming for
+1,000 conformers per ligand from each method after its own postprocessing.
+As classical baselines, we used RDKit\cite{rdkit}
+ETKDGv3\cite{wang2020etkdg} and random torsion sampling, each with and
+without energy minimization using the MMFF94s force
+field.\cite{halgren1999mmff94s} For random torsion sampling, we started from
+a single conformer of each ligand. We independently perturbed each eligible
+torsion angle by a value drawn uniformly between $-120^\circ$ and
+$120^\circ$ and discarded conformers with steric clashes. We also evaluated
+pretrained checkpoints for Torsional Diffusion,\cite{jing2022torsional}
 MCF,\cite{wang2024mcf} NExT-Mol,\cite{liu2025nextmol}
-FlowR,\cite{cremer2025flowr} LoQI,\cite{nikitin2026loqi} and our Qwen
-conformer generator.
+FlowR,\cite{cremer2025flowr} and LoQI\cite{nikitin2026loqi} alongside the
+Qwen model trained for this study. We used the conformers returned by each
+model without further energy minimization (Supporting
+Section~\ref{sec:si-generators}, Table~\ref{tab:generators}). We used
+PoseBusters to assess the physical validity of the resulting conformers.
 
-We trained the coordinate tokenizer and the language models on a
-common collection of conformers filtered to exclude benchmark ligands.
-For CASF core and PLINDER, we removed the benchmark ligands and their
-structural analogues (Morgan fingerprint Tanimoto similarity $>0.4$).
-For PDBbind ref, we removed only exact matches under our molecular
-identity rules (Supporting Section~\ref{sec:qwen-training-details}).
+\subsection{Coordinate tokenization and Qwen training}
 
-Our tokenizer used finite scalar quantization (FSQ) to encode
-coordinates and remained fixed during language-model training.\cite{geikyan2026coordtoken}
-We continued pretraining Qwen3-0.6B-Base and Qwen3-1.7B-Base\cite{yang2025qwen3}
-for one epoch in separate runs with FSQ codes and with binned coordinates.
-Of these four models, we used the 1.7B FSQ model for comparisons with
-the other generators.
+Given the SMILES string of a molecule, we trained Qwen to predict the same
+string augmented with tokens encoding the three-dimensional coordinates of
+its heavy atoms. We considered two ways of representing these coordinates.
+In the first, we binned the $x$, $y$, and $z$ coordinates of each atom
+separately. In the second, we trained a separate coordinate tokenizer for
+this study following the CoordToken method of Geikyan et~al.\cite{geikyan2026coordtoken}
+The tokenizer uses finite scalar
+quantization (FSQ)\cite{mentzer2024fsq} to assign one code to the conformer
+as a whole and one to each heavy atom in SMILES order.
+
+We used a collection of conformers from several sources, including
+PubChem3D,\cite{bolton2011pubchem} ZINC,\cite{irwin2005zinc} and
+OMol25,\cite{levine2025omol25} to train the coordinate tokenizer and
+continue pretraining Qwen. For CASF core and PLINDER, we excluded the
+ligands and their structural analogues (Tanimoto similarity greater than 0.4
+based on Morgan fingerprints).\cite{rogers2010fingerprints} For PDBbind ref,
+we applied only the molecular identity filter. We trained the coordinate
+tokenizer for two epochs and kept it fixed during language model training.
+To see how conformer generation varied with model size and coordinate
+representation, we continued pretraining Qwen3-0.6B-Base and
+Qwen3-1.7B-Base\cite{yang2025qwen3} for one epoch with each coordinate
+representation. Of the four resulting models, we used the 1.7B FSQ model for
+comparisons with the other conformer generators (Supporting
+Section~\ref{sec:si-generators}).
 
 \subsection{Recovery, geometric diversity, and energy dispersion}
 
-For core and ref we sampled without replacement up to either 1,000
-candidates per ligand or the \emph{ChEMBL count}, the number of conformers
-stored for that stereoisomer in ChEMBL3D before filtering. We applied
-PoseBusters\cite{buttenschoen2024posebusters} after sampling and counted
-rejected candidates against the budget. For PLINDER we assessed recovery
-and diversity on the full supplied ensembles and reported validity separately.
+We aligned the heavy atoms of each generated conformer with those of each
+experimental reference, accounting for molecular symmetry. We considered an
+experimental conformation recovered if at least one generated conformer
+matched it within a root-mean-square deviation (RMSD) of 0.75~\AA{}. For
+core and ref, we reported the fraction of ligands for which we recovered the
+experimental conformation. We also recorded the smallest RMSD for each
+ligand and averaged these values across ligands (Best RMSD).
 
-We aligned the heavy atoms of each pair of conformers, accounting for
-molecular symmetry. We counted a match when the root-mean-square
-deviation (RMSD) was at most 0.75~\AA{} and examined sensitivity to
-this cutoff. On core and ref, recovery was the fraction of entries with at least one passing match.
-We calculated Best RMSD by averaging the smallest RMSD for each
-entry with at least one measurable distance. On PLINDER we measured both
-the fraction of experimental references matched (coverage, COV-R) and the fraction of generated
-conformers matching a reference (precision, COV-P). MAT-R and MAT-P
-are the mean nearest-neighbor distances in these two directions.
-We averaged each measure equally across ligands. For the sampling curves,
-we calculated the probability of recovering each reference in a random
-subset of the available conformers.
+For PLINDER, we made the comparison in both directions. For each
+experimental conformation, we found the closest generated conformer and, for
+each generated conformer, the closest experimental conformation. The
+fraction of these minimum RMSDs at or below 0.75~\AA{} gave us the reference
+coverage (COV-R) in the first direction and the sample precision (COV-P) in
+the second. We also calculated the corresponding mean distances (MAT-R and
+MAT-P).\cite{jing2022torsional} We gave each ligand equal weight in
+all four measures.
 
-We measured diversity by greedy clustering at 0.5 and 1.0~\AA{}.
-For each ligand and generator, we defined energy dispersion as the
-population standard deviation of MMFF94s single-point energies among
-PoseBusters-passing conformers. We rebuilt hydrogens without minimizing
-the coordinates and reported the median dispersion across ligands.
-We also examined how recovery varied with size and flexibility and used
-multidimensional scaling and dihedral angles to compare individual
-ligands (Supporting Section~\ref{sec:si-evaluation}).
+Two ensembles can recover the same experimental conformation, one with a
+single match and the other with many. To see how this difference affects
+recovery at smaller sampling budgets, we calculated the probability of
+recovering each reference in a random subset of the generated conformers.
+For core and ref, we also examined how recovery varied with ligand size and
+flexibility at a fixed budget of 1,000 conformers per ligand.
+
+To compare geometric diversity across generators, we clustered the generated
+conformers of each ligand at RMSD thresholds of 0.5 and 1.0~\AA{}. We
+started a new cluster whenever a conformer differed from every existing
+cluster representative by at least the chosen threshold and recorded the
+number of clusters at each threshold.
+
+To measure how much the conformers within an ensemble differed in energy, we
+calculated MMFF94s single-point energies without further minimization. For
+all three datasets, we defined energy dispersion as the standard deviation
+of these energies among conformers that passed PoseBusters and reported the
+median across ligands (Supporting Section~\ref{sec:si-evaluation}).
 
 \subsection{Pharmacophore matching and sampling budgets}
 
-We used CDPKit\cite{cdpkit130} to identify arrangements of chemical
-features shared by experimental poses of the same ligand. A query was
-satisfied if one valid conformer matched all six feature centers within
-0.5~\AA{} after rigid alignment. We compared Qwen, LoQI, their mixtures,
-and RDKit at budgets of 20, 100, 500, and 1,000 cached conformers per
-ligand. Conformers that failed validity checks still counted toward
-the budget. At the largest budget, the 90:10 mixture contained 900 Qwen
-and 100 LoQI conformers.
-We averaged match probabilities over query variants, then parent
-pharmacophores, then ligands, and estimated paired intervals by
-resampling ligands (Supporting Section~\ref{sec:si-pharmacophore}).
+We used pharmacophore matching as a proxy for ligand-based virtual
+screening. With CDPKit,\cite{cdpkit130} we constructed four types of
+pharmacophore queries from the experimental structures in PLINDER
+(Supporting Section~\ref{sec:si-sampling},
+Table~\ref{tab:pharmacophore-types}). We considered chemical features
+present in individual ligand conformations and those shared across multiple
+conformations of the same ligand. Similarly, we constructed queries using
+only the ligand features involved in interactions with the protein, either
+in individual complexes or across multiple complexes with aligned binding
+sites.
 
-We counted the new geometries added by 100 further attempts on PDBbind
-ref for Qwen, LoQI, and their 9:1 mixture. We imputed the positions of failed
-attempts because the original order was unavailable. A passing conformer defined
-a new state if it lay at least 0.75~\AA{} from every previous representative.
-For each strict rotatable-bond count, we chose the first tested budget
-at which at least 75\% of ligands gained at most five states, provided
-this held at all larger budgets. We capped sampling at 1,000 attempts
-(Supporting Section~\ref{sec:si-budgets}).
+We varied the number of features required for a successful match and the
+positional tolerance around each feature center. For our main comparison, we
+used shared ligand pharmacophores constructed from pairs of bound
+conformations. These queries capture recurring arrangements of chemical
+features and can be matched without specifying a target protein. We required
+a single valid conformer of the same ligand to match all six selected
+features within 0.5~\AA{} of their respective query centers after rigid
+alignment. One query for amprenavir, for example, specified the positions of
+two hydrogen bond donors, three acceptors, and an aromatic ring.
+
+To test whether Qwen and LoQI complemented each other, we varied the
+proportion of conformers drawn from each model while keeping the total fixed
+at 20, 100, 500, or 1,000 per ligand. We compared these mixtures with each
+model alone and with RDKit before and after energy minimization. For each
+query, we calculated the probability that a sample of the ligand's
+precomputed conformers contained at least one valid match. We averaged these
+probabilities to obtain the expected query coverage, giving each ligand
+equal weight.
+
+We also compared the geometric diversity of the mixtures. Among those with
+similar expected query coverage at 1,000 conformers per ligand, we chose the
+9:1 Qwen--LoQI mixture for the sampling budget experiment because it
+retained the most clusters at 0.5~\AA{}.
+
+We then asked how the sampling budget should vary with ligand flexibility.
+We grouped the PDBbind ref ligands by number of rotatable bonds and counted
+all generation attempts, including failures. For each model alone and for
+the mixture, we measured how many new clusters appeared in the next 100
+attempts at each budget, using a clustering threshold of 0.75~\AA{}. For
+each group, we chose the smallest budget at which at least 75\% of ligands
+gained five or fewer new clusters, provided this held at all larger budgets
+tested. We capped sampling at 1,000 attempts per ligand (Supporting
+Section~\ref{sec:si-sampling}).
 
 \subsection{Library construction}
 
-We applied the resulting flexibility groups to 1,763,929 structures from
-ChEMBL release 34.\cite{chembl34release} Both generators received the same
-stereochemical assignments. Production included extra Qwen attempts to
-allow for validation failures (Supporting Table~\ref{tab:production-accounting}).
-We retained generated coordinates without minimization or deduplication
-and applied 16 checks of identity, stereochemistry, and local geometry,
-excluding the energy-ratio test. We counted structures with at least one
-passing conformer from either generator and assessed cluster retention
-in a stratified sample of 600 structures (Supporting
-Section~\ref{sec:production-details}).
+We selected 1,763,929 structures from ChEMBL release
+34\cite{chembl34release} and used the same stereochemical assignments for
+Qwen and LoQI. We kept the four flexibility groups identified for the 9:1
+mixture on PDBbind ref and adjusted the number of attempts per group to
+allow for losses during validation. The total ranged from 11 attempts for
+molecules with up to two rotatable bonds to 1,100 for those with five or
+more (Supporting Section~\ref{sec:production-details},
+Table~\ref{tab:production-accounting}).
+
+We retained every conformer that passed 16 checks of molecular identity,
+stereochemistry, and local geometry. We kept repeated conformations and did
+not minimize the coordinates or select conformers by energy. To assess how
+filtering affected geometric diversity, we selected 600 molecules spanning a
+range of sizes and flexibilities. For each molecule, we clustered the
+conformers before filtering and measured the fraction of clusters that
+retained at least one member.
+
+We also prepared a smaller library by sampling 10\% of the passing
+conformers from each generator. For each molecule missing from this sample,
+we added one randomly selected passing conformer so that both libraries
+covered the same molecules.

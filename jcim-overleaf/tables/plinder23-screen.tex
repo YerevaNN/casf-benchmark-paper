@@ -1,28 +1,23 @@
-\begingroup
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.15}
-\footnotesize
-\begin{longtable}{@{}p{0.33\linewidth}p{\dimexpr0.67\linewidth-2\tabcolsep\relax}@{}}
-\caption{Physicochemical screening criteria. All conditions must be satisfied; numerical intervals include their endpoints.}\label{tab:plinder23-screen}\\
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4pt}
+\caption{Selection criteria for PLINDER ligands. All criteria had to be met.}
+\label{tab:plinder23-screen}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.65\linewidth-2\tabcolsep\relax}@{}}
 \toprule
-Property & Requirement\\
+Property & Requirement \\
 \midrule
-\endfirsthead
-\toprule
-Property & Requirement\\
-\midrule
-\endhead
+SMILES & Readable by RDKit \\
+Elements & At least one carbon atom, with only N, O, S, P, F, Cl, Br, I, B, Si and Se also allowed \\
+Molecular weight & 150--650~Da \\
+Crippen cLogP & $-1$ to 6 \\
+Hydrogen bond donors & $\leq 5$ \\
+Hydrogen bond acceptors & $\leq 10$ \\
+Rotatable bonds & $\leq 12$ \\
+Topological polar surface area & $\leq 140$~\AA$^2$ \\
+Heavy atoms & $\geq 10$ \\
+Absolute formal charge & $\leq 2$ \\
 \bottomrule
-\endfoot
-RDKit parsing & Valid molecular SMILES\\
-Carbon and elements & At least one C; only C, N, O, S, P, F, Cl, Br, I, B, Si, Se\\
-Molecular weight & 150--650 Da\\
-Crippen cLogP & $-$1 to 6\\
-Hydrogen-bond donors & $\leq$5\\
-Hydrogen-bond acceptors & $\leq$10\\
-Rotatable bonds & $\leq$12\\
-Topological polar surface area & $\leq$140 \AA{}\textsuperscript{2}\\
-Heavy atoms & $\geq$10\\
-Absolute formal charge & $\leq$2\\
-\end{longtable}
-\endgroup
+\end{tabular*}
+\end{table}

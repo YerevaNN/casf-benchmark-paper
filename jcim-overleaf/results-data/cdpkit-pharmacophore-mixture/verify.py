@@ -208,7 +208,11 @@ def main() -> None:
     assert "90:10 minus 50:50 & -0.30 [-2.91, 1.68]" in supporting_table
     assert "2,688" in appendix and "57,459" in appendix
     assert "shared-ligand" in results and "53.1 more clusters" in results
-    assert "cached conformers" in methods and "90:10" in methods
+    assert "precomputed conformers" in methods and "9:1 Qwen--LoQI" in methods
+    assert "cached conformers" in " ".join(appendix.split())
+    assert r"Table~\ref{tab:pharmacophore-types}" in methods
+    assert all(f"{row.family.replace('_', ' ').capitalize()} &" in appendix
+               for row in eligible.itertuples())
     assert (
         "59 additional decoding attempts" in appendix
         and "retained 53 additions" in appendix

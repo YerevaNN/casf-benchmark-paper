@@ -1,51 +1,40 @@
-\subsection{Selection of the core and ref evaluation panels}
+\subsection{CASF core and PDBbind ref}
 
-We matched ligands from CASF-2016 core\cite{su2019casf} and a fixed
-subset of the PDBbind v2020 refined set\cite{liu2017pdbbind,pdbbind2020release}
-to ChEMBL3D.\cite{nikitin2026loqi} Of 5,316 complexes in the refined set,
-the subset omitted all 266 CASF core complexes and 212 others. We could
-verify the ligand structures of the remaining 4,838 against the original
-release, but could not establish why the additional 212 were omitted.
-Table~\ref{tab:selection-counts} gives sequential exclusions before generation.
+We started with 285 CASF-2016 core complexes\cite{su2019casf} and a
+previously assembled subset of 4,838 complexes from the PDBbind v2020
+refined set.\cite{liu2017pdbbind,pdbbind2020release} The subset excluded the
+266 complexes shared with CASF core.
+
+We matched ligands to ChEMBL3D\cite{nikitin2026loqi} by exact agreement of
+their canonical isomeric SMILES after removing hydrogens. We verified the
+stereochemistry assigned from the ChEMBL3D coordinates against the
+stereochemical layers of the ligand's InChI and required a topology suitable
+for random torsion sampling. We calculated the ChEMBL count separately for
+each ligand, including only conformers of the matching stereoisomer. For
+each generator, we sampled up to this number of conformers without
+replacement from the available ensemble. We then applied
+PoseBusters\cite{buttenschoen2024posebusters} without replacing rejected
+conformers.
+
+To give each ligand equal weight, we selected one crystal structure per
+ligand. When several ref structures represented the same ligand, we selected
+the one with the smallest SHA-256 hash of a fixed seed
+(\texttt{casf-ref-dedup-v1-20261030}), the isomeric SMILES, and the crystal
+identifier. This left 94 core and 1,044 ref complexes
+(Table~\ref{tab:selection-counts}).
 
 \begin{table}[!htbp]
-\footnotesize
-\renewcommand{\arraystretch}{1.12}
-\centering
-\caption{Structure selection for the core and ref panels. Exclusion rows give the
-number removed at that step; retained rows give the number remaining.}
+\centering\small
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4pt}
+\caption{CASF core and PDBbind ref sets before and after ligand selection.}
 \label{tab:selection-counts}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-Selection step & Core & Ref \\
+Dataset & Starting complexes & Ligands retained \\
 \midrule
-PDBbind v2020 refined-set entries & --- & 5,316 \\
-Absent from input subset: CASF core entries & --- & 266 \\
-Other entries absent from input subset & --- & 212 \\
-\midrule
-Input ligand structures & 285 & 4,838 \\
-Excluded: parsing or preparation failure & 0 & 11 \\
-Excluded: no exact ChEMBL3D SMILES match & 189 & 3,566 \\
-Excluded: no usable matching topology & 1 & 12 \\
-Excluded: no eligible torsional starting topology & 1 & 13 \\
-\midrule
-Retained matched complexes & 94 & 1,236 \\
-Removed by selecting one crystal per ligand identity & 0 & 192 \\
-\midrule
-Final evaluation complexes & 94 & 1,044 \\
+CASF core & 285 & 94 \\
+PDBbind ref & 4,838 & 1,044 \\
 \bottomrule
 \end{tabular*}
 \end{table}
-
-We matched canonical heavy-atom isomeric SMILES and checked the
-stereochemistry assigned from the ChEMBL3D coordinates against the
-stereochemical layers of the ligand InChI. The matched topology also
-had to support torsion sampling. Only conformers of the matching
-stereoisomer contributed to the ChEMBL count.
-
-Among 1,236 eligible ref complexes, 114 ligands occurred in multiple
-crystals. We selected one crystal per identity by ranking the SHA-256
-hashes of a fixed seed (\texttt{casf-ref-dedup-v1-20261030}), the isomeric
-SMILES, and the crystal identifier, independently of generator performance.
-This left 1,044 ref complexes representing 1,042 ChEMBL parent compounds.
-The 94 core complexes represented 94 parents.

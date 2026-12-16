@@ -1,42 +1,37 @@
-\subsection{Selection and composition of the PLINDER-22 panel}
+\subsection{PLINDER}
 
-We grouped ligand instances from PLINDER 2024-06/v2\cite{durairaj2024plinder}
-by full InChIKey, independently of the official training and test splits.
-The criteria in Table~\ref{tab:plinder23-screen} retained 25,392 of
-51,280 identities.
+We grouped ligand instances in PLINDER 2024-06/v2\cite{durairaj2024plinder}
+by full InChIKey across all dataset splits. Of the 51,280 distinct ligands,
+25,392 satisfied the physicochemical criteria in
+Table~\ref{tab:plinder23-screen}. Since a single Protein Data Bank (PDB)
+entry\cite{wwpdb2019archive} can contain many copies of the same ligand, we
+ranked ligands by the number of distinct PDB entries in which they appeared,
+using the number of PLINDER systems to break ties. We manually selected 23
+drugs and other drug-like molecules from this list, excluding common
+crystallization additives, metabolites and cofactors.
 
-\input{\manuscriptroot tables/plinder23-screen}
+We obtained coordinates for 2,455 of the 2,470 instances of these 23
+ligands. We used the structures as provided by PLINDER without reassigning
+alternate locations, protonation states or tautomers. After removing
+hydrogens, we compared the canonical SMILES of each structure with that of
+the selected ligand using RDKit,\cite{rdkit} initially ignoring
+stereochemistry. We discarded five structures that failed this check and
+excluded all 189 instances of bortezomib because of covalent binding
+annotations. This left 2,261 structures of 22 ligands. We used all 23
+shortlisted ligands to filter the training data for the coordinate tokenizer
+and Qwen (Section~\ref{sec:qwen-training-details}).
 
-We ranked eligible ligands by the number of distinct PDB entries, breaking ties
-by the number of PLINDER systems. This ordering limits the influence of structures
-with many copies of the same ligand. We manually selected 23 drugs and other
-drug-like ligands, excluding common crystallization additives, metabolites, and
-cofactors. We used all 23 ligands to filter the training data for both
-the coordinate tokenizer and the language models (Section~\ref{sec:qwen-training-details}).
+To avoid counting nearly identical conformations repeatedly, we retained one
+representative per group of structures for each ligand. We reproduced the
+1,070 groups by single-linkage clustering, linking structures with a
+symmetry-corrected heavy-atom root-mean-square deviation (RMSD) below
+0.05~\AA{}. The representative of each group was the first structure in
+extraction order.
 
-We matched 2,455 of the 2,470 shortlisted ligand instances to PLINDER
-coordinates and used them without
-reassigning alternate locations, protonation states, or tautomers. After removing
-hydrogens, we compared RDKit canonical SMILES without stereochemistry against
-the shortlist. Five records failed this check, leaving 2,450 structures.
-Excluding the 189 bortezomib structures because of covalent binding annotations
-left 2,261 structures for 22 ligands.
-
-To avoid counting nearly identical copies repeatedly, we retained one
-representative per group of structures for each ligand. We verified the 1,070 groups by single-linkage clustering with a
-symmetry-corrected heavy-atom RMSD cutoff of $<0.05$~\AA{}. In each group, the representative was the first instance in extraction
-order. Stereochemistry assigned from the coordinates disagreed
-with the shortlist for two chloramphenicol structures (PDB 2UXP) and one
-staurosporine structure (PDB 2OIC). Removing these three singletons left
-\textbf{1,067 reference conformations}. We aligned the retained structures
-for each ligand using a fixed triplet of anchor atoms.
-
-\input{\manuscriptroot tables/plinder23-molecules}
-\FloatBarrier
-
-The retained references span 552 distinct PDB entries and 1,045 PLINDER systems
+We removed two chloramphenicol structures (PDB 2UXP) and one staurosporine
+structure (PDB 2OIC) whose stereochemistry, as assigned from the
+coordinates, differed from that of the selected ligands. We aligned the
+remaining conformations of each ligand using three fixed anchor atoms and
+gave each reference equal weight within that ligand. The 1,067 references
+spanned 552 PDB entries and 1,045 PLINDER systems
 (Table~\ref{tab:plinder23-molecules}).
-A system can contain several ligand instances, and different systems can contain
-nearly identical conformations. For example, 716 pleconaril instances yielded
-eight representatives. Each representative receives equal weight within its
-ligand, irrespective of the number of copies it represents.

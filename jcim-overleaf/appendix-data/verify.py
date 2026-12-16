@@ -125,10 +125,19 @@ def expand(path):
         return expand(PAPER/(name if name.endswith('.tex') else name+'.tex'))
     return re.sub(r'\\input\{([^}]+)\}',include,text)
 si=expand(PAPER/'supporting-information.tex')
-expected_tables=['selection-counts','plinder23-screen','plinder23-molecules','generators','qwen-training','two-targets','core-ref-secondary','plinder-secondary','cdpkit-query-scope','cdpkit-endpoint-coverage','cdpkit-validity','cdpkit-shared-contrasts','production-accounting','saturation-source-controls','production-validity','production-diversity-controls','release-summary']
+expected_tables = [
+    'selection-counts', 'plinder23-screen', 'plinder23-molecules', 'generators',
+    'pharmacophore-types', 'production-accounting', 'two-targets',
+    'core-ref-secondary', 'plinder-secondary', 'cdpkit-query-scope',
+    'cdpkit-endpoint-coverage', 'cdpkit-validity', 'cdpkit-shared-contrasts',
+    'saturation-source-controls', 'production-validity',
+    'production-diversity-controls', 'release-summary',
+]
 tables=re.findall(r'\\label\{tab:([^}]+)\}',si)
-# Exact IDs are retained from the existing source files.
 assert tables==expected_tables,tables
+assert re.findall(r'\\section\{[^}]+\}\s*\\label\{sec:([^}]+)\}',si)[:5] == [
+    'si-panels', 'si-generators', 'si-evaluation', 'si-sampling', 'production-details',
+]
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
 assert figures==['core-ref-energy','supporting-gains-losses','plinder-thresholds','supporting-plinder-validity','qwen-size-representation','cdpkit-generator-separation','production-cluster-retention'],figures
 assert 'figures/candidates/' not in si
@@ -233,12 +242,14 @@ for key,core,ref in expected:
     for cohort,value in [('core',core),('ref',ref)]:
         log=(audit/f'{cohort}-matching-log.txt').read_text()
         assert re.search(r'^'+key+'='+str(value)+r'$',log,re.M),(cohort,key)
-    assert f' & {core:,} & {ref:,} ' in tex,key
 assert 285-0-189-1-1==94
 assert 4838-11-3566-12-13==1236
 selection=json.loads((PAPER/'results-data/ref-panel/selection.json').read_text())
 assert selection['excluded_entries']==192 and selection['selected_entries']==1044
-assert ' & 0 & 192 ' in tex and ' & 94 & 1,044 ' in tex
+assert re.findall(r'^(CASF core|PDBbind ref) & ([\d,]+) & ([\d,]+)',tex,re.M) == [
+    ('CASF core', '285', '94'),
+    ('PDBbind ref', '4,838', f"{selection['selected_entries']:,}"),
+]
 print('Verified selection table against archived execution logs and frozen ref selection.')
 
 # Check training statements against completed-run records and upstream filter receipts.
@@ -263,18 +274,22 @@ inputs=json.loads((audit/'coordtoken-input-manifest.json').read_text())
 assert encoded['source']==inputs['sources']['train']['path']
 release=json.loads((audit/'coordtoken-release.json').read_text())
 assert encoded['checkpoint_sha256']==release['checkpoint_sha256']
-tex=(PAPER/'training-appendix.tex').read_text()
+tex=' '.join((PAPER/'training-appendix.tex').read_text().split())
 configs=json.loads((PAPER/'results-data/qwen-size-representation/training-configurations.json').read_text())
 generations=json.loads((PAPER/'results-data/qwen-size-representation/generation-metadata.json').read_text())
 for key in ['binned06','binned17','fsq06','fsq17']:
-    label = 'Binned' if key.startswith('binned') else 'FSQ'
     final=json.loads((audit/f'{key}-final-update.json').read_text())
     exposure=final['exposure']
     assert exposure['completed_epochs']==1
     assert final['update']==configs[key]['config']['training']['optimizer_updates']
-    row=' & '.join([label]+[f'{exposure[k]:,}' for k in ['documents','completed_updates','real_input_tokens','supervised_targets']])
-    assert tex.count(row) == 1, row
     representation='binned' if key.startswith('binned') else 'fsq'
+    assert exposure['completed_updates'] == final['update']
+    assert exposure['real_input_tokens'] >= exposure['supervised_targets'] > 0
+    millions = exposure['documents'] // 1_000_000
+    if representation == 'binned':
+        assert f'just over {millions} million conformer records for the binned representation' in tex
+    else:
+        assert f'about {millions} million for FSQ' in tex
     dataset=json.loads((audit/f'{representation}-dataset.json').read_text())
     assert exposure['documents']==dataset['counts']['train']['accepted']
     for cohort,metadata in generations[key].items():
@@ -388,7 +403,11 @@ module.main()
 inventory = pd.read_csv(PAPER/'method-data/plinder22-molecules.csv')
 assert len(inventory) == 22 and inventory.num_true_confs.sum() == 1067
 assert inventory.num_true_confs.quantile([0, .5, 1]).tolist() == [8, 40, 117]
-assert '8 to 117 experimental references (median 40)' in si
+assert '8 to 117 experimental references per ligand' in ' '.join(main.split())
+assert table_rows('plinder23-molecules') == [
+    [f'{row.name} ({row.ccd})', str(row.n_pdbs), str(row.n_systems), str(row.num_true_confs)]
+    for row in inventory.itertuples()
+]
 summary = pd.read_csv(PAPER/'method-data/plinder22-summary.csv', index_col='descriptor')
 assert summary.shape == (8, 3)
 np.testing.assert_allclose(summary, inventory[summary.index].agg(['min', 'median', 'max']).T)
@@ -428,26 +447,30 @@ q_totals = qwen_campaign['by_generation_budget']
 l_totals = loqi_campaign['combined_population']['by_budget']
 selected = rules[rules.policy.eq('qwen90_loqi10') & rules.coverage_target.eq(.75)]
 total = 0
-for group, row in zip([2,3,4,5], budgets[:-1], strict=True):
+for group, row in zip([2,3,4,5], budgets, strict=True):
     subset = selected[selected[bonds].clip(lower=2, upper=5).eq(group)]
     assert subset.smallest_tested_sustained_budget.nunique(dropna=False) == 1
     k = subset.smallest_tested_sustained_budget.iloc[0]
     cap = pd.isna(k)
     k = 1000 if cap else int(k)
     assert row[0] == {2:'0--2',3:'3',4:'4',5:r'$\geq 5$'}[group]
-    assert int(row[1]) == subset.ligands.sum()
-    assert row[2] == f'{k:,}' + (r'\textsuperscript{*}' if cap else '')
-    assert row[3] == f'{9*k//10} + {k//10}'
+    assert row[1] == f'{k:,}'
     total += k * subset.ligands.sum()
-    q, l = row[5].replace(',', '').split(' + ')
+    q, l = (cell.replace(',', '') for cell in row[2:4])
+    assert row[4] == f'{int(q) + int(l):,}'
     left, right = q_totals[q], l_totals[l]
-    assert left['molecules'] == right['molecules'] == int(row[4].replace(',', ''))
+    assert left['molecules'] == right['molecules']
     assert left['attempts'] == left['molecules'] * int(q)
     assert right['attempts'] == right['molecules'] * int(l)
-    assert row[6:] == [f"{left['accepted_geometries']:,}", f"{right['successes']:,}"]
 assert total == 496230 and f'{100*(1-total/1044000):.2f}' == '52.47'
-for i in [1,4,6,7]:
-    assert sum(int(row[i].replace(',', '')) for row in budgets[:-1]) == int(budgets[-1][i].replace(',', ''))
+assert {r[2].replace(',', '') for r in budgets} == set(q_totals)
+assert {r[3].replace(',', '') for r in budgets} == set(l_totals)
+assert sum(r['molecules'] for r in q_totals.values()) == 1763929
+for name, q_key, l_key in [('Generation attempts', 'attempts', 'attempts'),
+                           ('Saved geometries', 'accepted_geometries', 'successes')]:
+    q_sum = sum(r[q_key] for r in q_totals.values())
+    l_sum = sum(r[l_key] for r in l_totals.values())
+    assert [name, f'{q_sum:,}', f'{l_sum:,}', f'{q_sum+l_sum:,}'] in table_rows('table-3')
 print('Verified PLINDER inventory, all exact stopping rules, paired schedules and production totals.')
 
 # Completed production structural validation is distinct from the benchmark PB gate.

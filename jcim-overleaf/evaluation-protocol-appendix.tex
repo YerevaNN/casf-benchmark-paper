@@ -1,273 +1,281 @@
-\section{Evaluation procedures}
+\section{Recovery, geometric diversity, and energy dispersion}
 \label{sec:si-evaluation}
 
-\subsection{Classical generation and minimization}
+\subsection{Sampling and structural validity}
 
-We generated RDKit ETKDGv3 conformers\cite{wang2020etkdg} from molecular
-graphs with stereochemistry enforced. On PLINDER we minimized the same
-1,000 conformers per ligand with MMFF94s\cite{halgren1999mmff94s} after
-rebuilding hydrogens. We retained all outputs, including those that
-reached the limit of 500 iterations. On core and ref the raw and minimized
-ensembles came from independent embeddings.
+For core and ref, we evaluated recovery and geometric diversity at the
+ChEMBL count and at a fixed budget of 1,000 conformers per ligand
+(Table~\ref{tab:two-targets}). We sampled without replacement from
+the same ensemble at both budgets, using all available conformers if a
+generator returned fewer than requested.
+Conformers that failed PoseBusters counted toward the budget but were
+excluded from both analyses. At both budgets, the ChEMBL3D baseline
+consisted of all stored conformers of the matching stereoisomer that passed
+PoseBusters (ChEMBL3D-PB).
 
-For random torsion sampling, each candidate started from the matched
-ChEMBL3D geometry on core and ref or a single ETKDGv3 embedding on
-PLINDER. We never used the experimental coordinates as a starting point.
-We independently displaced each eligible torsion by an angle drawn
-uniformly from $-120^\circ$ to $120^\circ$. Eligible bonds were non-ring
-single bonds with neither endpoint terminal or involved in a triple bond.
-We preferred heavy atoms as flanking atoms. For heavy atoms more than
-two bonds apart, we rejected distances below 0.7 times the RDKit
-distance-geometry lower bound.
+We used PoseBusters 0.6.5\cite{buttenschoen2024posebusters} to check
+molecular identity, connectivity, stereochemistry, and internal geometry. We
+omitted receptor contact tests. For PLINDER, we used the full ensembles for
+recovery and geometric diversity and calculated each generator's pass rate
+by pooling its conformers across ligands.
 
-The raw and minimized torsion ensembles came from independent draws.
-For minimization we collected 1,500 candidates that passed the clash
-test, minimized each for up to 500 iterations, and repeated the test.
-We retained candidates that converged or reached the iteration limit
-and drew additional batches of 500 as needed. On PLINDER we also rejected
-stereochemical mismatches after minimization. Using seed 42 and separate
-random streams for each ligand and treatment, we obtained 1,000 raw and
-1,000 minimized torsion conformers for each PLINDER ligand.
+The geometry checks excluded hydrogens. We used relative tolerances of 0.25
+for bond lengths and angles and 0.30 for internal clashes. We included 1--5
+distance bounds, van der Waals scaling, and triangle smoothing and disabled
+the macrocycle 1--4 option. We allowed deviations from planarity of up to
+0.25~\AA{} for aromatic five- and six-membered rings and trigonal
+carbon--carbon double bonds.
 
-\subsection{Candidate selection and validity}
+PoseBusters also compared each conformer's UFF energy\cite{rappe1992uff}
+with the mean energy of 50 UFF-minimized ETKDGv3 conformers of the same
+molecule (random starting coordinates, seed 42). We rejected energy ratios
+above 100.
 
-A candidate was a conformer retained after each generator's own processing
-(Table~\ref{tab:generators}). For core and ref we drew candidates without
-replacement from the same pool at two targets, the number stored for the
-matching ChEMBL3D stereoisomer before filtering and 1,000. We used the
-entire pool if it contained fewer candidates than requested. We then
-applied PoseBusters\cite{buttenschoen2024posebusters} without replacing
-failures. The stored comparison (ChEMBL3D-PB) used all passing ChEMBL3D
-conformers at both targets. On PLINDER, reference matching and clustering
-included the full supplied ensembles. We calculated the PLINDER pass rate
-by pooling conformers across ligands.
+\subsection{Matching generated and experimental conformations}
 
-PoseBusters 0.6.5 checked molecular integrity, connectivity, formula,
-bonding, radicals, tetrahedral chirality, and double-bond stereochemistry.
-Geometry checks excluded hydrogens. We used relative tolerances of 0.25
-for bond lengths and angles, 0.30 for internal clashes, and a planarity
-tolerance of 0.25~\AA{} for five- and six-membered aromatic rings and
-trigonal carbon--carbon double bonds. The distance bounds included
-1--5 interactions, van der Waals scaling, and triangle smoothing, with
-the macrocycle 1--4 option disabled. The UFF energy could be at most
-100 times the mean energy of 50 UFF-minimized ETKDGv3 conformers of
-the same molecule (random initial coordinates, seed 42). We omitted
-receptor-contact tests.
+We used RDKit to find the lowest aligned heavy-atom RMSD over up to one
+million atom mappings, accounting for symmetry in conjugated terminal
+groups. We used 0.75~\AA{} as the primary matching threshold and repeated
+the analysis at 0.5~\AA{}. For PLINDER, we also varied the threshold from 0
+to 1.5~\AA{} in steps of 0.005~\AA{}.
 
-\subsection{Geometric diversity and reference matching}
+For core and ref, we counted a ligand as a miss if no conformer passed
+PoseBusters or if no RMSD could be calculated. We retained these ligands in
+the denominator for recovery and calculated mean Best RMSD and cluster
+counts over ligands with defined measurements.
 
-We minimized aligned heavy-atom RMSD over up to one million atom
-mappings with RDKit, treating conjugated terminal groups as symmetric.
-All 11,514,749 core and ref comparisons succeeded without falling back to
-atom order when repeated with RDKit 2025.09.6. On PLINDER, 54 of
-10,641,172 pairwise distances were undefined. Omitting those pairs left
-a finite nearest match for every reference and generated conformer.
+For PLINDER, we calculated the fraction of experimental references with a
+match (COV-R) and the fraction of generated conformers with a match (COV-P).
+We also averaged the nearest distances in each direction (MAT-R and MAT-P,
+respectively).\cite{jing2022torsional} A single generated conformer could
+recover several experimental references. Each reference contributed to coverage,
+while the generated conformer contributed only once to precision. We omitted
+undefined distances when identifying the nearest match. Every reference and
+every generated conformer had at least one measurable distance. We averaged
+each measure within ligands and then across the 22 ligands. We calculated
+paired changes before rounding. We did not repeat the Qwen training runs,
+and some software versions and run settings were unrecorded.
 
-We clustered conformers in the order supplied unless otherwise stated.
-The first conformer became the first representative. We assigned each
-subsequent conformer to its nearest representative if the RMSD was
-strictly below the radius, and otherwise started a new cluster. A
-conformer with no finite comparison also started a new cluster.
-Representatives remained fixed. We counted clusters at 0.5 and
-1.0~\AA{} and calculated the fraction of conformers in the largest
-cluster at 1.0~\AA{}. Both ensemble size and ordering can affect
-these measures.
+\subsection{Recovery at smaller sampling budgets}
 
-On core and ref, an entry was recovered if any passing conformer was
-within the specified RMSD cutoff of the experimental ligand. We counted
-missing or empty ensembles and entries with no finite match as misses,
-keeping all 94 core and 1,044 ref entries in the denominators. Mean
-ensemble sizes included zeros. Best RMSD and cluster summaries used
-only entries with defined values.
+For Qwen, LoQI, FlowR, and NExT-Mol, we evaluated 63 budgets from 10 to
+1,000 conformers per ligand. For each reference, we counted the number of
+matches $h$ within 0.75~\AA{} among the $N$ available candidates. The
+probability of drawing at least one match in a uniform sample of $n$
+conformers without replacement is
+\begin{equation}
+  \label{eq:recovery}
+  P(\mathrm{recovery}) = 1 - \frac{\binom{N-h}{n}}{\binom{N}{n}}.
+\end{equation}
 
-On PLINDER we found the nearest generated conformer for each experimental
-reference and the nearest reference for each generated conformer.
-COV-R and COV-P are the fractions of these distances at or below the
-cutoff in the two respective directions. MAT-R and MAT-P are the
-corresponding mean distances. We averaged within each ligand and then
-equally across the 22 ligands, regardless of the number of complexes.
-We used 0.75~\AA{} as the primary cutoff, also reported 0.5~\AA{},
-and evaluated the threshold curves from 0 to 1.5~\AA{} in 0.005~\AA{}
-steps. Comparisons of whole-molecule recovery are descriptive. We
-calculated paired changes before rounding. We did not repeat the Qwen
-training runs, and some software versions and run settings were unrecorded.
+We capped $n$ at $N$ and assigned zero recovery to empty ensembles. For core
+and ref, $N$ included all candidates sampled at the 1,000-conformer budget,
+and only passing matches contributed to $h$. For PLINDER, we used all
+supplied conformers and treated undefined distances as nonmatches. We
+averaged the probabilities over references within each ligand and then
+equally across ligands.
+
+\subsection{Geometric diversity}
+
+We processed conformers in the order supplied by each generator. The first
+conformer became the first cluster representative. We assigned each
+subsequent conformer to the nearest representative if their RMSD was
+strictly below the threshold. Otherwise, or if no distance could be
+calculated, the conformer became the representative of a new cluster. We
+kept the representatives fixed throughout.
+
+For comparisons across generators, we reported cluster counts at 0.5 and
+1.0~\AA{} and the fraction of conformers in the largest cluster at
+1.0~\AA{} (Table~\ref{tab:core-ref-secondary} for core and ref).
+Both the order and the number of conformers can affect these measures.
 
 \subsection{Energy dispersion}
 
-We removed and rebuilt hydrogens consistently across methods and
-evaluated MMFF94s single-point energies without optimizing any coordinates.
-We used a nonbonded threshold of 100 and ignored interfragment interactions.
-For each ligand, the population standard deviation of the energies of
-passing conformers measured energy dispersion. We report its median
-across ligands. For core and ref we used the ChEMBL count and calculated
-quartiles by linear interpolation of the untransformed standard deviations,
-including zeros.
+We used the ChEMBL count for core and ref and all available conformers for
+PLINDER, retaining only those that passed PoseBusters. We removed and
+rebuilt hydrogens consistently across methods and evaluated
+MMFF94s\cite{halgren1999mmff94s} energies without optimizing any
+coordinates. We used a nonbonded threshold of 100 and ignored interactions
+between fragments. We calculated the population standard deviation of all
+finite energies for each ligand and generator. For FlowR, no conformer of
+4-hydroxytamoxifen passed PoseBusters. We therefore compared energy
+dispersion and cluster counts for FlowR on the remaining 21 PLINDER ligands.
 
-All 78,058 retained core conformers and 734,951 of 734,952 retained ref
-conformers had finite energies. We omitted one undefined FlowR energy
-on ref and retained all finite values, including extremes. On PLINDER,
-all 192,356 passing conformers had finite energies. Cluster counts in
-the energy comparison used the full supplied PLINDER ensembles for
-ligands with a defined energy dispersion. FlowR had no passing conformer
-for 4-hydroxytamoxifen, leaving 21 ligands for both measures. All other
-methods contributed 22.
+\subsection{Molecular size, flexibility, and individual ligands}
 
-\subsection{Expected recovery across sampling budgets}
+At the 1,000-conformer budget, we compared recovery on core and ref across
+groups defined by heavy-atom count (fewer than 20, 20--29, 30--39, or at
+least 40) and separately by rotatable-bond count (0--3, 4--6, 7--8, or at
+least 9). We used RDKit's strict definition of rotatable bonds after
+removing hydrogens. We also compared recovery for each ligand with that of
+ChEMBL3D-PB to count gains and losses.
 
-For an ensemble of $N$ candidates with $h$ matches to a reference, the
-probability of at least one match in a uniform draw of $n$ candidates
-without replacement is
-\[
-  P(\mathrm{match})=1-\frac{\binom{N-h}{n}}{\binom{N}{n}}.
-\]
-We set $n$ to the smaller of the budget and $N$, with zero recovery
-for empty pools. We evaluated 63 budgets from 10 to 1,000 at 0.75~\AA{}
-for Qwen, LoQI, FlowR, and NExT-Mol. These probabilities describe
-subsamples of existing ensembles.
+We selected amprenavir and imatinib because they showed the largest absolute
+differences in PLINDER coverage between Qwen and LoQI at 0.75~\AA{}. To
+visualize the ensembles for staurosporine and actinonin, we used landmark
+multidimensional scaling. For each ligand, we sampled up to 70 landmarks
+from each source (seed 42). The sources included the experimental
+references, one ensemble each from LoQI, FlowR, NExT-Mol, Torsional
+Diffusion, and MCF, and six Qwen ensembles. We fitted the projection
+to the pairwise RMSDs between landmarks and used the distances to these
+landmarks to place the remaining conformers on the same axes. We calculated
+all distances and recovery measures before projection and averaged
+experimental cluster counts at 0.5~\AA{} over 20 random orderings.
 
-On core and ref, $N$ counted candidates before PoseBusters filtering
-at the 1,000-candidate target, while $h$ counted only passing matches.
-We averaged over all entries. On PLINDER we used all supplied conformers,
-averaging first across references within each ligand and then across
-ligands. Pool sizes ranged from 958 to 1,000 for Qwen and 121 to 1,000
-for FlowR. LoQI and NExT-Mol supplied 1,000 per ligand. We treated
-five undefined distances in these pools as nonmatches.
+For acetazolamide, we compared the experimental conformations with those
+generated by NExT-Mol, Torsional Diffusion, and Qwen. We mapped the heavy
+atoms to \texttt{CC(=O)Nc1nnc(S(N)(=O)=O)s1} and measured three dihedral
+angles using atom indices starting at zero. The atom sequences for bonds 1,
+2, and 3 were 6--7--8--9, 1--3--4--5, and 0--1--3--4, respectively.
 
-\subsection{Pharmacophore queries and mixtures}
+We defined four families using the absolute dihedral angles about the two
+adjacent C--N bonds. An angle below $90^\circ$ for bond 2 placed the
+conformer in family I or II, and an angle of at least $90^\circ$ placed it
+in family III or IV. Within each pair, an angle below $90^\circ$ for bond 3
+defined the first family. We evaluated recovery against the full ensemble
+regardless of family.
 
-For each PLINDER ligand, we used 1,000 conformers per source from Qwen,
-LoQI, raw RDKit, and minimized RDKit. To complete the initial Qwen pool
-of 21,947 conformers, we made 59 additional decoding attempts and
-retained 53 additions after rejecting six identity mismatches.
-We used CDPKit 1.3.0\cite{cdpkit130} to identify chemical features and
-match their centers by rigid alignment. We allowed additional features
-and imposed no directional constraints or exclusion volumes.
+\section{Pharmacophore matching and sampling budgets}
+\label{sec:si-sampling}
 
-We selected up to six experimental poses per ligand across PDB entries
-and conformational clusters. Individual ligand queries used features from
-one pose. Individual interaction queries retained the ligand features
-involved in contacts with the protein in that complex. For shared ligand
-queries, we aligned poses by their ligand features. For shared protein
-queries, we aligned the binding sites by corresponding C$\alpha$ atoms
-and compared the interaction features in that frame without further
-alignment. The primary shared queries required support in both of two
-PDB entries and excluded all poses from a third, held-out entry.
-In sensitivity analyses we required support in two or three of three
-entries.
+\subsection{Constructing the pharmacophore queries}
 
-Each parent pharmacophore defined a set of features. We tested the
-full set and subsets requiring three of three, four of four, four of
-five, five of five, five of six, or six of six features. We retained
-up to five noncollinear subsets per requirement (seed 20261118).
-Of 809 parents, 795 yielded eligible queries. Testing 19,153 variants
-at 0.5, 0.75, and 1.0~\AA{} gave 57,459 query records, including the
-three-pose analyses. The primary analysis comprised 35,688 records
-and 2,688 combinations of family, requirement, tolerance, allocation,
-and budget. Our primary comparison required all six shared ligand
-features to match within 0.5~\AA{}.
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4pt}
+\caption{Four types of pharmacophore queries constructed from PLINDER structures.}
+\label{tab:pharmacophore-types}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.71\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+Query type & Features used to define the pharmacophore \\
+\midrule
+Individual ligand & Chemical features of a single bound ligand conformation. \\
+Shared ligand & Chemical features shared by two or more aligned poses of the same ligand. \\
+Individual interaction & Ligand features involved in contacts with the protein in a single complex. \\
+Shared protein & Interacting ligand features that recur across complexes after alignment of the protein binding sites. \\
+\bottomrule
+\end{tabular*}
+\end{table}
 
-We tested each source alone and Qwen/LoQI mixtures of 90:10, 75:25,
-50:50, and 25:75 at 20, 100, 500, and 1,000 conformers per ligand.
-These budgets matched the numbers of cached conformers. Generation
-effort and computational cost differed between sources. We counted
-a match only if the conformer passed PoseBusters and both the stored
-graph and the graph inferred from coordinates matched the requested
-identity. Rejected conformers consumed budget. For each source we
-calculated the probability of no match using the sampling formula
-above with $N=1{,}000$ and the number drawn from that source. For
-mixtures, we multiplied the two no-match probabilities and subtracted
-the product from one.
+Table~\ref{tab:pharmacophore-types} summarizes the four query types. For the
+two types of queries based on individual poses, we selected up to six poses
+per ligand from different PDB entries, giving priority to distinct
+conformational clusters at 0.5~\AA{}.
 
-We averaged coverage across variants within each parent, then across
-parents or folds within each ligand, weighting ligands equally. We
-estimated paired 95\% intervals with 5,000 bootstrap resamples of ligands,
-keeping all queries and allocations for a ligand together. The intervals
-are exploratory, without adjustment for multiple comparisons.
+For shared queries, we grouped PLINDER structures by ligand, protein target
+(UniProt accession), and binding site. We selected one pose per PDB entry,
+favoring higher-quality structures and distinct conformational clusters at
+0.5~\AA{}. In groups with at least three entries, we set aside all poses
+from one entry and used two others to construct the pharmacophore. We
+checked whether the resulting queries also matched the held-out poses. We
+repeated this procedure with up to three different held-out entries per
+group.
 
-To compare diversity, we made 20 draws without replacement for each
-allocation and budget. We clustered conformers that passed the validity
-checks at 0.5 and 1.0~\AA{} and averaged cluster counts over draws and
-then over all 22 ligands. The effective cluster count is the exponential
-of the Shannon entropy of the cluster proportions.
+We used CDPKit 1.3.0\cite{cdpkit130} to identify the features in each pose.
+For shared ligand queries, we kept one pose fixed and chose the alignment
+with the most one-to-one matches between features of the same type within
+0.5~\AA{}. For shared protein queries, we aligned the binding sites by
+corresponding C$\alpha$ atoms and compared the interacting ligand features
+without further alignment.
 
-\subsection{Sampling budgets on PDBbind ref}
+For shared queries constructed from two poses, we retained features present
+in both (2/2) and used their positions in the fixed pose to define the
+parent pharmacophore. We also constructed pharmacophores from three poses,
+requiring each feature to be present in at least two (2/3) or in all three
+(3/3).
 
-We reconstructed 1,000 attempts per ligand for each of Qwen and LoQI.
-Only the passing conformers were available, so we randomly assigned
-them to positions among the 1,000 attempts and treated the remaining
-positions as failures (seed 20261125). For the mixture we shuffled nine
-Qwen attempts and one LoQI attempt within each block of ten.
+\subsection{Matching criteria}
 
-We tested budgets of 10 to 100 in steps of 10, then 125, 150, 175, 200,
-250, 300, 350, 400, 450, 500, 600, 700, 800, 900, and 1,000 attempts.
-We counted the new representatives added in the next 100 attempts
-using greedy clustering at 0.75~\AA{}. For either generator alone, the last 100 of 1,000 attempts thus
-served to evaluate the budget of 900. For the mixture we could evaluate
-a budget of 1,000 by drawing 990 Qwen and 110 LoQI attempts in total.
+For each of the four query types, we tested the full parent pharmacophore
+and subsets of three to six features. We selected up to five subsets per
+parent for each requirement (seed 20261118). We required the feature centers
+to be at least 0.1~\AA{} apart and at least three of them to form a triangle
+with an area of 0.1~\AA$^2$ or more.
 
-For each strict rotatable-bond count, we selected the first budget at
-which at least 75\% of ligands gained at most five representatives and
-the same criterion held at all larger tested budgets. We also tested
-50\%, 80\%, 90\%, and 95\%. When the criterion remained unmet we used
-the cap of 1,000. We combined adjacent bond counts only after determining
-their budgets. The estimated reduction in attempts uses a baseline of
-1,000 per ref ligand.
+We tested seven matching criteria. For the full pharmacophore, a single
+conformer had to match every feature of the parent. For subsets, we required
+all selected features to match (3/3, 4/4, 5/5, or 6/6) or allowed one
+feature to be missing (4/5 or 5/6). For example, one amprenavir query
+specified two hydrogen bond donors, three acceptors, and an aromatic
+ring. A conformer matching exactly five of these features would satisfy
+the 5/6 criterion but fail the 6/6 criterion.
 
-\subsection{Ligand size and comparisons within ligands}
+We tested each criterion at positional tolerances of 0.5, 0.75, and
+1.0~\AA{}. After rigid alignment, each matched feature had to be of the same
+type as the query feature and lie within the specified distance of its
+center. We allowed additional features in the conformer and imposed no
+directional constraints or exclusion volumes.
 
-We grouped core and ref ligands by heavy-atom count ($<20$, 20--29,
-30--39, $\geq40$) and separately by RDKit strict rotatable-bond count
-after hydrogen removal (0--3, 4--6, 7--8, $\geq9$). We used the same
-groups for all generators. Neither comparison adjusts for the other
-descriptor. For gains and losses we compared each ligand's recovery
-at the 1,000-candidate target with its recovery by ChEMBL3D-PB.
+Of 809 parent pharmacophores, 795 yielded eligible queries. Testing
+19,153 variants at the three tolerances gave 57,459 query records,
+including the three-pose analyses. The primary analysis comprised 35,688
+records and 2,688 combinations of query type, matching criterion,
+tolerance, mixture or individual source, and budget.
 
-We selected amprenavir and imatinib by ranking the absolute differences
-in unrounded PLINDER coverage between Qwen and LoQI at 0.75~\AA{}.
-For the four Qwen configurations, we counted an improvement only when
-the unrounded matching distance decreased. To calculate the share of
-the mean pass-rate change attributable to chloramphenicol and
-staurosporine, we divided the sum of their changes by the sum over
-all 22 ligands, including decreases. This calculation weights ligands
-equally, whereas the overall PLINDER pass rate pools conformers.
+Our main comparison used the 6/6 criterion at 0.5~\AA{} for shared ligand
+queries constructed from pairs of poses. This yielded 601 queries from 124
+parent pharmacophores across 19 ligands
+(Table~\ref{tab:cdpkit-query-scope}). The amprenavir example used six of the
+13 features shared by PDB entries 3OXV and 3EKP, with 3EKV held out.
 
-\subsection{Conformational landscapes and torsion angles}
+\subsection{Query coverage and geometric diversity}
 
-We fitted a separate landmark multidimensional scaling (MDS) projection
-for each ligand. We sampled up to 70 landmarks per source (seed 42)
-from the experimental references and 11 generated ensembles (LoQI,
-FlowR, NExT-Mol, Torsional Diffusion, MCF, and six Qwen ensembles). We applied classical MDS to pairwise
-symmetry-aware heavy-atom RMSDs and projected the remaining conformers
-from their distances to the landmarks. All methods for a ligand share
-the same axes. We calculated distances and recovery before projection.
-For staurosporine and actinonin, we averaged the experimental cluster
-count at 0.5~\AA{} over 20 random orderings (seed 42 plus the ligand's
-alphabetical index in the panel).
+For each of the 22 PLINDER ligands, we assembled pools of 1,000 cached
+conformers per source (Qwen, LoQI, and RDKit before and after minimization).
+To complete the Qwen pools, we made 59 additional decoding attempts and
+retained 53 additions. We counted a match only if the conformer passed
+PoseBusters and both its stored molecular graph and the graph inferred from
+its coordinates matched the requested stereoisomer. Rejected conformers
+still counted toward the budget.
 
-\paragraph{Acetazolamide.}
-We compared 1,000 conformers each from NExT-Mol DMT-L, Torsional Diffusion,
-and Qwen 1.7B FSQ with 81 experimental references. After hydrogen removal
-we mapped each graph to \texttt{CC(=O)Nc1nnc(S(N)(=O)=O)s1}.
-Using zero-based atom indices, the dihedrals for bonds 1, 2, and 3
-were 6--7--8--9, 1--3--4--5, and 0--1--3--4, respectively. All equivalent
-mappings identified the same atoms.
+We sampled without replacement from each source alone and from Qwen and LoQI
+in ratios of 90:10, 75:25, 50:50, and 25:75. At a budget of 100, for
+example, the 90:10 mixture contained 90 Qwen and 10 LoQI conformers. We used
+budgets of 20, 100, 500, and 1,000 conformers per ligand. Generation effort
+and computational cost differed between sources.
 
-We used the dihedral angles of bonds 2 and 3 to define four families.
-Families I and II have $|\theta_2|<90^\circ$ and families III and IV
-have $|\theta_2|\geq90^\circ$. Within each pair, $|\theta_3|<90^\circ$
-defines the first family. A reference counted as recovered if any conformer
-in the full pool matched it within 0.75~\AA{}, regardless of family.
-Moving the angular boundary to $75^\circ$ or $105^\circ$ left all four
-references missed by NExT-Mol in family II.
+For each query and source, we used Equation~\eqref{eq:recovery}
+in Section~\ref{sec:si-evaluation} to calculate the probability of drawing at
+least one valid match. Here, $N=1{,}000$, $h$ was the number of valid
+matches in the pool, and $n$ was the number of conformers drawn from it. For
+mixtures, we multiplied the two probabilities of drawing no match and
+subtracted the product from one.
 
-Within family III, 430 NExT-Mol conformers had dihedrals about bonds
-2 and 3 within $5^\circ$ of $180^\circ$ and $0^\circ$, respectively.
-Their bond 1 angles occupied all twelve $30^\circ$ intervals and spanned
-a minimum circular arc of $323^\circ$.
+We averaged these probabilities first over queries within each parent, then
+over parents within each ligand, and finally over eligible ligands with
+equal weight. We estimated paired 95\% confidence intervals from 5,000
+bootstrap samples of ligands, keeping all comparisons for a ligand together.
+We made no adjustment for multiple comparisons.
 
-\paragraph{Rotatable bonds.}
-For the 22 PLINDER ligands, we also counted all non-ring single bonds
-whose endpoints each had another heavy-atom neighbor. This included
-amide and ester bonds omitted by the strict definition and agreed with
-RDKit's nonstrict count on this panel. The count increased for 10 ligands,
-but the median remained five.
+At each budget, we drew 20 samples from each source or mixture and clustered
+the valid conformers at 0.5 and 1.0~\AA{}. We averaged cluster counts over
+samples and then over all 22 ligands. The effective number of clusters was
+the exponential of the Shannon entropy of the cluster proportions.
+
+\subsection{Sampling budgets by ligand flexibility}
+\label{sec:budget-protocol}
+
+On PDBbind ref, we counted generation attempts, including failures. Only
+conformers that passed PoseBusters were available, and their original order
+was unknown. We randomly assigned them to positions among 1,000 attempts per
+ligand and model, treating the remaining positions as failures (seed
+20261125). For the 9:1 mixture, we shuffled nine Qwen attempts and one LoQI
+attempt within each block of ten.
+
+We tested budgets of 10--100 in steps of 10, 125--200 in steps of 25,
+250--500 in steps of 50, and 600--1,000 in steps of 100. At each budget, we
+counted how many new clusters appeared in the next 100 attempts. A conformer
+started a new cluster if it passed PoseBusters and was at least 0.75~\AA{}
+from every previous cluster representative. The additional 100 attempts
+limited the largest budget we could test for either model alone to 900. For
+the mixture, testing 1,000 required 990 Qwen and 110 LoQI attempts in total.
+
+We grouped ligands by rotatable-bond count using RDKit's strict definition.
+For each count, we selected the smallest budget at which at least 75\% of
+ligands gained five or fewer clusters in the next 100 attempts and this
+remained true at every larger budget tested. We assigned 1,000 attempts
+whenever the criterion remained unmet. We then combined adjacent counts with
+the same budget. We repeated the analysis with thresholds of 50\%, 80\%,
+90\%, and 95\% of ligands in place of 75\%. We estimated the reduction in
+attempts relative to 1,000 per ligand.

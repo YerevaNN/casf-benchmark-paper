@@ -1,158 +1,120 @@
-\section{Dataset construction, validation, and runtime}
+\section{Library construction}
 \label{sec:production-details}
 
-\paragraph{Selection of ChEMBL structures.}
-Of 1,921,044 small-molecule records in ChEMBL release 34,\cite{chembl34release}
-1,814,406 were parent records with structure type \texttt{MOL} or \texttt{BOTH}
-and a canonical SMILES string. We required a single connected structure
-without radicals, 5--70 heavy atoms, at most 20 rotatable bonds (RDKit strict
-definition), and a molecular weight of at most 1,000~Da. We also checked
-element and atomic charge support, the LoQI limit of 255 atoms including
-hydrogens, and the Qwen vocabulary and 218-token limit. These checks excluded
-33,703 records. Merging 115 duplicates by canonical isomeric SMILES left
-1,780,588 distinct structures.
+\subsection{Selection of ChEMBL34 structures}
 
-\paragraph{Stereochemical assignment.}
-We preserved specified stereochemistry and used RDKit 2026.09.2 to enumerate
-up to 64 alternatives per pass at unassigned sites. We selected the candidate
-with the fewest unresolved sites after rereading its SMILES, breaking ties
-using a hash of the source identifier and candidate SMILES.
-We retained explicit hydrogens where needed to specify stereochemistry.
-The new assignments define generator inputs and do not establish which
-stereoisomer was assayed.
+We started with ChEMBL34\cite{chembl34release} parent records for small
+molecules with a canonical SMILES string and structure type \texttt{MOL} or
+\texttt{BOTH}. We required a single connected structure without radicals,
+5--70 heavy atoms, at most 20 rotatable bonds by RDKit's strict definition,
+and a molecular weight of at most 1,000~Da.
 
-This procedure changed 461,246 SMILES strings. Merging 11,343 resulting duplicates
-left 1,769,245 structures. The Qwen vocabulary check excluded 5,314 structures with
-unsupported stereochemical tokens and two with unsupported ring-closure notation.
-Both generators used the same canonical isomeric SMILES and identifiers for
-the remaining 1,763,929 structures. For 466 of these,
-RDKit flagged potential stereochemical sites for which it could not retain a
-distinct assignment in SMILES. We recorded these sites as unresolved.
+We allowed H, B, C, N, O, F, Si, P, S, Cl, As, Se, Br, and I, with formal
+charges of $-2$ to $+3$ per atom. We limited structures to 255 atoms
+including hydrogens for LoQI and 218 SMILES tokens in the Qwen vocabulary.
+We merged records with identical canonical isomeric SMILES.
 
-\paragraph{Generation and budgets.}
-Table~\ref{tab:production-accounting} distinguishes the PDBbind ref
-budgets from the numbers of attempts used for ChEMBL34. We allowed
-additional Qwen attempts for potential validation failures. Qwen
-accounted for 90.91\% of production attempts and LoQI for 9.09\%.
-We kept repeated geometries and neither minimized the outputs nor
-selected them by energy.
+We preserved specified stereochemistry. At unassigned sites, we used RDKit
+2026.09.2\cite{rdkit} to enumerate up to 64 alternatives per round for up to
+eight rounds. After rereading each candidate's SMILES, we chose the
+structure with the fewest unresolved sites, breaking ties by a hash of the
+source identifier and candidate SMILES. We retained explicit hydrogens where
+needed to specify stereochemistry.
 
-For Qwen we used the 1.7B FSQ model at step 41,054 with vLLM 0.34.0,
-temperature 1, top-$p$ 1, top-$k$ 50, and a limit of 1,000 new tokens.
-The model ran in BF16 and the decoder in FP32. We retained decoded
-conformers with the requested molecular graph and finite coordinates.
-Of the Qwen attempts, 11,500,409 failed without replacement, leaving
-645 structures without a Qwen conformer.
+After assignment, we merged duplicates again and excluded structures that
+Qwen could not encode. We flagged 466 structures with potential
+stereochemical sites that RDKit could not represent unambiguously in SMILES.
+Where we assigned previously unspecified stereochemistry, the selected
+stereoisomer may differ from the one assayed. The final collection comprised
+1,763,929 structures.
 
-LoQI used 25 diffusion steps with explicit hydrogens and produced
-finite coordinates on every attempt. We used mixed precision for
-1,759,169 structures with fewer than 128 atoms including hydrogens
-and FP32 for the remaining 4,760. The change in implementation at this
+\subsection{Generation attempts and model settings}
+
+We used the same canonical isomeric SMILES for both generators. Failed
+attempts counted toward the budget and were never replaced.
+Table~\ref{tab:production-accounting} gives the number of attempts per
+structure for each flexibility group.
+
+\input{\manuscriptroot tables/production-accounting}
+
+We used the Qwen 1.7B FSQ checkpoint at step 41,054 with vLLM
+0.34.0,\cite{kwon2023vllm} temperature 1, top-$p$ 1, top-$k$ 50, and a limit
+of 1,000 new tokens per attempt. We ran the language model in BF16 and the
+coordinate decoder in FP32. We saved conformers with finite coordinates and
+the requested molecular graph.
+
+We ran LoQI for 25 diffusion steps with explicit hydrogens. We used mixed
+precision for molecules with fewer than 128 atoms including hydrogens and
+FP32 for those with 128 or more. The change in implementation at this
 boundary complicates the interpretation of size effects on LoQI validity.
 
-\paragraph{Generation time.}
-We summed the product of elapsed hours and allocated B200 GPUs across
-production runs. Qwen used 519.48 GPU-hours including recovery runs,
-and LoQI used 89.97. These totals exclude development, pilot runs, and
-subsequent analysis. Workloads and numbers of concurrent GPUs differed
-between generators.
+To calculate GPU-hours, we multiplied the duration of each generation run by
+the number of allocated B200 GPUs and summed across runs. We included
+recovery runs and excluded pilot runs and subsequent analyses. Qwen used
+519.48 GPU-hours and LoQI used 89.97. Workloads and numbers of concurrent
+GPUs differed between generators.
 
-\paragraph{Structural validation.}
-We applied the same 16 checks to every saved conformer using PoseBusters
-0.6.5 and RDKit 2026.3.5. We inferred stereochemistry from the generated
-coordinates and compared it with the input molecular graph. We required
-finite coordinates, successful molecular preparation and InChI conversion,
-a connected graph without radicals, and agreement in formula, bonding,
-tetrahedral chirality, and double-bond stereochemistry. We used the
-benchmark tolerances for bond lengths, angles, clashes, and planarity
-and omitted the energy-ratio test. Missing checks and validation errors
-counted as failures.
+\subsection{Numerical comparisons between implementations}
 
-We calculated the pass rate among saved conformers and the yield per
-attempt separately. To measure how many structures retained at least one
-conformer, we combined the two sources by structure identity. Both
-generators contributed passing conformers for 1,723,693 structures,
-Qwen alone for 14,558 and LoQI alone for 1,923. Neither did so for
-the remaining 23,755 (Table~\ref{tab:production-validity}).
+We compared the Qwen coordinate decoder with its scalar implementation using
+the same coordinate codes. The largest difference in any coordinate was
+0.014~\AA{}. For LoQI, the implementation for larger molecules reached
+92.8\% of the reference diversity before filtering, below the 95\%
+threshold. A separate test on 1,000 ligands met the 95\% threshold for
+cluster counts among valid conformers. These checks cannot establish that
+the production and benchmark implementations sampled equivalent ensembles.
 
-\input{\manuscriptroot tables/production-validity}
+\subsection{Structural validation}
 
-For LoQI, 107,057 of 460,806 conformers of the larger molecules agreed
-with the specified tetrahedral chirality (23.23\%), and 92,700 passed
-all checks (20.12\%). A conformer could fail several checks.
+We used PoseBusters 0.6.5\cite{buttenschoen2024posebusters} and RDKit
+2026.03.5 to check every saved conformer. We required finite coordinates,
+successful loading, sanitization and InChI conversion, and a single
+connected graph without radicals. We inferred stereochemistry from the
+coordinates and checked agreement with the input in molecular formula,
+connectivity, tetrahedral chirality, and double-bond stereochemistry.
 
-\subsection{Geometric diversity of the production sample}
+We used the tolerances in Section~\ref{sec:si-evaluation} for bond lengths,
+angles, internal clashes, and planarity. We omitted the energy-ratio test. A
+failed or missing check excluded the conformer. We calculated the pass rate
+among saved conformers and the yield per generation attempt separately. We
+counted a structure once if either model supplied at least one passing
+conformer.
+
+\subsection{Geometric diversity before and after validation}
 \label{sec:production-sample}
 
-We grouped structures by strict rotatable-bond count (0--2, 3, 4, 5--6,
-7--8, and $\geq9$). Within each group, we ranked structures by heavy-atom
-count, breaking ties by identifier, and divided them into five blocks
-of nearly equal size. We sampled 20 structures per block without
-replacement (seed 20261215), giving 100 per group. We retained structures
-with no passing conformers and analyzed each group separately.
+We divided the structures into six groups by rotatable-bond count (0--2, 3,
+4, 5--6, 7--8, or $\geq 9$). Within each group, we ranked structures by
+heavy-atom count, breaking ties by identifier, and divided them into five
+blocks of nearly equal size. We sampled 20 structures per block without
+replacement (seed 20261215), giving 100 per group.
 
-After removing hydrogens and aligning atom order by a chirality-aware graph
-match, we shuffled the combined ensemble for each structure using its
-identifier and seed 20261215. We applied the same greedy clustering
-procedure as in the benchmark at 0.5~\AA{}. For retention, we kept the
-original clusters fixed and counted those with at least one passing member.
-For cluster counts and source contributions, we reclustered only passing
-conformers in their original relative order. An empty ensemble contributed
-zero clusters.
+We removed hydrogens, matched atom order while accounting for chirality, and
+shuffled the combined Qwen and LoQI conformers for each structure. We
+clustered all saved conformers at 0.5~\AA{} as in
+Section~\ref{sec:si-evaluation}. We kept the original clusters fixed when
+calculating the fraction that retained a passing member.
 
-We repeated the clustering with each generator first, preserving the order
-within each source. For the comparison at equal budgets, we drew 20 random subsets of Qwen
-attempts, each matching the number of LoQI attempts for that structure.
-We compared the mean number of passing clusters across these draws with
-the count for LoQI. Failures counted against both budgets.
+We then reclustered passing conformers in the same relative order and
+counted clusters containing conformers from Qwen alone, LoQI alone, or both.
+Empty ensembles contributed zero clusters. We repeated the clustering with
+each generator first. For an equal-budget comparison, we averaged cluster
+counts across 20 random subsets of Qwen attempts, each matching the number
+of LoQI attempts per structure.
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/supporting/production-cluster-retention.pdf}
-\caption{Cluster retention and source contributions in the stratified ChEMBL34
-sample of 100 structures per group. (A) Mean percentage of original clusters
-with at least one passing member, keeping cluster assignments fixed.
-(B) Percentages of clusters containing conformers from Qwen alone, both
-generators, or LoQI alone after reclustering passing conformers. Percentages
-are pooled over clusters within each group. Both analyses use a 0.5~\AA{}
-symmetry-aware heavy-atom RMSD threshold.}
-\label{fig:production-cluster-retention}
-\end{figure}
+\subsection{Smaller library}
 
-\input{\manuscriptroot tables/support-sample}
+We sampled 10\% of each generator's passing conformers uniformly without
+replacement (seed 20261215). For each of the 85,311 structures missing from
+the draw, we sampled one conformer uniformly from its passing conformers
+across both generators (seed 20261216). We calculated MMFF94s single-point
+energies\cite{halgren1999mmff94s} on copies with rebuilt hydrogens and fixed
+heavy-atom coordinates. We retained conformers with missing energies.
 
-\subsection{Numerical differences between implementations}
-The largest difference in any coordinate between the production and
-scalar Qwen decoders was 0.01395~\AA{}. We found no robust changes in the sign of chiral volumes relative to
-scalar decoding. LoQI met the diversity criterion relative to its
-reference implementation when we restricted the comparison to valid
-conformers. Before filtering, the implementation for larger
-molecules yielded a diversity ratio of 0.9276, below the required 0.95.
-The structural checks alone cannot establish that the production and
-benchmark implementations sampled equivalent ensembles.
-
-\FloatBarrier
-\subsection{ChEMBL34 release}
-
-We plan to release all 1,245,841,135 passing conformers and a subset
-representing the same 1,740,174 structures. We sampled 10\% of each
-generator's passing conformers uniformly without replacement. For each
-of the 85,311 structures absent from that sample, we added one randomly
-chosen passing conformer from either source. The subset spans 495,421
-distinct nonempty Murcko scaffolds (Table~\ref{tab:release-summary}).
-
-We calculated MMFF94s single-point energies after rebuilding hydrogens
-with the heavy atoms fixed. Energies were available for 99.77\% of the
-subset and played no role in selection.
-
-\input{\manuscriptroot tables/release-status}
-
-We corrected 927 molecular templates without changing the generated
-coordinates. For 5,247 conformers whose original template differed from
-the input SMILES, we compared the stereochemistry inferred by RDKit
-from the coordinates with the input assignments. We flagged 85
-discrepancies across 20 structures. This targeted check cannot estimate
-the discrepancy rate in the full collection.
-
-% TODO: Supply permanent public links, checksums and access instructions for
-% both releases, the structure index and the corresponding implementations.
+We corrected 927 molecular templates without changing the stored
+coordinates. For the 5,247 conformers whose original template SMILES
+differed from the input, we reassigned stereochemistry from the coordinates
+using RDKit and compared canonical isomeric SMILES directly. We flagged 85
+discrepancies across 20 structures and retained the original coordinates.
+This targeted check cannot establish the discrepancy rate in the full
+library.

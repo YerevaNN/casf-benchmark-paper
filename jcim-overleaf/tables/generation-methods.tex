@@ -1,39 +1,19 @@
-\begingroup
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.12}
-\footnotesize
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.36\linewidth-6\tabcolsep\relax}@{}}
-\caption{Generation and processing on CASF core and PDBbind ref before
-PoseBusters filtering.}\label{tab:generators}\\
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4pt}
+\caption{Starting point for conformer generation with each learned model.}
+\label{tab:generators}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.39\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.61\linewidth-2\tabcolsep\relax}@{}}
 \toprule
-Pipeline & Model or method & Starting point & Processing \\
+Model & Starting point \\
 \midrule
-\endfirsthead
-\toprule
-Pipeline & Model or method & Starting point & Processing \\
-\midrule
-\endhead
+Torsional Diffusion \texttt{drugs\_default}\cite{jing2022torsional} & RDKit conformer with randomized torsion angles \\
+MCF drugs-L\cite{wang2024mcf} & Spectral features of the molecular graph and Gaussian noise \\
+NExT-Mol DMT-L\cite{liu2025nextmol} & Molecular graph and Gaussian noise, without MoLlama \\
+FlowR v2.2\_mol\cite{cremer2025flowr} & Coordinates sampled from a harmonic prior on the molecular graph \\
+LoQI\cite{nikitin2026loqi} & Molecular graph with stereochemistry and Gaussian noise \\
+Qwen 1.7B FSQ, step 41,054 & SMILES string of the ligand \\
 \bottomrule
-\endfoot
-RDKit raw\cite{wang2020etkdg} & ETKDGv3 & Random coordinates & Enforce chirality and check finite coordinates \\
-RDKit minimized & ETKDGv3 & Independent embedding & MMFF94s minimization for up to 500 iterations \\
-\addlinespace
-Torsion raw & Uniform torsion shifts within $\pm120^\circ$ & Matched ChEMBL3D geometry & Reject steric clashes \\
-Torsion minimized & Same perturbation rule & Independent draws from the same start & Check clashes before and after MMFF94s minimization \\
-\midrule
-Torsional Diffusion\cite{jing2022torsional} & GEOM-DRUGS, drugs\_default & RDKit conformers with randomized torsions & Preserve local geometry. Optional MMFF relaxation is off by default \\
-MCF drugs-L\cite{wang2024mcf} & GEOM-DRUGS, large MCF & Graph spectral features and Gaussian noise & Rescale coordinates \\
-NExT-Mol DMT-L\cite{liu2025nextmol} & GEOM-DRUGS, DMT-L without MoLlama & Molecular graph and Gaussian noise & Direct coordinate output \\
-FlowR\cite{cremer2025flowr} & Ligand-only v2.2\_mol & Harmonic graph prior & MMFF cleanup with UFF fallback and stereochemistry checks \\
-Qwen 1.7B FSQ & Qwen3-1.7B-Base after continued pretraining & Molecular SMILES & Decode sampled FSQ coordinate tokens \\
-LoQI\cite{nikitin2026loqi} & Released ChEMBL3D diffusion model & Stereochemical graph and Gaussian noise & Direct coordinate output \\
-\midrule
-ChEMBL3D-PB\cite{nikitin2026loqi} & Stored baseline & Matched stereoisomer & Use stored coordinates without regeneration \\
-\end{longtable}
-\noindent We could not confirm the training history of the FlowR checkpoint.
-On PLINDER, both torsion methods used independent samples from one
-ETKDGv3 starting geometry per ligand. RDKit minimization used the same
-conformers as the raw RDKit comparison.
-% AUTHOR: verify exact run metadata against the historical settings.
-\par
-\endgroup
+\end{tabular*}
+\end{table}

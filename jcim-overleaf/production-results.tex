@@ -1,0 +1,50 @@
+\section{Structural validation and composition of the ChEMBL34 library}
+\label{sec:si-library-results}
+
+Of the Qwen attempts, 11,500,409 failed without replacement, leaving
+645 structures without a Qwen conformer. LoQI produced finite coordinates
+on every attempt. Both generators contributed passing conformers for
+1,723,693 structures, Qwen alone for 14,558 and LoQI alone for 1,923.
+Neither did so for the remaining 23,755 (Table~\ref{tab:production-validity}).
+
+\input{\manuscriptroot tables/production-validity}
+
+For molecules with at least 128 atoms including hydrogens, 107,057 of
+460,806 LoQI conformers agreed with the specified tetrahedral chirality
+(23.23\%), and 92,700 passed all checks (20.12\%). A conformer could
+fail several checks.
+
+Figure~\ref{fig:production-cluster-retention} shows how many clusters
+retained a passing conformer and how each generator contributed to the
+remaining diversity. Table~\ref{tab:production-diversity-controls} reports
+the effects of varying the clustering order and matching attempt counts
+in the sample described in Section~\ref{sec:production-sample}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/supporting/production-cluster-retention.pdf}
+\caption{Cluster retention and source contributions in the stratified ChEMBL34
+sample of 100 structures per group. (A) Mean percentage of original clusters
+with at least one passing member, keeping cluster assignments fixed.
+(B) Percentages of clusters containing conformers from Qwen alone, both
+generators, or LoQI alone after reclustering passing conformers. Percentages
+are pooled over clusters within each group. Both analyses use a 0.5~\AA{}
+symmetry-aware heavy-atom RMSD threshold.}
+\label{fig:production-cluster-retention}
+\end{figure}
+
+\input{\manuscriptroot tables/support-sample}
+
+\FloatBarrier
+\subsection{ChEMBL34 release}
+
+We plan to release all 1,245,841,135 passing conformers and a subset of
+124,669,425 conformers representing the same 1,740,174 structures.
+The subset spans 495,421 distinct nonempty Murcko scaffolds
+(Table~\ref{tab:release-summary}). Energies were available for 99.77\%
+of the subset and played no role in selection.
+
+\input{\manuscriptroot tables/release-status}
+
+% TODO: Supply permanent public links, checksums and access instructions for
+% both releases, the structure index and the corresponding implementations.

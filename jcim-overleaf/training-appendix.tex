@@ -1,79 +1,117 @@
-\subsection{Tokenizer training and continued pretraining of Qwen3}
+\section{Conformer generation}
+\label{sec:si-generators}
+
+\subsection{RDKit and random torsion sampling}
+
+We used RDKit ETKDGv3\cite{wang2020etkdg} to generate conformers from the
+molecular graph, starting from random coordinates and enforcing the
+specified stereochemistry. For PLINDER, we compared the same 1,000
+conformers per ligand before and after MMFF94s
+minimization.\cite{halgren1999mmff94s} We rebuilt hydrogens before
+minimization and retained all conformers, including those that reached the
+limit of 500 iterations. For core and ref, we generated the two ensembles
+independently.
+
+For random torsion sampling, we used one ETKDGv3 conformer per ligand for
+PLINDER and one conformer of the matching stereoisomer from ChEMBL3D for
+core and ref. For a given ligand, we drew every sample from this same
+starting geometry. We did not use the experimental coordinates to generate
+conformers. We varied torsions around single bonds outside rings, excluding
+bonds with a terminal atom or an atom involved in a triple bond.
+We drew the displacement of each eligible torsion independently from a
+uniform distribution between $-120^\circ$ and $120^\circ$.
+
+We checked for steric clashes between heavy atoms separated by more than two
+bonds. We discarded a conformer if any such distance was less than 70\% of
+the lower bound estimated by RDKit for that atom pair. We drew independent
+samples for the unminimized and minimized torsion ensembles. For the latter,
+we minimized each conformer for up to 500 iterations and repeated the clash
+check. For PLINDER, we also checked stereochemistry after minimization and
+discarded mismatches.
+
+\subsection{Learned generators}
+
+We used the released GEOM-DRUGS\cite{axelrod2022geom} checkpoints for
+Torsional Diffusion, MCF, and NExT-Mol and the ChEMBL3D checkpoint for LoQI
+(Table~\ref{tab:generators}). FlowR minimized the generated structures using
+MMFF, with UFF\cite{rappe1992uff} as a fallback when MMFF parameters were
+unavailable, and checked their stereochemistry. For all six models, we
+counted the conformers returned after each model's own processing. In some
+cases, fewer than 1,000 conformers were available for a ligand. We could not
+confirm the training history of the FlowR checkpoint.
+
+% AUTHOR: verify exact run metadata against the historical settings.
+\input{\manuscriptroot tables/generation-methods}
+
+\subsection{Training data and benchmark exclusions}
 \label{sec:qwen-training-details}
 
-\subsubsection{Representation and training collection}
+The training collection included conformers from
+PubChem3D,\cite{bolton2011pubchem} ZINC,\cite{irwin2005zinc} both the
+small-molecule and biomolecular subsets of OMol25,\cite{levine2025omol25}
+nablaDFT,\cite{khrabrov2022nabla} GEOM,\cite{axelrod2022geom} and
+ChEMBL3D,\cite{nikitin2026loqi} among other sources. We split the collection
+by molecular identity and removed exact duplicates by comparing the SMILES
+strings augmented with coordinates. We applied the same benchmark exclusions
+to the coordinate tokenizer and all four language models.
 
-We trained a separate tokenizer for this study using the CoordToken
-architecture and training procedure of Geikyan et al.\cite{geikyan2026coordtoken}
-The tokenizer uses finite scalar quantization (FSQ) to encode centered
-heavy-atom coordinates in SMILES order, with one code per atom and one
-per molecule. The largest sources of conformers were PubChem3D\cite{bolton2011pubchem}
-and ZINC.\cite{irwin2005zinc} The collection also included
-nablaDFT,\cite{khrabrov2022nabla} GEOM,\cite{axelrod2022geom}
-and ChEMBL3D.\cite{nikitin2026loqi} We split the
-collection by molecular identity and removed exact duplicates before
-excluding benchmark molecules.
+For identity matching, we neutralized copies of the molecules and converted
+them to canonical tautomers, leaving the training structures unchanged. We
+considered two molecules equivalent if they shared either the connectivity
+block of the normalized InChIKey or the stereochemistry-independent RDKit
+HetAtomProtomer hash. We also checked the original structures and their
+canonical tautomers.
 
-\subsubsection{Benchmark exclusions}
+We removed identity matches to all 285 CASF core ligands and the 23
+molecules shortlisted from PLINDER. Using both the ligands and their matches
+as queries, we identified analogues with a Tanimoto similarity greater than
+0.4 to any query. We used 2,048-bit Morgan
+fingerprints\cite{rogers2010fingerprints} with a radius of 2 and no
+chirality information. We removed the analogues and their identity matches
+without repeating the similarity search. For PDBbind ref, we removed
+identity matches only.
 
-The same benchmark exclusions applied to tokenizer training and to
-continued pretraining of all four language models. For identity matching,
-we neutralized copies of the molecules and
-converted them to canonical tautomers, leaving the training structures
-unchanged. We treated molecules as equivalent if they shared either the
-connectivity block of the normalized InChIKey or the stereochemistry-independent
-RDKit HetAtomProtomer hash. We also checked the original identities
-and canonical tautomers.
+\subsection{Coordinate representations}
 
-We removed identity matches to the 285 CASF core and 23 shortlisted
-PLINDER ligands. Using both the ligands and their identity matches as
-queries, we also removed analogues with a Tanimoto similarity $>0.4$
-and all identity matches to those analogues. We used Morgan fingerprints
-(radius 2, 2,048 bits, no chirality) and did not repeat the similarity
-search on the analogues. For the 1,236 eligible PDBbind ref complexes,
-we removed exact identity matches only.
+For the binned representation, we divided the interval from $-12$ to
+12~\AA{} into 256 equal bins and used two additional symbols for values
+below and above this interval. For the finite scalar quantization (FSQ)
+representation,\cite{mentzer2024fsq} we trained a separate CoordToken
+tokenizer for two epochs on the filtered collection described above,
+following Geikyan et~al.\cite{geikyan2026coordtoken} Its encoder mapped the
+centered heavy-atom coordinates to a sequence of codes drawn from a
+vocabulary of 4,096. We kept both the encoder and decoder fixed during
+continued pretraining of Qwen.
 
-We trained the tokenizer for two epochs on the 187,398,101 remaining
-conformer records. We then fixed its encoder and decoder and used the
-same records for continued pretraining of both FSQ models.
+For example, a conformer with 10 heavy atoms requires 30 coordinate tokens
+in the binned representation and 11 in the FSQ representation. The FSQ
+sequence contains one code for the entire conformer followed by one code for
+each of the 10 atoms in SMILES order. These counts exclude the SMILES tokens
+and delimiters.
 
-\subsubsection{Language-model training and generation}
+\subsection{Continued pretraining and conformer generation}
+\label{sec:qwen-exposure}
 
-We followed the pretraining procedure of Geikyan et al.\cite{geikyan2026coordtoken}
-using the filtered collection described above. Starting from Qwen3-0.6B-Base
-and Qwen3-1.7B-Base,\cite{yang2025qwen3} we continued pretraining for one
-epoch per coordinate representation without subsequent task-specific
-fine-tuning. Given a SMILES prompt, the models
-predicted a SMILES sequence containing either FSQ codes or coordinates
-quantized into 256 bins from $-12$ to $12$~\AA{} with two overflow
-symbols. We masked padding and record boundaries in the next-token
-cross-entropy loss.
-We used AdamW with 144 sequences of 4,096 tokens per update, a 500-update
-warmup to $8\times10^{-4}$, and linear decay over the final 10\% of training.
-Our primary model was the 1.7B FSQ model at step 41,054. The representations
-differed in both record count and token exposure (Table~\ref{tab:qwen-training}).
+We continued pretraining Qwen3-0.6B-Base and
+Qwen3-1.7B-Base\cite{yang2025qwen3} for one epoch with each coordinate
+representation. Given a SMILES prompt, the model predicted the same
+SMILES string augmented with coordinate tokens. We masked padding
+and record boundaries in the next-token cross-entropy loss. We used
+AdamW\cite{loshchilov2019adamw} with 144 sequences of 4,096 tokens per
+update. We increased the learning rate to $8\times10^{-4}$ over the first
+500 updates, held it constant, and decreased it linearly to zero over the
+final 10\% of training. We used the final checkpoint of each run without
+further fine-tuning.
 
-\begin{table}[!htbp]
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\caption{Training exposure per checkpoint for the 0.6B and 1.7B Qwen models.
-Both sizes used the same counts within each representation. Input tokens
-include record separators and exclude padding. Supervised targets exclude
-masked positions. A molecule can contribute multiple records.}
-\label{tab:qwen-training}
-\renewcommand{\arraystretch}{1.14}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
-\toprule
-Encoding & Records & Updates & Input tokens & Supervised targets \\
-\midrule
-Binned & 183,835,937 & 66,057 & 38,617,041,975 & 38,433,206,038 \\
-FSQ & 187,398,101 & 41,054 & 24,094,469,044 & 23,907,070,943 \\
-\bottomrule
-\end{tabular*}
-\end{table}
+At both model sizes, we used just over 183 million conformer records for the
+binned representation and about 187 million for FSQ. The runs also differed
+in the total number of input tokens, so the comparison does not isolate the
+effect of coordinate representation.
 
-We requested 1,000 samples per ligand at temperature 1 and top-$p$ 1
-(seed 42 for core and PLINDER, seeds 42--45 for ref). We rejected
-incomplete sequences, decoding failures, and molecular graph mismatches
-before applying PoseBusters.
+To generate conformers, we prompted Qwen with the ligand's SMILES string and
+requested 1,000 samples at a temperature of 1 and top-$p$ of 1. We used seed
+42 for core and PLINDER and seeds 42--45 for ref. For the FSQ models, we
+reconstructed the atomic coordinates from the predicted codes using the
+trained decoder. Before applying PoseBusters, we discarded incomplete
+sequences, decoding failures, and structures whose molecular graph differed
+from that of the input ligand.
