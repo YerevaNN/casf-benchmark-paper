@@ -286,7 +286,7 @@ def library():
         ax.plot([j - 0.13, j + 0.13], [med, med], color="white", lw=3.6)
         ax.plot([j - 0.13, j + 0.13], [med, med], color=ink, lw=1.8)
         label(page, 44 + (j + 0.5) * 418 / 6, 28, f"{np.median(y):g}", 8.3, "bold", teal, "center")
-    save(fig, "figure-8-library")
+    save(fig, "supporting/production-clusters")
 
 
 if __name__ == "__main__":

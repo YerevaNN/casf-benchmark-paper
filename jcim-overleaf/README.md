@@ -3,18 +3,18 @@
 ## Current manuscript
 
 The repository root document is [main.tex](../main.tex). The main text has
-nine figures and three tables. Table 1 compares the PLINDER ensembles,
+eight figures and three tables. Table 1 compares the PLINDER ensembles,
 Table 2 compares the two candidate targets on CASF core and PDBbind ref,
 and Table 3 gives production counts and structural validity.
 [Figure 5](figures/plinder-combined.pdf) combines the PLINDER conformer maps
 with per-ligand comparisons of Qwen and LoQI. [Figure 6](figures/pharmacophore-budget.pdf)
 compares pharmacophore coverage and geometric diversity across sampling budgets
 and mixtures. [Figure 7](figures/figure-7-sampling.pdf) shows budget selection and
-cluster retention on PDBbind ref. [Figure 8](figures/figure-8-library.pdf) shows
-diversity after validation in the ChEMBL34 sample.
-[Figure 9](results-data/torsional-diversity/README.txt) compares
+cluster retention on PDBbind ref. [Figure 8](results-data/torsional-diversity/README.txt) compares
 acetazolamide torsional families and recovery in the Discussion.
-Figure S7 shows cluster retention and source contributions. See the
+Figure S7 shows cluster retention and source contributions.
+[Figure S8](figures/supporting/production-clusters.pdf) shows cluster counts
+after validation in the ChEMBL34 sample. See the
 [display sources](results-data/library-design/README.md) for reproduction.
 
 Table S7 pairs retained counts, Best RMSD and cluster counts at both targets.
@@ -28,7 +28,7 @@ The [PLINDER matching distances](results-data/plinder-sampling/README.md) are ar
 [Table S6](tables/production-accounting.tex) compares the 9:1 benchmark
 schedule with the executed budgets. Table S14 reports source controls
 and sensitivity to the stopping criterion. See the [SI inventory](appendix-data/README.md)
-for the full list of 17 tables and seven figures.
+for the full list of 17 tables and eight figures.
 The planned downloads cover the same 1,740,174 structures. The full dataset contains
 1,245,841,135 passing conformers. Table S17 summarizes the
 [smaller download](results-data/production-validation/README.md#release-sample).
@@ -253,7 +253,7 @@ Future paper edits should be committed and pushed to this repository. Fetch
 incoming changes and preserve edits from Overleaf or other authors before
 pushing. The older `casf-benchmark/manuscript/` directory is a historical copy.
 
-To reproduce Results Figures 5–8 from the archived measurements, run these
+To reproduce Figures 5–7 and S8 from the archived measurements, run these
 commands from `jcim-overleaf/`. The manuscript uses the vector PDFs in `figures/`.
 
     python results-data/conformer-landscapes/render_combined.py

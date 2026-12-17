@@ -35,6 +35,7 @@ Companion files contain [ligand descriptors](../method-data/plinder22-molecules.
 | S5 | [Qwen matching and validity across models and PLINDER ligands](../results-data/qwen-size-representation/README.md) |
 | S6 | Qwen–LoQI differences across the query-condition grid |
 | S7 | Cluster retention and source contributions in the ChEMBL34 sample |
+| S8 | [Geometric diversity after validation by ChEMBL34 flexibility group](../figures/supporting/production-clusters.pdf) |
 
 The [PLINDER MAT-R curves](../results-data/plinder-sampling/plinder-curves.csv),
 [joint size and flexibility counts](cohort-composition.csv) and

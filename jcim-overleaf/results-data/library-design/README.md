@@ -1,7 +1,7 @@
 # PLINDER and production displays
 
 From the jcim-overleaf directory, run the following commands to reproduce
-the tables and Figures 7 and 8 from the archived measurements. The display scripts
+the tables and Figures 7 and S8 from the archived measurements. The display scripts
 were checked with NumPy 2.2.6, pandas 2.3.3 and Matplotlib 3.10.9.
 
     python results-data/library-design/archive_inputs.py
@@ -30,11 +30,11 @@ were checked with NumPy 2.2.6, pandas 2.3.3 and Matplotlib 3.10.9.
   unresolved groups. Panel C compares cluster counts at these budgets with
   those at 1,000 attempts in the same 9:1 sequences. It reports both the
   ratio of sums and the mean of the per-ligand ratios.
-- **Figure 8, Figure S7 and Table S16** use the saved per-structure counts in data/figure-7.csv.
+- **Figures S7 and S8 and Table S16** use the saved per-structure counts in data/figure-7.csv.
   There are 100 structures in each flexibility group, including structures with no
   passing output. Retention uses the original cluster assignments. Counts and
   generator membership use new clusters formed after filtering. The caption is
-  in [figure-8-library.tex](../../figures/figure-8-library.tex). The production budgets come
+  in [production-clusters.tex](../../figures/supporting/production-clusters.tex). The production budgets come
   from [Table S6](../../tables/production-accounting.tex). For four rotatable
   bonds, the [production plan](https://github.com/YerevaNN/casf-benchmark/blob/3fb34c1c2ba1d163f20be04ed85e799b1b7bdbbe/src/casf_benchmark/final_generation/campaign.py#L19)
   specified 800 Qwen attempts. This number also appears in the earlier

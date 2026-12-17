@@ -139,7 +139,7 @@ assert re.findall(r'\\section\{[^}]+\}\s*\\label\{sec:([^}]+)\}',si)[:5] == [
     'si-panels', 'si-generators', 'si-evaluation', 'si-sampling', 'production-details',
 ]
 figures=re.findall(r'\\label\{fig:([^}]+)\}',si)
-assert figures==['core-ref-energy','supporting-gains-losses','plinder-thresholds','supporting-plinder-validity','qwen-size-representation','cdpkit-generator-separation','production-cluster-retention'],figures
+assert figures==['core-ref-energy','supporting-gains-losses','plinder-thresholds','supporting-plinder-validity','qwen-size-representation','cdpkit-generator-separation','production-cluster-retention','production-clusters'],figures
 assert 'figures/candidates/' not in si
 for forbidden in ['Mean median','tab:supporting-druglike','tab:size','tab:supporting-rmsd','fig:datasets','fig:generation-runtime','tab:pharmacophore-mixture']:
     assert forbidden not in si
@@ -154,12 +154,15 @@ for command, figure in macros:
     body = body.replace(command, figure)
 assert re.findall(r'\\label\{fig:([^}]+)\}', body) == [
     'diversity-recovery', 'energy-dispersion', 'sampling-budget', 'size',
-    'conformer-landscapes', 'pharmacophore-mixture', 'ref-sampling-budgets', 'production-clusters',
+    'conformer-landscapes', 'pharmacophore-mixture', 'ref-sampling-budgets',
     'torsional-diversity-discussion',
 ]
-for plot in ['plinder-combined', 'pharmacophore-budget', 'figure-7-sampling', 'figure-8-library']:
+for plot in ['plinder-combined', 'pharmacophore-budget', 'figure-7-sampling']:
     path = f'figures/{plot}.pdf'
     assert body.count(path) == 1 and path not in si
+library_plot = 'figures/supporting/production-clusters.pdf'
+assert library_plot not in body and si.count(library_plot) == 1
+assert r'Supporting Figure~\ref{fig:production-clusters}' in body
 assert r'\ref{fig:production-clusters}C' not in main
 assert 'figures/figure-torsional-diversity.pdf' not in si
 assert body.split(r'\section{Discussion}')[1].count('figures/figure-torsional-diversity.pdf') == 1
@@ -192,12 +195,12 @@ for source in [main,si]:
     for name in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',source):
         assert (PAPER/name.replace(r'\manuscriptroot','').strip()).is_file(),name
 print('Verified current source/artwork hashes, 20 paired recovery comparisons, retained counts, 220 PLINDER and 88 v2 validity records.')
-print('Verified nine main figures, three main tables, citations and cross-references.')
+print('Verified eight main figures, three main tables, citations and cross-references.')
 print(f'Current SI uses {len(tables)} tables and {len(figures)} figures.')
 print('SI table order:',tables)
 print('SI figure order:',figures)
 
-# Figure 9 and the acetazolamide Discussion use the original, unrounded distances.
+# Figure 8 and the acetazolamide Discussion use the original, unrounded distances.
 azm = PAPER/'results-data/torsional-diversity'
 artwork = json.loads((azm/'rendered-files.json').read_text())
 for section, root in [('files', PAPER), ('inputs', azm)]:
@@ -229,7 +232,7 @@ with np.load(azm/'figure_arrays.npz') as a, np.load(panel/'nearest-distances.npz
             assert (round(angles.min()), round(angles.max())) == (128, 150)
         else:
             assert not missed.any()
-print('Verified Figure 9 families, RMSD matches, C–S angles and PDB identities.')
+print('Verified Figure 8 families, RMSD matches, C–S angles and PDB identities.')
 
 # Selection counts come from executed logs, not reconstructed exclusions.
 audit=PAPER/'method-data/selection-audit'

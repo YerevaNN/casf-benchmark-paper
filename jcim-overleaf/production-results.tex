@@ -16,7 +16,9 @@ fail several checks.
 
 Figure~\ref{fig:production-cluster-retention} shows how many clusters
 retained a passing conformer and how each generator contributed to the
-remaining diversity. Table~\ref{tab:production-diversity-controls} reports
+remaining diversity. Figure~\ref{fig:production-clusters} shows the number
+of clusters per molecule after reclustering the passing conformers.
+Table~\ref{tab:production-diversity-controls} reports
 the effects of varying the clustering order and matching attempt counts
 in the sample described in Section~\ref{sec:production-sample}.
 
@@ -32,6 +34,8 @@ are pooled over clusters within each group. Both analyses use a 0.5~\AA{}
 symmetry-aware heavy-atom RMSD threshold.}
 \label{fig:production-cluster-retention}
 \end{figure}
+
+\input{\manuscriptroot figures/supporting/production-clusters}
 
 \input{\manuscriptroot tables/support-sample}
 
