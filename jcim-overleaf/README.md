@@ -6,24 +6,26 @@ The repository root document is [main.tex](../main.tex). The main text has
 nine figures and three tables. Table 1 compares the PLINDER ensembles,
 Table 2 compares the two candidate targets on CASF core and PDBbind ref,
 and Table 3 gives production counts and structural validity.
-[Figure 6](figures/supporting/plinder-coverage-precision.pdf) compares Qwen and LoQI
-by ligand, followed by the pharmacophore allocation experiment in Figure 7.
-Figure 8 shows
-budget selection on PDBbind ref and diversity in the ChEMBL34 production
-sample. [Figure 9](results-data/torsional-diversity/README.txt) compares
+[Figure 5](figures/plinder-combined.pdf) combines the PLINDER conformer maps
+with per-ligand comparisons of Qwen and LoQI. [Figure 6](figures/pharmacophore-budget.pdf)
+compares pharmacophore coverage and geometric diversity across sampling budgets
+and mixtures. [Figure 7](figures/figure-7-sampling.pdf) shows budget selection and
+cluster retention on PDBbind ref. [Figure 8](figures/figure-8-library.pdf) shows
+diversity after validation in the ChEMBL34 sample.
+[Figure 9](results-data/torsional-diversity/README.txt) compares
 acetazolamide torsional families and recovery in the Discussion.
 Figure S7 shows cluster retention and source contributions. See the
 [display sources](results-data/library-design/README.md) for reproduction.
 
-Table S6 pairs retained counts, Best RMSD and cluster counts at both targets.
-Table S7 gives the 1.0 Å cluster measures and recovery at 0.5 Å on core and ref.
-Table S8 gives the secondary PLINDER results.
+Table S7 pairs retained counts, Best RMSD and cluster counts at both targets.
+Table S8 gives the 1.0 Å cluster measures and recovery at 0.5 Å on core and ref.
+Table S9 gives the secondary PLINDER results.
 [Figure 2 and Figure S1](results-data/plinder-energy/README.md) show energy
 dispersion by ligand on PLINDER and by entry on CASF core and PDBbind ref.
 The [companion energy file](results-data/energy-summary.csv) retains unrounded
 summaries and calculation counts for every panel and method.
 The [PLINDER matching distances](results-data/plinder-sampling/README.md) are archived for all 63 budgets.
-[Table S13](tables/production-accounting.tex) compares the 9:1 benchmark
+[Table S6](tables/production-accounting.tex) compares the 9:1 benchmark
 schedule with the executed budgets. Table S14 reports source controls
 and sensitivity to the stopping criterion. See the [SI inventory](appendix-data/README.md)
 for the full list of 17 tables and seven figures.
@@ -251,14 +253,13 @@ Future paper edits should be committed and pushed to this repository. Fetch
 incoming changes and preserve edits from Overleaf or other authors before
 pushing. The older `casf-benchmark/manuscript/` directory is a historical copy.
 
-The current Results artwork, in figure order, is `figure-plinder-combined.*`,
-`figure-casf-diversity-recovery.*`, `figure-energy-dispersion.*`,
-`figure-3-sampling-budget.*`, and `figure-4-size-flexibility.*` under `figures/`.
-PDF, editable SVG, and PNG versions are provided. Main figure numbers are 1–5;
-stable filenames need not match display numbers. Current PLINDER and CASF scatter
-renderers are listed in `plinder22-data/README.md`. Supporting Figure S1 is the
-updated experimental-panel diagram. Earlier figure sources in `results-data/`
-and the benchmark `docs/results_figures/` remain historical.
+To reproduce Results Figures 5–8 from the archived measurements, run these
+commands from `jcim-overleaf/`. The manuscript uses the vector PDFs in `figures/`.
+
+    python results-data/conformer-landscapes/render_combined.py
+    python results-data/cdpkit-pharmacophore-mixture/render_budget.py
+    python results-data/library-design/render_budgets.py
+    python appendix-data/verify.py
 
 The older `build_figures.py`, `figure-data/`, and `figures/main-figures.pdf`
 remain historical assets. They do not reproduce the newly transferred main

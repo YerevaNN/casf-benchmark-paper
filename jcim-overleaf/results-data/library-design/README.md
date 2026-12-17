@@ -1,38 +1,41 @@
 # PLINDER and production displays
 
 From the jcim-overleaf directory, run the following commands to reproduce
-the tables and Figure 8 from the archived measurements. The display scripts
+the tables and Figures 7 and 8 from the archived measurements. The display scripts
 were checked with NumPy 2.2.6, pandas 2.3.3 and Matplotlib 3.10.9.
 
     python results-data/library-design/archive_inputs.py
     python results-data/three-dataset-tables/build_tables.py
     python results-data/library-design/tables.py
     python results-data/library-design/figure7.py
+    python results-data/library-design/render_budgets.py
     python appendix-data/verify.py
 
-- **Table 1 and Table S8** use the 22 PLINDER ligands. The script checks
+- **Table 1 and Table S9** use the 22 PLINDER ligands. The script checks
   druglike_selected.csv and druglike_means.csv against plinder-energy and
   three-dataset-tables. The Qwen model is 1.7B FSQ at step 41,054. FlowR has
   22 ligands for geometric measures and 21 with defined energy dispersion.
 - **Table 2** uses the two recovery rates per generator in
   [table3.csv](../three-dataset-tables/table3.csv). Gains are differences in
   percentage points calculated before rounding. The stored ensemble has one
-  value per panel. The three-dataset renderer writes Table S6 from table3.csv
-  and Table S7 from table1.csv and table2.csv.
+  value per panel. The three-dataset renderer writes Table S7 from table3.csv
+  and Table S8 from table1.csv and table2.csv.
 - **Table 3** uses the [production validation summaries](../production-validation/README.md)
   and data/production-overlap.csv. The eight rows partition the shared structure
   identifiers by atom count and whether each source supplied any passing geometry.
   A structure with passing outputs from both sources contributes once to the union.
-- **Panels A and B of Figure 8** use the [PDBbind ref measurements](../casf-saturation-policy/README.md).
+- **Figure 7** uses the [PDBbind ref measurements](../casf-saturation-policy/README.md).
   The renderer computes the first sustained 75% crossing separately for each
   strict rotatable-bond count using the 9:1 mixture. It assigns the cap to
-  unresolved groups. These budgets describe the benchmark in Table S13.
-- **Figure 8C, Figure S7 and Table S16** use the saved per-structure counts in data/figure-7.csv.
+  unresolved groups. Panel C compares cluster counts at these budgets with
+  those at 1,000 attempts in the same 9:1 sequences. It reports both the
+  ratio of sums and the mean of the per-ligand ratios.
+- **Figure 8, Figure S7 and Table S16** use the saved per-structure counts in data/figure-7.csv.
   There are 100 structures in each flexibility group, including structures with no
   passing output. Retention uses the original cluster assignments. Counts and
   generator membership use new clusters formed after filtering. The caption is
-  in [figure-7.tex](../../figures/figure-7.tex). The production budgets come
-  from [Table S13](../../tables/production-accounting.tex). For four rotatable
+  in [figure-8-library.tex](../../figures/figure-8-library.tex). The production budgets come
+  from [Table S6](../../tables/production-accounting.tex). For four rotatable
   bonds, the [production plan](https://github.com/YerevaNN/casf-benchmark/blob/3fb34c1c2ba1d163f20be04ed85e799b1b7bdbbe/src/casf_benchmark/final_generation/campaign.py#L19)
   specified 800 Qwen attempts. This number also appears in the earlier
   75:25 analysis in section 24.3 of the [study history](../../../docs/conformer-budget-and-geometric-saturation-study-history.md).

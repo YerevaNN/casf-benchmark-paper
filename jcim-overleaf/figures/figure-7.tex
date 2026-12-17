@@ -1,16 +1,14 @@
 \begin{figure*}[!htbp]
 \centering
-\includegraphics[width=0.96\linewidth]{figures/figure-7.pdf}
-\caption{\textbf{Sampling budgets and geometric diversity by ligand flexibility.}
-(A) Each curve represents one strict rotatable-bond count on PDBbind ref.
-Dots mark the first tested budget at which at least 75\% of ligands added
-five or fewer new states in the next 100 attempts and the criterion held
-at all larger tested budgets. (B) Selected budgets for the 9:1 Qwen/LoQI
-benchmark. Colors group bond counts with the same budget.
-(C) Cluster counts after structural validation in a stratified sample of
-600 ChEMBL34 structures at the production budgets (Supporting
-Table~\ref{tab:production-accounting}). Shading groups structures with the
-same production budget. Each dot represents one structure. Red dots mark
-zero. Bars show medians and interquartile ranges on a log(count + 1) axis.}
-\label{fig:production-clusters}
+\includegraphics[width=\linewidth]{figures/figure-7-sampling.pdf}
+\caption{Sampling budgets and geometric diversity on PDBbind ref.
+(A) Median number of new clusters at 0.75~\AA{} in the next 100 attempts with
+the 9:1 Qwen/LoQI mixture. Outlines mark the first budget meeting the
+sustained 75\% stopping rule for each rotatable-bond count. The bottom row
+gives the fraction of ligands with no new clusters in attempts 901--1,000.
+(B) Selected attempts per ligand, including failures.
+(C) Fraction of clusters retained relative to 1,000 attempts per ligand. The
+pooled fraction divides the sum of retained cluster counts by the sum of the
+full counts. The per-ligand mean gives equal weight to each ligand.}
+\label{fig:ref-sampling-budgets}
 \end{figure*}

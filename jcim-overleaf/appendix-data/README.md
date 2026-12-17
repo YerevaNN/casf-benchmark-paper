@@ -1,22 +1,20 @@
 # Current Supporting Information
 
 Both the combined manuscript and standalone Supporting Information include
-`supporting-content.tex`. It contains eight numbered sections with a short contents
-list: evaluation panels; generators and training; evaluation procedures; structural
-analyses; Qwen size/representation; pharmacophore allocation; sampling budgets;
-and dataset construction/runtime.
+`supporting-content.tex`. Its contents list covers five protocol sections and
+five supporting analyses.
 
 ## Display inventory
 
 | Table | Content |
 | --- | --- |
 | S1–S3 | Core/ref selection, PLINDER eligibility and the 22 evaluated ligands |
-| S4–S5 | Core/ref generators and training exposure per Qwen encoding |
-| S6 | [Retained counts, Best RMSD and 0.5 Å clusters at both targets](../tables/two-targets.tex) |
-| S7 | [1.0 Å clustering and 0.5 Å recovery at the ChEMBL count](../tables/core-ref-secondary.tex) |
-| S8 | [PLINDER pool sizes, secondary cutoffs and MAT-P](../tables/support-plinder.tex) |
-| S9–S12 | [Pharmacophore query counts, coverage, validity and paired contrasts](../tables/supporting-pharmacophore-mixture.tex) |
-| S13 | [Selected PDBbind ref and executed ChEMBL34 budgets](../tables/production-accounting.tex) |
+| S4–S5 | Generator settings and the four pharmacophore query types |
+| S6 | [Selected PDBbind ref and executed ChEMBL34 budgets](../tables/production-accounting.tex) |
+| S7 | [Retained counts, Best RMSD and 0.5 Å clusters at both targets](../tables/two-targets.tex) |
+| S8 | [1.0 Å clustering and 0.5 Å recovery at the ChEMBL count](../tables/core-ref-secondary.tex) |
+| S9 | [PLINDER pool sizes, secondary cutoffs and MAT-P](../tables/support-plinder.tex) |
+| S10–S13 | [Pharmacophore query counts, coverage, validity and paired contrasts](../tables/supporting-pharmacophore-mixture.tex) |
 | S14 | [Stopping budgets by generator and population target](../tables/supporting-saturation-policy.tex) |
 | S15 | [Qwen and LoQI validity on matched size groups, Qwen yield and validator errors](../tables/production-validity.tex) |
 | S16 | [Order and equal-attempt controls for 600 structures](../tables/support-sample.tex) |
@@ -41,8 +39,8 @@ Companion files contain [ligand descriptors](../method-data/plinder22-molecules.
 The [PLINDER MAT-R curves](../results-data/plinder-sampling/plinder-curves.csv),
 [joint size and flexibility counts](cohort-composition.csv) and
 [coverage curves for all four query families](../figures/supporting/cdpkit-all-family-coverage.pdf)
-remain archived. The Results section reports the MAT-R comparison at 10 and 1,000 conformers.
-Main Figure 4 reports group sizes, and Table S10 compares all four families at 1,000 conformers.
+remain archived. Figure 3 compares expected recovery across sampling budgets.
+Main Figure 4 reports group sizes, and Table S11 compares all four families at 1,000 conformers.
 
 The dataset overview diagram, compact duplicate pharmacophore table, and runtime
 bar chart are excluded from both documents. Their assets remain archived. The complete

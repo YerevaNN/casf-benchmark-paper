@@ -22,21 +22,32 @@ decoding attempts to retain 53 additions. The exact record is archived in
 `../pharmacophore-query/pilot-qwen-topup-manifest.json`; corresponding LoQI timing
 was not measured under a common execution protocol.
 
-Reproduce the archive and manuscript assets from the paper repository root:
+Run `python jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/render_budget.py`
+from the repository root to reproduce Figure 6. The renderer reads the
+shared-ligand 6/6 results at 0.5 Å from `coverage-primary.csv` and the 0.5 Å
+cluster counts from `diversity-summary.csv`. Both use Qwen 1.7B FSQ at
+step 41,054 for the Qwen component.
+
+Two small extracts come from the benchmark experiment's `tables/` directory.
+`budget-examples.csv` contains the amprenavir and imatinib rows of
+`per_molecule_coverage.csv` for the two-pose shared-ligand condition, pivoted
+by recipe and budget. `budget-ligands.csv` contains the per-ligand mean cluster
+counts from `per_molecule_diversity.csv` at 0.5 Å for 500 and 1,000 conformers
+from each generator. The renderer compares the gains for all 22 ligands.
+
+Reproduce the source archive and supporting displays from the paper repository root:
 
 ```bash
 python jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/archive.py
 python jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/render.py
 ```
 
-Figure 7 shows expected shared-ligand coverage across budgets and compares
-coverage with mean cluster counts at 1,000 cached conformers. The renderer
-also creates the supporting tables and Figure S6 for all four families.
+`render.py` creates the supporting tables and Figure S6 for all four families.
 The all-family coverage curves and compact endpoint table remain archived.
 `provenance.json` records source hashes and
 `rendered-files.json` records the compact inputs and rendered outputs.
 
-## Query counts in Table S9
+## Query counts in Table S10
 
 [Query scope](query-scope.csv) counts 809 constructed parents, of which 795
 yielded eligible queries. Each family, parent, requirement and subset rank

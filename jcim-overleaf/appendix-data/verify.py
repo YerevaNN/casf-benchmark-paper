@@ -154,11 +154,13 @@ for command, figure in macros:
     body = body.replace(command, figure)
 assert re.findall(r'\\label\{fig:([^}]+)\}', body) == [
     'diversity-recovery', 'energy-dispersion', 'sampling-budget', 'size',
-    'conformer-landscapes', 'plinder-coverage-precision', 'pharmacophore-mixture', 'production-clusters',
+    'conformer-landscapes', 'pharmacophore-mixture', 'ref-sampling-budgets', 'production-clusters',
     'torsional-diversity-discussion',
 ]
-paired_plot = 'figures/supporting/plinder-coverage-precision.pdf'
-assert body.count(paired_plot) == 1 and paired_plot not in si
+for plot in ['plinder-combined', 'pharmacophore-budget', 'figure-7-sampling', 'figure-8-library']:
+    path = f'figures/{plot}.pdf'
+    assert body.count(path) == 1 and path not in si
+assert r'\ref{fig:production-clusters}C' not in main
 assert 'figures/figure-torsional-diversity.pdf' not in si
 assert body.split(r'\section{Discussion}')[1].count('figures/figure-torsional-diversity.pdf') == 1
 assert re.findall(r'\\label\{tab:([^}]+)\}', body) == [
@@ -494,14 +496,15 @@ for name in ['qwen', 'loqi', 'qwen-lt128', 'loqi-lt128', 'qwen-ge128', 'loqi-ge1
 # Verify the generator order within each size group, including the rates in Results.
 by_size = [production[k] for k in ['qwen-lt128', 'loqi-lt128', 'qwen-ge128', 'loqi-ge128']]
 validity_rows = table_rows('production-validity')
-results = (PAPER/'results.tex').read_text()
+results = ' '.join((PAPER/'results.tex').read_text().split())
 for row, key in zip(validity_rows, ['successful_generations', 'structurally_valid_conformers',
                                    'conditional_structural_validity', 'molecules_with_any_valid',
                                    'molecule_coverage'], strict=True):
     expected = [f"{100*src[key]:.2f}" if '(\\%)' in row[0] else f"{src[key]:,}" for src in by_size]
     assert row[1:] == expected
-    if key == 'conditional_structural_validity':
-        assert all(value + r'\%' in results for value in expected)
+for name in ['qwen', 'loqi', 'qwen-ge128', 'loqi-ge128']:
+    rate = production[name]['conditional_structural_validity']
+    assert f'{100*rate:.1f}' + r'\%' in results
 assert f"{100*production['qwen']['end_to_end_valid_yield']:.2f}" in production_table
 assert f"{production['qwen']['validator_error_rows']} validator errors" in production_table
 assert 'assess validity and' not in (PAPER/'production-appendix.tex').read_text()
@@ -520,15 +523,23 @@ for key in ['structures','conformers','scored']:
     assert ' & '.join(f'{x[key]:,}' for x in columns) in table
 assert ' & '.join(f'{v:,.0f}' for v in release['structure_quartiles']['conformers']) in table
 assert all(f'{value:,}' in table for value in [paired['both_sources'],release['supplement']])
-for count in [production['qwen']['structurally_valid_conformers'] + production['loqi']['structurally_valid_conformers'],
-              release['combined']['conformers'], release['combined']['structures']]:
-    assert f'{count:,}' in results and f'{count:,}' in (PAPER/'acs-template.tex').read_text()
-# Only production totals are reported in the SI. Implementation timings
-# are documented with the production evidence.
+passing = sum(production[name]['structurally_valid_conformers'] for name in ['qwen', 'loqi'])
+saved = sum(production[name]['successful_generations'] for name in ['qwen', 'loqi'])
+represented = release['combined']['structures']
+for count in [passing, release['combined']['conformers'], represented]:
+    assert f'{count:,}' in (PAPER/'acs-template.tex').read_text()
+    assert f'{count:,}' in si
+assert f'{represented:,}' in results
+assert f'{saved/1e9:.2f} billion' in results and f'{passing/1e9:.2f} billion' in results
+assert f"{release['combined']['conformers']/1e6:.0f} million" in results
+for mean in [saved/production['qwen']['unique_ligands'], passing/represented]:
+    assert f'{mean:.0f} conformers per molecule' in results
+# The manuscript gives the combined allocation. The SI separates the two sources.
 qwen_hours = qwen_campaign['allocated_b200_gpu_hours']
 loqi_hours = loqi_campaign['allocation_accounting']['combined']['allocated_gpu_hours']
 for hours in [qwen_hours, loqi_hours]:
-    assert f'{hours:.2f}' in si and f'{hours:.1f}' in results
+    assert f'{hours:.2f}' in si
+assert f'{qwen_hours+loqi_hours:.1f} B200 GPU-hours' in results
 assert len(release['structure_quartiles']) == 11
 for values in release['structure_quartiles'].values():
     assert len(values) == 3 and sorted(values) == values

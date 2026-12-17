@@ -1,6 +1,9 @@
 # Conformational landscape visualization
 
-This archive supports main Figure 5 and its Methods and Results explanation.
+Run `python results-data/conformer-landscapes/render_combined.py` from
+`jcim-overleaf/` to generate Figure 5. Panels A and B use the archived
+maps. Panels C and D compare per-ligand recovery and precision from
+`appendix-data/plinder-by-molecule.csv` with the unrounded nearest distances.
 
 ## What is presented
 
@@ -53,7 +56,6 @@ The earlier broader analysis and draft integration were retained outside the
 paper under the benchmark's `docs/figures/conformational_sampling_story/`.
 They are not inputs to the manuscript or the visualization archive.
 
-The figure is rendered at its final 4.1-inch manuscript width, with 7.5-point
-metric annotations and generated-pool counts. `landmark-sources.json` identifies
+The combined figure spans the 6.5-inch text width. `landmark-sources.json` identifies
 all eleven sources determining the pooled frame. The evaluation appendix links
 the interactive companion and records that frames/scales differ across molecules.
