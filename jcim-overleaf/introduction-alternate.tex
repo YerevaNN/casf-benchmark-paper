@@ -1,0 +1,128 @@
+\section{Introduction Alternate}
+\label{sec:introduction-alternate}
+
+The three-dimensional structure of small molecules plays an important role in
+drug discovery, as it largely determines the nature of their interactions with
+biological targets. However, experimental three-dimensional structural data
+are available for only a small fraction of the known chemical space.
+Computational conformer generation is therefore one of the primary approaches
+to constructing large-scale three-dimensional molecular
+datasets.\cite{axelrod2022geom}
+
+Numerous methods have been developed for generating three-dimensional
+conformations of small molecules, ranging from classical computational
+approaches to modern machine learning methods. However, in drug discovery, the
+goal is not simply to generate possible molecular conformations, but to
+construct conformational ensembles that provide the most comprehensive
+coverage of biologically relevant conformations. Such ensembles are
+particularly valuable for a range of computational drug discovery tasks,
+including molecular docking, pharmacophore modeling and
+screening,\cite{mcnutt2023conformers} and protein--ligand interaction
+modeling, as well as potentially for training 3D generative models aimed at
+designing novel drug candidates.
+
+The biologically relevant conformation of a small molecule is largely
+determined by its interactions with a biological target. The same small
+molecule can bind to different proteins or binding sites, adopting distinct
+conformations in each case.\cite{friedrich2018diversity} Large-scale
+conformational datasets constructed using protein target structures already
+exist, with CrossDocked2020 being one example.\cite{francoeur2020crossdocked}
+However, constructing such datasets has several limitations. In addition to
+substantial computational costs, the resulting conformations may inherit
+systematic biases from the modeling methods employed. Furthermore, given the
+enormous number of potential ligands, proteins, and binding sites, it is
+practically impossible to account for all their possible combinations,
+inevitably limiting the completeness and uniformity of coverage.
+
+In this context, protein-independent conformer generation is particularly
+attractive for constructing large-scale three-dimensional molecular datasets.
+This approach enables the construction of conformational ensembles aimed at
+covering potentially biologically relevant states without conditioning on a
+specific protein target. It also makes it possible to prepare conformational
+data for millions of small molecules before their eventual applications are
+known. Protein-independent conformational datasets should therefore be viewed
+not as a replacement for protein-dependent data, but as a complementary and
+more scalable resource for computational drug discovery.
+
+Several large-scale protein-independent conformational datasets have already
+been developed, including GEOM-Drugs\cite{axelrod2022geom} and
+ChEMBL3D.\cite{nikitin2026loqi} However, many modern datasets were not
+specifically designed to provide high coverage of biologically relevant
+conformations of small molecules. This issue was also highlighted by McNutt et
+al. (2023),\cite{mcnutt2023conformers} who noted that generative models
+available at the time were predominantly trained and evaluated on the GEOM
+dataset, which focuses on representing energetically accessible conformational
+ensembles rather than biologically relevant conformations. Consequently, it
+remains unclear how well such datasets are suited to drug discovery tasks that
+require conformations close to those experimentally observed in
+protein--ligand complexes.
+
+This raises the question of what characteristics a protein-independent
+conformational ensemble should have to achieve high coverage of biologically
+relevant conformations. Intuitively, greater geometric diversity within an
+ensemble might be expected to increase the likelihood of including
+conformations close to those adopted by a small molecule in its bound state.
+However, high geometric diversity may be achieved by generating energetically
+unfavorable conformations of potentially limited biological relevance.
+Conversely, preferentially generating low-energy conformations of a small
+molecule in the absence of a protein target, whether energies are calculated
+in vacuum or using explicit or implicit solvent models, does not guarantee
+high coverage of biologically relevant conformations, as interactions with a
+protein may stabilize alternative conformational
+states.\cite{perola2004conformational}
+
+Another key consideration in constructing large-scale conformational datasets
+is the number of conformations generated for each small molecule. Increasing
+this number may improve coverage of biologically relevant states, but it may
+also lead to the accumulation of redundant and biologically less relevant
+conformations, thereby increasing computational costs, dataset size, and the
+cost of subsequent model training. Moreover, the number of conformations
+required to achieve a comparable level of coverage may vary substantially
+across molecules depending on their structural characteristics and
+conformational flexibility.\cite{vainio2007ensembles} Thus, when constructing
+a large-scale conformational dataset, it is important to determine not only
+which conformations should be generated, but also how many are needed for each
+small molecule.
+
+In this study, we systematically compare different methods and strategies for
+protein-independent conformer generation of small molecules, including
+classical computational approaches and machine learning methods. The primary
+criterion for evaluating the generated conformational ensembles is their
+ability to reproduce experimentally observed conformations of small molecules
+in protein--ligand complexes. In addition to measuring the coverage of
+experimentally observed conformations, it is important to assess the
+proportion of generated conformations that contribute to this coverage.
+Although experimentally observed conformations represent only a fraction of
+the biologically relevant conformational space of a small molecule, they
+provide a basis for quantitatively assessing the ability of generated
+ensembles to cover this space. To evaluate the recovery of individual
+experimental conformations, we use datasets derived from
+CASF-2016.\cite{su2019casf} In addition, we construct a dedicated subset of
+the PLINDER dataset\cite{durairaj2024plinder} (PLINDER-MultiConf) to assess
+the ability of conformational ensembles to reproduce multiple experimental
+conformations of the same small molecule. As an example of the practical
+application of generated conformational ensembles in drug discovery, we
+consider pharmacophore searching, evaluating the ability of ensembles to
+satisfy pharmacophore queries derived from experimental structures.
+
+We also evaluate the geometric diversity, energetic characteristics, and
+structural validity of the generated conformations, with particular emphasis
+on the relationships between these characteristics and the coverage of
+biologically relevant conformations. Furthermore, we investigate how the
+number of generated conformations affects both the coverage of biologically
+relevant states and the relative performance of different conformer generation
+methods. Given that different generation methods may exhibit complementary
+characteristics, we also explore whether the efficiency of ensemble
+construction can be improved by combining different methods and adapting the
+number of generated conformations to the structural characteristics of
+individual small molecules.
+
+Thus, the aim of this study is not only to compare existing conformer
+generation methods, but also to establish principles for constructing
+protein-independent conformational ensembles tailored to drug discovery
+applications. This study seeks to identify the characteristics of generative
+methods and conformational sampling strategies that are best suited for
+constructing large-scale three-dimensional molecular datasets. The methods and
+generation strategies identified through this investigation could subsequently
+be applied to prepare conformational data for millions of small molecules and
+establish an open resource for computational drug discovery.
