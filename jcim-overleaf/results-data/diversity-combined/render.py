@@ -54,7 +54,7 @@ axes=[fig.add_subplot(grid[0,:]),fig.add_subplot(grid[1,0]),fig.add_subplot(grid
 for ax in axes:
  ax.grid(color='#E7EBEE',lw=.6);ax.set_axisbelow(True);ax.tick_params(length=3,width=.6)
 a=axes[0]
-a.set_title('A   PLINDER · 22 molecules · supplied ensembles',loc='left',pad=8)
+a.set_title('A   PLINDER-MultiRef · 22 molecules · supplied ensembles',loc='left',pad=8)
 offsets={'RDKit minimized':(-8,7),'Torsion minimized':(-10,11),'RDKit raw':(10,7),'Torsion raw':(10,1),'LoQI':(10,8),
          'Torsional Diffusion':(10,5),'MCF drugs-L':(10,19),
          'NExT-Mol DMT-L':(10,5),'FlowR':(-12,7),'Qwen 1.7B FSQ':(-12,-12)}
