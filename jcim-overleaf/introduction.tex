@@ -111,7 +111,7 @@ molecule, they provide a basis for quantitatively assessing the ability of
 generated ensembles to cover this space. We evaluate both the fraction of
 experimental conformations recovered by each generator and the proportion of
 generated conformations that match an experimental reference. For this
-purpose, we construct PLINDER-MultiConf, a dedicated subset of the PLINDER
+purpose, we construct PLINDER-MultiRef, a dedicated subset of the PLINDER
 dataset\cite{durairaj2024plinder} containing multiple experimentally
 observed conformations of the same small molecule. We further evaluate the
 recovery of individual experimental conformations using subsets of the
@@ -136,7 +136,7 @@ for millions of small molecules.
 
 We find that greater geometric diversity does not necessarily translate into
 higher coverage of experimentally observed bound conformations. On
-PLINDER-MultiConf, Qwen,\cite{yang2025qwen3} an autoregressive language
+PLINDER-MultiRef, Qwen,\cite{yang2025qwen3} an autoregressive language
 model trained for this study, generates considerably more diverse ensembles
 than LoQI,\cite{nikitin2026loqi} a diffusion model trained on ChEMBL3D.
 Although the two models achieve similar average coverage at large sampling

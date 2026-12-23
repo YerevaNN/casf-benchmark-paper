@@ -117,12 +117,12 @@ isolated molecules, yet interactions with a protein can stabilize other
 shapes. We investigated how to construct a geometrically diverse library
 that represents experimentally observed bound conformations.
 
-We evaluated classical and learned generators on PLINDER, CASF-2016, and
-PDBbind ligands without supplying protein structures during generation.
+We evaluated classical and learned generators on ligands from PLINDER,
+CASF-2016, and PDBbind without supplying protein structures during generation.
 To generate conformers from SMILES strings, we continued pretraining
-Qwen3-1.7B-Base on molecular geometries. Across 22 PLINDER ligands,
-our Qwen model produced nearly three times as many geometric clusters
-as LoQI and showed greater energy dispersion. Yet
+Qwen3-1.7B-Base on molecular geometries. Across the 22 ligands in
+PLINDER-MultiRef, our Qwen model produced nearly three times as many
+geometric clusters as LoQI and showed greater energy dispersion. Yet
 mean coverage of the observed conformations within 0.75~\AA{} was
 91.0\% for Qwen and 91.8\% for LoQI. LoQI sampled these shapes more
 frequently and covered more references at small budgets. At 1,000

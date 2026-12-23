@@ -1,12 +1,12 @@
 At both model sizes, FSQ gave lower mean matching distances than binned
-coordinates on PDBbind ref and PLINDER (Figure~\ref{fig:qwen-size-representation}A,B).
+coordinates on PDBbind ref and PLINDER-MultiRef (Figure~\ref{fig:qwen-size-representation}A,B).
 On PDBbind ref, FSQ gave closer matches for approximately 66\% of ligands
 at each size. Increasing model size within a representation improved matching
 for 50--54\% of ligands. The models also differed in training set size and token exposure
 (Section~\ref{sec:qwen-exposure}), so this comparison cannot isolate the
 effect of the encoding.
 
-On PLINDER, the 1.7B FSQ model had a higher pooled PoseBusters pass rate
+On PLINDER-MultiRef, the 1.7B FSQ model had a higher pooled PoseBusters pass rate
 than the 0.6B model (92.5\% vs 82.7\%) but a slightly higher mean MAT-R
 (0.396 vs 0.389~\AA{}). Chloramphenicol and staurosporine accounted for
 86\% of the net increase in the unweighted mean pass rate across ligands.
@@ -19,8 +19,8 @@ showed the largest reduction in MAT-R between binned and FSQ models at
 \centering
 \includegraphics[width=\linewidth]{figures/figure-qwen-size-representation.pdf}
 \caption{Reference matching and structural validity for four Qwen configurations.
-(A--C) Mean Best RMSD on PDBbind ref, mean MAT-R on PLINDER and the pooled
-PLINDER PoseBusters pass rate. (D,E) Each point represents one PLINDER ligand.
+(A--C) Mean Best RMSD on PDBbind ref, mean MAT-R on PLINDER-MultiRef and the pooled
+PLINDER-MultiRef PoseBusters pass rate. (D,E) Each point represents one PLINDER-MultiRef ligand.
 Panel D compares FSQ with binned coordinates at 1.7B. Panel E compares
 1.7B with 0.6B for FSQ. Points to the right of zero indicate closer
 matching and points above zero indicate a higher pass rate in percentage

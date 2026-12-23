@@ -5,7 +5,7 @@
 
 We used RDKit ETKDGv3\cite{wang2020etkdg} to generate conformers from the
 molecular graph, starting from random coordinates and enforcing the
-specified stereochemistry. For PLINDER, we compared the same 1,000
+specified stereochemistry. For PLINDER-MultiRef, we compared the same 1,000
 conformers per ligand before and after MMFF94s
 minimization.\cite{halgren1999mmff94s} We rebuilt hydrogens before
 minimization and retained all conformers, including those that reached the
@@ -13,7 +13,7 @@ limit of 500 iterations. For core and ref, we generated the two ensembles
 independently.
 
 For random torsion sampling, we used one ETKDGv3 conformer per ligand for
-PLINDER and one conformer of the matching stereoisomer from ChEMBL3D for
+PLINDER-MultiRef and one conformer of the matching stereoisomer from ChEMBL3D for
 core and ref. For a given ligand, we drew every sample from this same
 starting geometry. We did not use the experimental coordinates to generate
 conformers. We varied torsions around single bonds outside rings, excluding
@@ -26,7 +26,7 @@ bonds. We discarded a conformer if any such distance was less than 70\% of
 the lower bound estimated by RDKit for that atom pair. We drew independent
 samples for the unminimized and minimized torsion ensembles. For the latter,
 we minimized each conformer for up to 500 iterations and repeated the clash
-check. For PLINDER, we also checked stereochemistry after minimization and
+check. For PLINDER-MultiRef, we also checked stereochemistry after minimization and
 discarded mismatches.
 
 \subsection{Learned generators}
@@ -110,7 +110,7 @@ effect of coordinate representation.
 
 To generate conformers, we prompted Qwen with the ligand's SMILES string and
 requested 1,000 samples at a temperature of 1 and top-$p$ of 1. We used seed
-42 for core and PLINDER and seeds 42--45 for ref. For the FSQ models, we
+42 for core and PLINDER-MultiRef and seeds 42--45 for ref. For the FSQ models, we
 reconstructed the atomic coordinates from the predicted codes using the
 trained decoder. Before applying PoseBusters, we discarded incomplete
 sequences, decoding failures, and structures whose molecular graph differed

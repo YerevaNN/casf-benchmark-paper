@@ -177,7 +177,7 @@ def landscapes():
 
 def paired():
     start, end = 274, 464
-    panel(start, 9, "C", "All 22 PLINDER ligands")
+    panel(start, 9, "C", "All 22 PLINDER-MultiRef ligands")
     for x, title, color in [
         (start, "LoQI higher", orange),
         (349, "Tie", neutral),

@@ -83,8 +83,8 @@ def plinder_panel(fig, top, summary, rows):
     ax.hlines(range(len(summary)), *ax.get_xlim(), color='#eaf0f3', linewidth=.55, zorder=0)
 
     head = top + 16
-    text(5, head, 'PLINDER', size=10.7, bold=True)
-    text(135, head, 'Mean clusters\nat 0.5 Å', 'center', 9.25, True)
+    text(5, head, 'PLINDER-MultiRef', size=9.25, bold=True)
+    text(142, head, 'Mean clusters\nat 0.5 Å', 'center', 9.25, True)
     text(WIDTH - 5, head, 'Median SD\n(kcal/mol)', 'right', 9.25, True)
     rule(top + 1, 4, WIDTH - 4, '#8299ac')
     rule(base, 4, LEFT - 10, '#a0b2bf')

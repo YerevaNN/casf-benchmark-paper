@@ -99,7 +99,7 @@ def heading(x, y, letter, title):
 
 
 titles = ["Mean Best RMSD (Å) ↓", "Mean MAT-R (Å) ↓", "PoseBusters pass rate ↑"]
-subtitles = ["PDBbind ref · 1,044 ligands", "PLINDER · 22 ligands", "PLINDER · pooled conformers"]
+subtitles = ["PDBbind ref · 1,044 ligands", "PLINDER-MultiRef · 22 ligands", "PLINDER-MultiRef · pooled conformers"]
 ticks = [[0.32, 0.34, 0.36, 0.38], [0.38, 0.40, 0.42, 0.44], [50, 60, 70, 80, 90, 100]]
 limits = [(0.308, 0.385), (0.368, 0.445), (50, 102)]
 
@@ -168,7 +168,7 @@ def draw_ligands(j, a, b):
         return x0 + (v + 0.225) * 228 / 0.885
 
     heading(x0 - 2, 162, "DE"[j], ["Binned → FSQ at 1.7B", "0.6B → 1.7B with FSQ"][j])
-    txt(x0 + 13, 175, "PLINDER · 22 ligands", 7.9, muted)
+    txt(x0 + 13, 175, "PLINDER-MultiRef · 22 ligands", 7.9, muted)
     for t in [0, 25, 50, 75, 100]:
         line(px(-0.225), py(t), px(0.66), py(t), "#8E9DAA" if t == 0 else grid, 0.85 if t == 0 else 0.5)
         txt(px(-0.225) - 4, py(t), signed(t), 7.1, muted, "right")

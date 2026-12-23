@@ -1,9 +1,9 @@
-% Interpretation of the current core94, ref1044, and PLINDER22 results.
+% Interpretation of the current core94, ref1044, and PLINDER-MultiRef results.
 \section{Discussion}
 \label{sec:discussion}
 
 For a library limited to a few conformers per ligand, LoQI would have
-covered more of the PLINDER references than Qwen. LoQI concentrated
+covered more of the PLINDER-MultiRef references than Qwen. LoQI concentrated
 more of its samples near observed bound shapes, whereas Qwen sampled
 a wider range of geometries. With enough draws, even infrequently
 sampled shapes contributed to recovery, and the difference in mean
@@ -34,7 +34,7 @@ sparse sampling of a particular combination of torsion angles.
 
 A high cluster count also gives little assurance that the geometries
 sampled are energetically plausible. Raw torsion sampling produced more
-clusters than Qwen on PLINDER but covered fewer bound conformations,
+clusters than Qwen on PLINDER-MultiRef but covered fewer bound conformations,
 and the extreme spread of single-point energies among passing conformers
 raises concern about strain in some of these geometries. Conversely,
 even a narrow spread is compatible with uniformly high energies.
@@ -90,24 +90,24 @@ quantify runtime savings or establish how much experimental recovery
 the shorter ensembles retain.
 
 Both core and ref contain only ligands represented in ChEMBL3D, and the 22
-PLINDER ligands were selected manually. Even for a ligand with many
+PLINDER-MultiRef ligands were selected manually. Even for a ligand with many
 solved complexes, the observed structures provide an incomplete record
 of the shapes it can adopt. A conformer with no experimental match could
 still be relevant to binding in another complex. Differences in validity
-filtering across the single-reference, PLINDER, and pharmacophore
+filtering across the single-reference, PLINDER-MultiRef, and pharmacophore
 analyses also limit direct comparisons of absolute recovery rates.
 
 Method comparisons reflect training data and postprocessing as well as
 model architecture. Among the four Qwen configurations, FSQ gave closer
 matches than binned coordinates at both model sizes, whereas increasing
-model size more consistently improved structural validity on PLINDER
+model size more consistently improved structural validity on PLINDER-MultiRef
 (Supporting Figure~\ref{fig:qwen-size-representation}). Differences in
 training data and token exposure prevent attributing the matching
 advantage solely to coordinate representation, and the absence of
 replicate runs limits conclusions about stability.
 
 For both tokenizer training and continued pretraining of Qwen3, we
-excluded core and PLINDER ligands and their close analogues, whereas
+excluded core and PLINDER-MultiRef ligands and their close analogues, whereas
 the ref exclusions covered identity matches only. Because the panels
 contain different ligands, we cannot isolate the effect of excluding
 analogues. We did not independently check for residual overlap after
