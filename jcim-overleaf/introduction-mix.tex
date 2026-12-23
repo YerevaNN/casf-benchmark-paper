@@ -105,8 +105,7 @@ bound conformations.}
 
 We select 22 drugs and other drug-like molecules from
 PLINDER\cite{durairaj2024plinder} and retain 1,067 bound conformations in
-total. We refer to this subset as PLINDER-MultiRef.
-\textbf{Having multiple experimental conformations of the same molecule
+total. \textbf{Having multiple experimental conformations of the same molecule
 allows us to investigate both how many of these conformations are recovered by
 each generator and how frequently the generated conformers resemble any of the
 experimentally observed structures.} To cover a wider range of molecular sizes
@@ -120,7 +119,7 @@ data used to train our coordinate tokenizer\cite{geikyan2026coordtoken} and to
 continue pretraining Qwen.
 
 We find that, at large sampling budgets, Qwen and LoQI achieve similar average
-coverage of experimentally observed conformations on PLINDER-MultiRef, despite
+coverage of experimentally observed conformations on PLINDER, despite
 substantial differences in the geometric diversity of their ensembles. The two
 models also exhibit complementary performance across individual molecules. To
 investigate whether combining these models can benefit downstream

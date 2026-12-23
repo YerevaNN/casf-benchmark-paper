@@ -78,7 +78,7 @@ plt.rcParams.update({'axes.titlesize': 11, 'axes.labelsize': 9.8,
                      'axes.labelcolor': '#142E43', 'text.color': '#142E43'})
 fig, axes = plt.subplots(1, 3, figsize=(9, 2.95))
 fig.subplots_adjust(left=.072, right=.979, top=.74, bottom=.23, wspace=.33)
-for ax, title in zip(axes, ['A   PLINDER-MultiRef', 'B   CASF core', 'C   PDBbind ref']):
+for ax, title in zip(axes, ['A   PLINDER', 'B   CASF core', 'C   PDBbind ref']):
     ax.set_title(title, loc='left', weight='bold', pad=7)
 curves(axes[0], plinder, 'coverage')
 for ax, source in zip(axes[1:], [core, ref]):

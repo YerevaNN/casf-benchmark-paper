@@ -97,10 +97,9 @@ We select 22 drugs and other drug-like molecules from
 PLINDER,\cite{durairaj2024plinder} an annotated collection of protein--ligand
 complexes derived from the Protein Data Bank.\cite{wwpdb2019archive} We obtain
 multiple experimental structures of each ligand, in some cases bound to
-different proteins, and retain 1,067 bound conformations in total. We refer to
-this subset as PLINDER-MultiRef. To cover a wider range of molecular sizes
-and flexibilities, we also include 94 entries from the
-CASF-2016 core set\cite{su2019casf} and 1,044 from a subset of the
+different proteins, and retain 1,067 bound conformations in total. To cover a
+wider range of molecular sizes and flexibilities, we also include 94 entries
+from the CASF-2016 core set\cite{su2019casf} and 1,044 from a subset of the
 PDBbind v2020 refined set.\cite{liu2017pdbbind,pdbbind2020release} For each
 ligand in these two sets, we use a single experimental conformation and compare
 the generated ensembles with the ChEMBL3D ensemble\cite{nikitin2026loqi} for the
@@ -108,7 +107,7 @@ same stereoisomer. We exclude the ligands in all three evaluation sets from the
 data used to train our coordinate tokenizer and to continue pretraining Qwen.
 
 We find that, at large sampling budgets, Qwen and LoQI achieve similar average
-coverage of experimentally observed conformations on PLINDER-MultiRef, despite
+coverage of experimentally observed conformations on PLINDER, despite
 substantial differences in the geometric diversity of their ensembles. The two
 models also exhibit complementary performance across individual molecules. To
 investigate whether combining these models can benefit downstream applications,

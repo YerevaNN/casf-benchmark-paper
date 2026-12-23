@@ -7,10 +7,10 @@ We selected drugs and other drug-like molecules from
 PLINDER\cite{durairaj2024plinder} for which multiple experimental structures
 were available in the Protein Data Bank.\cite{wwpdb2019archive} After
 removing near duplicates and verifying molecular identity and
-stereochemistry, we retained 1,067 bound conformations of 22 ligands
-for PLINDER-MultiRef. Having 8 to 117 experimental references per ligand
-allowed us to evaluate how well each generator covered the range of
-conformations observed in protein--ligand complexes. For the CASF-2016 core set
+stereochemistry, we retained 1,067 bound conformations of 22 ligands. Having
+8 to 117 experimental references per ligand allowed us to evaluate how well
+each generator covered the range of conformations observed in
+protein--ligand complexes. For the CASF-2016 core set
 (core)\cite{su2019casf} and the PDBbind v2020 refined set
 (ref),\cite{liu2017pdbbind,pdbbind2020release} we matched ligands to the
 same stereoisomer in ChEMBL3D\cite{nikitin2026loqi} and retained one crystal
@@ -55,7 +55,7 @@ as a whole and one to each heavy atom in SMILES order.
 We used a collection of conformers from several sources, including
 PubChem3D,\cite{bolton2011pubchem} ZINC,\cite{irwin2005zinc} and
 OMol25,\cite{levine2025omol25} to train the coordinate tokenizer and
-continue pretraining Qwen. For CASF core and PLINDER-MultiRef, we excluded the
+continue pretraining Qwen. For CASF core and PLINDER, we excluded the
 ligands and their structural analogues (Tanimoto similarity greater than 0.4
 based on Morgan fingerprints).\cite{rogers2010fingerprints} For PDBbind ref,
 we applied only the molecular identity filter. We trained the coordinate
@@ -77,7 +77,7 @@ core and ref, we reported the fraction of ligands for which we recovered the
 experimental conformation. We also recorded the smallest RMSD for each
 ligand and averaged these values across ligands (Best RMSD).
 
-For PLINDER-MultiRef, we made the comparison in both directions. For each
+For PLINDER, we made the comparison in both directions. For each
 experimental conformation, we found the closest generated conformer and, for
 each generated conformer, the closest experimental conformation. The
 fraction of these minimum RMSDs at or below 0.75~\AA{} gave us the reference
@@ -109,7 +109,7 @@ median across ligands (Supporting Section~\ref{sec:si-evaluation}).
 
 We used pharmacophore matching as a proxy for ligand-based virtual
 screening. With CDPKit,\cite{cdpkit130} we constructed four types of
-pharmacophore queries from the experimental structures in PLINDER-MultiRef
+pharmacophore queries from the experimental structures in PLINDER
 (Supporting Section~\ref{sec:si-sampling},
 Table~\ref{tab:pharmacophore-types}). We considered chemical features
 present in individual ligand conformations and those shared across multiple

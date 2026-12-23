@@ -15,7 +15,7 @@ PoseBusters (ChEMBL3D-PB).
 
 We used PoseBusters 0.6.5\cite{buttenschoen2024posebusters} to check
 molecular identity, connectivity, stereochemistry, and internal geometry. We
-omitted receptor contact tests. For PLINDER-MultiRef, we used the full ensembles for
+omitted receptor contact tests. For PLINDER, we used the full ensembles for
 recovery and geometric diversity and calculated each generator's pass rate
 by pooling its conformers across ligands.
 
@@ -36,7 +36,7 @@ above 100.
 We used RDKit to find the lowest aligned heavy-atom RMSD over up to one
 million atom mappings, accounting for symmetry in conjugated terminal
 groups. We used 0.75~\AA{} as the primary matching threshold and repeated
-the analysis at 0.5~\AA{}. For PLINDER-MultiRef, we also varied the threshold from 0
+the analysis at 0.5~\AA{}. For PLINDER, we also varied the threshold from 0
 to 1.5~\AA{} in steps of 0.005~\AA{}.
 
 For core and ref, we counted a ligand as a miss if no conformer passed
@@ -44,7 +44,7 @@ PoseBusters or if no RMSD could be calculated. We retained these ligands in
 the denominator for recovery and calculated mean Best RMSD and cluster
 counts over ligands with defined measurements.
 
-For PLINDER-MultiRef, we calculated the fraction of experimental references with a
+For PLINDER, we calculated the fraction of experimental references with a
 match (COV-R) and the fraction of generated conformers with a match (COV-P).
 We also averaged the nearest distances in each direction (MAT-R and MAT-P,
 respectively).\cite{jing2022torsional} A single generated conformer could
@@ -70,7 +70,7 @@ conformers without replacement is
 
 We capped $n$ at $N$ and assigned zero recovery to empty ensembles. For core
 and ref, $N$ included all candidates sampled at the 1,000-conformer budget,
-and only passing matches contributed to $h$. For PLINDER-MultiRef, we used all
+and only passing matches contributed to $h$. For PLINDER, we used all
 supplied conformers and treated undefined distances as nonmatches. We
 averaged the probabilities over references within each ligand and then
 equally across ligands.
@@ -92,14 +92,14 @@ Both the order and the number of conformers can affect these measures.
 \subsection{Energy dispersion}
 
 We used the ChEMBL count for core and ref and all available conformers for
-PLINDER-MultiRef, retaining only those that passed PoseBusters. We removed and
+PLINDER, retaining only those that passed PoseBusters. We removed and
 rebuilt hydrogens consistently across methods and evaluated
 MMFF94s\cite{halgren1999mmff94s} energies without optimizing any
 coordinates. We used a nonbonded threshold of 100 and ignored interactions
 between fragments. We calculated the population standard deviation of all
 finite energies for each ligand and generator. For FlowR, no conformer of
 4-hydroxytamoxifen passed PoseBusters. We therefore compared energy
-dispersion and cluster counts for FlowR on the remaining 21 PLINDER-MultiRef ligands.
+dispersion and cluster counts for FlowR on the remaining 21 PLINDER ligands.
 
 \subsection{Molecular size, flexibility, and individual ligands}
 
@@ -111,7 +111,7 @@ removing hydrogens. We also compared recovery for each ligand with that of
 ChEMBL3D-PB to count gains and losses.
 
 We selected amprenavir and imatinib because they showed the largest absolute
-differences in PLINDER-MultiRef coverage between Qwen and LoQI at 0.75~\AA{}. To
+differences in PLINDER coverage between Qwen and LoQI at 0.75~\AA{}. To
 visualize the ensembles for staurosporine and actinonin, we used landmark
 multidimensional scaling. For each ligand, we sampled up to 70 landmarks
 from each source (seed 42). The sources included the experimental
@@ -144,7 +144,7 @@ regardless of family.
 \centering\small
 \renewcommand{\arraystretch}{1.14}
 \setlength{\tabcolsep}{4pt}
-\caption{Four types of pharmacophore queries constructed from PLINDER-MultiRef structures.}
+\caption{Four types of pharmacophore queries constructed from PLINDER structures.}
 \label{tab:pharmacophore-types}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.71\linewidth-2\tabcolsep\relax}@{}}
 \toprule
@@ -163,7 +163,7 @@ two types of queries based on individual poses, we selected up to six poses
 per ligand from different PDB entries, giving priority to distinct
 conformational clusters at 0.5~\AA{}.
 
-For shared queries, we grouped PLINDER-MultiRef structures by ligand, protein target
+For shared queries, we grouped PLINDER structures by ligand, protein target
 (UniProt accession), and binding site. We selected one pose per PDB entry,
 favoring higher-quality structures and distinct conformational clusters at
 0.5~\AA{}. In groups with at least three entries, we set aside all poses
@@ -221,7 +221,7 @@ parent pharmacophores across 19 ligands
 
 \subsection{Query coverage and geometric diversity}
 
-For each of the 22 PLINDER-MultiRef ligands, we assembled pools of 1,000 cached
+For each of the 22 PLINDER ligands, we assembled pools of 1,000 cached
 conformers per source (Qwen, LoQI, and RDKit before and after minimization).
 To complete the Qwen pools, we made 59 additional decoding attempts and
 retained 53 additions. We counted a match only if the conformer passed
