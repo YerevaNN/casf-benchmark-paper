@@ -12,12 +12,12 @@ large-scale three-dimensional molecular datasets.\cite{axelrod2022geom}
 Numerous methods have been developed for generating three-dimensional
 conformations of small molecules, ranging from classical computational
 approaches\cite{wang2020etkdg} to modern machine learning
-methods.\cite{jing2022torsional,bedrosian2025conformers} However, in drug
-discovery, the goal is not simply to generate possible molecular
-conformations but to construct conformational ensembles that provide the most
-comprehensive coverage of biologically relevant conformations, i.e.,
-conformations that small molecules can adopt when interacting with biological
-targets. Such ensembles are particularly valuable for a range of
+methods.\cite{jing2022torsional,bedrosian2025conformers}
+However, for many drug discovery applications, the goal is not simply to
+generate possible molecular conformations but to construct conformational
+ensembles that provide high coverage of biologically relevant
+conformations.\cite{klebe1994biologically}
+Such ensembles are particularly valuable for a range of
 computational drug discovery tasks, including molecular docking,
 pharmacophore modeling and screening,\cite{mcnutt2023conformers} and
 protein--ligand interaction modeling,\cite{francoeur2020crossdocked} as well
@@ -61,10 +61,11 @@ the time were predominantly trained and evaluated on the GEOM dataset,
 which focuses on representing energetically plausible conformational
 ensembles rather than biologically relevant conformations. Preferentially
 selecting low-energy conformations may limit the range of molecular
-geometries these models are exposed to. Consequently, it remains unclear
-how well such datasets are suited to drug discovery tasks that require
-conformations close to those experimentally observed in protein--ligand
-complexes.
+geometries these models are exposed to.
+Consequently, an important question is how well existing conformational
+libraries cover experimentally observed bound conformations and to what
+extent this coverage can be improved through alternative conformer
+generation strategies.
 
 This raises the question of what characteristics a protein-independent
 conformational ensemble should have to achieve high coverage of biologically
@@ -74,10 +75,9 @@ conformations close to those adopted by a small molecule in its bound state.
 However, high geometric diversity may be achieved by generating energetically
 unfavorable conformations of potentially limited biological relevance.
 Conversely, preferentially generating low-energy conformations of a small
-molecule in the absence of a protein target, whether energies are calculated
-in vacuum or using explicit or implicit solvent models, does not guarantee
-high coverage of biologically relevant conformations, as interactions with a
-protein may stabilize alternative conformational
+molecule in the absence of a protein target does not guarantee high coverage
+of biologically relevant conformations, as interactions with a protein may
+stabilize alternative conformational
 states.\cite{perola2004conformational} G{\"u}nther
 et~al.\cite{gunther2006representation} showed that restricting an ensemble to
 conformers with low strain energy could reduce coverage of bound
@@ -101,55 +101,53 @@ flexibility.\cite{vainio2007ensembles,gunther2006representation} Thus,
 constructing a large-scale conformational dataset requires determining which
 generation methods are most suitable for recovering biologically relevant
 conformations, whether different methods can complement one another, and how
-many conformations should be generated for each small molecule. These
-decisions become particularly important when considering the computational
-cost and conformational redundancy associated with generating ensembles for
-millions of molecules.
+many conformations should be generated for each small molecule.
 
-In this study, we systematically compare different methods and strategies for
-protein-independent conformer generation of small molecules, including
-classical computational approaches and machine learning methods. The primary
-criterion for evaluating the generated conformational ensembles is their
-ability to reproduce experimentally observed conformations of small molecules
-in protein--ligand complexes. In addition to measuring the coverage of
-experimentally observed conformations, it is important to assess the
-proportion of generated conformations that contribute to this coverage.
-Although experimentally observed conformations represent only a fraction of
-the biologically relevant conformational space of a small molecule, they
-provide a basis for quantitatively assessing the ability of generated
-ensembles to cover this space. To evaluate the recovery of individual
-experimental conformations, we use subsets of the CASF-2016 core
-set\cite{su2019casf} and the PDBbind v2020 refined
-set.\cite{liu2017pdbbind,pdbbind2020release} In addition, we construct
-PLINDER-MultiConf, a dedicated subset of the PLINDER
-dataset,\cite{durairaj2024plinder} to assess the ability of conformational
-ensembles to reproduce multiple experimental conformations of the same small
-molecule. As an example of the practical application of generated
-conformational ensembles in drug discovery, we consider pharmacophore
-searching, evaluating the ability of ensembles to satisfy pharmacophore
-queries derived from experimental structures.
+In this study, we systematically compare classical computational approaches
+and machine learning methods for protein-independent conformer generation.
+Although experimentally observed bound conformations represent only a
+fraction of the biologically relevant conformational space of a small
+molecule, they provide a basis for quantitatively assessing the ability of
+generated ensembles to cover this space. We evaluate both the fraction of
+experimental conformations recovered by each generator and the proportion of
+generated conformations that match an experimental reference. For this
+purpose, we construct PLINDER-MultiConf, a dedicated subset of the PLINDER
+dataset\cite{durairaj2024plinder} containing multiple experimentally
+observed conformations of the same small molecule. We further evaluate the
+recovery of individual experimental conformations using subsets of the
+CASF-2016 core set\cite{su2019casf} and the PDBbind v2020 refined
+set.\cite{liu2017pdbbind,pdbbind2020release} For these two datasets, we also
+compare conformer generation with screening an existing library of
+energy-minimized conformers, ChEMBL3D,\cite{nikitin2026loqi} at matched
+sampling budgets. Finally, we consider pharmacophore searching using queries
+derived from experimental structures as a proxy for ligand-based virtual
+screening.
 
-We also evaluate the geometric diversity, energetic characteristics, and
-structural validity of the generated conformations, with particular emphasis
-on the relationships between these characteristics and the coverage of
-biologically relevant conformations. Furthermore, we investigate how the
-number of generated conformations affects both the coverage of biologically
-relevant states and the relative performance of different conformer
-generation methods. Given that different generation methods may exhibit
-complementary characteristics, we also explore whether the efficiency of
-ensemble construction can be improved by combining different methods and
-adapting the number of generated conformations to the structural
-characteristics of individual small molecules. In particular, we examine the
-combination of LoQI,\cite{nikitin2026loqi} a diffusion model trained on
-ChEMBL3D, and Qwen,\cite{yang2025qwen3} an autoregressive language model
-trained for this study.
+We also investigate the relationship between geometric diversity, energetic
+characteristics, structural validity, and the recovery of experimentally
+observed bound conformations. Furthermore, we examine how the number of
+conformations generated per molecule affects both the coverage of
+experimental structures and the relative performance of different generation
+methods. Our aim is to establish principles for constructing
+protein-independent conformational ensembles with high coverage of
+biologically relevant conformations. Our practical objective is to apply
+these principles to construct a publicly available conformational library
+for millions of small molecules.
 
-Thus, the aim of this study is not only to compare existing conformer
-generation methods but also to establish principles for constructing
-protein-independent conformational ensembles tailored to drug discovery
-applications. This study seeks to identify the characteristics of generative
-methods and conformational sampling strategies that are best suited for
-constructing large-scale three-dimensional molecular datasets. The methods
-and generation strategies identified through this investigation could
-subsequently be applied to prepare conformational data for millions of small
-molecules and establish an open resource for computational drug discovery.
+We find that greater geometric diversity does not necessarily translate into
+higher coverage of experimentally observed bound conformations. On
+PLINDER-MultiConf, Qwen,\cite{yang2025qwen3} an autoregressive language
+model trained for this study, generates considerably more diverse ensembles
+than LoQI,\cite{nikitin2026loqi} a diffusion model trained on ChEMBL3D.
+Although the two models achieve similar average coverage at large sampling
+budgets, their relative performance varies across individual ligands and
+with the number of conformers sampled. Motivated by these observations, we
+develop a conformer generation strategy that combines Qwen and LoQI and
+adapts the sampling budget to molecular flexibility. We use pharmacophore
+coverage and geometric diversity to determine the proportion of conformers
+drawn from each model. To limit redundancy, we allocate fewer samples to
+less flexible molecules, for which additional sampling yields few new
+geometries. Using this strategy, we construct a library of approximately
+1.25 billion structurally validated conformers for 1.74 million molecules
+from ChEMBL34.\cite{chembl34release} We plan to make this library publicly
+available.
